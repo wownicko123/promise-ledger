@@ -1,6 +1,7 @@
 """The shared reader: a page, a PDF or fixed-width text becomes the document's own words, in order, and nothing else.
 Every name, figure and quotation here is invented."""
 import datetime as dt
+from pathlib import Path
 
 import pytest
 import tiny_pdf
@@ -54,6 +55,18 @@ def test_a_page_that_is_mostly_a_side_part_is_not_thrown_away():
     assert "We will build 5 invented bridges." in doc.text and "Home" not in doc.text
 
 
+def test_an_article_is_kept_whatever_its_class_names_and_however_long_the_menus():
+    """WordPress names an article after its tags, page builders call every block a widget, and a state's menus can hold more words than a speech."""
+    menu = "".join(f'<li class="menu-item"><a>Invented agency number {n} and all of its many invented services</a></li>' for n in range(200))
+    doc = reading.from_html(f"""<html><head><title>Invented address – Office of the Governor</title></head><body class="single has-sidebar menu-open"><div id="page" class="site-with-sidebar">
+<header class="site-header"><div class="topnav"><ul>{menu}</ul></div></header><div class="mobile-menu"><ul>{menu}</ul></div>
+<article class="post type-post tag-budget category-news"><h1>Invented address</h1><div class="elementor-widget elementor-widget-text-editor"><p>We will build 5 invented bridges. {FILL * 4}</p></div>
+<div class="elementor-widget"><p>We will open 6 invented parks. {FILL * 4}</p></div><div class="share-this"><p>We will share this.</p></div><div class="post-tags"><p>Tagged: budget.</p></div></article>
+<aside><p>We will list more here.</p></aside></div><footer class="site-footer"><ul>{menu}</ul></footer></body></html>""")
+    assert "We will build 5 invented bridges." in doc.text and "We will open 6 invented parks." in doc.text
+    assert not any(gone in doc.text for gone in ("agency number", "share this", "Tagged", "list more"))
+
+
 def test_a_quote_may_also_be_checked_against_the_page_as_it_is_shown():
     doc = reading.from_html(f"<main><p>We will open 9 invented clinics<sup>2</sup> by 2027. {FILL * 10}</p></main>")
     assert doc.quote_problem("We will open 9 invented clinics by 2027.") == ""           # without the footnote mark, as a reader hears it
@@ -85,6 +98,42 @@ def test_a_word_broken_at_the_line_end_that_the_document_never_writes_elsewhere_
     doc = reading.from_pages(["\n".join([line, "forestry sector, which has waited long enough for its share of the money.", FILL * 3])])
     hit = next(b.text for b in doc.blocks if "agro" in b.text)
     assert reading.DOUBT in hit                                                                       # "agroforestry" or "agro-forestry"?
+
+
+def test_a_pdf_as_a_browser_prints_it_gives_every_commitment_word_for_word():
+    """Two columns, justified, words broken at line ends, a running header and page numbers: the text of the fixture is invented."""
+    import documents
+    folder = Path(__file__).parent / "fixtures" / "documents"
+    doc = reading.from_pages(reading.pdf_pages((folder / "invented_address.pdf").read_bytes()))
+    said = {reading.quote_norm(line) for line in (folder / "invented_address.txt").read_text(encoding="utf-8").splitlines()}
+    who, problem = documents.maker({"title": "x", "country": "US", "level": "state", "area": "TX", "office": "Governor of Texas", "made_by": "Pat Example", "date": "2026-01-13"}, {})
+    hits, _n = documents.commitments(doc, who, documents.Voice(who, {}))
+    assert problem == "" and {reading.quote_norm(h["quote"]) for h in hits} == said and len(said) == 39
+    assert [b.text for b in doc.blocks if b.kind == "h"][:2] == ["Chapter 1: Invented homes", "Chapter 2: Invented schools"]
+    assert "State of the State address" not in doc.text and reading.DOUBT not in doc.text and documents.date_check(doc, "2026-01-13")[0] == "page"
+
+
+def test_the_sign_at_a_line_end_says_whether_the_word_was_broken():
+    tail = ["of the state and in the towns along the invented river that need it most of all.", FILL * 2]
+    # a document that marks broken words with a hyphen of its own and writes real ones as "-" leaves nothing to guess
+    doc = reading.from_pages(["\n".join(["We will invest in long-term invented projects, in the invented infra‐", "structure of the state, and in the long-", "awaited invented railway " + tail[0], *tail[1:]])])
+    assert "the invented infrastructure of the state, and in the long-awaited invented railway" in doc.text and reading.DOUBT not in doc.text
+    # a soft hyphen always marks a broken word
+    doc = reading.from_pages(["\n".join(["We will invest in the invented agrofor\u00ad", "estry projects " + tail[0], *tail[1:]])])
+    assert "invented agroforestry projects" in doc.text and "\u00ad" not in doc.text and reading.DOUBT not in doc.text
+
+
+def test_a_heading_after_a_full_line_is_still_a_heading():
+    full = "We have worked hard for every invented family in this state, and you can see it in every county now."
+    doc = reading.from_pages(["\n".join([full, full, "Chapter 2: Invented schools", "We will hire 300 invented teachers by 2027, and we will train every one of them here in this state.", full])])
+    assert "Chapter 2: Invented schools" in words(doc, "h") and reading.DOUBT not in doc.text
+
+
+def test_a_sentence_repeated_with_another_figure_is_not_a_running_header():
+    rest = [FILL.strip()] * 10
+    pages = [[f"Chapter {1 + n // 2}, page {n + 3}", f"We will cut the invented fee by {f}% this year.", *rest] for n, f in enumerate((10, 3, 29, 12))]
+    doc = reading.from_pages(["\n".join(p) for p in pages])
+    assert "Chapter" not in doc.text and all(f"by {f}% this year." in doc.text for f in (10, 3, 29, 12))
 
 
 def test_a_figure_at_the_top_of_a_page_is_not_taken_for_its_number():

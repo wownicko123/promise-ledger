@@ -265,9 +265,16 @@ _STOP_MARK = re.compile(r"(?:(?<=[a-z)”’\"%][.!?,;:])|(?<=\b(?:19|20)\d\d[.,
 _WORD_MARK = re.compile(r"(?<=[a-z]{4})\d{1,3}(?=[\s,.;:)]|$)")       # "hospitals3 and": probably a mark, so the spot is in doubt
 
 
-def tidy(text: str) -> str:
-    """Spaces made plain, ligatures spelled out, invisible characters and stage directions gone."""
+_SOFT = "\u00ad"                # a soft hyphen: at the end of a line it says that a word was broken there
+
+
+def tidy(text: str, line: bool = False) -> str:
+    """Spaces made plain, ligatures spelled out, invisible characters and stage directions gone.
+
+    For a `line` that will be joined to the next, a soft hyphen at its end is kept.
+    """
     s = (text or "").translate(_LIGATURES)
+    broken = _SOFT if line and s.rstrip().endswith(_SOFT) else ""
     kinds = {c: unicodedata.category(c) for c in set(s)}
     s = "".join(" " if kinds[c] == "Cc" else c for c in s if c == DOUBT or kinds[c] != "Cf")
     s = " ".join(s.split())
@@ -275,7 +282,7 @@ def tidy(text: str) -> str:
         cut = _STAGE.sub(" ", s)
         if cut != s:
             s = re.sub(r"\s+([.,;:!?])", r"\1", " ".join(cut.split()))
-    return s
+    return s + broken if s else ""
 
 
 def unmark(line: str) -> str:
@@ -320,7 +327,10 @@ def _flow(lines: list[_Line], wrapped: bool = True) -> list[Block]:
     lines = [ln for ln in lines if ln.text]
     if not lines:
         return []
-    known = Counter(w for ln in lines for w in re.findall(r"[a-z]+(?:-[a-z]+)*", ln.text.casefold()))
+    known = Counter(w for ln in lines for w in re.findall(r"[a-z]+(?:-[a-z]+)*", re.sub("[‐‑]", "-", ln.text.casefold())))
+    # Some makers of PDFs mark a broken word with a hyphen of its own (U+2010) and write real hyphens as "-".
+    # Where a document plainly does so, there is nothing left to guess.
+    own_sign = any(re.search(r"[a-z]‐$", ln.text) for ln in lines) and _plain_dashes(lines)
     width: dict[int, float] = {}
     for page in {ln.page for ln in lines}:
         sizes = sorted(len(ln.text) for ln in lines if ln.page == page)
@@ -337,11 +347,18 @@ def _flow(lines: list[_Line], wrapped: bool = True) -> list[Block]:
 
     def close(as_kind=None):
         nonlocal text, pages, rows
+        text = text.rstrip(_SOFT)
         if text.strip():
             blocks.append(Block(as_kind or kind, text.strip(), "", tuple(pages)))
         text, pages, rows = "", [], 0
 
-    for ln in lines:
+    def alone(n: int) -> bool:
+        """A short line with no full stop before a line that starts afresh: a heading, even after a line that was full."""
+        ln, after = lines[n], lines[n + 1] if n + 1 < len(lines) else None
+        return bool(after) and len(ln.text.split()) <= 14 and not (_ENDS.search(ln.text) or _LEADS_ON.search(ln.text) or _RUNNING.search(ln.text)) and \
+            ln.text[:1].isupper() and after.text.lstrip("“\"‘'([")[:1].isupper() and len(ln.text) + 1 + len(after.text.split()[0]) <= 0.9 * width[ln.page]
+
+    for n, ln in enumerate(lines):
         item, body = _item(ln.text)
         if last is None:
             sure = True
@@ -357,7 +374,7 @@ def _flow(lines: list[_Line], wrapped: bool = True) -> list[Block]:
             elif opening.islower():
                 joined = not (ln.gap and _ENDS.search(a))
             elif _ENDS.search(a):
-                joined = not (fits or loose)
+                joined = not (fits or loose or alone(n))
             elif _LEADS_ON.search(a) or not opening.isalpha() and not _NUMBERED.match(ln.text):
                 joined = True                             # "of the" + "NHS", or a figure carried over
             elif fits or loose:
@@ -368,7 +385,7 @@ def _flow(lines: list[_Line], wrapped: bool = True) -> list[Block]:
         if joined:
             if ln.page != pages[-1][1] and ln.page:
                 pages.append((len(text) + 1, ln.page))
-            text = _join(text, body, known)
+            text = _join(text, body, known, own_sign)
             rows += 1
         else:
             if last is not None:
@@ -395,11 +412,20 @@ def _item(line: str) -> tuple[str, str]:
     return ("li", line[m.end():]) if m else ("p", line)
 
 
-def _join(a: str, b: str, known: Counter) -> str:
+def _plain_dashes(lines: list[_Line]) -> bool:
+    """Whether the document writes the hyphens inside its lines as "-" and never as U+2010."""
+    return any(re.search(r"[a-z]-[a-z]", ln.text) for ln in lines) and not any(re.search(r"\w‐\w", ln.text) for ln in lines)
+
+
+def _join(a: str, b: str, known: Counter, own_sign: bool = False) -> str:
     """Two halves of a broken line. A word hyphenated at the break is put together the way the document writes it elsewhere."""
-    head, tail = re.search(r"([^\W\d_]+)-$", a), re.match(r"[a-z]+", b)
+    if a.endswith(_SOFT):
+        return a[:-1] + ("" if b[:1].isalpha() else " ") + b
+    head, tail = re.search(r"([^\W\d_]+)[-‐]$", a), re.match(r"[a-z]+", b)
     if not (head and tail):
-        return a + b if re.search(r"[A-Za-z]-$", a) and b[:1].isalpha() else a + " " + b      # "UK-" + "Ireland" keeps its hyphen
+        return a + b if re.search(r"[A-Za-z][-‐]$", a) and b[:1].isalpha() else a + " " + b      # "UK-" + "Ireland" keeps its hyphen
+    if own_sign:
+        return a[:-1] + b if a.endswith("‐") else a + b
     whole, dashed = (head[1] + tail[0]).casefold(), f"{head[1]}-{tail[0]}".casefold()
     if known[whole] or known[dashed]:
         return a[:-1] + b if known[whole] >= known[dashed] else a + b
@@ -415,7 +441,7 @@ def from_text(text: str) -> Doc:
             continue
         if re.fullmatch(r"\s*\[\[?\s*Page\s+[\w-]+\s*\]?\]\s*", row):      # govinfo's page marks
             continue
-        lines.append(_Line(unmark(tidy(row)), 0, len(row) - len(row.lstrip()), gap))
+        lines.append(_Line(unmark(tidy(row, line=True)), 0, len(row) - len(row.lstrip()), gap))
         gap = False
     return Doc(_flow(lines), text or "", "text")
 
@@ -440,11 +466,15 @@ def pdf_pages(data: bytes, seconds: int = 120) -> list[str]:
 
 def from_pages(pages: list[str]) -> Doc:
     """The pages of a PDF, as pdf_pages() gives them."""
-    rows = [[t for t in (tidy(r) for r in p.splitlines()) if t] for p in pages]
+    rows = [[t for t in (tidy(r, line=True) for r in p.splitlines()) if t] for p in pages]
     # A line that stands at the top or foot of three pages or more, page number aside, is furniture.
     edge = lambda page: {i for i in range(len(page)) if i < 4 or i >= len(page) - 4}      # noqa: E731
     shape = lambda line: re.sub(r"\d+", "#", line.casefold())                             # noqa: E731
-    seen = Counter(s for page in rows for s in {shape(page[i]) for i in edge(page)})
+    seen: dict[str, dict[int, list[int]]] = {}            # a line without its numbers -> {page: the numbers it has there}
+    for number, page in enumerate(rows, 1):
+        for i in edge(page):
+            seen.setdefault(shape(page[i]), {}).setdefault(number, [int(n[:9]) for n in re.findall(r"\d+", page[i])])
+    running = {s for s, at in seen.items() if _runs(at)}
     # A bare number there is a page number only if it counts up with the pages. "2028" carried over from "by" does not.
     ahead = Counter(int(m[1]) - number for number, page in enumerate(rows, 1) for i in edge(page) if (m := _BARE_NUMBER.match(page[i])))
     offset, times = ahead.most_common(1)[0] if ahead else (0, 0)
@@ -458,7 +488,7 @@ def from_pages(pages: list[str]) -> Doc:
             bare = _BARE_NUMBER.match(line)
             if bare:
                 return times >= 2 and int(bare[1]) - number == offset
-            return bool(_PAGE_NUMBER.match(line)) or seen[shape(line)] >= 3 and len(line) >= 4 and not line.endswith(":")
+            return bool(_PAGE_NUMBER.match(line)) or shape(line) in running and len(line) >= 4 and not re.search(r"[-‐,;:\u00ad]$", line)
         kept = [line for i, line in enumerate(page) if not _LEADERS.search(line) and not furniture(i, line)]
         for i, line in enumerate(kept[:_footnotes(kept)]):
             if re.fullmatch(r"\d{1,3}", line) and lines:  # a footnote mark, a table cell, or part of the sentence?
@@ -466,6 +496,19 @@ def from_pages(pages: list[str]) -> Doc:
                 continue
             lines.append(_Line(unmark(line), number))
     return Doc(_flow(lines), "\n".join(pages), "pdf")
+
+
+def _runs(at: dict[int, list[int]]) -> bool:
+    """Whether a line that stands at the edge of these pages is a running header or footer.
+
+    On three pages or more, with numbers that count the pages or never go down ("Chapter 2, page 14").
+    The same sentence with another figure each time is a list of promises, and stays.
+    """
+    if len(at) < 3:
+        return False
+    pages = sorted(at)
+    columns = list(zip(*(at[p] for p in pages)))
+    return any(len({n - p for n, p in zip(column, pages)}) == 1 for column in columns) or all(list(column) == sorted(column) for column in columns)
 
 
 def _footnotes(page: list[str]) -> int:
@@ -490,10 +533,11 @@ _BLOCK_TAGS = {"p", "div", "section", "article", "main", "blockquote", "address"
                "ul", "ol", "dl", "dt", "dd", "figure", "fieldset", "legend", "details", "summary", "hr", "center", "header", "footer", "aside", "form", "nav"}
 _SIDE_TAGS = {"nav", "footer", "aside", "header", "form"}
 _SIDE_ROLES = {"navigation", "banner", "contentinfo", "search", "complementary", "dialog", "alertdialog", "alert", "menu", "menubar", "doc-endnotes"}
-_SIDE_NAMES = re.compile(r"(?:^|[-_\s])(?:nav|navbar|navigation|menu|breadcrumbs?|cookies?|share|sharing|social|sidebar|related|skip|newsletter|subscribe|"
-                         r"signup|pagination|pager|footer|footnotes|masthead|advert|banner|toolbar|tags?|comments?|feedback)(?:$|[-_\s])", re.I)
+_SIDE_NAMES = re.compile(r"(?:^|[-_\s])(?:\w*nav|\w*navbar|\w*navigation|\w*menu|breadcrumbs?|cookies?|share|sharing|sharedaddy|social|\w*sidebar|related|skip|newsletter|subscribe|"
+                         r"signup|pagination|pager|\w*footer|footnotes|masthead|advert|banner|toolbar|tags|comments|feedback)(?:$|[-_\s])", re.I)
 _NOTE_MARK = re.compile(r"\[?\s*(?:footnote\s*)?(?:\d{1,3}|[*†‡§]{1,3}|[ivx]{1,4})\s*\]?", re.I)
-_SIDE_SHARE = 0.4            # "furniture" that holds more of the page's words than this is the page itself
+_SIDE_SHARE = 0.4            # "furniture" that holds more of the page's words than this is the page itself...
+_MENU_SHARE = 0.8            # ...but the menus and the footer of a government site can hold more words than a short speech
 
 
 def _words(node) -> int:
@@ -513,12 +557,14 @@ def from_html(source: str) -> Doc:
     for el in body.find_all(list(_NEVER)):
         el.decompose()
     raw = "\n".join(" ".join(t.split()) for t in body.get_text("\n").split("\n") if t.strip())
-    total = _words(body)
-    for el in list(body.find_all(True)):
-        if el.decomposed or el.name in ("html", "body", "main") or not _is_side(el):
-            continue
-        if _words(el) <= (0.8 if el.name in ("nav", "footer") else _SIDE_SHARE) * total:
-            el.decompose()
+    # First what the page itself marks as a side part, then what only its name suggests, as a share of the words that are left.
+    for is_side in (_marked_side, _named_side):
+        total = _words(body)
+        for el in list(body.find_all(True)):
+            if el.decomposed or el.name in ("html", "body", "main") or not is_side(el):
+                continue
+            if _words(el) <= (_MENU_SHARE if el.name in ("nav", "footer") or el.name == "header" and not el.find(["h1", "main", "article"]) else _SIDE_SHARE) * total:
+                el.decompose()
     root = body
     for pick in ("main", "[role=main]", "article"):
         found = [el for el in body.select(pick) if not el.decomposed]
@@ -533,13 +579,18 @@ def from_html(source: str) -> Doc:
     return Doc(blocks, raw, "html", tuple(dict.fromkeys(str(h) for h in hints)), title)
 
 
-def _is_side(el) -> bool:
+def _marked_side(el) -> bool:
     if el.name in _SIDE_TAGS:
         return el.name != "header" or el.find_parent(["main", "article"]) is None
     if el.has_attr("hidden") or el.get("aria-hidden") == "true" or re.search(r"display\s*:\s*none", str(el.get("style") or "")):
         return True
-    if str(el.get("role") or "").lower() in _SIDE_ROLES:
-        return True
+    return str(el.get("role") or "").lower() in _SIDE_ROLES
+
+
+def _named_side(el) -> bool:
+    """By class or id. An article is never one, nor is anything that holds the page's heading: WordPress puts names such as "has-sidebar" there."""
+    if el.name == "article" or el.find(["main", "article", "h1"]):
+        return False
     names = el.get("class") or []
     return bool(_SIDE_NAMES.search(" ".join([*(names if isinstance(names, list) else [str(names)]), str(el.get("id") or "")])))
 
