@@ -1,0 +1,275 @@
+{
+ "model": "Claude session (Claude Opus 5.6)",
+ "items": [
+  {
+   "kind": "person",
+   "id": "us:wdQ22686",
+   "digest": "731e6f7a11bc69c90f899fccfee8f540b3d3f132",
+   "text": "The ledger holds 850 fact-checks of Donald Trump up to 2026, by FactCheck.org, The Washington Post, the BBC and others. On the common scale: 1 true, 5 mixed, 17 mostly false, 444 false, 178 \"misleading or missing context\", 109 \"unsupported or disputed\", 96 \"no rating given\". Recent subjects include the economy. AI assessments of 33 promises made in person since 2016: 8 kept, including middle-class tax relief; 9 partly kept; 3 in progress, including workers' retirement plans; 4 stalled; 9 broken, including halved energy prices. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:B000444",
+   "digest": "34219c71d2ad2d626a9805d51db33f537d1ce920",
+   "text": "The ledger holds 381 fact-checks of Joe Biden up to 2024, by FactCheck.org, The Washington Post and the BBC. On the common scale: 4 true, 28 mixed, 14 mostly false, 93 false, 144 \"misleading or missing context\", 25 \"unsupported or disputed\", 73 \"no rating given\". Recent subjects include the economy. AI assessments of 13 promises made in person, 2021 to 2024: 3 kept, including 100 million Covid shots in 100 days; 4 partly kept; 3 broken, including a two-decade Medicare fund extension; 3 not rated. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "place",
+   "id": "US-CA",
+   "digest": "44cacd6c218a179729139cf9846fcdc92aa5c328",
+   "text": "The ledger holds 55 fact-checks tied to California, from 2019 to 2025, by The Washington Post, FactCheck.org and the BBC. On the common scale: 1 mixed, 7 mostly false, 23 false, 12 \"misleading or missing context\", 2 \"unsupported or disputed\", 10 \"no rating given\". Recent subjects include federal spending and Donald Trump. AI assessments of 2 promises by its governor, both from 2026: 2 kept. They were to add $7.3 billion to state reserves and redirect over $1 billion a year to housing and treatment. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "place",
+   "id": "US-FL",
+   "digest": "5b418a6ddb6fb200cede6f47bf064929051cd7e2",
+   "text": "The ledger holds 52 fact-checks tied to Florida up to 2026, by The Washington Post, FactCheck.org and the BBC. On the common scale: 1 true, 1 mostly false, 18 false, 22 \"misleading or missing context\", 7 \"unsupported or disputed\", 3 \"no rating given\". Recent subjects include taxes and immigration. AI assessments of 2 promises by its governor, both from 2025: 2 broken. They were to raise prison officers' starting pay from $22 to $28 an hour and restore oyster reefs with $25 million. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "government",
+   "id": "uk-starmer",
+   "digest": "804425aedad029f51c597a92a77edf8d965fb9be",
+   "text": "The ledger holds 46 promises made for this government, all from 2024. AI assessments: 16 kept, 1 partly kept, 26 in progress, 2 stalled, 1 broken. Those kept include introducing a law to end no-fault evictions and a New Deal for Working People law. The one broken was to make no increase in National Insurance, Income Tax rates or VAT. Those in progress include higher living standards by the end of the Parliament."
+  },
+  {
+   "kind": "government",
+   "id": "uk-johnson",
+   "digest": "b4d92603ec3a3c49cb34aa3a8681ee5cc1ec4893",
+   "text": "The ledger holds 43 promises made for this government, from 2019 to 2020. AI assessments: 19 kept, 7 partly kept, 2 in progress, 2 stalled, 13 broken. Those kept include leaving the European Union on 31 January 2020 and 50 million more GP appointments a year. Those broken include no rise in rates of income tax, VAT or National Insurance, and keeping the triple lock on pensions."
+  },
+  {
+   "kind": "government",
+   "id": "uk-may",
+   "digest": "6143efbacff535c7e77689005a1d7a46c6cbe4db",
+   "text": "The ledger holds 39 promises made for this government, from 2016 to 2017. AI assessments: 18 kept, 1 partly kept, 18 broken, 2 not rated. Those kept include raising NHS spending by at least £8 billion in real terms and a higher tax-free allowance. Those broken include offering smart meters to every home and business by 2020 and replacing the pensions triple lock with a \"Double Lock\"."
+  },
+  {
+   "kind": "government",
+   "id": "us-biden",
+   "digest": "1295952111e7110aed37f481853034c8b0ca307c",
+   "text": "The ledger holds 38 promises made for this government, from 2020 to 2024. AI assessments: 6 kept, 6 partly kept, 3 stalled, 18 broken, 5 not rated. Those kept include 100 million Covid vaccine shots in 100 days and no cuts to Social Security or Medicare benefits. Those broken include up to $10,000 of student debt relief per borrower and extending the Medicare Trust Fund by at least two decades."
+  },
+  {
+   "kind": "government",
+   "id": "us-trump-2",
+   "digest": "e7aebff73428b5fa9abcadb1e67f30a7e84b7e87",
+   "text": "The ledger holds 34 promises made for this government, from 2024 to 2026. AI assessments: 8 kept, 4 partly kept, 14 in progress, 7 stalled, 1 broken. Those kept include making Tax Cuts and Jobs Act provisions permanent and bringing back the travel ban. The one broken was to cut energy prices in half within 12 months. Those in progress include giving workers access to a federal-style retirement plan."
+  },
+  {
+   "kind": "place",
+   "id": "US-NY",
+   "digest": "277bc6b132ffde32bffc1221bd4ac697b429b9eb",
+   "text": "The ledger holds 29 fact-checks tied to New York, from 2019 to 2026, by FactCheck.org, The Washington Post and the BBC. On the common scale: 1 mixed, 3 mostly false, 8 false, 10 \"misleading or missing context\", 2 \"unsupported or disputed\", 5 \"no rating given\". Subjects include voting and immigration. AI assessments of 4 promises by its governor, all from 2026: 2 kept, including platform barriers at 85 more subway stations; 1 partly kept; 1 in progress, $15-a-week childcare for tens of thousands more. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "place",
+   "id": "US-VT",
+   "digest": "7fd04aab80ef792f75d784f65aa239bf345d7cb9",
+   "text": "The ledger holds 31 fact-checks tied to Vermont, from 2019 to 2025, by The Washington Post, FactCheck.org and the BBC. On the common scale: 1 mixed, 4 mostly false, 4 false, 15 \"misleading or missing context\", 3 \"unsupported or disputed\", 4 \"no rating given\". Subjects include health care and Social Security. AI assessments of 2 promises by its governor, both from 2026: 1 in progress, the same funding for students with similar needs; 1 not rated, signing no bill that deviates from Act 73. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "place",
+   "id": "US-OH",
+   "digest": "a791a2d892457a664958e0d36e60c35205873ebe",
+   "text": "The ledger holds 31 fact-checks tied to Ohio, from 2019 to 2024, by FactCheck.org and The Washington Post. On the common scale: 15 false, 9 \"misleading or missing context\", 3 \"unsupported or disputed\", 4 \"no rating given\". Subjects include Kamala Harris's record and positions, and immigration. AI assessment of 1 promise by its governor, from 2026: in progress. It is to deploy instructional teams in the lowest performing schools. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "government",
+   "id": "us-trump-1",
+   "digest": "403af211c7219e82c5719306386f42ea59d53d91",
+   "text": "The ledger holds 30 promises made for this government, from 2016 to 2020. AI assessments: 7 kept, 7 partly kept, 1 in progress, 1 stalled, 14 broken. Those kept include tax relief for the middle class and renegotiating NAFTA. Those broken include repealing and replacing Obamacare, and building the wall with Mexico paying for it."
+  },
+  {
+   "kind": "place",
+   "id": "US-KY",
+   "digest": "33b7c26639d7a0a80b06caf68c03511fa44922fc",
+   "text": "The ledger holds 29 fact-checks tied to Kentucky, from 2019 to 2024, by The Washington Post and FactCheck.org. On the common scale: 3 mixed, 3 mostly false, 7 false, 5 \"misleading or missing context\", 6 \"unsupported or disputed\", 5 \"no rating given\". Subjects include the Biden family's business dealings and Covid-19. AI assessment of 1 promise by its governor, from 2026: kept. It was to build 254 homes for tornado survivors. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "place",
+   "id": "US-TX",
+   "digest": "4fca7336990fe8650265f30d801c45f8228c2e86",
+   "text": "The ledger holds 28 fact-checks tied to Texas, from 2019 to 2025, by FactCheck.org, The Washington Post and the BBC. On the common scale: 3 mixed, 3 mostly false, 8 false, 7 \"misleading or missing context\", 6 \"unsupported or disputed\", 1 \"no rating given\". Subjects include guns and energy. AI assessment of 1 promise by its governor, from 2025: kept. It was to make the largest investment in water in Texas history. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "usst:284392c5-5708-4014-9ea1-9552536c5a3e",
+   "digest": "654bd015f0a34dc313a06b60207e62568222e0a2",
+   "text": "The ledger holds 25 fact-checks of statements by Ron DeSantis, from 2021 to 2024, by The Washington Post and FactCheck.org. On the common scale: 1 true, 1 mostly false, 9 false, 9 \"misleading or missing context\", 3 \"unsupported or disputed\", 2 \"no rating given\". Subjects include Covid-19 and Nikki Haley's record. AI assessments of 2 promises made in person, both from 2025: 2 broken. They were to raise prison officers' starting pay from $22 to $28 an hour and restore oyster reefs with $25 million. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "place",
+   "id": "US-GA",
+   "digest": "81d2f6bba57a5a642b51db621c03593cf4042351",
+   "text": "The ledger holds 24 fact-checks tied to Georgia, from 2020 to 2024, by FactCheck.org, The Washington Post, the BBC and USA Today. On the common scale: 1 true, 1 mostly false, 9 false, 6 \"misleading or missing context\", 3 \"unsupported or disputed\", 4 \"no rating given\". Subjects include the 2020 Senate races and voting rules. AI assessment of 1 promise by its governor, from 2026: not rated, for lack of evidence. It was to bring total school safety funding to over $511 million. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "place",
+   "id": "UK-Northern Ireland",
+   "digest": "eecb225b22c40ed85f0d0112cb82f0553808d155",
+   "text": "The ledger holds 14 fact-checks tied to Northern Ireland, from 2016 to 2019, all by FactCheckNI. On the common scale: 6 true, 1 mixed, 3 mostly false, 1 false, 1 \"misleading or missing context\", 2 \"no rating given\". Subjects include health, and trade and the EU. AI assessments of 10 promises by its devolved government, all from 2025: 2 kept, including a 15% childcare subsidy for parents of 13,500 children; 1 partly kept; 7 in progress, including £76 million for cancer and time-critical waiting lists. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:cab-nikki-haley",
+   "digest": "02242454b7a7487620755820e8ca887ad4f914f8",
+   "text": "The ledger holds 20 fact-checks of statements by Nikki Haley, from 2023 to 2024, by The Washington Post and FactCheck.org. On the common scale: 1 mostly false, 6 false, 11 \"misleading or missing context\", 2 \"no rating given\". Subjects include Ron DeSantis's record and China. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "place",
+   "id": "US-MA",
+   "digest": "c0d959d8fd3338133f27d2bf0d340b9b046b0d4d",
+   "text": "The ledger holds 15 fact-checks tied to Massachusetts, from 2019 to 2021, by The Washington Post and FactCheck.org. On the common scale: 3 mixed, 2 mostly false, 4 false, 3 \"misleading or missing context\", 3 \"no rating given\". Subjects include the Senate filibuster and campaign funding. AI assessments of 3 promises by its governor, all from 2026: 2 kept, including electricity bills cut by 25% and gas by 10% in February and March; 1 in progress, a ban on reporting medical debt to credit agencies. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "place",
+   "id": "US-WI",
+   "digest": "967a1dc0119d2c65dfac008790bcb6e93e12ded1",
+   "text": "The ledger holds 15 fact-checks tied to Wisconsin, from 2019 to 2023, by The Washington Post and FactCheck.org. On the common scale: 4 mostly false, 3 false, 4 \"misleading or missing context\", 2 \"unsupported or disputed\", 2 \"no rating given\". Subjects include Covid-19 and vaccines. AI assessments of 3 promises by its governor, all from 2026: 1 kept, a special session on banning partisan gerrymandering; 1 partly kept; 1 not rated, an order to join the WHO Global Response Network. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "government",
+   "id": "uk-sunak",
+   "digest": "ca152959bd83885c35da4df8601070d09c3ac408",
+   "text": "The ledger holds 17 promises made for this government, from 2022 to 2023. AI assessments: 11 kept, 1 partly kept, 3 broken, 2 not rated. Those kept include halving inflation during 2023 and continuing the Energy Price Guarantee for 12 more months. Those broken include bringing down NHS waiting lists and national debt."
+  },
+  {
+   "kind": "place",
+   "id": "US-LA",
+   "digest": "618e73998e79f2eb33d9b8ac6080341e006ab90d",
+   "text": "The ledger holds 15 fact-checks tied to Louisiana, from 2019 to 2025, by FactCheck.org and The Washington Post. On the common scale: 3 mostly false, 3 false, 6 \"misleading or missing context\", 3 \"no rating given\". Subjects include federal spending and immigration. AI assessment of 1 promise by its governor, from 2026: kept. It was to break ground on the I-10 Calcasieu River Bridge. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "place",
+   "id": "US-MN",
+   "digest": "bda2c7857cf25af9e53d147cacabe0967081e1eb",
+   "text": "The ledger holds 15 fact-checks tied to Minnesota, from 2020 to 2025, by FactCheck.org, The Washington Post and USA Today. On the common scale: 1 true, 1 mixed, 4 false, 7 \"misleading or missing context\", 1 \"unsupported or disputed\", 1 \"no rating given\". Subjects include Donald Trump's record and plans, and jobs. AI assessment of 1 promise by its governor, from 2026: broken. It was to fund supportive housing and help first-time homebuyers. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "place",
+   "id": "US-SC",
+   "digest": "03184fdadc126cfcbaa40931d40aeb9523f6e0d0",
+   "text": "The ledger holds 15 fact-checks tied to South Carolina, from 2019 to 2024, by FactCheck.org and The Washington Post. On the common scale: 1 mixed, 7 false, 5 \"misleading or missing context\", 2 \"no rating given\". Subjects include jobs and voting rules. AI assessment of 1 promise by its governor, from 2026: kept. It was to raise the minimum starting teacher salary to $50,500. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "place",
+   "id": "UK-England",
+   "digest": "2fe17378e7662d5566298eb0f95286b6421097d5",
+   "text": "The ledger holds 14 fact-checks tied to England, from 2019 to 2021, all by the BBC. On the common scale: 1 \"misleading or missing context\", 13 \"no rating given\", because the BBC set out those findings in its own words. Subjects include defence and the coronavirus pandemic."
+  },
+  {
+   "kind": "government",
+   "id": "uk-cameron",
+   "digest": "47e36fe3006668cb0c874ccbaeb4b11c86b2cb7f",
+   "text": "The ledger holds 12 promises made for this government, all from 2016. AI assessments: 7 kept, 2 partly kept, 3 broken. Those kept include a referendum on membership of the European Union and a tax-free personal allowance of £11,500. Those broken include making every school in England an academy or converting by 2020, and abolishing Class 2 National Insurance from 2018."
+  },
+  {
+   "kind": "government",
+   "id": "uk-truss",
+   "digest": "93f305290d8951d17a71eed645afb81c05b7cb50",
+   "text": "The ledger holds 12 promises made for this government, all from 2022. AI assessments: 5 kept, 1 partly kept, 6 broken. Those kept include cutting everyone's energy bills by an expected £1,400 and first-time buyer relief on homes worth up to £625,000. Those broken include cutting the basic rate of income tax to 19p in April 2023 and cancelling the planned increase in Corporation Tax."
+  },
+  {
+   "kind": "person",
+   "id": "uk:25428",
+   "digest": "98b056566282bac272287b0b86dd70601e7c9d5c",
+   "text": "The ledger holds 12 promises made in person by Rishi Sunak, from 2020 to 2023. AI assessments: 6 kept, 2 partly kept, 1 in progress, 3 broken. Those kept include halving inflation during 2023 and raising the National Insurance threshold to £9,500. Those broken include bringing down NHS waiting lists and national debt."
+  },
+  {
+   "kind": "person",
+   "id": "us:cab-pete-buttigieg",
+   "digest": "3926ce181c252e6414fe0652a35d2136fb2ab3d3",
+   "text": "The ledger holds 12 fact-checks of statements by Pete Buttigieg, from 2019 to 2025, by FactCheck.org and The Washington Post. On the common scale: 1 mostly false, 3 false, 5 \"misleading or missing context\", 3 \"no rating given\". Subjects include Donald Trump and the economy. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "government",
+   "id": "uk-burnham",
+   "digest": "c2b07332030e49537ece3e9a356f969efc68df98",
+   "text": "The ledger holds 11 promises made for this government, all from 2026. AI assessments: 2 kept, 8 in progress, 1 not rated. Those kept were to suspend tariffs on over 100 supermarket products and bring forward a 10-year plan for Britain. Those in progress include a Cost Control Framework for energy bills and adjusting the Triple Lock from 2030. The one not rated was to set out how defence will reach 3.5% of GDP by 2035."
+  },
+  {
+   "kind": "person",
+   "id": "uk:24770",
+   "digest": "4730fcacf544e446cae63c352d28960b1de0f84b",
+   "text": "The ledger holds 11 promises made in person by Kwasi Kwarteng, all from 2022. AI assessments: 4 kept, 1 partly kept, 6 broken. Those kept include cutting everyone's energy bills by an expected £1,400 and first-time buyer relief on homes worth up to £625,000. Those broken include cutting the basic rate of income tax to 19p in April 2023 and cancelling the planned increase in Corporation Tax."
+  },
+  {
+   "kind": "person",
+   "id": "usst:aba9f63e-b8ee-4515-acac-af7a63a4d1ec",
+   "digest": "180da2d0be4e861536de53e5f42b77e46be88734",
+   "text": "The ledger holds 10 fact-checks of statements by Tim Walz, from 2024 to 2025, by FactCheck.org and The Washington Post. On the common scale: 4 false, 5 \"misleading or missing context\", 1 \"unsupported or disputed\". Subjects include Donald Trump's record and plans, and jobs. AI assessment of 1 promise made in person, from 2026: broken. It was to fund supportive housing and help first-time homebuyers. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "uk:10581",
+   "digest": "bf30ecaea091357ce11ac74b69b5535b8a0be6e9",
+   "text": "The ledger holds 10 promises made in person by John Swinney, all from 2026. AI assessments: 9 in progress, 1 not rated. Those in progress include no one waiting over 26 weeks for treatment by the end of 2031, and childcare 52 weeks a year from 9 months to the end of primary school. The one not rated was to set up a ScotWind Wealth Fund by the end of the Parliament."
+  },
+  {
+   "kind": "person",
+   "id": "uk:10268",
+   "digest": "509427818adaee7b5339d99af2821456070cea28",
+   "text": "The ledger holds 9 promises made in person by John Healey, all from 2026. AI assessments: 1 kept, 7 in progress, 1 not rated. The one kept was to suspend tariffs on over 100 supermarket products. Those in progress include a Cost Control Framework for energy bills and adjusting the Triple Lock from 2030. The one not rated was to set out how defence will reach 3.5% of GDP by 2035."
+  },
+  {
+   "kind": "government",
+   "id": "us-obama",
+   "digest": "1c2100dbd69ff4aaa65d441c4a5e0a45994bb208",
+   "text": "The ledger holds 8 promises made for this government, all from 2016. AI assessments: 3 kept, 1 partly kept, 3 broken, 1 not rated. Those kept include joining the Paris Agreement in 2016 and starting a cancer \"moonshot\" with $195 million. Those broken include two free years of community college and $4 billion for computer science in schools."
+  },
+  {
+   "kind": "person",
+   "id": "uk:10999",
+   "digest": "ed2de0c6a46fc1276bab1081c898d3a0a9b935c8",
+   "text": "The ledger holds 8 fact-checks of statements by Boris Johnson, from 2020 to 2021, all by the BBC. On the common scale: 8 \"no rating given\", because the BBC set out its findings in its own words. Subjects include poverty and the coronavirus pandemic."
+  },
+  {
+   "kind": "person",
+   "id": "us:O000167",
+   "digest": "a6949e3891cfa6414f2269eca57e8534d3a29d1b",
+   "text": "The ledger holds 2 fact-checks of statements by Barack Obama, both from 2024, by FactCheck.org. On the common scale: 1 \"misleading or missing context\", 1 \"unsupported or disputed\". Subjects include tax cuts and wages. AI assessments of 6 promises made in person, all from 2016: 2 kept, joining the Paris Agreement and keeping about 8,400 troops in Afghanistan; 1 partly kept; 2 broken, two free years of community college and shutting down the prison at Guantanamo; 1 not rated."
+  },
+  {
+   "kind": "person",
+   "id": "uk:11859",
+   "digest": "df01e447c901b2002d02ff69e5c7439028b51b64",
+   "text": "The ledger holds 7 promises made in person by Jeremy Hunt, all from 2022. AI assessments: 6 kept, 1 not rated. Those kept include continuing the Energy Price Guarantee for 12 more months and an extra £3.3 billion for the NHS in each of two years. The one not rated was to deliver the core Northern Powerhouse Rail."
+  },
+  {
+   "kind": "person",
+   "id": "uk:10257",
+   "digest": "a3067d32e54fe288beb812754d146883439a431c",
+   "text": "The ledger holds 6 promises made in person by Lord Hammond of Runnymede, all from 2016. AI assessments: 5 kept, 1 not rated. Those kept include £10 billion more a year for the NHS by the end of 2020-21 and a tax allowance of £12,500. The one not rated was to invest £1.4 billion to deliver 40,000 more affordable homes."
+  },
+  {
+   "kind": "person",
+   "id": "usst:d73f10ee-69f2-4ca8-ac00-405c453a62d7",
+   "digest": "e4ba3527942aa1a60eae36d7bc92d351c6db5fd1",
+   "text": "The ledger holds 5 fact-checks of statements by Greg Abbott, from 2021 to 2025, by FactCheck.org and The Washington Post. On the common scale: 1 mixed, 2 false, 2 \"misleading or missing context\". Subjects include immigration and the Green New Deal. AI assessment of 1 promise made in person, from 2025: kept. It was to make the largest investment in water in Texas history. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:P000197",
+   "digest": "658ba7f4bb9c92a43e5f5a6b1a8379f52f8688a9",
+   "text": "The ledger holds 5 fact-checks of statements by Nancy Pelosi, from 2019 to 2020, by The Washington Post and FactCheck.org. On the common scale: 3 false, 2 \"misleading or missing context\". Subjects include gun violence. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "usst:48697c02-7bed-4abf-a93d-39d3f2f32618",
+   "digest": "46658737c9f322ff2d62e048a7df63177cf9633c",
+   "text": "The ledger holds 5 fact-checks of statements by Glenn Youngkin, all from 2021, by The Washington Post. On the common scale: 1 mixed, 2 mostly false, 2 false. Subjects include Terry McAuliffe's record and positions, and legal marijuana. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "usst:600e5c48-f5c0-4535-a219-60a5fd94c38f",
+   "digest": "ab1ec30abd30c628d2d831119ae68d7e02bd4462",
+   "text": "The ledger holds 4 fact-checks of statements by Brian Kemp, from 2021 to 2022, all by FactCheck.org. On the common scale: 1 false, 2 \"misleading or missing context\", 1 \"no rating given\". Subjects include voting rules. AI assessment of 1 promise made in person, from 2026: not rated, for lack of evidence. It was to bring total school safety funding to over $511 million. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "usst:ccdd914d-9853-4fd2-9a80-ce6c962cdd18",
+   "digest": "db29f1e71812e7cc9e57a91b87dc94146f045ae4",
+   "text": "The ledger holds 1 fact-check of a statement by Kathy Hochul, from 2025, by FactCheck.org. On the common scale: 1 \"misleading or missing context\". It concerned the redrawing of congressional districts. AI assessments of 4 promises made in person, all from 2026: 2 kept, platform barriers at 85 more subway stations and an additional $250 million in affordable housing; 1 partly kept; 1 in progress, $15-a-week childcare for tens of thousands more."
+  }
+ ]
+}
