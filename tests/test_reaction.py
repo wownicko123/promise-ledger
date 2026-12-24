@@ -361,8 +361,9 @@ def test_config_cannot_lift_a_limit(w):
     assert (y["max_requests"], y["pages_per_video"], y["max_videos"], y["retention_months"], y["enabled"]) == (250, 5, 50, 36, False)
     assert c["sources"]["wikipedia"]["max_requests"] == 200
     real = R.load_config(R.CONFIG / "reaction.yml")              # the shipped file carries A5's numbers
-    assert (real["min_sample"], real["min_day"], real["keep_days"], real["tracked"]["max_names"]) == (30, 10, 400, 200)
-    assert real["sources"]["bluesky"]["max_requests"] == 800 and real["sources"]["youtube"]["max_requests"] == 250
+    assert (real["min_sample"], real["min_day"], real["keep_days"]) == (30, 10, 400)
+    b = real["sources"]["bluesky"]                               # every tracked name and twenty interview days fit in one run's requests
+    assert b["max_requests"] == 800 >= (real["tracked"]["max_names"] + 20) * b["windows_per_day"] and real["sources"]["youtube"]["max_requests"] == 250
 
 
 # ================================================================ Bluesky: windows, paging, count and discard
