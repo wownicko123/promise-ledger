@@ -315,6 +315,40 @@ def test_us_state_files(built):
     assert load(out, "places/us/CA.json")["people"]["rows"] == []
 
 
+def test_promises_of_states_and_nations_belong_to_their_place_and_person(tmp_path):
+    ledger = sample.tiny_ledger(tmp_path)
+    doc = "https://documents.example.org/state-of-the-state"
+    rows = [{**sample.promise(title="Build a hundred bridges", made_by="Gil Governo", status_label="", tracker=sample.REGISTER, url=doc, uid="bridges", source_made=doc, country="US",
+                              area="TX", level="state", party="D", made_on="2024-02-01", via="ai-pass", deadline="2026-12-31"),
+             "government": "Governor of Texas, Gil Governo", "date_note": "only the month is known, February 2024: its first day stands for it"},
+            {**sample.promise(title="Plant a forest", made_by="Welsh Government", status_label="", tracker=sample.REGISTER, url=doc, uid="forest", source_made=doc, country="UK",
+                              area="Wales", level="devolved", made_on="2024-02-01", via="ai-pass"), "government": "Welsh Government"}]
+    ledger_store.upsert_promises(rows, "ai-pass", root=ledger, complete=False)
+    out = tmp_path / "out"
+    sample.run_build(ledger, out)
+    bridges, forest = (next(p for p in load(out, "promises.json")["promises"] if p["title"] == t) for t in ("Build a hundred bridges", "Plant a forest"))
+    assert (bridges["gov"], bridges["government"], bridges["level"], bridges["area"], bridges["party"]) == ("", "Governor of Texas, Gil Governo", "state", "TX", "D")
+    assert bridges["person_id"] == "usst:gov-tx" and bridges["deadline"] == "2026-12-31" and bridges["date_note"].startswith("only the month is known")
+    assert (forest["gov"], forest["government"], forest["area"], forest["person_id"]) == ("", "Welsh Government", "Wales", None)
+    # each is on its place's own list, and on no other
+    assert bridges["id"] in load(out, "places/us/TX.json")["promises"] and forest["id"] not in load(out, "places/us/TX.json")["promises"]
+    nations = {n["name"]: n for n in load(out, "places/uk.json")["nations"]}
+    assert nations["Wales"]["promise_ids"] == [forest["id"]] and nations["Wales"]["promises"]["n"] == 1 and "promise_ids" not in nations["Scotland"]
+    assert load(out, "people/records/usst-gov-tx.json")["promises"].count(bridges["id"]) == 1
+
+
+def test_a_promise_for_the_term_shows_the_governments_last_day_once_it_has_left(tmp_path):
+    ledger = sample.tiny_ledger(tmp_path)
+    doc = "https://documents.example.org/manifesto"
+    ledger_store.upsert_promises([sample.promise(title=t, made_by="The governing party", status_label="", tracker=sample.REGISTER, url=doc, uid=t, source_made=doc, country=c, gov=g,
+                                                 via="register", deadline_note=n) for t, c, g, n in
+                                  (("Ended", "UK", "uk-test-1", "end of the term"), ("Running", "US", "us-test-1", "end of the term"), ("Unsaid", "UK", "uk-test-1", ""))],
+                                 "register", root=ledger, complete=False)
+    b = sample.run_build(ledger, tmp_path / "out", write=False)
+    got = {p["title"]: (p["deadline"], p["deadline_note"]) for p in b.files["promises.json"]["promises"]}
+    assert got["Ended"] == ("2022-01-01", "end of the term") and got["Running"] == ("", "end of the term") and got["Unsaid"] == ("", "")
+
+
 def test_a_state_file_carries_at_most_fifty_claims(tmp_path):
     ledger = sample.tiny_ledger(tmp_path)
     rows = [sample.claim(text=f"Statement {i}.", speaker="Ana Testwell", rating_label="False", checker="Checker One",

@@ -316,6 +316,42 @@ def test_reaction_for_someone_unknown_is_caught(site, capsys):
     assert code == 1 and "an entry is for a person who is not in the people files" in said
 
 
+# ---------------------------------------------------------------- states and nations, deadlines, opened links
+
+def test_a_register_promise_must_name_a_government_or_a_place(site, capsys):
+    edit(site[1] / "promises.json", lambda doc: promise_called(doc, "Publish the accounts every year").update(level="national"))
+    code, said = check(site, capsys)
+    assert code == 1 and "a register promise with no national government must name its level and its state or nation" in said
+    edit(site[1] / "promises.json", lambda doc: promise_called(doc, "Publish the accounts every year").update(level="galactic"))
+    code, said = check(site, capsys)
+    assert code == 1 and "level 'galactic'" in said
+
+
+def test_a_deadline_must_be_a_date(site, capsys):
+    edit(site[1] / "promises.json", lambda doc: promise_called(doc, "Publish the accounts every year").update(deadline="soon"))
+    code, said = check(site, capsys)
+    assert code == 1 and "deadline 'soon' is not a date" in said
+
+
+def test_a_nations_promise_list_must_match_its_count_and_the_promises(site, capsys):
+    known = read_json(site[1] / "promises.json")["promises"][0]["id"]
+    for ids, n, fault in ((["p_000000000000"], 1, "lists a promise that is not in promises.json"), ([known], 0, "promise list does not match the nation's promise count")):
+        edit(site[1] / "places" / "uk.json", lambda doc: doc["nations"][2].update(promise_ids=ids, promises={"n": n, "statuses": {"not-rated": n} if n else {}}))
+        code, said = check(site, capsys)
+        assert code == 1 and fault in said, fault
+
+
+def test_the_day_a_link_was_opened_must_be_a_day_that_has_been(site, capsys):
+    def stamp(value):
+        edit(site[1] / "promises.json", lambda doc: promise_called(doc, "Open ten new schools")["ai"]["evidence"][0].update(opened=value))
+        return check(site, capsys)
+    for fine in ("", "2024-06-20"):
+        assert stamp(fine)[0] == 0, fine
+    for wrong in ("yes", "2999-01-01", True, None):
+        code, said = stamp(wrong)
+        assert code == 1 and "an evidence item's `opened` is not a date" in said, wrong
+
+
 # ---------------------------------------------------------------- who rated a promise
 
 def test_an_ai_rated_promise_needs_reason_evidence_model_and_flag(site, capsys):

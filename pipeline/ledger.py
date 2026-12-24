@@ -28,7 +28,7 @@ MIN_KEEP_SHARE = 0.5
 # Fields a later fetch may update. Everything else is fixed when the record is first written.
 CLAIM_MUTABLE = ("rating", "rating_label", "title", "reviewed_on", "said_on", "speaker", "topics", "area", "context", "text")
 PROMISE_MUTABLE = ("status", "status_label", "title", "quote", "updated_on", "made_on", "topic", "gov",
-                   "party", "made_by", "source_made", "area", "level", "tracker_url", "said_in", "deadline", "deadline_note")
+                   "party", "made_by", "source_made", "area", "level", "government", "tracker_url", "said_in", "deadline", "deadline_note")
 
 
 # An unchanged record is re-stamped as "still listed" only this often, spread over a fortnight by its id.

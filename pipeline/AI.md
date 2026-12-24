@@ -73,7 +73,7 @@ promise of the form "lower than when we came in" it is the series' own figure on
   government that made it leaves office: `deadline` is then its last day and `deadline_note` is "end of the term". The figure is the one for the last whole period before that day, and `figure_note` says which.
   A government whose promises pass to its successor (`carries_over_to` in `config/governments.yml`) has not reached the end of its term.
 - A promise by a governor, a devolved government or a mayor has `gov: ""` and carries `level`, `area` and `government` ("Governor of Texas, Greg Abbott").
-- `last_assessed` is there when an earlier assessment is still published and is due to be looked at again because of its age.
+- `last_assessed` (`{"status": "…", "run": "…"}`) is there when the promise was assessed before: its facts have changed since, its deadline has passed, or the assessment is old.
 
 `ledger/ai/work/documents.json` (written by `pipeline/documents.py`; the index counts its candidates)
 
