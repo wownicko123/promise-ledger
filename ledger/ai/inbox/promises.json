@@ -1,0 +1,1008 @@
+{
+ "model": "Claude session (Claude Opus 5.6)",
+ "items": [
+  {
+   "id": "p_220cc08dd2b0",
+   "status": "broken",
+   "why": "We found no law or order that did this. An ethics order of January 2017 limited lobbying by the President's own former appointees, including for foreign governments, but not raising money for elections. After the term, House bills of July 2021 and June 2022 still proposed to stop foreign agents (lobbyists for foreign interests) funding or raising money for campaigns.",
+   "evidence": [
+    {
+     "title": "Executive Order 13770, ethics commitments by appointees, 28 January 2017",
+     "url": "https://trumpwhitehouse.archives.gov/presidential-actions/executive-order-ethics-commitments-executive-branch-appointees/",
+     "kind": "official"
+    },
+    {
+     "title": "Bill summary: Foreign Political Influence Elimination Act of 2021",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSUM/117/hr/BILLSUM-117hr4847.xml",
+     "kind": "official"
+    },
+    {
+     "title": "Rep. Jared Golden: cross-party bill on foreign influence, June 2022",
+     "url": "https://golden.house.gov/media/press-releases/golden-bipartisan-colleagues-introduce-legislation-to-combat-foreign-influence-in-washington",
+     "kind": "official"
+    }
+   ],
+   "digest": "dde02c68349e65a733a4ae4fd6998021d6dc1066"
+  },
+  {
+   "id": "p_cb0e1c2e1ee0",
+   "status": "broken",
+   "why": "An order of 28 January 2017 barred the President's appointees from lobbying their former agency for 5 years. It did not stop them lobbying Congress, or cover officials who had worked there. He revoked it on 19 January 2021, releasing everyone as the term ended, so nobody was held to the full 5 years.",
+   "evidence": [
+    {
+     "title": "Executive Order 13770, ethics commitments by appointees, January 2017",
+     "url": "https://trumpwhitehouse.archives.gov/presidential-actions/executive-order-ethics-commitments-executive-branch-appointees/",
+     "kind": "official"
+    },
+    {
+     "title": "Executive Order 13983, revocation of Executive Order 13770, January 2021",
+     "url": "https://www.govinfo.gov/content/pkg/DCPD-202100041/html/DCPD-202100041.htm",
+     "kind": "official"
+    }
+   ],
+   "digest": "b718d3eacfbbf57c092971a781b5ec51e35ae544"
+  },
+  {
+   "id": "p_d3d3ad49c6b8",
+   "status": "kept",
+   "why": "On 31 January 2017, days after taking office, President Trump nominated Judge Neil Gorsuch to the seat left by Justice Scalia's death. The Senate confirmed him in April 2017.",
+   "evidence": [
+    {
+     "title": "White House: nomination of Judge Neil Gorsuch, 31 January 2017",
+     "url": "https://trumpwhitehouse.archives.gov/presidential-actions/president-donald-j-trump-nominates-judge-neil-gorsuch-united-states-supreme-court/",
+     "kind": "official"
+    },
+    {
+     "title": "Senate roll call vote on the Gorsuch nomination, 7 April 2017",
+     "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1151/vote_115_1_00111.htm",
+     "kind": "official"
+    }
+   ],
+   "digest": "90221b87d44dbbad76f78dd16f836f7f451725e2"
+  },
+  {
+   "id": "p_d93d8b6ed9e0",
+   "status": "kept",
+   "why": "“Kept” covers the start only, and such removals were not new. The Homeland Security department counted 116,354 removals of people it classed as criminal in the 2016 fiscal year, before this term. The highest yearly count of the term was 170,112, in 2019, so most of the 2 million were not removed.",
+   "evidence": [
+    {
+     "title": "Homeland Security yearbook 2020, table 41: removals by criminal status, 2011 to 2020",
+     "url": "https://ohss.dhs.gov/topics/immigration/yearbook/2020/table41",
+     "kind": "official"
+    }
+   ],
+   "digest": "5c5ffd5d369abb0ed3d56f612ed4b56a56c99d2f"
+  },
+  {
+   "id": "p_6ab103afeda5",
+   "status": "broken",
+   "why": "In January 2021 the President marked 450 miles of finished wall. Federal auditors found that most of the wall built in his term replaced existing barriers. The next government's budget office counted 52 miles where none had stood. American taxpayers paid; we found no payment by Mexico. So the wall was built only in part, and not at Mexico's expense.",
+   "evidence": [
+    {
+     "title": "Government Accountability Office: border barrier construction, 2017 to 2021 (summary)",
+     "url": "https://gao.gov/assets/d23105443high.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "President Trump's remarks on the border wall, Alamo, Texas, 12 January 2021",
+     "url": "https://www.govinfo.gov/content/pkg/DCPD-202100014/pdf/DCPD-202100014.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "Office of Management and Budget fact sheet on border wall funds, June 2021",
+     "url": "https://bidenwhitehouse.archives.gov/omb/briefing-room/2021/06/11/fact-sheet-department-of-defense-and-department-of-homeland-security-plans-for-border-wall-funds",
+     "kind": "official"
+    }
+   ],
+   "digest": "60d693d9cba9aab5c5e73e1addbd9394e8f0a9c4"
+  },
+  {
+   "id": "p_ecefb13125e3",
+   "status": "broken",
+   "why": "Federal funding was not all cancelled. An order signed in the first days of the term sought to withhold federal grants from sanctuary cities. The Attorney General then said it covered only grants run by the Justice and Homeland Security departments, not other federal money. An appeals court later ruled that the President could not withhold such grants without Congress.",
+   "evidence": [
+    {
+     "title": "Ninth Circuit opinion, City and County of San Francisco v. Trump, 1 August 2018",
+     "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2018/08/01/17-17478.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "8823b185b2ecc2ed6f1ab1c31738ce520723eb9b"
+  },
+  {
+   "id": "p_4272a0d5562c",
+   "status": "kept",
+   "why": "On 1 June 2017 the President ended payments to the UN's Green Climate Fund, leaving billions pledged by the previous government unpaid. None followed in his term: in 2023 the Treasury said a new $1 billion doubled the total US funding. The US still pledged a smaller sum to the Global Environment Facility, which also pays for climate work.",
+   "evidence": [
+    {
+     "title": "President Trump's remarks on the Paris climate accord, 1 June 2017",
+     "url": "https://www.govinfo.gov/content/pkg/DCPD-201700373/pdf/DCPD-201700373.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "Treasury statement on the Green Climate Fund, April 2023",
+     "url": "https://home.treasury.gov/news/press-releases/jy1427",
+     "kind": "official"
+    },
+    {
+     "title": "Congressional Research Service: US international climate finance, October 2019",
+     "url": "https://www.congress.gov/crs_external_products/IF/PDF/IF10763/IF10763.4.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "2211272fff937c6db816c2c43731081f65a9da16"
+  },
+  {
+   "id": "p_2cd3dbd202c9",
+   "status": "partly-kept",
+   "why": "A freeze, with exceptions as the speech had said, was ordered on 23 January 2017 and lifted on 12 April 2017. The pledge's aim, a smaller federal workforce, was not met: there were 2,097,038 federal civilian employees in September 2016, before the term, and 2,181,106 in September 2020.",
+   "evidence": [
+    {
+     "title": "Presidential memorandum on the hiring freeze, January 2017",
+     "url": "https://trumpwhitehouse.archives.gov/presidential-actions/presidential-memorandum-regarding-hiring-freeze/",
+     "kind": "official"
+    },
+    {
+     "title": "Budget office memorandum M-17-22, lifting the freeze, April 2017",
+     "url": "https://trumpwhitehouse.archives.gov/sites/whitehouse.gov/files/omb/memoranda/2017/M-17-22.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "US Budget for 2023: Strengthening the Federal Workforce, table 7-1",
+     "url": "https://www.govinfo.gov/content/pkg/BUDGET-2023-PER/pdf/BUDGET-2023-PER-3-3.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "bcc470f839584c3b97890499da42b9b7d2eaef19"
+  },
+  {
+   "id": "p_1f7869aa9c5e",
+   "status": "partly-kept",
+   "why": "On 5 August 2019 the Treasury labelled China a currency manipulator. The speech had listed this for the first day of the term. The label did not last: the same government withdrew it in January 2020, citing commitments that China had made in a trade deal.",
+   "evidence": [
+    {
+     "title": "Treasury designates China as a currency manipulator, 5 August 2019",
+     "url": "https://home.treasury.gov/news/press-releases/sm751",
+     "kind": "official"
+    },
+    {
+     "title": "Treasury report to Congress on exchange rates, January 2020",
+     "url": "https://home.treasury.gov/system/files/136/20200113-Jan-2020-FX-Report-FINAL.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "Treasury release on the January 2020 report",
+     "url": "https://home.treasury.gov/news/press-releases/sm873",
+     "kind": "official"
+    }
+   ],
+   "digest": "f11494a24bd84b71b5788e38a9d90a9057f40a89"
+  },
+  {
+   "id": "p_58d7c6f8417f",
+   "status": "partly-kept",
+   "why": "An order of 30 January 2017 told agencies to find two regulations to repeal for each new one, and by the White House's count they beat that ratio. But its guidance covered only regulations classed as significant that added costs, and left out independent agencies: less than “every new federal regulation”. The next President revoked it when the term ended.",
+   "evidence": [
+    {
+     "title": "Budget office guidance M-17-21 on Executive Order 13771, April 2017",
+     "url": "https://trumpwhitehouse.archives.gov/sites/whitehouse.gov/files/omb/memoranda/2017/M-17-21-OMB.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "White House regulatory office: final accounting under Executive Order 13771, 2020",
+     "url": "https://mobile.reginfo.gov/public/pdf/eo13771/EO_13771_Final_Accounting_for_Fiscal_Year_2020.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "Executive Order 13992, revoking Executive Order 13771, January 2021",
+     "url": "https://www.govinfo.gov/content/pkg/DCPD-202100061/pdf/DCPD-202100061.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "3bfd9c3b4eed41a7822909e98ab20e5dc916fbb4"
+  },
+  {
+   "id": "p_656a1135eb08",
+   "status": "broken",
+   "why": "The President backed the idea, but we found no request from him to Congress for this amendment. In April 2018 he endorsed the efforts of House members from both parties, who put one forward the next month. Congress did not pass it. In August 2020 his campaign was still listing term limits as a goal for a second term.",
+   "evidence": [
+    {
+     "title": "The President's tweets of 30 April 2018",
+     "url": "https://www.presidency.ucsb.edu/documents/tweets-april-30-2018",
+     "kind": "official"
+    },
+    {
+     "title": "Rep. Brian Fitzpatrick: term limits amendment introduced, 10 May 2018",
+     "url": "https://fitzpatrick.house.gov/2018/5/freshmen-congressmen-introduce-term-limits-legislation-following-meeting",
+     "kind": "official"
+    },
+    {
+     "title": "Trump campaign: second-term agenda, 23 August 2020",
+     "url": "https://www.presidency.ucsb.edu/documents/trump-campaign-press-release-trump-campaign-announces-president-trumps-2nd-term-agenda",
+     "kind": "official"
+    }
+   ],
+   "digest": "59e33a68841abfce05d3c8cc77c61b8b7bba937f"
+  },
+  {
+   "id": "p_952a3139541b",
+   "status": "kept",
+   "why": "On 23 January 2017, days after taking office, President Trump signed a memorandum directing the US Trade Representative to withdraw the United States from the Trans-Pacific Partnership.",
+   "evidence": [
+    {
+     "title": "Presidential memorandum on withdrawal from the Trans-Pacific Partnership, January 2017",
+     "url": "https://trumpwhitehouse.archives.gov/presidential-actions/presidential-memorandum-regarding-withdrawal-united-states-trans-pacific-partnership-negotiations-agreement/",
+     "kind": "official"
+    }
+   ],
+   "digest": "966e10abd7be5b4659659ad85cf03c5fc97b2c87"
+  },
+  {
+   "id": "p_6aed6458c399",
+   "status": "broken",
+   "why": "No new path to citizenship became law. On his first day President Biden sent Congress a bill offering one to people without legal status. A narrower bill, mainly for people brought in as children, passed only the House and was introduced again after the term. A court blocked a 2024 policy helping some spouses of US citizens to seek residence.",
+   "evidence": [
+    {
+     "title": "White House fact sheet, 20 January 2021: immigration bill sent to Congress",
+     "url": "https://www.presidency.ucsb.edu/documents/fact-sheet-president-biden-sends-immigration-bill-congress-part-his-commitment-modernize",
+     "kind": "official"
+    },
+    {
+     "title": "House sponsor's release, 26 February 2025: American Dream and Promise Act introduced again",
+     "url": "https://sylviagarcia.house.gov/media/press-releases/congresswoman-sylvia-garcia-leads-200-colleagues-in-reintroducing-the-bipartisan-american-dream-and-promise-act",
+     "kind": "official"
+    },
+    {
+     "title": "President's statement, 27 August 2024: court order blocking the “Keep Families Together” policy",
+     "url": "https://www.presidency.ucsb.edu/documents/statement-the-order-the-united-states-district-court-for-the-eastern-district-texas",
+     "kind": "official"
+    }
+   ],
+   "digest": "1c5f61f529d786e1eefe1d47a0d580db94959415"
+  },
+  {
+   "id": "p_871c35a6dc2c",
+   "status": "broken",
+   "why": "No ban became law. The House passed one in July 2022, but the Senate did not. In May 2025, after the term, senators introduced another bill to ban the manufacture and sale of military-style assault weapons and high-capacity magazines nationwide. An earlier national ban expired long before the term.",
+   "evidence": [
+    {
+     "title": "President's statement, 29 July 2022: House passes a ban on assault weapons",
+     "url": "https://www.presidency.ucsb.edu/documents/statement-house-representatives-passage-legislation-ban-assault-weapons",
+     "kind": "official"
+    },
+    {
+     "title": "Senators' release, 1 May 2025: Assault Weapons Ban introduced again",
+     "url": "https://www.durbin.senate.gov/newsroom/press-releases/durbin-duckworth-colleagues-reintroduce-assault-weapons-ban",
+     "kind": "official"
+    }
+   ],
+   "digest": "f61d0b158a7e5382f4b6e4d83546fbd89237e33f"
+  },
+  {
+   "id": "p_54290c087f25",
+   "status": "partly-kept",
+   "why": "A 2022 law capped insulin at $35 a month for people on Medicare, starting in 2023. Congress did not extend it to people with private insurance or none: after the term, senators of both parties were still proposing that. The White House said the largest US maker had cut its customers' cost to $35 a month; no law required it.",
+   "evidence": [
+    {
+     "title": "Centers for Medicare and Medicaid Services, 16 August 2023: what the Inflation Reduction Act has changed",
+     "url": "https://www.cms.gov/newsroom/fact-sheets/anniversary-inflation-reduction-act-update-cms-implementation",
+     "kind": "official"
+    },
+    {
+     "title": "Senators of both parties, 25 March 2026: bill to cap insulin at $35 a month for private insurance",
+     "url": "https://www.collins.senate.gov/newsroom/senators-collins-shaheen-warnock-kennedy-unveil-bipartisan-bill-to-cap-cost-of-insulin-at-35-per-month",
+     "kind": "official"
+    },
+    {
+     "title": "White House proclamation on National Diabetes Month, 31 October 2024",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/presidential-actions/2024/10/31/a-proclamation-on-national-diabetes-month-2024/",
+     "kind": "official"
+    }
+   ],
+   "digest": "8ab47a5e736dec83689864c07c47b88951e3d75d"
+  },
+  {
+   "id": "p_1abb3a027eb0",
+   "status": "partly-kept",
+   "why": "On 31 August 2021 President Biden announced the end of 20 years of war in Afghanistan, which he called a “forever war”. Smaller operations went on: in December 2024 he reported action against ISIS in Iraq and Syria and an airstrike in Somalia. He still cited war authorisations of 2001 and 2002, which the same platform said should be replaced.",
+   "evidence": [
+    {
+     "title": "President Biden's remarks on the end of military operations in Afghanistan, 31 August 2021",
+     "url": "https://www.presidency.ucsb.edu/documents/remarks-the-end-united-states-military-operations-afghanistan",
+     "kind": "official"
+    },
+    {
+     "title": "Letter to congressional leaders on US forces deployed abroad, 6 December 2024",
+     "url": "https://www.govinfo.gov/content/pkg/DCPD-202401055/html/DCPD-202401055.htm",
+     "kind": "official"
+    }
+   ],
+   "digest": "6ae051c541f1ca89cb5a8b7221aa4fdf028c5fac"
+  },
+  {
+   "id": "p_9794fa37fe87",
+   "status": "stalled",
+   "why": "The date is 2035, well after the term, so this is not settled. In September 2026, under President Trump, the EPA repealed most of the Biden administration's 2024 limits on carbon pollution from power plants. These plants gave off 1,427 million metric tons of carbon dioxide in 2024, the term's last full year, and 1,485 million in 2025.",
+   "evidence": [
+    {
+     "title": "Environmental Protection Agency fact sheet, September 2026: repeal of most of the 2024 Carbon Pollution Standards",
+     "url": "https://www.epa.gov/system/files/documents/2026-09/fact-sheet_final-and-supp_general_september2026_1.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "Energy Information Administration: US energy-related carbon dioxide emissions, 2025",
+     "url": "https://www.eia.gov/environment/emissions/carbon/",
+     "kind": "official"
+    }
+   ],
+   "digest": "e4a52d41f4832f464ff70d872efafedfe63b5579"
+  },
+  {
+   "id": "p_b62d42887195",
+   "status": "broken",
+   "why": "The main rate was not raised: it stayed at 21% until the term ended. A 2022 law did add a 15% minimum tax on the profits that some of the largest companies report in their accounts. That can raise what those companies pay, but the rate that the 2017 law cut did not change.",
+   "evidence": [
+    {
+     "title": "IRS Publication 542: Corporations",
+     "url": "https://www.irs.gov/publications/p542",
+     "kind": "official"
+    },
+    {
+     "title": "IRS: Corporate alternative minimum tax",
+     "url": "https://www.irs.gov/inflation-reduction-act-of-2022/corporate-alternative-minimum-tax",
+     "kind": "official"
+    },
+    {
+     "title": "Congressional Budget Office, 12 December 2024: option to raise the corporate income tax rate",
+     "url": "https://www.cbo.gov/budget-options/60956",
+     "kind": "official"
+    }
+   ],
+   "digest": "666db1fe8aae41cb7708f98131f8f3a3d5182190"
+  },
+  {
+   "id": "p_8a733e91e8a5",
+   "status": "kept",
+   "why": "The United States formally became a party to the agreement again on 19 February 2021, a month after the term began. President Trump ordered a new withdrawal in January 2025, on his first day back in office, and it took effect a year later.",
+   "evidence": [
+    {
+     "title": "President Biden's remarks to the Munich Security Conference, 19 February 2021",
+     "url": "https://www.presidency.ucsb.edu/documents/remarks-the-munich-security-conference-special-edition-2021-and-exchange-with-reporters",
+     "kind": "official"
+    },
+    {
+     "title": "Executive order: Putting America First in International Environmental Agreements, January 2025",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-30/html/2025-02010.htm",
+     "kind": "official"
+    },
+    {
+     "title": "United Nations notice: US withdrawal from the Paris Agreement, taking effect on 27 January 2026",
+     "url": "https://treaties.un.org/doc/Publication/CN/2025/CN.71.2025-Eng.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "ddf764993c4f2e2549d65fdc11ca80cfcd450327"
+  },
+  {
+   "id": "p_1695a8f0ed2f",
+   "status": "kept",
+   "why": "Under President Trump the United States had given notice to leave, but it had not taken effect. President Biden withdrew the notice on his first day, 20 January 2021, so the country stayed a member. President Trump announced a new withdrawal in January 2025, completed on 22 January 2026. This status covers WHO membership, which the title names, not reform.",
+   "evidence": [
+    {
+     "title": "Letter to the UN Secretary-General, 20 January 2021",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/01/20/letter-his-excellency-antonio-guterres",
+     "kind": "official"
+    },
+    {
+     "title": "White House proclamation on United Nations Day, 22 October 2021",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/presidential-actions/2021/10/22/a-proclamation-on-united-nations-day-2021/",
+     "kind": "official"
+    },
+    {
+     "title": "Health department release, 22 January 2026: United States completes WHO withdrawal",
+     "url": "https://www.cdc.gov/media/releases/2026/united-states-completes-who-withdrawal.html",
+     "kind": "official"
+    }
+   ],
+   "digest": "af57d44b9adb79e301a86be51f9b742d35e97ee7"
+  },
+  {
+   "id": "p_ada3298cd6fd",
+   "status": "broken",
+   "why": "Checks did not become universal. The Bipartisan Safer Communities Act, passed during the term, tightened checks on young buyers and made more sellers get a dealer's licence and run checks. But senators proposing a wider law after the term said unlicensed or private sellers still did not have to run checks.",
+   "evidence": [
+    {
+     "title": "White House fact sheet, 11 April 2024: who must have a dealer's licence and run checks",
+     "url": "https://www.presidency.ucsb.edu/documents/fact-sheet-biden-harris-administration-announces-new-action-implement-bipartisan-safer",
+     "kind": "official"
+    },
+    {
+     "title": "President's statement, 5 January 2024: checks on gun buyers under 21",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/01/05/statement-from-president-joe-biden-on-stopping-over-500-illegal-under-21-gun-purchases-through-the-bipartisan-safer-communities-act/",
+     "kind": "official"
+    },
+    {
+     "title": "Senators' release, 21 November 2025: Background Check Expansion Act introduced again",
+     "url": "https://www.murphy.senate.gov/newsroom/press-releases/murphy-leads-45-senators-to-reintroduce-background-check-expansion-act",
+     "kind": "official"
+    }
+   ],
+   "digest": "c941c8b3d2c19554844fa2af7b3f31c6300d0228"
+  },
+  {
+   "id": "p_02506131ab00",
+   "status": "broken",
+   "why": "A 2022 plan to cancel up to $10,000 each, or more for some, for about 43 million borrowers was blocked, then struck down by the Supreme Court on 30 June 2023. Other programmes, such as public service loan forgiveness, cancelled debt for over 5 million people, by the administration's count. This status covers the relief, not the work towards it.",
+   "evidence": [
+    {
+     "title": "Supreme Court: Biden v. Nebraska, 30 June 2023",
+     "url": "https://www.supremecourt.gov/opinions/22pdf/22-506_nmip.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "President's statement on student loan relief, 13 January 2025",
+     "url": "https://www.govinfo.gov/content/pkg/DCPD-202500049/pdf/DCPD-202500049.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "1995f01e52a6a80a50041857f3608403bd77f71e"
+  },
+  {
+   "id": "p_a15ee48a3864",
+   "status": "in-progress",
+   "why": "The government said in July 2025 that 4.6 million extra elective appointments had been delivered since July 2024, over double its target. It had credited part of the rise to evening and weekend work, without a number. NHS England ended the count after a full year, so later weeks are unconfirmed. The promise covers the whole Parliament, which still sits.",
+   "evidence": [
+    {
+     "title": "Millions more appointments as more than 2,000 extra GPs recruited",
+     "url": "https://www.gov.uk/government/news/millions-more-appointments-as-more-than-2000-extra-gps-recruited",
+     "kind": "official"
+    },
+    {
+     "title": "Over two million extra NHS appointments delivered early",
+     "url": "https://www.gov.uk/government/news/over-two-million-extra-nhs-appointments-delivered-early-as-trusts-handed-40-million-to-go-further-and-faster",
+     "kind": "official"
+    },
+    {
+     "title": "Recovery of elective activity: additional appointments (NHS England)",
+     "url": "https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/recovery-of-elective_activity-mi/",
+     "kind": "official"
+    }
+   ],
+   "digest": "25481df5b0a2c310df3ea0d91bc36637986df262"
+  },
+  {
+   "id": "p_43b22048bed8",
+   "status": "kept",
+   "why": "The Finance Act 2025 ended the remittance basis, the special tax treatment open to non-doms, from the 2025-26 tax year. For Inheritance Tax, long-term residence replaced domicile from 6 April 2025. A residence-based system took over, with time-limited relief for new arrivals, and some special rules remain for former non-doms.",
+   "evidence": [
+    {
+     "title": "Finance Act 2025, section 40",
+     "url": "https://www.legislation.gov.uk/ukpga/2025/8/section/40",
+     "kind": "official"
+    },
+    {
+     "title": "Inheritance Tax if you're a long-term UK resident",
+     "url": "https://www.gov.uk/guidance/inheritance-tax-if-youre-a-long-term-uk-resident",
+     "kind": "official"
+    },
+    {
+     "title": "Reforming the taxation of non-UK domiciled individuals",
+     "url": "https://www.gov.uk/government/publications/tax-changes-for-non-uk-domiciled-individuals/reforming-the-taxation-of-non-uk-domiciled-individuals",
+     "kind": "official"
+    }
+   ],
+   "digest": "241378f4376f0a8cc8b5f2cf58d70ab4120a5c48"
+  },
+  {
+   "id": "p_708f1150bb4a",
+   "status": "in-progress",
+   "why": "The government is doing this through rights in the Employment Rights Act 2025: guaranteed hours, notice of shifts and pay for cancelled shifts. None is in force yet. A consultation on the details closed in August 2026, and the official timeline, updated on 18 December 2026, gives no start date. An earlier roadmap had said 2027.",
+   "evidence": [
+    {
+     "title": "Plan to Make Work Pay and Employment Rights Act: timeline update",
+     "url": "https://www.gov.uk/government/publications/implementing-the-plan-to-make-work-pay-and-employment-rights-act/plan-to-make-work-pay-and-employment-rights-act-timeline-update",
+     "kind": "official"
+    },
+    {
+     "title": "Make Work Pay: ending one-sided flexibility, reforms of zero hours and similar contracts (consultation)",
+     "url": "https://www.gov.uk/government/consultations/make-work-pay-ending-one-sided-flexibility-reforms-of-zero-hours-and-similar-contracts",
+     "kind": "official"
+    },
+    {
+     "title": "Implementing the Employment Rights Bill: roadmap",
+     "url": "https://assets.publishing.service.gov.uk/media/6981e6e4e833d031a3158f87/implementing-the-employment-rights-bill-roadmap.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "1921d05472c645d1996f4d723e42fd1aeac70a0d"
+  },
+  {
+   "id": "p_16d87aff100f",
+   "status": "in-progress",
+   "why": "Low-carbon sources generated 73.3 per cent of Great Britain's power in 2025, against a 2030 target of at least 95%. The energy department's 2025-26 annual report, from July 2026, still listed it. The energy chapter of Hope for Britain, the government's December 2026 plan, does not mention it. We found no official paper withdrawing it, and renewable energy auctions continue.",
+   "evidence": [
+    {
+     "title": "Department for Energy Security and Net Zero annual report 2025 to 2026: performance report",
+     "url": "https://www.gov.uk/government/publications/desnz-annual-report-and-accounts-2025-to-2026/performance-report",
+     "kind": "official"
+    },
+    {
+     "title": "Hope for Britain (policy paper)",
+     "url": "https://www.gov.uk/government/publications/hope-for-britain",
+     "kind": "official"
+    },
+    {
+     "title": "Climate Change Committee 2026 progress report: government response (December 2026)",
+     "url": "https://assets.publishing.service.gov.uk/media/6b216778963d6bb841d0c840/CCC-2026-progress-report-government-response.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "f981f92b800f6ba6358897177593dcdab3ef9d88"
+  },
+  {
+   "id": "p_22b7b8ab7f61",
+   "status": "in-progress",
+   "why": "Home Office figures show 13,185 people in asylum hotels at the end of September 2026, 64% fewer than a year earlier, so hotels were still in use. The government has said it will close them all, and in December 2026 it said the number of hotels was falling. This Parliament has not ended.",
+   "evidence": [
+    {
+     "title": "How many people are in the UK asylum system? Year ending September 2026",
+     "url": "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026/how-many-people-are-in-the-uk-asylum-system",
+     "kind": "official"
+    },
+    {
+     "title": "Asylum hotels close as government scales up use of large sites",
+     "url": "https://www.gov.uk/government/news/asylum-hotels-close-as-government-scales-up-use-of-large-sites",
+     "kind": "official"
+    },
+    {
+     "title": "Hope for Britain (policy paper)",
+     "url": "https://www.gov.uk/government/publications/hope-for-britain",
+     "kind": "official"
+    }
+   ],
+   "digest": "c1133f8d06f0f1084e77bb9608ea7557c988664f"
+  },
+  {
+   "id": "p_e9a8ad3022e9",
+   "status": "in-progress",
+   "why": "By September 2026 free breakfast clubs were running in over 2,700 schools in England, the Department for Education says. That is a minority of primary schools. More are due to join in 2027 and 2028, and a department letter of October 2026 plans for every state-funded primary school to have one by the end of this Parliament.",
+   "evidence": [
+    {
+     "title": "Free breakfast club roll-out: everything you need to know (Education Hub, Department for Education)",
+     "url": "https://educationhub.blog.gov.uk/2026/02/free-breakfast-club-roll-out-everything-you-need-to-know/",
+     "kind": "official"
+    },
+    {
+     "title": "Free breakfast clubs: letter appointing the senior responsible owner",
+     "url": "https://assets.publishing.service.gov.uk/media/6b114490aff8a57535c696c2/Free_breakfast_clubs_SRO_appointment_letter.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "f3c62888c9b34f11cb46073e5bef6831395abf50"
+  },
+  {
+   "id": "p_ab30dd27151f",
+   "status": "in-progress",
+   "why": "Police recorded 48,615 knife-enabled offences in England and Wales in the year ending June 2026, 6% fewer than a year earlier. The government has published a plan to halve knife crime, and the decade it set itself runs to June 2034.",
+   "evidence": [
+    {
+     "title": "Crime in England and Wales: year ending June 2026",
+     "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/bulletins/crimeinenglandandwales/yearendingjune2026",
+     "kind": "official"
+    },
+    {
+     "title": "Protecting lives, building hope: a plan to halve knife crime",
+     "url": "https://www.gov.uk/government/publications/protecting-lives-building-hope-a-plan-to-halve-knife-crime",
+     "kind": "official"
+    },
+    {
+     "title": "Hope for Britain (policy paper)",
+     "url": "https://www.gov.uk/government/publications/hope-for-britain",
+     "kind": "official"
+    }
+   ],
+   "digest": "4a59eed15c9459ea42238e7e275b4de8981c8c37"
+  },
+  {
+   "id": "p_60ebf380aa41",
+   "status": "in-progress",
+   "why": "UK GDP grew 1.2% in 2025, behind the United States, Canada and Japan. In the third quarter of 2026 it grew 0.6%, second in the G7 to the United States. The promise is for sustained growth, so these figures do not settle it, and this Parliament has not ended.",
+   "evidence": [
+    {
+     "title": "GDP quarterly national accounts, UK: July to September 2026",
+     "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/quarterlynationalaccounts/julytoseptember2026",
+     "kind": "official"
+    }
+   ],
+   "digest": "da06938e3f6122a131087c8fc514cb9d55427cce"
+  },
+  {
+   "id": "p_bdf8ff1b4338",
+   "status": "broken",
+   "why": "The universal offer was never introduced. The government instead funded a National School Breakfast Programme aimed at schools in disadvantaged areas. By November 2018 it had signed up 500 schools, against a goal of more than 1,700 by 2020.",
+   "evidence": [
+    {
+     "title": "Department for Education: Thousands more school children receiving a nutritious breakfast (November 2018)",
+     "url": "https://www.gov.uk/government/news/thousands-more-school-children-receiving-a-nutritious-breakfast",
+     "kind": "official"
+    }
+   ],
+   "digest": "ec452c5bde950339f4cad376c8880a50df7236fb"
+  },
+  {
+   "id": "p_52035e423e3c",
+   "status": "broken",
+   "why": "No vote was held. The following January the Prime Minister, Theresa May, ruled out a vote on fox hunting for the rest of that Parliament, and the government told petitioners it was not planning to change the Hunting Act.",
+   "evidence": [
+    {
+     "title": "UK Parliament petitions: Strengthen the 2004 Hunting Act, government response",
+     "url": "https://petition.parliament.uk/archived/petitions/205852",
+     "kind": "official"
+    }
+   ],
+   "digest": "25daae6344bace867eb2b0381fb0e326405ba47b"
+  },
+  {
+   "id": "p_bdcba45b9c0e",
+   "status": "kept",
+   "why": "The Domestic Gas and Electricity (Tariff Cap) Act 2018 required the regulator, Ofgem, to cap standard variable and default tariffs for households. The cap took effect in January 2019, before the Parliament ended.",
+   "evidence": [
+    {
+     "title": "Domestic Gas and Electricity (Tariff Cap) Act 2018: explanatory notes",
+     "url": "https://www.legislation.gov.uk/ukpga/2018/21/notes/division/3/index.htm",
+     "kind": "official"
+    },
+    {
+     "title": "Ofgem: Default tariff cap decision, overview (November 2018)",
+     "url": "https://www.ofgem.gov.uk/sites/default/files/docs/2018/11/decision_-_default_tariff_cap_-_overview_document_0.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "8ef41d9cfe17f496c30af213026a9b0bc9deb7fb"
+  },
+  {
+   "id": "p_ff759923c41c",
+   "status": "partly-kept",
+   "why": "The date was missed: on 29 March 2019 the UK was still a member. Exit day was put back more than once, the last time from 31 October 2019 to 31 January 2020, when the UK left under Boris Johnson's Conservative government. That was late, but within a year and under the same party, so it counts as partly kept.",
+   "evidence": [
+    {
+     "title": "European Union (Withdrawal) Act 2018 (Exit Day) (Amendment) (No. 3) Regulations 2019",
+     "url": "https://www.legislation.gov.uk/uksi/2019/1423/made",
+     "kind": "official"
+    },
+    {
+     "title": "Prime Minister's address to the nation, 31 January 2020",
+     "url": "https://www.gov.uk/government/speeches/pm-address-to-the-nation-31-january-2020",
+     "kind": "official"
+    }
+   ],
+   "digest": "1cf287d464c0b918997f277ef3cbba56d1a9212f"
+  },
+  {
+   "id": "p_1fb3a8053790",
+   "status": "broken",
+   "why": "The ban was not lifted. In May 2018, with no education bill planned for that session, the government left in place the law against opening new selective schools. It offered money for existing ones to expand instead. A later education department factsheet says no new grammar school may be opened.",
+   "evidence": [
+    {
+     "title": "Department for Education: Schools that work for everyone, consultation response (May 2018)",
+     "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/706243/Schools_that_work_for_everyone-Government_consultation_response.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "Department for Education: Grammar schools, Schools Bill factsheet (May 2022)",
+     "url": "https://assets.publishing.service.gov.uk/media/628bab5f8fa8f556203eb4ae/Grammar_Schools_-_Schools_Bill_Factsheet.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "0f5064c40914756e562e04ffcf4cbf7f1e0b35c8"
+  },
+  {
+   "id": "p_b625ad4599e9",
+   "status": "broken",
+   "why": "The pledge was dropped: the Conservative agreement with the Democratic Unionist Party in June 2017 ended the planned reform. Years later a Labour government limited the payment to pensioners on means-tested benefits from winter 2024, then from winter 2025 let those with incomes up to £35,000 keep it too.",
+   "evidence": [
+    {
+     "title": "Institute for Government: Decoding the Conservative-DUP agreement (June 2017)",
+     "url": "https://www.instituteforgovernment.org.uk/article/comment/decoding-conservative-dup-agreement",
+     "kind": "official"
+    },
+    {
+     "title": "HM Revenue and Customs: Winter Fuel Payments charge (November 2025)",
+     "url": "https://www.gov.uk/government/publications/income-tax-charge-on-winter-fuel-payments/winter-fuel-payments-charge",
+     "kind": "official"
+    }
+   ],
+   "digest": "d969968924356c08e7e35b051fcfe5ff77371624"
+  },
+  {
+   "id": "p_f3fc6c427022",
+   "status": "broken",
+   "why": "The pledge was dropped. The Double Lock was to replace the triple lock from 2020, but the Conservative agreement with the Democratic Unionist Party in June 2017 ended the planned reform. State Pensions were still raised under the triple lock in 2020.",
+   "evidence": [
+    {
+     "title": "Institute for Government: Decoding the Conservative-DUP agreement (June 2017)",
+     "url": "https://www.instituteforgovernment.org.uk/article/comment/decoding-conservative-dup-agreement",
+     "kind": "official"
+    },
+    {
+     "title": "Department for Work and Pensions: Abstract of benefit rate statistics 2020",
+     "url": "https://www.gov.uk/government/statistics/abstract-of-dwp-benefit-rate-statistics-2020/abstract-of-dwp-benefit-rate-statistics-2020",
+     "kind": "official"
+    }
+   ],
+   "digest": "0cf1f6eebdfa41dfd8d0de7402690ed542cbb144"
+  },
+  {
+   "id": "p_04654e743f9f",
+   "status": "kept",
+   "why": "The target was met. The government counted 50.9 million more general practice appointments in England in the year to October 2023 than in 2019, including Covid vaccinations; NHS England's figures for the year to March 2024 pass the target without them too. Most of the growth since 2019 has been in appointments with nurses and other practice staff, not GPs.",
+   "evidence": [
+    {
+     "title": "Department of Health and Social Care: Fifty million more GP appointments delivered by the NHS (November 2023)",
+     "url": "https://www.gov.uk/government/news/fifty-million-more-gp-appointments-delivered-by-the-nhs",
+     "kind": "official"
+    },
+    {
+     "title": "NHS England annual report and accounts 2023 to 2024",
+     "url": "https://assets.publishing.service.gov.uk/media/6709344a92bb81fcdbe7b728/nhs-england-annual-report-and-accounts-2023-to-2024.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "Institute for Government: Performance Tracker 2025, general practice",
+     "url": "https://www.instituteforgovernment.org.uk/publication/performance-tracker-2025/nhs/general-practice",
+     "kind": "official"
+    }
+   ],
+   "digest": "c3a5514e088e87f8d5bd5c7c1a2c61c0cefadf81"
+  },
+  {
+   "id": "p_73d22ff75c0b",
+   "status": "broken",
+   "why": "“No fault” evictions were still lawful in England when that Parliament was dissolved in May 2024: the Conservative government's Renters (Reform) Bill had not completed its passage. A Labour government's Renters' Rights Act 2025 ended them from 1 May 2026. This finding covers evictions only, not the “lifetime” deposit.",
+   "evidence": [
+    {
+     "title": "House of Commons Library: Renters' Rights Bill 2024-25",
+     "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-10106/",
+     "kind": "official"
+    },
+    {
+     "title": "Renters' Rights Act 2025: implementation roadmap",
+     "url": "https://www.gov.uk/government/publications/renters-rights-act-2025-implementation-roadmap/implementing-the-renters-rights-act-2025-our-roadmap-for-reforming-the-private-rented-sector",
+     "kind": "official"
+    },
+    {
+     "title": "GOV.UK: Historic Renters' Rights Act, know your rights",
+     "url": "https://www.gov.uk/government/news/historic-renters-rights-act-know-your-rights",
+     "kind": "official"
+    }
+   ],
+   "digest": "7045b3a06a0803a625f0ba82b2a7a4f8a4723df5"
+  },
+  {
+   "id": "p_1236fc04796d",
+   "status": "kept",
+   "why": "The new points-based system opened for applications on 1 December 2020, for people coming to work in the UK from 1 January 2021. Applicants earn points for things such as a skilled job offer, English and salary. The promise did not say how closely it should follow Australia's system, and “firmer and fairer” is a matter of opinion.",
+   "evidence": [
+    {
+     "title": "Home Office: Points-based immigration system opens (December 2020)",
+     "url": "https://www.gov.uk/government/news/points-based-immigration-system-opens",
+     "kind": "official"
+    }
+   ],
+   "digest": "1a6cce1600da7169e3d3b516adc9b1e1134a7ba0"
+  },
+  {
+   "id": "p_eff31a896bd0",
+   "status": "stalled",
+   "why": "Not dropped, but pushed back well past the 10 years. In 2023, after the Conservative government moved eight schemes past 2030, the National Audit Office expected 32 by then, counting major refurbishments as new. A Labour government reset the timetable in January 2025, and it now runs to 2045-46. In July 2026 seven were open and nine in construction.",
+   "evidence": [
+    {
+     "title": "National Audit Office: Progress with the New Hospital Programme (July 2023)",
+     "url": "https://www.nao.org.uk/press-releases/progress-with-the-new-hospital-programme/",
+     "kind": "official"
+    },
+    {
+     "title": "National Audit Office: New Hospital Programme on firmer footing (January 2026)",
+     "url": "https://www.nao.org.uk/press-releases/new-hospital-programme-on-firmer-footing-but-raac-affected-buildings-will-miss-2030-replacement-deadline/",
+     "kind": "official"
+    },
+    {
+     "title": "Department of Health and Social Care: New Hospital Programme annual report 2025 to 2026 (July 2026)",
+     "url": "https://www.gov.uk/government/publications/new-hospital-programme-annual-report-financial-year-2025-to-2026/new-hospital-programme-annual-report-2025-to-2026",
+     "kind": "official"
+    }
+   ],
+   "digest": "7fc0c70164c8857c7c533e357a7d50fc6918a258"
+  },
+  {
+   "id": "p_09c90f2abf82",
+   "status": "broken",
+   "why": "For one year, 2022/23, the government suspended the earnings part of the triple lock by an Act of Parliament, citing the pandemic's effect on earnings figures. State Pensions were raised by the higher of inflation or 2.5% instead. The triple lock applied again from April 2023. The promise covered the whole Parliament, so a suspended year is a breach.",
+   "evidence": [
+    {
+     "title": "Department for Work and Pensions: Legislation to ensure fairness for pensioners and taxpayers (September 2021)",
+     "url": "https://www.gov.uk/government/news/legislation-to-ensure-fairness-for-pensioners-and-taxpayers",
+     "kind": "official"
+    },
+    {
+     "title": "Social Security (Up-rating of Benefits) Act 2021",
+     "url": "https://www.legislation.gov.uk/ukpga/2021/32",
+     "kind": "official"
+    },
+    {
+     "title": "HM Treasury: Autumn Statement 2022",
+     "url": "https://www.gov.uk/government/publications/autumn-statement-2022-documents/autumn-statement-2022-html",
+     "kind": "official"
+    }
+   ],
+   "digest": "c2f1b480041b196f382680a435fdfbea22c4aa9f"
+  },
+  {
+   "id": "p_8ff36bde8c25",
+   "status": "in-progress",
+   "why": "The target has been in law since June 2019, and a government paper of December 2026 repeats the commitment to it. Provisional official figures put UK greenhouse gas emissions in 2025 at 367 million tonnes, 54% below 1990, not counting international flights and shipping. The deadline, 2050, has not passed.",
+   "evidence": [
+    {
+     "title": "Climate Change Act 2008, section 1",
+     "url": "https://www.legislation.gov.uk/ukpga/2008/27/section/1",
+     "kind": "official"
+    },
+    {
+     "title": "2025 UK greenhouse gas emissions: provisional figures (April 2026)",
+     "url": "https://www.gov.uk/government/statistics/provisional-uk-greenhouse-gas-emissions-statistics-2025/2025-uk-greenhouse-gas-emissions-provisional-figures-statistical-release",
+     "kind": "official"
+    },
+    {
+     "title": "Department for Energy Security and Net Zero: response to the Climate Change Committee's 2026 progress report (December 2026)",
+     "url": "https://assets.publishing.service.gov.uk/media/6b216778963d6bb841d0c840/CCC-2026-progress-report-government-response.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "9c2c870a8b62e7180fc905e6483f45e5e2a15b01"
+  },
+  {
+   "id": "p_f91f8633ffb2",
+   "status": "broken",
+   "why": "No new guarantee was in place when that Parliament ended. The plan, an £86,000 cap on personal care costs, never came into force. Parliament passed rules for it in 2022, but it was put back from October 2023 to October 2025 by the Conservative government and cancelled by a Labour one in 2024. It left out daily living costs.",
+   "evidence": [
+    {
+     "title": "Department of Health and Social Care: Adult social care charging reform, further details (updated September 2024)",
+     "url": "https://www.gov.uk/government/publications/build-back-better-our-plan-for-health-and-social-care/adult-social-care-charging-reform-further-details",
+     "kind": "official"
+    },
+    {
+     "title": "Health and Care Act 2022, section 166: cap on care costs for charging purposes",
+     "url": "https://www.legislation.gov.uk/ukpga/2022/31/section/166",
+     "kind": "official"
+    },
+    {
+     "title": "HM Treasury: Fixing the foundations, public spending audit 2024-25 (July 2024)",
+     "url": "https://www.gov.uk/government/publications/fixing-the-foundations-public-spending-audit-2024-25/fixing-the-foundations-public-spending-audit-2024-25-html",
+     "kind": "official"
+    }
+   ],
+   "digest": "2cc9ead560e4ca3e42684e387c4f251ccb5eb5ff"
+  },
+  {
+   "id": "p_8302b739a4d8",
+   "status": "broken",
+   "why": "Net migration, the usual official measure, rose. It was 224,000 in the year to June 2019 and 728,000 in the year to June 2024, in figures from a 2025 government white paper; the Office for National Statistics later revised the second to 649,000. It has since fallen, to 77,000 in the year to June 2026, after that Parliament had ended.",
+   "evidence": [
+    {
+     "title": "Home Office: Restoring control over the immigration system, white paper (2025)",
+     "url": "https://www.gov.uk/government/publications/restoring-control-over-the-immigration-system-white-paper/restoring-control-over-the-immigration-system-accessible",
+     "kind": "official"
+    },
+    {
+     "title": "Office for National Statistics: Long-term international migration, year ending June 2025",
+     "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/internationalmigration/bulletins/longterminternationalmigrationprovisional/yearendingjune2025",
+     "kind": "official"
+    },
+    {
+     "title": "Office for National Statistics: Long-term international migration, year ending June 2026",
+     "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/internationalmigration/bulletins/longterminternationalmigrationprovisional/yearendingjune2026",
+     "kind": "official"
+    }
+   ],
+   "digest": "40a1e995141de2c3b8c13815f0b12e7ef6d950bb"
+  },
+  {
+   "id": "p_503909c268f8",
+   "status": "partly-kept",
+   "why": "Most homes got it, but not every one. In January 2026, just after the deadline, gigabit-capable broadband was available to 89% of UK homes, Ofcom reported. The Johnson government itself cut the target in 2020, to at least 85% by 2025. The government now expects 99% of homes and businesses to have access by 2032.",
+   "evidence": [
+    {
+     "title": "Connected Nations update, Spring 2026 (Ofcom)",
+     "url": "https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/connected-nations-update-spring-2026",
+     "kind": "official"
+    },
+    {
+     "title": "Next steps in government's £5 billion gigabit broadband plan, 22 December 2020 (GOV.UK)",
+     "url": "https://www.gov.uk/government/news/next-steps-in-governments-5-billion-gigabit-broadband-plan",
+     "kind": "official"
+    },
+    {
+     "title": "Project Gigabit: UK gigabit programme (GOV.UK)",
+     "url": "https://www.gov.uk/guidance/project-gigabit-uk-gigabit-programme",
+     "kind": "official"
+    }
+   ],
+   "digest": "614561d02b24766852556fb0e1e93944c63ab9b4"
+  }
+ ],
+ "new": [
+  {
+   "title": "Create a Border Security Command",
+   "quote": "We will create a new Border Security Command, with hundreds of new investigators, intelligence officers, and cross-border police officers",
+   "topic": "Immigration and borders",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "title": "700,000 more urgent dental appointments",
+   "quote": "a rescue plan to provide 700,000 more urgent dental appointments and recruit new dentists to areas that need them most",
+   "topic": "Health",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "title": "Remove hereditary peers from the House of Lords",
+   "quote": "introducing legislation to remove the right of hereditary peers to sit and vote in the House of Lords",
+   "topic": "Elections and democracy",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "title": "8,500 new mental health staff",
+   "quote": "We will recruit an additional 8,500 new staff to treat children and adults through our first term",
+   "topic": "Health",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "title": "Recognise a Palestinian state",
+   "quote": "We are committed to recognising a Palestinian state as a contribution to a renewed peace process",
+   "topic": "Foreign affairs and defence",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "title": "Votes at 16 in all elections",
+   "quote": "by giving 16- and 17-year-olds the right to vote in all elections",
+   "topic": "Elections and democracy",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "title": "Open 3,000 more nurseries",
+   "quote": "Labour will open an additional 3,000 nurseries through upgrading space in primary schools",
+   "topic": "Education",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "title": "Double the number of NHS CT and MRI scanners",
+   "quote": "Labour will introduce a new ‘Fit For the Future’ fund to double the number of CT and MRI scanners",
+   "topic": "Health",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "title": "Ban conversion practices",
+   "quote": "Labour will finally deliver a full trans-inclusive ban on conversion practices",
+   "topic": "Other",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "title": "Set up an independent football regulator",
+   "quote": "We will introduce a Football Governance Bill, which will establish an independent regulator to ensure financial sustainability of football clubs in England",
+   "topic": "Other",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "title": "No return to the EU single market or customs union",
+   "quote": "There will be no return to the single market, the customs union, or freedom of movement",
+   "topic": "Foreign affairs and defence",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "title": "Restore development spending to 0.7 per cent",
+   "quote": "Labour is committed to restoring development spending at the level of 0.7 per cent of gross national income as soon as fiscal circumstances allow",
+   "topic": "Foreign affairs and defence",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  }
+ ],
+ "considered": []
+}
