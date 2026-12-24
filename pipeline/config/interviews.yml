@@ -1,5 +1,9 @@
 # Interviews and speeches waiting to be checked, statement by statement.
 #
+# This list is kept by hand. New sessions also find themselves: pipeline/discover.py adds the latest Prime
+# Minister's Questions and the latest presidential news conference or exchange with reporters, at most one a
+# week for each country, to a list of its own (ledger/ai/sessions.json), which is read after this one.
+#
 # HOW TO ADD ONE
 #   1. Get a transcript. Best: an official one (GOV.UK, Hansard, the White House, the Congressional
 #      Record). Either give its https address under `transcript`, or save the text as a file in this
@@ -20,9 +24,11 @@
 #     under an open licence". You may still list it, so it is ready if that ever changes.
 #   * Do not save a broadcaster's transcript as a file in this repository.
 #   * Only https addresses are fetched, only the one you give under `transcript`, and only if that
-#     site's robots.txt allows it. One exception: a hansard.parliament.uk debate is read from
-#     Parliament's own data service (hansard-api.parliament.uk), which names the speaker of every
-#     contribution. The page itself is read only when that service cannot be used.
+#     site's robots.txt allows it. Two exceptions, where Parliament publishes the same transcript for
+#     programs: a hansard.parliament.uk debate is read from its data service (hansard-api.parliament.uk),
+#     which names the speaker of every contribution, and the page only when that cannot be used; oral
+#     evidence is read through its Committees API (committees-api.parliament.uk) and never from the
+#     page, which robots.txt keeps programs off. Give the address of the page in both cases.
 #
 # WHEN A TRANSCRIPT IS REFUSED
 #   A question must never be published as the politician's own words, so nothing is prepared or
@@ -31,7 +37,8 @@
 #   * the date on the page is the `date` of the entry;
 #   * a job title used as a label ("The Prime Minister") is the office our roster gives that person on that day;
 #   * the politician's label and at least one questioner's were found, with at least 5 turns of each;
-#   * no turn of the politician contains another speaker's label or a question marker;
+#   * at most 1 turn in 100 is the politician's with another speaker's label or a question marker inside
+#     it, and nothing is taken from that turn;
 #   * at most 1 turn in 50 is by somebody the code cannot name.
 #   Single turns that seem to have swallowed a question ("Mr. President, ...") are left out and counted.
 #   Do not get round a refusal with `sole_speaker`: it is refused as well when anybody asks a question.

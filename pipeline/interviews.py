@@ -1563,12 +1563,20 @@ def look_again(ledger: Path, work_path: Path, k: int, floor: float, info: dict) 
     info["looked_again"] = info.get("looked_again", 0) + 1
 
 
+def found_sessions(ledger: Path) -> list[dict]:
+    """The sessions discover.py found: entries of the same shape as those in the hand-kept queue."""
+    data = read_json(Path(ledger) / "ai" / "sessions.json")
+    return [e for e in data.get("sessions") or [] if isinstance(e, dict)] if isinstance(data, dict) else []
+
+
 def prepare(ledger: Path = common.LEDGER, queue: Path | None = None, config: Path = common.CONFIG, http=None) -> dict:
     ledger = Path(ledger)
     queue = Path(queue) if queue else common.CONFIG / "interviews.yml"
     entries = (yaml.safe_load(queue.read_text(encoding="utf-8")) if queue.exists() else None) or []
     if not isinstance(entries, list):
         raise ValueError(f"{queue} must be a list of interviews")
+    by_hand = {interview_id(str(e.get("url"))) for e in entries if isinstance(e, dict)}
+    entries = entries + [e for e in found_sessions(ledger) if interview_id(str(e.get("url"))) not in by_hand]
     ai = (yaml.safe_load((Path(config) / "ai.yml").read_text(encoding="utf-8")) if (Path(config) / "ai.yml").exists() else None) or {}
     floor, k = float(ai.get("similarity_floor", 0.72)), int(ai.get("candidates_per_statement", 5))
     # `sessions` and `refused` say in one line each what was made of a transcript: labels and counts, never its text
