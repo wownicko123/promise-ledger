@@ -97,22 +97,23 @@ def a_topic(rng: random.Random, topics: list[str]) -> tuple[str, str]:
     topic = rng.choices(topics, weights=[TOPIC_WEIGHTS.get(t, 5) for t in topics])[0]
     return topic, rng.choice(TOPIC_PHRASES.get(topic) or [topic.lower()])
 
-# Six invented fact-checkers, each with its own wording (all of it wording that labels.yml knows,
-# plus a little that it does not, so the "label not in labels.yml" report has something to show).
+# Six invented fact-checkers, each with its own wording (nearly all of it wording that labels.yml knows, with every
+# place on the scale in use, plus a little that it does not, so the "label not in labels.yml" report has something to
+# show). `monthly` marks one whose checks can often be dated only to the month, as FactCheck.org's can.
 CHECKERS = [
     {"name": "Invented checker A (test data)", "slug": "checker-a", "countries": ["US"], "share": 30,
-     "labels": {"True": 10, "Mostly True": 14, "Half True": 20, "Mostly False": 20, "False": 26, "Pants on Fire": 10}},
+     "labels": {"True": 10, "Mostly True": 14, "Half True": 16, "Misleading": 14, "Not the Whole Story": 6, "No Evidence": 9, "Mostly False": 16, "False": 22, "Pants on Fire": 8}},
     {"name": "Invented checker B (test data)", "slug": "checker-b", "countries": ["US"], "share": 18,
      "labels": {"Correct": 14, "Mostly Correct": 14, "Mixture": 24, "Mostly Incorrect": 20, "Incorrect": 28}},
     {"name": "Invented checker C (test data)", "slug": "checker-c", "countries": ["US"], "share": 10,
-     "labels": {"Accurate": 22, "Mostly Accurate": 18, "Mixed": 22, "Mostly Inaccurate": 16, "Inaccurate": 18,
-                "Needs context (test data)": 4}},
+     "labels": {"Accurate": 20, "Mostly Accurate": 16, "Mixed": 18, "Needs context": 12, "Unsubstantiated": 8, "Mostly Inaccurate": 13, "Inaccurate": 16,
+                "We Explain the Figures (test data)": 4}},
     {"name": "Invented checker D (test data)", "slug": "checker-d", "countries": ["UK"], "share": 22,
-     "labels": {"True": 16, "Mostly True": 16, "Mixed": 24, "Mostly False": 18, "False": 22, "": 4}},
+     "labels": {"True": 15, "Mostly True": 15, "Mixed": 20, "Exaggerated": 9, "Disputed": 6, "Mostly False": 16, "False": 20, "": 4}},
     {"name": "Invented checker E (test data)", "slug": "checker-e", "countries": ["UK"], "share": 12,
-     "labels": {"Correct": 20, "Half Right": 30, "Incorrect": 38, "Unproven (test data)": 12}},
-    {"name": "Invented checker F (test data)", "slug": "checker-f", "countries": ["US", "UK"], "share": 8,
-     "labels": {"True": 12, "Mostly True": 12, "Half True": 22, "Mostly False": 22, "False": 32}},
+     "labels": {"Correct": 20, "Half Right": 26, "This is misleading. The invented total leaves out a year.": 8, "Unproven": 12, "Incorrect": 34, "Too soon to tell (test data)": 5}},
+    {"name": "Invented checker F (test data)", "slug": "checker-f", "countries": ["US", "UK"], "share": 8, "monthly": True,
+     "labels": {"True": 6, "Distorts the Facts": 16, "Spins the Facts": 10, "Cherry Picks": 6, "Unsupported": 14, "Experts Disagree": 5, "Mostly False": 10, "False": 33}},
 ]
 # How busy each year was (election years are busier), and which months were election months.
 YEAR_WEIGHT = {2016: 8, 2017: 7, 2018: 8.5, 2019: 9, 2020: 13, 2021: 9, 2022: 10, 2023: 9, 2024: 14, 2025: 10, 2026: 10}
@@ -594,7 +595,7 @@ def make_claims(rng: random.Random, roster: Roster, governments: list[dict], top
                     url=f"https://{ch['slug']}.{HOST}/{reviewed[:4]}/{reviewed[5:7]}/claim-{n:04d}",
                     title=f"Invented fact-check {n:04d}: what the published figures show on {phrase} (test data)",
                     said_on=shift(reviewed, -rng.randint(1, 21)) if rng.random() < 0.88 else "",
-                    reviewed_on=reviewed if rng.random() < 0.985 else "", country=country, area=area,
+                    reviewed_on=(reviewed[:7] if ch.get("monthly") and n % 2 else reviewed) if rng.random() < 0.985 else "", country=country, area=area,
                     via=f"invented-{ch['slug']}", checker_site=f"{ch['slug']}.{HOST}" if rng.random() < 0.9 else "",
                     topics=list(dict.fromkeys(given)),
                     context=rng.choice(["Invented speech (test data)", "Invented interview (test data)", "Invented post (test data)", ""]))

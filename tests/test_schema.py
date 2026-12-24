@@ -1,4 +1,7 @@
 """The record shapes and the checks every record must pass (pipeline/schema.py)."""
+import re
+from pathlib import Path
+
 import schema
 from sample import claim, person, promise
 
@@ -26,9 +29,39 @@ def test_source_wording_maps_to_the_common_scale():
     assert schema.norm_status("Compromise") == "partly-kept"
 
 
+def test_findings_that_are_not_a_point_between_true_and_false_have_places_of_their_own():
+    assert schema.RATINGS == ["true", "mostly-true", "mixed", "misleading", "unsupported", "mostly-false", "false", "unrated"]
+    assert schema.norm_rating("Misleading") == schema.norm_rating("Needs Context") == schema.norm_rating("Not the whole story") == "misleading"
+    assert schema.norm_rating("No Evidence") == schema.norm_rating("Disputed") == schema.norm_rating("Unproven") == "unsupported"
+
+
+def test_a_label_written_first_and_then_explained_counts_but_only_after_a_full_stop():
+    assert schema.norm_rating("False. The claim that the bridge was closed is contradicted by the log.") == "false"
+    assert schema.known_label("False. The claim that the bridge was closed", "rating")
+    for hedged in ("False, but only for one year.", "Accurate; however the figure is older.", "True - in part.", "Accurate. However, it leaves out the rate.",
+                   "Misleading… or so it seems.", "Nearly false. The figure is close."):
+        assert schema.norm_rating(hedged) == "unrated" and not schema.known_label(hedged, "rating"), hedged
+    assert schema.norm_status("Stalled. Nothing has happened since May.") == "not-rated"              # a tracker's status is a label or nothing
+
+
+def test_the_rating_is_worked_out_from_the_wording_as_stored():
+    """A long verdict is cut to 80 characters before it is stored; the gate works the rating out again from what is left."""
+    long = "This is misleading. " + "It leaves out the figure that matters most to the point being made. " * 3
+    c = good_claim(rating_label=long)
+    assert len(c["rating_label"]) <= 80 and c["rating"] == "misleading" and schema.check_claim(c) == []
+
+
+def test_the_pages_know_every_rating_and_status_in_the_same_order():
+    """docs/js/common.js keeps its own copy of the two scales. If they drift apart, a page would show a finding as no rating."""
+    script = (Path(schema.CONFIG).parent.parent / "docs" / "js" / "common.js").read_text(encoding="utf-8")
+    for name, scale in (("RATING", schema.RATINGS), ("STATUS", schema.STATUSES), ("AIV", schema.AI_VERDICTS)):
+        body = re.search(rf"const {name} = \[(.*?)\n  \];", script, re.S)[1]
+        assert re.findall(r"\{ k: '([a-z-]+)'", body) == scale, name
+
+
 def test_unknown_wording_is_never_guessed():
     assert schema.norm_rating("Bottomless Pinocchio") == "unrated"
-    assert schema.norm_rating("Misleading") == "unrated"
+    assert schema.norm_rating("We Explain the Science") == "unrated"
     assert schema.norm_rating("") == "unrated"
     assert schema.norm_status("Sort of done") == "not-rated"
     assert not schema.known_label("Bottomless Pinocchio", "rating")
@@ -76,6 +109,19 @@ def test_claim_needs_checker_country_text_and_real_dates():
     assert "bad date in said_on" in schema.check_claim({**c, "said_on": "last Tuesday"})
     assert "bad id" in schema.check_claim({**c, "id": "c_xyz"})
     assert good_claim(reviewed_on="2024-02-30")["reviewed_on"] == ""       # the builder drops a date that is not real
+
+
+def test_a_review_may_be_dated_to_the_month_only_where_its_address_says_no_more():
+    monthly = good_claim(url="https://checker.example.org/2021/10/a-check/", reviewed_on="2021-10")
+    assert monthly["reviewed_on"] == "2021-10" and schema.check_claim(monthly) == []
+    why = "reviewed_on is a month that the review's address does not give"
+    assert why in schema.check_claim({**monthly, "reviewed_on": "2021-11"})                                     # another month
+    assert why in schema.check_claim({**monthly, "url": "https://checker.example.org/a-check/"})                # no month in the address
+    assert why in schema.check_claim({**monthly, "url": "https://checker.example.org/2021/10/07/a-check/"})     # the address gives the day as well
+    assert "bad date in reviewed_on" in schema.check_claim({**monthly, "reviewed_on": "2021-13"})
+    assert "bad date in reviewed_on" in schema.check_claim({**monthly, "reviewed_on": "2021"})
+    assert good_claim(said_on="2021-10")["said_on"] == ""                                                       # the day something was said is a day
+    assert "bad date in said_on" in schema.check_claim({**monthly, "said_on": "2021-10"})
 
 
 # ---- promises

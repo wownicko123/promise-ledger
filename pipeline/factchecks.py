@@ -22,6 +22,9 @@ claim text, and the review or the claim is dated 1 January 2016 or later. What i
 as stated, who said it, when, the rating in the fact-checker's own words, the review's headline,
 address and date, and the fact-checker. Never article text. See claimreview.py.
 
+FactCheck.org's Spanish translations of its own checks (factcheck.org/es/...) are not stored. The run
+report counts them under "translations_left_out".
+
 The same fact-check can arrive by both channels. It is recognised by its address and claim text and
 stored once, under one id; the feed's copy is preferred.
 
@@ -458,6 +461,7 @@ def seen_info(tally: Tally, via: str) -> dict:
         "entries": tally.elements,
         "reviews": tally.reviews,
         "skipped": top(tally.skipped, 30),
+        "translations_left_out": tally.skipped[claimreview.TRANSLATION],     # on its own line, because "skipped" may be shortened
         "by_checker": top(tally.by_checker, 30),
         "ratings": {k: tally.ratings[k] for k in sorted(tally.ratings)},
         "unmapped_labels": {common.clean(k, 48): v for k, v in top(tally.unmapped, 40).items()},

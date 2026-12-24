@@ -6,9 +6,7 @@
 # An id with nothing after it is never linked and never stored:  c_0123456789ab:
 #
 c_518d89624073: usst:013d69b7-a958-490c-a4a2-7224a30efa08   # Bob Hall: the fact-check is about "Texas lawmaker's" vaccine-testing claims
-c_85d8897123cb: usst:013d69b7-a958-490c-a4a2-7224a30efa08   # Bob Hall: the fact-check is about "Texas lawmaker's" vaccine-testing claims
 c_ed1963e4ab1a: usst:3e0f0e51-20c0-4da4-82b5-ff81606148d0   # César Blanco: El Paso legislator, on the 2019 El Paso shooting
-c_544308aa0cc0: usst:22c1bff3-e936-4398-8d7c-95233e85b5c5   # Dan Patrick: the fact-check names Texas Lt. Gov. Patrick
 c_9c4e25248e37: usst:22c1bff3-e936-4398-8d7c-95233e85b5c5   # Dan Patrick: the fact-check names Texas Lt. Gov. Patrick
 c_9802677c736d: usst:cda65f80-13e8-463c-88fa-6f5569a599bf   # Doug Mastriano: Pennsylvania state senator, candidate for governor against Josh Shapiro in 2022
 c_b00ede3c35a9: us:R000575   # Mike Rogers: a House Armed Services Committee hearing: the Alabama congressman, its senior Republican
@@ -18,4 +16,3 @@ c_6abdc4ab9980: usst:4e9e8675-1fa2-43dd-86f3-41201abfdb7c   # Scott Jensen: Minn
 c_e23c95de8b2f: usst:6c825af5-0626-4c78-b5e8-7da717106db1   # Stacey Abrams: former Georgia House minority leader, candidate for governor in 2022
 c_fe1033419cc7: usst:6c825af5-0626-4c78-b5e8-7da717106db1   # Stacey Abrams: former Georgia House minority leader, candidate for governor in 2022
 c_59e67119e154: usst:846c0e7d-ec02-4f49-afb9-3604dd27da98   # Tammy Nichols: Idaho legislator, on Pfizer's antiviral
-c_f877e7242390: usst:846c0e7d-ec02-4f49-afb9-3604dd27da98   # Tammy Nichols: Idaho legislator, on Pfizer's antiviral

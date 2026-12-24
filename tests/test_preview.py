@@ -8,6 +8,7 @@ import yaml
 
 import common
 import make_preview
+import schema
 import validate
 from common import name_key, read_jsonl
 
@@ -108,10 +109,16 @@ def test_the_whole_preview_builds_passes_the_gate_and_is_refused_as_real(scratch
     assert all("(test data)" in p["title"] for p in promises)
     rated = {k: sum(1 for p in promises if p["rated_by"] == k) for k in ("tracker", "ai", "none")}
     assert rated["tracker"] == 150 and rated["ai"] + rated["none"] == 450 and 250 < rated["ai"] < 350
+    monthly = 0
     for year in json.loads((data / "claims" / "index.json").read_text())["years"]:
         claims = json.loads((data / "claims" / f"{year}.json").read_text())["claims"]
+        monthly += sum(1 for c in claims if len(c["reviewed_on"]) == 7)
         assert all("(test data)" in c["text"] for c in claims)
         assert all(c["person_id"] is None or c["person_id"].split(":")[1].lower().startswith("inv") for c in claims)
+
+    # every place on the scale of ratings is in use, and some checks are dated only to the month
+    seen = {r for ch in meta["checkers"] for r in ch["ratings"]}
+    assert seen == set(schema.RATINGS) and 200 < monthly < 500
 
     # the site folder is docs/ by links, with the invented data in place of data/
     site = scratch / "site"

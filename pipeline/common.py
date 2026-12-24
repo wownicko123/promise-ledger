@@ -140,6 +140,56 @@ def iso_date(value) -> str:
     return f"{m[1]}-{m[2]}-{m[3]}"
 
 
+def day_or_month(value) -> str:
+    """A full date when the value is one, "YYYY-MM" when it names only a real month, else "".
+
+    Some fact-checks can be dated to the month and no closer (see address_date). They keep the month as it
+    is: a day is never made up. "2020-10" sorts before every day of October 2020, so lists, year files and
+    comparisons treat it as the start of that month without anything having to say so.
+    """
+    s = value.strip() if isinstance(value, str) else value
+    if isinstance(s, str) and re.fullmatch(r"\d{4}-\d{2}", s):
+        return s if iso_date(f"{s}-01") else ""
+    return iso_date(s)
+
+
+# Two fact-checkers print the date of publication in the address of every check, and what it looks like there.
+_ADDRESS_DATES = {
+    "factcheck.org": re.compile(r"^/(\d{4})/(\d{2})/[^/]"),                        # /2021/10/title/: the month only
+    "washingtonpost.com": re.compile(r"/(\d{4})/(\d{2})/(\d{2})/[^/]"),            # /politics/2021/07/16/title/: the day
+}
+
+
+def _on_site(url, sites) -> tuple[str, str]:
+    """(site, path) when a web address is on one of these sites or a subdomain of it, else ("", "")."""
+    try:
+        u = urllib.parse.urlsplit(url if isinstance(url, str) else "")
+    except ValueError:
+        return "", ""
+    host = (u.hostname or "").lower().rstrip(".")
+    site = next((s for s in sites if host == s or host.endswith("." + s)), "")
+    return site, u.path if site else ""
+
+
+def address_date(url) -> str:
+    """The date of publication a fact-check's own web address gives: "2021-07-16", or "2021-10" when the address
+    names only the month, or "" when it gives none. Never more exact than the address is."""
+    site, path = _on_site(url, _ADDRESS_DATES)
+    hit = _ADDRESS_DATES[site].search(path) if site else None
+    found = day_or_month("-".join(hit.groups())) if hit else ""
+    tomorrow = (dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1)).isoformat()
+    return found if found <= tomorrow else ""
+
+
+def is_translation(url) -> bool:
+    """True for FactCheck.org's Spanish pages (factcheck.org/es/...), each a translation of one of its English checks.
+
+    Storing both would count one finding twice, so only the English check is kept.
+    """
+    site, path = _on_site(url, ("factcheck.org",))
+    return bool(site) and path.lower().startswith("/es/")
+
+
 _HOST = re.compile(r"^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$")
 
 

@@ -27,11 +27,15 @@ window.PL = (() => {
     { k: 'broken', label: 'Broken', color: '#c34517', ink: '#ffffff' },
     { k: 'not-rated', label: 'Not yet rated', color: '#3d4157', ink: '#ffffff' },
   ];
-  /* Fact-check ratings: a two-sided scale with a neutral middle. */
+  /* Fact-check ratings: a two-sided scale, teal for true and orange for false, with a neutral middle. The two violet
+     ones are findings that are not a point on it. They sit in the stack between the two sides and never count as false.
+     The list and its order are those of pipeline/schema.py; a test keeps the two the same. */
   const RATING = [
     { k: 'true', label: 'True', color: '#0fafbd', ink: '#0b0b0b' },
     { k: 'mostly-true', label: 'Mostly true', color: '#1c7d86', ink: '#ffffff' },
     { k: 'mixed', label: 'Mixed', color: '#a7aab8', ink: '#0b0b0b' },
+    { k: 'misleading', label: 'Misleading or missing context', color: '#744fb2', ink: '#ffffff' },
+    { k: 'unsupported', label: 'Unsupported or disputed', color: '#a97cef', ink: '#0b0b0b' },
     { k: 'mostly-false', label: 'Mostly false', color: '#9d5037', ink: '#ffffff' },
     { k: 'false', label: 'False', color: '#ed6b42', ink: '#0b0b0b' },
     { k: 'unrated', label: 'No rating given', color: '#3d4157', ink: '#ffffff' },
@@ -45,6 +49,12 @@ window.PL = (() => {
   ];
   const byKey = list => Object.fromEntries(list.map(x => [x.k, x]));
   const ST = byKey(STATUS), RT = byKey(RATING), AV = byKey(AIV);
+  /* "Share rated false or mostly false" is worked out here and nowhere else, so every page gives the same figure. It is a
+     share of the fact-checks that carry any finding, which is all of them but "No rating given", and it is null when there
+     are fewer than MIN_FINDINGS of those. Both functions take counts by rating: {false: 12, misleading: 3, …}. */
+  const MIN_FINDINGS = 20;
+  const findings = by => RATING.reduce((t, m) => t + (m.k === 'unrated' ? 0 : +(by || {})[m.k] || 0), 0);
+  const falseShare = by => { const n = findings(by); return n < MIN_FINDINGS ? null : 100 * ((+by.false || 0) + (+by['mostly-false'] || 0)) / n; };
   const meta = (kind, k) => (kind === 'status' ? ST[k] || ST['not-rated'] : kind === 'ai' ? AV[k] || AV['no-evidence'] : RT[k] || RT.unrated);
 
   /* Series colours in their fixed order. Never cycle past six: fold the rest into "Other" (OTHER). */
@@ -72,6 +82,15 @@ window.PL = (() => {
   /* An AI finding is drawn as a ring, so it is never mistaken for the filled square of a fact-checker's rating. */
   const chip = (kind, k, text) => { const m = meta(kind, k); return `<span class="chip"><i style="${kind === 'ai' ? `background:transparent;border:2px solid ${m.color};border-radius:50%;box-sizing:border-box` : `background:${m.color}`}"></i>${esc(text || m.label)}</span>`; };
   const legend = (kind, keys) => `<div class="legend">${(kind === 'status' ? STATUS : kind === 'ai' ? AIV : RATING).filter(m => !keys || keys.includes(m.k)).map(m => chip(kind, m.k)).join('')}</div>`;
+  /* A chart's legend on a narrow screen. Plotly gives every entry the width of the longest label, so on a phone the ratings run one
+     to a line and leave the bars no room. There the legend is written above the chart as text that wraps, and Plotly's own is
+     switched off. Returns what to give Plotly as `showlegend`. */
+  function plotLegend(plotId, kind, keys) {
+    const plot = $(plotId), narrow = (plot.clientWidth || innerWidth) < 560; let box = $(plotId + '-lg');
+    if (!box) { box = document.createElement('div'); box.id = plotId + '-lg'; plot.before(box); }
+    box.hidden = !narrow; box.innerHTML = narrow ? legend(kind, keys) : '';
+    return !narrow;
+  }
   /* One whole split into parts: [{k, n}] in fixed order. Parts too narrow for their number print none. */
   function share(kind, parts, thin) {
     const total = parts.reduce((t, p) => t + p.n, 0); if (!total) return '';
@@ -203,6 +222,6 @@ window.PL = (() => {
   }
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  return { $, esc, fmt, pct, day, param, short, safeUrl, link, host, STATUS, RATING, AIV, ST, RT, AV, meta, CAT, OTHER, TONE, COUNTRY, SEQ, DIVERGE, PARTY, party, dot,
-    chip, legend, share, FONT, LAY, AX, CFG, refline, draw, load, empty, chrome, asOf, drawer, closeDrawer, aiTag, evidenceHtml, ratedBy, statusCell, statusSource, statusSummary, promiseRating, promiseHtml, claimHtml, tableView, seg, reduced };
+  return { $, esc, fmt, pct, day, param, short, safeUrl, link, host, STATUS, RATING, AIV, ST, RT, AV, meta, MIN_FINDINGS, findings, falseShare, CAT, OTHER, TONE, COUNTRY, SEQ, DIVERGE, PARTY, party, dot,
+    chip, legend, plotLegend, share, FONT, LAY, AX, CFG, refline, draw, load, empty, chrome, asOf, drawer, closeDrawer, aiTag, evidenceHtml, ratedBy, statusCell, statusSource, statusSummary, promiseRating, promiseHtml, claimHtml, tableView, seg, reduced };
 })();

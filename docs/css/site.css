@@ -123,7 +123,7 @@ nav{gap:13px}nav a{font-size:14px}.top .wrap{gap:14px}.home{padding-right:12px}
    Status and rating colours mean the same thing on every page and are never reused for anything else. */
 :root{
   --s-kept:#0dadb4;--s-partly:#b69d3a;--s-progress:#6f81ec;--s-stalled:#a64ba0;--s-broken:#c34517;--s-none:#3d4157;
-  --r-true:#0fafbd;--r-mostly-true:#1c7d86;--r-mixed:#a7aab8;--r-mostly-false:#9d5037;--r-false:#ed6b42;--r-none:#3d4157;
+  --r-true:#0fafbd;--r-mostly-true:#1c7d86;--r-mixed:#a7aab8;--r-misleading:#744fb2;--r-unsupported:#a97cef;--r-mostly-false:#9d5037;--r-false:#ed6b42;--r-none:#3d4157;
   --c1:#8194fe;--c2:#b78f2f;--c3:#3fb596;--c4:#ba73d8;--c5:#e97c48;--c6:#c25485;
 }
 nav a[aria-current=page]{color:var(--gold)}
@@ -199,5 +199,5 @@ textarea{font:400 15px/1.5 var(--body);color:var(--ice);background:var(--asphalt
 .empty{border:1px dashed var(--line-strong);padding:22px;color:var(--haze);font-size:15px;text-align:center}
 .three{display:grid;gap:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .pager{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--haze)}
-@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}.wallrow{grid-template-columns:minmax(0,1fr)}.tabs a{padding:8px 9px;font-size:13px}.line{grid-template-columns:48px minmax(0,1fr)}}
+@media(max-width:860px){td .chip{white-space:normal}.three{grid-template-columns:minmax(0,1fr)}.wallrow{grid-template-columns:minmax(0,1fr)}.tabs a{padding:8px 9px;font-size:13px}.line{grid-template-columns:48px minmax(0,1fr)}}
 .pty{color:var(--haze);font-size:12px;font-weight:400;white-space:nowrap}

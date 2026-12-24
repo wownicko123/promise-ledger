@@ -131,6 +131,31 @@ def test_a_record_file_exists_only_for_someone_with_linked_records(built):
     assert counts["usst:leg-tx"] == ({"n": 1, "ratings": {"false": 1}}, {"n": 0, "statuses": {}})
 
 
+def test_a_check_dated_to_the_month_and_the_two_findings_off_the_scale_are_filed_and_counted(tmp_path):
+    ledger = sample.tiny_ledger(tmp_path)
+    ledger_store.upsert_claims([
+        sample.claim(text="Rents have fallen everywhere.", speaker="Ana Testwell", rating_label="Needs context", checker="Checker One",
+                     url="https://checker.example.org/2024/04/rents/", said_on="2024-03-30", reviewed_on="2024-04", country="US", via="one"),
+        sample.claim(text="The bridge will pay for itself.", speaker="Ana Testwell", rating_label="No evidence", checker="Checker One",
+                     url="https://checker.example.org/2023/12/bridge/", said_on="2024-01-02", reviewed_on="2023-12", country="US", via="one"),
+    ], "one", root=ledger)
+    out = tmp_path / "out"
+    b = sample.run_build(ledger, out)
+    # a month alone comes after the days of that month when the newest are first, and before the month that came earlier
+    assert [c["reviewed_on"] for c in load(out, "claims/2024.json")["claims"]] == ["2024-06-01", "2024-05-01", "2024-04-10", "2024-04", "2024-03-05", ""]
+    assert [c["reviewed_on"] for c in load(out, "claims/2023.json")["claims"]] == ["2023-12", "2023-11-02"]      # filed by the review, not by what was said in 2024
+    index = load(out, "claims/index.json")
+    assert {"m": "2024-04", "country": "US", "rating": "misleading", "n": 1} in index["by_month"]
+    assert {"m": "2023-12", "country": "US", "rating": "unsupported", "n": 1} in index["by_month"]
+    assert [r["rating"] for r in index["by_checker_year"] if (r["checker"], r["year"]) == ("Checker One", 2024)] == ["mostly-true", "mixed", "misleading", "false"]
+    senator = next(s for s in index["speakers"] if s["person_id"] == "us:T000001")
+    assert (senator["first"], senator["last"], senator["n"]) == ("2023-12", "2024-04", 3)
+    assert list(senator["ratings"].items()) == [("mostly-true", 1), ("misleading", 1), ("unsupported", 1)]       # in the order of the scale
+    texas = next(s for s in load(out, "places/us.json")["states"] if s["code"] == "TX")
+    assert texas["claims"] == {"n": 4, "ratings": {"mostly-true": 1, "misleading": 1, "unsupported": 1, "false": 1}}
+    assert not b.unknown_ratings.keys() & {"Needs context", "No evidence"}
+
+
 def test_claims_index_adds_up_exactly(built):
     _ledger, out, _b = built
     index = load(out, "claims/index.json")

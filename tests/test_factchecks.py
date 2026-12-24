@@ -121,9 +121,9 @@ def test_fixture_feed_tallies_are_exact(checkers):
         "feed entry is a number, not an object": 1, "feed entry is text, not an object": 1,
         "not a ClaimReview (other @type, no claimReviewed)": 1}
     assert dict(tally.by_checker) == {"Example Fact Check": 22, "Example Wire": 2, "Example Verify UK": 1}
-    assert dict(tally.ratings) == {"false": 6, "mixed": 4, "mostly-false": 3, "mostly-true": 2, "true": 5, "unrated": 5}
-    assert dict(tally.unmapped) == {"Misleading": 1, "Missing context": 1, "Unproven": 1,
-                                    "Wrong. The budget papers published by the council show a…": 1}
+    assert dict(tally.ratings) == {"false": 7, "misleading": 1, "mixed": 4, "mostly-false": 3, "mostly-true": 2, "true": 5,
+                                   "unrated": 2, "unsupported": 1}
+    assert dict(tally.unmapped) == {"Too early to say": 1}                  # the other unrated one gave only a number: no label to list
     assert dict(tally.unlisted_sites) == {"verificado.example": 2, "example.net": 1}
     assert dict(tally.review_types) == {"ClaimReview": 37, "MediaReview": 1, "Review": 1, "(no @type)": 1}
     assert tally.key_paths["claimReviewed:text"] == 33 and tally.key_paths["reviewRating.alternateName:text"] == 32
@@ -147,7 +147,9 @@ def test_fixture_feed_records_are_what_the_fixture_intends(checkers):
     assert got["https://www.wire.example/article/uk-factcheck-senate-vote"]["country"] == "US"   # a prefix is not
     # three copies of one review: the one from the entry with the latest dateCreated is kept, wherever it sits in the file
     assert (got["repeated"]["rating_label"], got["repeated"]["reviewed_on"]) == ("True", "2023-05-01")
-    assert len(got["long-claim"]["text"]) <= 400 and got["long-claim"]["rating"] == "unrated"
+    assert len(got["long-claim"]["text"]) <= 400
+    assert got["long-claim"]["rating"] == "false" and got["long-claim"]["rating_label"].startswith("Wrong. The budget papers")   # the label comes first
+    assert len(got["long-claim"]["rating_label"]) <= 80
     assert not any("ARTICLE TEXT" in json.dumps(r) for r in got.values())
 
 
@@ -229,6 +231,26 @@ def test_validate_passes_the_ledger_this_writes(tmp_path):
                           "--data", str(tmp_path / "no-site-data")], capture_output=True, text=True).stdout
     ledger_part = out.split("\nLedger\n", 1)[1].split("\nSite data\n", 1)[0]
     assert "FAILED" not in ledger_part and "25 checked" in ledger_part, out
+
+
+def test_translations_are_counted_in_the_report_and_dates_come_from_the_address(tmp_path):
+    """With the real list of fact-checkers: one invented check, its Spanish translation, and neither has a date of publication."""
+    def entry(url, text, label):
+        return {"@type": "DataFeedItem", "url": url, "item": [{"@type": "ClaimReview", "url": url, "claimReviewed": text,
+                "itemReviewed": {"author": {"name": "Alex Sample"}, "datePublished": "2021-10-02"}, "reviewRating": {"alternateName": label}}]}
+    feed = tmp_path / "feed.json"
+    feed.write_text(json.dumps({"dataFeedElement": [
+        entry("https://www.factcheck.org/2021/10/an-invented-check/", "The town built 300 homes last year.", "No Evidence"),
+        entry("https://www.factcheck.org/es/2021/10/una-verificacion-inventada/", "El pueblo construyó 300 casas el año pasado.", "No hay pruebas"),
+        entry("https://www.washingtonpost.com/politics/2021/10/04/an-invented-check/", "The town built 300 homes last year.", "Needs context"),
+    ]}), encoding="utf-8")
+    assert fc.main(["--feed-file", str(feed), "--ledger", str(tmp_path / "ledger"), "--report", str(tmp_path / "status.json"), "--all-claimants"]) == 0
+    seen = json.loads((tmp_path / "status.json").read_text(encoding="utf-8"))["sources"][fc.FEED_NAME]
+    assert (seen["records"], seen["held"], seen["translations_left_out"]) == (2, 2, 1)
+    assert seen["ratings"] == {"misleading": 1, "unsupported": 1} and seen["unmapped_labels"] == {}
+    assert seen["oddities"] == {"review date missing: day taken from the address": 1, "review date missing: month taken from the address": 1}
+    got = {r["checker"]: (r["reviewed_on"], r["rating"]) for r in ledger_store.load_claims(tmp_path / "ledger").values()}
+    assert got == {"FactCheck.org": ("2021-10", "unsupported"), "The Washington Post Fact Checker": ("2021-10-04", "misleading")}
 
 
 # ---------------------------------------------------------------- the two channels together
@@ -519,7 +541,7 @@ def write_big_feed(path: Path, n: int) -> dict:
                       "itemReviewed": {"@type": "Claim", "author": {"@type": "Person", "name": f"Speaker {i % 500}"},
                                        "datePublished": "2014-05-01" if kind == 3 else "2016-02-02",
                                        "appearance": [{"@type": "CreativeWork", "url": f"https://{site}/a/{i}"}]},
-                      "reviewRating": {"@type": "Rating", "alternateName": ["False", "True", "Misleading", "Half True"][(i // 100) % 4],
+                      "reviewRating": {"@type": "Rating", "alternateName": ["False", "True", "Unclear", "Half True"][(i // 100) % 4],
                                        "ratingValue": 1 + i % 5, "bestRating": 5, "worstRating": 1},
                       "description": filler, "url": f"https://{site}/checks/{i}"}
             if kind == 2:
@@ -573,7 +595,7 @@ def test_a_thirty_megabyte_feed_is_read_as_a_stream_with_exact_tallies(tmp_path)
         assert entry[part] == value, part
     assert entry["top_keys"]["dataFeedElement"] == "list of 26000" and entry["source"]["bytes"] == size
     assert entry["ratings"] == {"false": 65, "mixed": 65, "true": 65, "unrated": 65}
-    assert entry["unmapped_labels"] == {"Misleading": 65} and len(entry["key_paths"]) <= 40
+    assert entry["unmapped_labels"] == {"Unclear": 65} and len(entry["key_paths"]) <= 40
     assert entry["key_paths"]["claimReviewed:text"] == 25740 and entry["key_paths"]["inLanguage:text"] == 260
     assert len(entry["unlisted_sites"]) == 12 and fc._size(entry) <= fc.INFO_LIMIT + 300
     assert len(ledger_store.load_claims(tmp_path / "ledger")) == 260

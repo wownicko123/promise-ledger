@@ -103,6 +103,17 @@ def test_which_claims_are_indexed(tmp_path, monkeypatch):
     assert common.read_json(root / "search" / "2019.json")["rows"][0][0] == said["id"]
 
 
+def test_a_claim_dated_to_the_month_is_indexed_under_its_year_and_keeps_the_month(ledger):
+    embed.build_index(ledger)
+    monthly = schema.claim(text="Invented claim dated to the month", speaker="Invented Speaker", rating_label="Needs context", checker="Invented Checker",
+                           url="https://checker.invented.example/2025/10/a-check/", reviewed_on="2025-10", said_on="2024-12-30", country="UK")
+    ledger_store.upsert_claims([monthly], via="test", root=ledger)
+    info = embed.build_index(ledger)
+    assert info["new"] == 1 and info["undated_skipped"] == 0
+    row = common.read_json(ledger / "search" / "2025.json")["rows"][-1]
+    assert row[0] == monthly["id"] and row[2:4] == ["misleading", "Needs context"] and row[7] == "2025-10"
+
+
 def test_changed_text_keeps_its_old_row_but_a_changed_rating_is_brought_up_to_date(ledger):
     embed.build_index(ledger)
     before = files(ledger)

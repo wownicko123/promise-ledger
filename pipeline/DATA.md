@@ -3,16 +3,23 @@
 The pipeline writes the files below under `docs/data/`. The pages read only these files.
 Anything marked *optional* may be missing or `null`; a page must cope and say plainly what is not there yet.
 Dates are `YYYY-MM-DD` strings (or `""`), timestamps are ISO 8601 UTC, every URL is http(s).
+One date may be less exact: a fact-check's `reviewed_on` is `YYYY-MM` when only the month it was published in is known (see `claims/`).
+So may the dates taken from it: a claimant's `first` and `last`, a fact-checker's `from` and `to`, and `coverage.claims_from` and `claims_to`. A month sorts before its days.
 
 Scales (see `pipeline/schema.py`, mirrored in `docs/js/common.js`):
 
 - promise `status`: `kept`, `partly-kept`, `in-progress`, `stalled`, `broken`, `not-rated`
-- claim `rating`: `true`, `mostly-true`, `mixed`, `mostly-false`, `false`, `unrated`
+- claim `rating`: `true`, `mostly-true`, `mixed`, `misleading`, `unsupported`, `mostly-false`, `false`, `unrated`, always in this order
 - AI `verdict`: `supported`, `mixed`, `contradicted`, `no-evidence`
 - `country`: `US`, `UK`
 - party group keys: `D R I` (US); `Con Lab LD SNP Grn Ref PC DUP SF SDLP APNI UUP XB` (UK); `Oth`
 
 `status_label` and `rating_label` always carry the source's own wording and are shown beside the common scale.
+
+Five of the ratings run from true to false. Two are findings that are not a point between the two: `misleading`, shown as "Misleading or missing context",
+and `unsupported`, shown as "Unsupported or disputed" (no evidence, not shown to be so, doubtful, or in dispute). Neither is ever counted as false.
+`unrated`, shown as "No rating given", means that no finding could be read from the fact-checker's label (`config/labels.yml` says which can).
+A share "rated false or mostly false" is always `false` plus `mostly-false`, out of every fact-check that carries a finding: all but `unrated`.
 
 ## meta.json
 
@@ -77,7 +84,7 @@ Who gave the rating is always explicit:
 }
 ```
 
-`by_month[].m` is the month the fact-check was published. `speakers` lists the 400 most-checked claimants; `kind` is `person` when linked to someone in the people files, else `other` (a party, a government, or an office-holder's name the linker could not tie to one person). Fact-checks of anyone else (viral posts, accounts, private people) are never stored: see `pipeline/scope.py`. `by_area` is filled where a claim could be tied to a US state or UK nation.
+`by_month[].m` is the month the fact-check was published. Lists of counts by rating keep the order of the scale. `speakers` lists the 400 most-checked claimants; `kind` is `person` when linked to someone in the people files, else `other` (a party, a government, or an office-holder's name the linker could not tie to one person). Fact-checks of anyone else (viral posts, accounts, private people) are never stored: see `pipeline/scope.py`. `by_area` is filled where a claim could be tied to a US state or UK nation.
 
 ```json
 {"year": 2016, "claims": [{
@@ -86,6 +93,11 @@ Who gave the rating is always explicit:
   "title": "…", "reviewed_on": "2016-03-01", "country": "US", "area": "", "topics": ["Economy"], "summary": "…"
 }]}
 ```
+
+`reviewed_on` is the date in the fact-checker's own metadata. Many reviews have none there. It is then read from the review's address, where the
+fact-checker prints it: The Washington Post's addresses give the day (`/politics/2021/07/16/`), FactCheck.org's only the month (`/2021/10/`), and then
+`reviewed_on` is `2021-10`. A day is never made up, and `validate.py` refuses a month that is not the one in the address. Where neither gives a date it is `""`.
+A claim is filed under the year of `reviewed_on`, else of `said_on`. FactCheck.org's Spanish pages (`/es/`) translate its English checks and are not stored.
 
 ## people/index.json, people/<shard>.json, people/records/<safe-id>.json
 

@@ -15,8 +15,13 @@ words, the review's headline, web address and date, the fact-checker (named from
 the licence of the metadata when it gives one. Nothing else in a record is copied. Article text never is.
 
 Nothing is guessed. A missing field stays empty. A rating given only as a number gets no label.
-A date that is not written in a form with one meaning is treated as missing. A record that is too
-odd to read is skipped and counted, and a shortened copy is kept so a person can see why.
+A date that is not written in a form with one meaning is treated as missing. A review with no usable
+date takes the one its own web address prints, where the fact-checker prints one there: the day for The
+Washington Post, only the month for FactCheck.org. A record that is too odd to read is skipped and
+counted, and a shortened copy is kept so a person can see why.
+
+FactCheck.org translates some of its checks into Spanish. The translation says what the English check
+says, so it is skipped and counted: storing both would count one finding twice.
 """
 from __future__ import annotations
 
@@ -32,11 +37,11 @@ from pathlib import Path
 import yaml
 
 import schema
-from common import CONFIG, FIRST_YEAR, clean, http_url, iso_date
+from common import CONFIG, FIRST_YEAR, address_date, clean, http_url, is_translation, iso_date
 
 FEED_VIA = "datacommons-feed"
 API_VIA = "google-factcheck-api"
-FIRST_DAY = f"{FIRST_YEAR}-01-01"            # the ledger starts here
+TRANSLATION = "Spanish translation of an English check"    # why a record is skipped; factchecks.py reports the count
 EARLIEST = f"{FIRST_YEAR - 60}-01-01"        # schema.py rejects any date before this year
 
 MAX_SAMPLES = 20                             # raw records kept for a person to look at
@@ -590,6 +595,8 @@ def _build(*, claim_texts, speaker, label, url, title, said, reviewed, licence, 
         tally._bump(tally.unlisted_sites, site_label(canon) or "(no host)")
         return tally.skip("site is not in checkers.yml")
     checker, site = hit
+    if is_translation(canon):
+        return tally.skip(TRANSLATION)
     if foreign:
         return tally.skip("not in English")
 
@@ -607,10 +614,14 @@ def _build(*, claim_texts, speaker, label, url, title, said, reviewed, licence, 
 
     said_on, why_said = read_date(said)
     reviewed_on, why_reviewed = read_date(reviewed)
+    printed = "" if reviewed_on else address_date(canon)             # the date the review's own address prints, if it does
+    if printed:
+        tally.note(f"review date {why_reviewed}: {'day' if len(printed) == 10 else 'month'} taken from the address")
+        reviewed_on, why_reviewed = printed, ""
     for what, why in (("claim date", why_said), ("review date", why_reviewed)):
         if why and why != "missing":
             tally.note(f"{what} {why}: left empty")
-    if not (reviewed_on >= FIRST_DAY or said_on >= FIRST_DAY):       # "" sorts before every date
+    if max(reviewed_on[:4], said_on[:4]) < str(FIRST_YEAR):          # the ledger starts on 1 January; "" sorts before every year
         if not reviewed_on and not said_on:
             return tally.skip("no usable date (neither the review nor the claim has one)", raw)
         return tally.skip(f"dated before {FIRST_YEAR}")

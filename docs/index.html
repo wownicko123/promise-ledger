@@ -7,8 +7,8 @@
 <meta name="description" content="What UK and US politicians promised and claimed since 2016, set against fact-checkers’ findings, official figures and the linked evidence. Every record links to its source.">
 <meta name="theme-color" content="#04050b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%2304050b'/%3E%3Cpath d='M6 5h16v18H6z' fill='none' stroke='%23d9b25f' stroke-width='1.6'/%3E%3Cpath d='M10 10h8M10 14h8M10 18h5' fill='none' stroke='%23d9b25f' stroke-width='1.6'/%3E%3Ccircle cx='20.5' cy='19' r='2.6' fill='%23d9b25f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/site.css?v=20261224-1">
-<link rel="stylesheet" href="css/index.css?v=20261224-1">
+<link rel="stylesheet" href="css/site.css?v=20261224-2">
+<link rel="stylesheet" href="css/index.css?v=20261224-2">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas><div class="shade"></div>
@@ -88,7 +88,7 @@
 
 <section class="panel" id="claims">
   <h2>Fact-checked claims</h2>
-  <p>Published fact-checks by the month they appeared, on one common scale. Press a bar to set the year filters to that year.</p>
+  <p>Published fact-checks by the month they appeared, on one common scale. Teal to orange runs from true to false. The two violet shades are findings that are not a point between the two: the claim is misleading or leaves out context, or there is no evidence for it or it is in dispute. They are never counted as false. Press a bar to set the year filters to that year.</p>
   <div class="row">
     <div class="seg" role="group" aria-label="Interval" data-k="gran"><button type="button" data-v="year">Year</button><button type="button" data-v="quarter">Quarter</button><button type="button" data-v="month">Month</button></div>
     <div class="seg" role="group" aria-label="Bars show" data-k="cmode"><button type="button" data-v="count">Count</button><button type="button" data-v="share">Share</button></div>
@@ -165,6 +165,8 @@
     <li>A status marked AI-assessed was written by an AI model from the evidence linked on the record. It has not been reviewed by a person unless its label says so, and it is never shown as a tracker's rating. A promise on the register that has not been assessed is shown as awaiting assessment.</li>
     <li>Where an independent tracker follows the same promise, the record links to the tracker's page. Where a tracker's own rating is stored, it is shown in the tracker's words.</li>
     <li>Promise trackers and fact-checkers use different scales. The ledger maps each to a common scale so they can be counted together, and always shows the original wording beside it. A label it does not recognise is shown as not rated, not guessed at.</li>
+    <li>Many fact-checks end in a finding that is not a point between true and false, such as “Needs context” or “No evidence”. These have two places of their own, “Misleading or missing context” and “Unsupported or disputed”, and neither is ever counted as false. Wherever this site gives a share rated false or mostly false, it is a share of the fact-checks that carry any finding: those with no rating given are left out of the sum.</li>
+    <li>Some fact-checks reach the ledger with no date of publication. Where the fact-checker prints the date in the address of the page, that date is used. Where the address gives only the month, only the month is shown. FactCheck.org's Spanish translations of its own checks are left out, so that no finding is counted twice.</li>
     <li>Trackers and fact-checkers choose what to look at, and the register holds only the promises it has been given. The counts here reflect that attention as well as what politicians did, so people, parties and governments cannot be ranked by them.</li>
     <li>A name is linked to a person only when the roster of office holders leaves no doubt who is meant. Some records are therefore not attached to anyone's page.</li>
     <li>AI is used to write summaries, to assess promises on the register and to check statements on the interviews page. It is always labelled, and it never sets or changes a tracker's or a fact-checker's rating.</li>
@@ -180,8 +182,8 @@
 </div></div></main>
 <footer></footer>
 <script src="plotly.min.js"></script>
-<script src="js/common.js?v=20261224-1"></script>
-<script src="js/background.js?v=20261224-1"></script>
-<script src="js/app.js?v=20261224-1"></script>
+<script src="js/common.js?v=20261224-2"></script>
+<script src="js/background.js?v=20261224-2"></script>
+<script src="js/app.js?v=20261224-2"></script>
 </body>
 </html>

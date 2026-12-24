@@ -2,7 +2,7 @@
 import pytest
 
 import ledger as ledger_store
-from common import read_jsonl, today
+from common import read_json, read_jsonl, today
 from sample import claim, promise
 
 
@@ -62,6 +62,68 @@ def test_claims_a_source_stops_listing_are_kept(tmp_path):
     assert out == {"fetched": 2, "new": 2, "rating_changes": 0, "held": 32}
     ledger_store.upsert_claims(some_claims(1), "another-source", root=tmp_path, complete=True)   # the guard counts per source
     assert len(ledger_store.load_claims(tmp_path)) == 32
+
+
+# ---- dates read from the review's address, and Spanish copies
+
+FC, WAPO = "https://www.factcheck.org", "https://www.washingtonpost.com/politics"
+
+
+def dated(url, text="An invented statement.", reviewed="", said="2021-10-02", label="False"):
+    return claim(text=text, speaker="Ana Testwell", rating_label=label, checker="Checker One", url=url, reviewed_on=reviewed, said_on=said, country="US", via="one")
+
+
+def test_stored_checks_with_no_review_date_take_the_one_in_their_address(tmp_path):
+    rows = [dated(f"{FC}/2021/10/one/"), dated(f"{WAPO}/2022/01/03/two/", said="2021-12-31"), dated(f"{WAPO}/fact-checker/"),
+            dated(f"{FC}/2021/10/four/", reviewed="2021-10-20"), dated(f"{FC}/2021/10/five/", reviewed="2021-11-02")]
+    ledger_store.save_claims({r["id"]: r for r in rows}, tmp_path)
+    assert not (tmp_path / "claims" / "2022.jsonl").exists()
+    assert ledger_store.redate(tmp_path) == {"dated_to_the_day": 1, "dated_to_the_month": 1, "moved_to_another_year": 1, "still_undated": 1}
+    held = ledger_store.load_claims(tmp_path)
+    assert [held[r["id"]]["reviewed_on"] for r in rows] == ["2021-10", "2022-01-03", "", "2021-10-20", "2021-11-02"]      # a date on record stays
+    assert [r["id"] for r in read_jsonl(tmp_path / "claims" / "2022.jsonl")] == [rows[1]["id"]]                           # filed by the year of the review
+    # a month alone sorts before every day of that month, and after the month before
+    assert [r["reviewed_on"] for r in read_jsonl(tmp_path / "claims" / "2021.jsonl")] == ["", "2021-10", "2021-10-20", "2021-11-02"]
+    before = {f.name: f.read_bytes() for f in (tmp_path / "claims").glob("*.jsonl")}
+    assert ledger_store.redate(tmp_path)["still_undated"] == 1                                                            # run again: nothing to do
+    assert {f.name: f.read_bytes() for f in (tmp_path / "claims").glob("*.jsonl")} == before
+
+
+def test_a_date_from_the_address_never_replaces_the_one_on_record(tmp_path):
+    month, day = f"{FC}/2021/10/one/", f"{WAPO}/2021/10/04/two/"
+    get = lambda: {r["url"]: r["reviewed_on"] for r in ledger_store.load_claims(tmp_path).values()}   # noqa: E731
+    ledger_store.upsert_claims([dated(month, reviewed="2021-10"), dated(day, reviewed="2021-10-04")], "one", root=tmp_path)
+    ledger_store.upsert_claims([dated(month, reviewed="2021-10-07"), dated(day, reviewed="2021-10-05")], "one", root=tmp_path)
+    assert get() == {month: "2021-10-07", day: "2021-10-05"}                       # the fact-checker's own metadata is better than its address
+    ledger_store.upsert_claims([dated(month, reviewed="2021-10"), dated(day, reviewed="2021-10-04")], "one", root=tmp_path)
+    assert get() == {month: "2021-10-07", day: "2021-10-05"}                       # a later fetch that lost the date does not undo it
+    ledger_store.upsert_claims([dated(month, reviewed="2021-10-08"), dated(day, reviewed="2021-10-06")], "one", root=tmp_path)
+    assert get() == {month: "2021-10-08", day: "2021-10-06"}                       # a corrected date is taken as before
+
+
+def test_spanish_copies_of_english_checks_are_taken_out_with_their_search_rows(tmp_path, monkeypatch):
+    import embed
+    import validate
+    monkeypatch.setenv("PL_FAKE_EMBED", "1")
+    english, spanish = dated(f"{FC}/2021/10/one/", reviewed="2021-10"), dated(f"{FC}/es/2021/10/uno/", text="Una frase inventada.", label="Falso")
+    other, alone = dated(f"{WAPO}/2021/10/04/two/", reviewed="2021-10-04"), dated(f"{FC}/es/2019/05/dos/", text="Otra frase inventada.", said="2019-05-01", label="Falso")
+    ledger_store.upsert_claims([english, spanish, other, alone], "one", root=tmp_path)
+    embed.build_index(tmp_path)
+    vector_of = lambda cid: next((blob[n * 384:(n + 1) * 384] for y in (2019, 2021) if (tmp_path / "search" / f"{y}.json").exists()   # noqa: E731
+                                  for blob in [(tmp_path / "search" / f"{y}.bin").read_bytes()]
+                                  for n, row in enumerate(read_json(tmp_path / "search" / f"{y}.json")["rows"]) if row[0] == cid), None)
+    kept = {c["id"]: vector_of(c["id"]) for c in (english, other)}
+
+    assert ledger_store.drop_translations(tmp_path) == {"translations_removed": 2, "ids": sorted([spanish["id"], alone["id"]]), "search_rows_removed": 2}
+    assert set(ledger_store.load_claims(tmp_path)) == set(kept) and not (tmp_path / "claims" / "2019.jsonl").exists()
+    index = read_json(tmp_path / "search" / "index.json")
+    assert index["years"] == [{"year": 2021, "n": 2}] and sorted(f.name for f in (tmp_path / "search").iterdir()) == ["2021.bin", "2021.json", "index.json"]
+    assert {c: vector_of(c) for c in kept} == kept                                 # every row that stays keeps its own vector
+    checks = validate.Checks()
+    validate.check_search(checks, "Ledger", tmp_path / "search", set(kept), "search")
+    assert checks.failures == 0
+    assert embed.build_index(tmp_path)["new"] == 0 and "rebuilt" not in embed.build_index(tmp_path)
+    assert ledger_store.drop_translations(tmp_path) == {"translations_removed": 0, "ids": [], "search_rows_removed": 0}
 
 
 # ---- promises

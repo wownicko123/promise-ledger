@@ -68,8 +68,9 @@ Wrap each page script in a block `{ … }` as the other sites do; the only globa
 
 `$`, `esc`, `fmt`, `pct`, `day`, `param`, `short`, `link`, `host`, `safeUrl`;
 `STATUS`, `RATING`, `AIV` (ordered lists with `k`, `label`, `color`, `ink`) and `ST`, `RT`, `AV` (the same by key), `meta(kind, key)`;
+`findings(counts)` (how many fact-checks carry any finding), `falseShare(counts)` (the share of those rated false or mostly false, or `null` under `MIN_FINDINGS`);
 `CAT` (six series colours in fixed order), `OTHER`, `COUNTRY`, `SEQ`, `DIVERGE`, `PARTY`, `party(key)`, `dot(key)`;
-`chip`, `legend`, `share`; `LAY`, `AX`, `CFG`, `refline`, `draw(id, traces, layout)`;
+`chip`, `legend`, `plotLegend(plotId, kind, keys)` (gives `showlegend`, and writes the legend above the chart on a phone), `share`; `LAY`, `AX`, `CFG`, `refline`, `draw(id, traces, layout)`;
 `load(path)` (JSON under `data/`, resolves to `null` if missing), `empty`;
 `chrome`, `asOf`, `drawer`, `closeDrawer`, `promiseHtml`, `claimHtml`, `tableView`, `seg`, `reduced`.
 
@@ -80,7 +81,7 @@ Everything that comes from the data goes through `PL.esc` before it touches `inn
 These are fixed so every chart reads the same way.
 
 1. **Colour has one job per chart.** Promise status uses `PL.STATUS` colours, fact-check ratings use `PL.RATING`, AI findings use `PL.AIV`. Those colours are never used for anything else. Other series take `PL.CAT` in order and never cycle past six: fold the rest into "Other" (`PL.OTHER`). "How much" uses the one-hue `PL.SEQ` scale. Party colours appear only beside a party's name. The US and the UK are `PL.COUNTRY`.
-2. **Stacks keep one order**: the order of `PL.STATUS` or `PL.RATING`. A filter never changes a colour.
+2. **Stacks keep one order**: the order of `PL.STATUS` or `PL.RATING`. A filter never changes a colour. Two ratings are findings but not points between true and false (`misleading`, `unsupported`): they are the violet pair, stacked between the two sides of the scale, and are never added to "false".
 3. **One y-axis.** Never two scales on one plot. Two measures means two charts or an index.
 4. **Quiet marks.** Lines 2px. Bars thin, with `marker: {line: {color: '#0a0e1d', width: 2}}` on stacked segments so the surface shows between them. Grid and axes from `PL.AX`. No borders drawn around marks, no dashed grid.
 5. **Targets and limits** are dashed reference lines with their name and number at the end (`PL.refline`).
@@ -97,5 +98,6 @@ These are fixed so every chart reads the same way.
 - AI findings are always shown with the `AI-assessed, not reviewed` label, the evidence links, and the model name.
 - Wherever people are compared by their fact-check ratings, say that fact-checkers choose what to check, so the mix is not a sample of everything a person says.
 - Public reaction (the tone of posts) is shown on its own and described as reaction. It never sits inside an accuracy finding.
+- "Share rated false or mostly false" is always a share of the fact-checks that carry any finding (`PL.falseShare`), and the text beside it says so.
 - Same words, same rules, same order for every party and both countries.
 - Plain sentences, sentence case, no exclamation marks.

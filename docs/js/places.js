@@ -6,8 +6,7 @@
 const { $, esc, fmt, pct, day, chip, link } = PL;
 
 const S = { country: 'US', usm: 'people', cm: '2024', ukm: 'party', state: '', county: '', nation: '', region: '', seat: '', sort: 'people', dir: -1 };
-const SURFACE = '#0a0e1d', NONE = '#3d4157', MIN_RATED = 20;
-const RATED = ['true', 'mostly-true', 'mixed', 'mostly-false', 'false'];
+const SURFACE = '#0a0e1d', NONE = '#3d4157', ENOUGH = PL.MIN_FINDINGS;
 const UNIT = { LA: ['Parishes', 'parish'], AK: ['Boroughs and census areas', 'borough or census area'], DC: ['The District', 'county equivalent'], PR: ['Municipalities', 'municipality'] };
 let META = null, US = null, UK = null, SUM = null, tick = 0;
 let ST = { code: null };      /* the state the panels are showing */
@@ -144,9 +143,8 @@ async function render() {
    United States: every state
    ===================================================================================== */
 const peopleN = s => { const p = s.people || {}; return num(p.federal) + num(p.state) + num(p.local); };
-const ratedN = c => RATED.reduce((t, k) => t + num(c && c.ratings && c.ratings[k]), 0);
-const falseN = c => num(c && c.ratings && c.ratings.false) + num(c && c.ratings && c.ratings['mostly-false']);
-const falseShare = c => ratedN(c) >= MIN_RATED ? 100 * falseN(c) / ratedN(c) : null;
+/* The same sum as on the Ledger page: PL.falseShare, of the fact-checks that carry any finding. */
+const foundN = c => PL.findings(c && c.ratings), falseShare = c => PL.falseShare(c && c.ratings);
 const MEAS = {
   people: { name: 'People in office on record', th: 'People', v: s => peopleN(s), show: v => fmt(v),
     note: 'Members of Congress, statewide officers and state legislators now in office for each state. Click a state, or pick one from the table, to open it.',
@@ -154,9 +152,9 @@ const MEAS = {
   claims: { name: 'Fact-checked claims', th: 'Claims', v: s => cnt(s.claims), show: v => fmt(v),
     note: 'Fact-checked claims that could be tied to a state. Many claims are national and are tied to none. Click a state, or pick one from the table, to open it.',
     none: 'No fact-checked claims have been tied to a state yet. Pick a state from the table to see who holds office there.' },
-  false: { name: 'Rated false or mostly false, % of rated fact-checks', th: 'False or mostly false', v: s => falseShare(s.claims), show: v => v == null ? 'too few' : Math.round(v) + '%',
-    note: `Of each state's fact-checks that carry a rating, the share a fact-checker rated false or mostly false. Fact-checkers choose what to check, so this is not a sample of everything said in a state. States with fewer than ${MIN_RATED} rated fact-checks are shown as too few.`,
-    none: `No state has ${MIN_RATED} or more rated fact-checks yet, so no shares are shown. Pick a state from the table to see who holds office there.` },
+  false: { name: 'Rated false or mostly false, % of fact-checks with a finding', th: 'False or mostly false', v: s => falseShare(s.claims), show: v => v == null ? 'too few' : Math.round(v) + '%',
+    note: `Of each state's fact-checks that carry any finding (all but those shown as “No rating given”), the share a fact-checker rated false or mostly false. One found misleading or unsupported is in the total and is not counted as false. Fact-checkers choose what to check, so this is not a sample of everything said in a state. States with fewer than ${ENOUGH} fact-checks that carry a finding are shown as too few.`,
+    none: `No state has ${ENOUGH} or more fact-checks that carry a finding yet, so no shares are shown. Pick a state from the table to see who holds office there.` },
   promises: { name: 'Promises tracked', th: 'Promises', v: s => cnt(s.promises), show: v => fmt(v),
     note: 'Promises on record that are tied to a state. Click a state, or pick one from the table, to open it.',
     none: 'No recorded promises have been tied to a state yet. Pick a state from the table to see who holds office there.' },
@@ -173,7 +171,7 @@ function drawStates() {
   const L = US.states, m = MEAS[S.usm], vals = L.map(m.v), have = vals.filter(v => v != null), max = Math.max(0, ...have);
   $('usnote').textContent = m.note;
   const tip = s => `<b>${esc(s.name)}</b><br>In office on record: ${fmt(peopleN(s)) || 0}<br>Fact-checked claims: ${fmt(cnt(s.claims)) || 0}<br>` +
-    (falseShare(s.claims) == null ? `Too few rated fact-checks for a share (${ratedN(s.claims)})` : `Rated false or mostly false: ${Math.round(falseShare(s.claims))}% of ${fmt(ratedN(s.claims))} rated`) + `<br>Promises tracked: ${fmt(cnt(s.promises)) || 0}`;
+    (falseShare(s.claims) == null ? `Too few fact-checks with a finding for a share (${foundN(s.claims)})` : `Rated false or mostly false: ${Math.round(falseShare(s.claims))}% of the ${fmt(foundN(s.claims))} with a finding`) + `<br>Promises tracked: ${fmt(cnt(s.promises)) || 0}`;
   $('uskey').hidden = true;
   if (!have.length || !max) noPlot('pStates', m.none);
   else {
@@ -185,7 +183,7 @@ function drawStates() {
       colorbar: { orientation: 'h', y: -.04, yanchor: 'top', thickness: 8, len: .8, outlinewidth: 0, ticksuffix: S.usm === 'false' ? '%' : '', title: { text: m.name, side: 'top', font: { size: 12, color: '#c3c9e6' } } } }];
     if (no.length) { traces.push({ type: 'choropleth', locationmode: 'USA-states', locations: no.map(s => s.code), z: no.map(() => 0), text: no.map(tip), hovertemplate: '%{text}<extra></extra>',
       colorscale: [[0, NONE], [1, NONE]], showscale: false, marker: { line: { color: '#04050b', width: .8 } } });
-      $('uskey').hidden = false; $('uskey').innerHTML = `<span class="chip"><i style="background:${NONE}"></i>Too few: under ${MIN_RATED} rated fact-checks</span>`; }
+      $('uskey').hidden = false; $('uskey').innerHTML = `<span class="chip"><i style="background:${NONE}"></i>Too few: under ${ENOUGH} fact-checks with a finding</span>`; }
     plot('pStates', traces, PL.LAY({ margin: { l: 0, r: 0, t: 0, b: 58 }, dragmode: false, geo }), p => go({ state: p.location }, () => scrollTo('state')));
   }
   /* key message: figures only */
@@ -194,7 +192,7 @@ function drawStates() {
   if (order.length && max) {
     const [hi, hv] = order[0], [lo, lv] = order[order.length - 1];
     if (S.usm === 'people') msg = `${fmt(tot)} people now in office are on record across ${L.length} states and territories. ${hi.name} has the most (${fmt(hv)}: ${fmt(num(hi.people.federal))} in Congress and ${fmt(num(hi.people.state))} in state office) and ${lo.name} the fewest (${fmt(lv)}).`;
-    else if (S.usm === 'false') msg = `${order.length} of ${L.length} states and territories have ${MIN_RATED} or more rated fact-checks. Among them the share rated false or mostly false runs from ${Math.round(lv)}% in ${lo.name} to ${Math.round(hv)}% in ${hi.name}. The figure reflects which claims fact-checkers chose to check.`;
+    else if (S.usm === 'false') msg = `${order.length} of ${L.length} states and territories have ${ENOUGH} or more fact-checks that carry a finding. Among them the share rated false or mostly false runs from ${Math.round(lv)}% in ${lo.name} to ${Math.round(hv)}% in ${hi.name}. The figure reflects which claims fact-checkers chose to check.`;
     else { const zero = vals.filter(v => !v).length, what = S.usm === 'claims' ? 'fact-checked claims' : 'recorded promises';
       msg = `${fmt(tot)} ${what} are tied to a state. ${hi.name} has the most (${fmt(hv)})${order[1] && order[1][1] ? `, then ${order[1][0].name} (${fmt(order[1][1])})` : ''}. ${zero ? `${zero} of ${L.length} states and territories have none.` : 'Every state and territory has at least one.'}`; }
   }
