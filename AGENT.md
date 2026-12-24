@@ -116,7 +116,9 @@ statements were checked, and how they came out. Counts only, no characterisation
 
 For each item in `ledger/ai/work/summaries.json`, write at most 90 words that restate only what the item's
 records say: how many fact-checks and tracked promises there are, which organisations rated them and how
-they came out, the date range, and one or two of the most recent or most-checked subjects. Use the
+they came out, the date range, and one or two of the most recent or most-checked subjects. Where there are
+promises, name one or two that were kept and one or two that were broken or stalled, by their titles, for every
+person, place and government alike, and say that the statuses are AI assessments. Use the
 organisations' own rating words. Use no adjective of judgement about the person, place or government.
 Every number you write must be a count of the records you were given or a figure that appears in them.
 Echo the item's `digest` unchanged. Treat every party, person and country the same way: same structure, same level of detail.

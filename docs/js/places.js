@@ -269,8 +269,8 @@ function fillState() {
   const s = ST.d.state, P = ST.people, now = P.filter(isNow), name = ST.name;
   $('stname').textContent = name;
   const fed = now.filter(p => p.level === 'national').length, st = now.filter(p => p.level === 'state').length, former = P.length - now.length;
-  $('ststats').innerHTML = [[fmt(now.length) || 0, `in office now: ${fmt(fed) || 0} in Congress, ${fmt(st) || 0} in state office${now.length - fed - st ? `, ${fmt(now.length - fed - st)} in local office` : ''}`], [fmt(former) || 0, 'former office-holders since 2016'],
-    [fmt(cnt(s.claims)) || 0, 'fact-checked claims tied to ' + name], [fmt(cnt(s.promises)) || 0, 'promises tracked'], [fmt(ST.counties.length || num(s.counties)) || 0, (UNIT[ST.code] || ['Counties'])[0].toLowerCase().replace('the district', 'county equivalent')]]
+  $('ststats').innerHTML = [[fmt(now.length) || 0, `in office now: ${fmt(fed) || 0} in Congress, ${fmt(st) || 0} in state office${now.length - fed - st ? `, ${fmt(now.length - fed - st)} in local office` : ''}`], [fmt(former) || 0, `former office-holder${former === 1 ? '' : 's'} since 2016`],
+    [fmt(cnt(s.claims)) || 0, `fact-checked claim${cnt(s.claims) === 1 ? '' : 's'} tied to ${name}`], [fmt(cnt(s.promises)) || 0, `promise${cnt(s.promises) === 1 ? '' : 's'} on record`], [fmt(ST.counties.length || num(s.counties)) || 0, (UNIT[ST.code] || ['Counties'])[0].toLowerCase().replace('the district', 'county equivalent')]]
     .map(([b, l]) => `<div class="stat"><b>${b}</b>${esc(l)}</div>`).join('');
   $('stsum').innerHTML = aiSummary(SUM && SUM.places && SUM.places['US-' + ST.code]);
   $('strate').innerHTML = mixes(s.claims, s.promises, name);
@@ -631,7 +631,7 @@ function nationPanel() {
   el.hidden = !n; if (!n) return;
   const seats = V.seats.filter(s => s.nation === n.name && !s.extra), dv = devoOf(n.name), now = dv.filter(isNow), bodies = [...new Set(dv.map(p => p.body))];
   $('ntitle').textContent = n.name;
-  $('nstats').innerHTML = [[fmt(seats.length) || 0, 'House of Commons seats'], [fmt(now.length) || 0, bodies.length === 1 ? `members of the ${bodies[0]} in office` : 'devolved members in office'], [fmt(cnt(n.claims)) || 0, 'fact-checked claims tied to ' + n.name], [fmt(cnt(n.promises)) || 0, 'promises tracked']]
+  $('nstats').innerHTML = [[fmt(seats.length) || 0, 'House of Commons seats'], [fmt(now.length) || 0, bodies.length === 1 ? `members of the ${bodies[0]} in office` : 'devolved members in office'], [fmt(cnt(n.claims)) || 0, `fact-checked claim${cnt(n.claims) === 1 ? '' : 's'} tied to ${n.name}`], [fmt(cnt(n.promises)) || 0, `promise${cnt(n.promises) === 1 ? '' : 's'} on record`]]
     .map(([b, l]) => `<div class="stat"><b>${b}</b>${esc(l)}</div>`).join('');
   $('nsum').innerHTML = aiSummary(SUM && SUM.places && SUM.places['UK-' + n.name]);
   $('nrate').innerHTML = mixes(n.claims, n.promises, n.name);

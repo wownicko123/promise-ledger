@@ -221,7 +221,7 @@ async function profile(id) {
   /* on record */
   const roles = Array.isArray(p.roles) ? p.roles : [];
   $('ptiles').innerHTML = [[p.current ? 'In office' : 'Not in office', p.current ? (p.start ? `in this role since ${day(p.start)}` : 'now') : gone ? gone.replace(/^Left office on /, 'left on ').replace(/^No longer in office$/, 'date of leaving not recorded') : ''],
-    [fmt(nC) || 0, 'fact-checked claims linked'], [fmt(nP) || 0, nG ? 'promises made in person' : 'promises on record'], ...(nG ? [[fmt(nG), 'more promises for the government they led']] : []), [fmt(roles.length) || 0, roles.length === 1 ? 'role since 2016' : 'roles since 2016']].map(([b, l]) => `<div class="stat"><b>${esc(b)}</b>${esc(l)}</div>`).join('');
+    [fmt(nC) || 0, `fact-checked claim${nC === 1 ? '' : 's'} linked`], [fmt(nP) || 0, `promise${nP === 1 ? '' : 's'} ${nG ? 'made in person' : 'on record'}`], ...(nG ? [[fmt(nG), `more promise${nG === 1 ? '' : 's'} for the government they led`]] : []), [fmt(roles.length) || 0, roles.length === 1 ? 'role since 2016' : 'roles since 2016']].map(([b, l]) => `<div class="stat"><b>${esc(b)}</b>${esc(l)}</div>`).join('');
   const links = (Array.isArray(p.links) ? p.links : []).filter(l => l && PL.safeUrl(l.url));
   $('plinks').innerHTML = links.length ? `<p class="src">Links: ${links.map(l => link(l.url, l.label || PL.host(l.url))).join(' · ')}</p>` : '';
   $('psum').innerHTML = aiSummary(sums && sums.people && sums.people[id]);

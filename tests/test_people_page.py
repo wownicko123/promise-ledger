@@ -7,6 +7,7 @@ for the government they led. On a phone every row of a wide table stands as a bl
 """
 import json
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -47,7 +48,7 @@ def check_somebody_who_led_nothing(site):
     leaders = {g["leader_id"] for g in load(site, "meta.json")["governments"]}
     someone = next(p["person_id"] for p in load(site, "promises.json")["promises"] if p.get("person_id") and p["person_id"] not in leaders)
     page, errors = open_page(site, f"people.html?id={someone}", "#prown table")
-    assert "promises on record" in page.inner_text("#ptiles") and "government they led" not in page.inner_text("#profile")
+    assert re.search(r"\bpromises? on record", page.inner_text("#ptiles")) and "government they led" not in page.inner_text("#profile")
     assert not errors, errors
     page.context.close()
 
