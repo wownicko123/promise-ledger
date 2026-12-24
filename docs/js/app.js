@@ -141,7 +141,7 @@ const ivCount = () => IV.filter(v => { if (!v) return false; const m = mi(v.date
 function stats() {
   const v = view(), c = v.claims, all = S.party ? ', all parties' : '', small = n => `${n ? fmt(n) : 'none'} AI-assessed`;
   const tiles = [[v.R.length, 'promises on record', v.by.none ? `${fmt(v.by.none)} awaiting assessment` : ''], [v.n.kept, 'kept', small(v.ai.kept)], [v.n.broken, 'broken', small(v.ai.broken)], [v.n['in-progress'] + v.n.stalled, 'in progress or stalled', small(v.ai['in-progress'] + v.ai.stalled)],
-    [c.n, 'fact-checks stored' + all], [c.tot.false + c.tot['mostly-false'], 'rated false or mostly false by fact-checkers' + all], [peopleCount(), 'people on record'], [ivCount(), 'interviews checked']];
+    [c.n, 'fact-checks stored' + all], [c.tot.false + c.tot['mostly-false'], 'rated false or mostly false by fact-checkers' + all, c.n ? `of ${fmt(PL.findings(c.tot))} that carry a finding` : ''], [peopleCount(), 'people on record'], [ivCount(), 'interviews checked']];
   $('stats').innerHTML = tiles.map(([n, t, s]) => `<div class="stat"><b>${fmt(n)}</b>${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}</div>`).join('');
 }
 
@@ -473,8 +473,8 @@ function pClaims() {
     yaxis: AX(shareMode ? { title: { text: 'Share of fact-checks' }, range: [0, 100], ticksuffix: '%' } : { title: { text: 'Fact-checks' }, rangemode: 'tozero', ...counts(Math.max(...tot)) }), shapes: gran === 'year' ? [] : cutLine() }), 'claims');
   onClick(el, pt => { const y = pt.customdata && +pt.customdata[3]; if (y >= Y0 && y <= Y1) pick({ from: y, to: y }); });
   twin('pClaims', [gran === 'year' ? 'Year' : gran === 'quarter' ? 'Quarter' : 'Month', ...RATING.map(r => r.label), 'All'], keys.map((b, i) => [nameOf(b), ...RK.map(k => B.get(b)[k]), tot[i]]).reverse(), [false, ...RK.map(() => true), true]);
-  const f = c.tot.false + c.tot['mostly-false'], t = c.tot.true + c.tot['mostly-true'], top = keys.reduce((m, b, i) => m == null || tot[i] > tot[m] ? i : m, null);
-  say('pClaims', `${plural(c.n, 'fact-check')} in view, published ${c.unit === 'year' ? 'in ' + yrs : `from ${nameOf(keys[0])} to ${nameOf(keys[keys.length - 1])}`}. ${fmt(f)} (${pct(f, c.n) || '0%'}) were rated false or mostly false, ${fmt(t)} (${pct(t, c.n) || '0%'}) true or mostly true and ${fmt(c.tot.mixed)} (${pct(c.tot.mixed, c.n) || '0%'}) mixed; ${fmt(c.tot.unrated)} carry no rating on the common scale.${keys.length > 1 ? ` The ${gran} with the most is ${nameOf(keys[top])}, with ${fmt(tot[top])}.` : ''}`);
+  const f = c.tot.false + c.tot['mostly-false'], t = c.tot.true + c.tot['mostly-true'], found = PL.findings(c.tot), of = n => `${fmt(n)} (${pct(n, found) || '0%'})`, top = keys.reduce((m, b, i) => m == null || tot[i] > tot[m] ? i : m, null);
+  say('pClaims', `${plural(c.n, 'fact-check')} in view, published ${c.unit === 'year' ? 'in ' + yrs : `from ${nameOf(keys[0])} to ${nameOf(keys[keys.length - 1])}`}. ${!found ? 'None of them carries a finding on the common scale.' : `Of the ${fmt(found)} that carry a finding, ${of(f)} were rated false or mostly false, ${of(t)} true or mostly true, ${of(c.tot.mixed)} mixed, ${of(c.tot.misleading)} misleading or missing context, and ${of(c.tot.unsupported)} unsupported or disputed.${c.tot.unrated ? ` For the other ${fmt(c.tot.unrated)} no rating is given.` : ''}`}${keys.length > 1 ? ` The ${gran} with the most is ${nameOf(keys[top])}, with ${fmt(tot[top])}.` : ''}`);
 }
 function pCheckers() {
   const c = view().claims, info = new Map(arr(META.checkers).filter(x => x && x.name).map(x => [x.name, x])), M = new Map();
@@ -535,7 +535,7 @@ function mapData() {
     const rows = arr(CI && CI.by_area);
     for (const r of rows) { if (!r || !area[r.country] || !r.area) continue; const m = area[r.country]; if (!m.has(r.area)) m.set(r.area, zero(RK)); m.get(r.area)[rk(r.rating)] += +r.n || 0; }
     if (!rows.length) { for (const s of US) if (s && s.claims && +s.claims.n) area.US.set(s.code, { ...zero(RK), ...mixOf(s.claims) }); for (const s of UKN) if (s && s.claims && +s.claims.n) area.UK.set(s.name, { ...zero(RK), ...mixOf(s.claims) }); }
-    const val = z => { const n = RK.reduce((t, k) => t + z[k], 0), rated = n - (z.unrated || 0); return by === 'claims' ? n : rated >= 20 ? 100 * (z.false + z['mostly-false']) / rated : null; };
+    const val = z => by === 'claims' ? RK.reduce((t, k) => t + z[k], 0) : PL.falseShare(z);
     return { US: new Map([...area.US].map(([k, z]) => [k, val(z)])), UK: new Map([...area.UK].map(([k, z]) => [k, val(z)])), has: area.US.size + area.UK.size > 0 };
   }
   if (by === 'people') return { US: new Map(US.filter(s => s && s.code).map(s => [s.code, peopleIn(s, 'US')])), UK: new Map(UKN.filter(s => s && s.name).map(s => [s.name, peopleIn(s, 'UK')])), has: US.length + UKN.length > 0 };
@@ -547,7 +547,7 @@ function mapData() {
 function pMap() {
   const by = S.mapBy, D = mapData(), isShare = by === 'falseshare', label = MAPS[by], dated = cutAt() != null || S.from > Y0 || S.gov || S.topic;
   const show = v => v == null ? '' : isShare ? Math.round(v) + '%' : fmt(v);
-  note('mapscope', !D.has ? [] : [by === 'claims' || isShare ? 'Only fact-checks that could be tied to a state or a nation are counted.' : '', isShare ? 'The share is of fact-checks that carry a rating. Fact-checkers choose what to check, so it is not a sample of everything said in a place and places cannot be ranked by it. A place with fewer than 20 rated fact-checks is not coloured on the map and is marked “too few” in the list.' : '',
+  note('mapscope', !D.has ? [] : [by === 'claims' || isShare ? 'Only fact-checks that could be tied to a state or a nation are counted.' : '', isShare ? `The share is of fact-checks that carry any finding: all but those shown as “No rating given”. One found misleading or unsupported is in the total and is not counted as false. Fact-checkers choose what to check, so it is not a sample of everything said in a place and places cannot be ranked by it. A place with fewer than ${PL.MIN_FINDINGS} fact-checks that carry a finding is not coloured on the map and is marked “too few” in the list.` : '',
     (by === 'claims' || isShare) && (dated || S.party) ? 'Fact-checks by place are stored as totals since January 2016, so only the country filter applies to this view.' : '',
     by === 'people' && (dated) ? 'People are counted as the roster stands today, so the government, topic and year filters and the player are not applied to this view.' : '',
     by === 'promises' ? 'Only promises made for one state or one nation are placed. Promises made for a whole country are not on this view.' : '',
@@ -557,7 +557,7 @@ function pMap() {
   /* United States */
   let us = [...D.US].filter(e => e[1] != null && (by === 'people' || isShare || e[1] > 0)).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   if (!inCountry('US')) blank('pMap', 'The United States is not in view. Choose Both or US to see the state map.');
-  else if (!us.some(e => DRAWN.has(e[0]))) blank('pMap', D.has && isShare ? 'No state has 20 or more fact-checks tied to it.' : noneMsg);
+  else if (!us.some(e => DRAWN.has(e[0]))) blank('pMap', D.has && isShare ? `No state has ${PL.MIN_FINDINGS} or more fact-checks that carry a finding.` : noneMsg);
   else {
     const all = us; us = us.filter(e => DRAWN.has(e[0]));
     const max = Math.max(...us.map(e => e[1]), isShare ? 10 : 1);
@@ -573,15 +573,15 @@ function pMap() {
   const order = [...NATIONS, ...[...D.UK.keys()].filter(k => !NATIONS.includes(k)).sort()].filter(k => D.UK.has(k) || UKN.some(n => n && n.name === k));
   const uk = order.map(k => [k, D.UK.has(k) ? D.UK.get(k) : (isShare ? null : 0)]);
   if (!inCountry('UK')) blank('nations', 'The United Kingdom is not in view. Choose Both or UK to see the four nations.');
-  else if (!uk.length || !uk.some(e => e[1])) blank('nations', D.has && isShare && uk.length ? 'No nation has 20 or more fact-checks tied to it.' : noneMsg);
+  else if (!uk.length || !uk.some(e => e[1])) blank('nations', D.has && isShare && uk.length ? `No nation has ${PL.MIN_FINDINGS} or more fact-checks that carry a finding.` : noneMsg);
   else { const max = Math.max(...uk.map(e => e[1] || 0), 1);
-    fill('nations', `<ol class="hbars">${uk.map(([k, v]) => `<li title="${esc(`${k}: ${v == null ? 'fewer than 20 rated fact-checks' : show(v)}`)}"><span class="nm"><a href="places.html?nation=${encodeURIComponent(k)}">${esc(k)}</a></span><span class="track"><i style="width:${v ? (100 * v / (isShare ? 100 : max)).toFixed(1) : 0}%${v ? '' : ';min-width:0'}"></i></span><span class="val">${v == null ? '<small>too few</small>' : show(v)}</span></li>`).join('')}</ol><p class="src">${esc(label)}${isShare ? ', out of 100%' : ''}.</p>`); }
+    fill('nations', `<ol class="hbars">${uk.map(([k, v]) => `<li title="${esc(`${k}: ${v == null ? `fewer than ${PL.MIN_FINDINGS} fact-checks that carry a finding` : show(v)}`)}"><span class="nm"><a href="places.html?nation=${encodeURIComponent(k)}">${esc(k)}</a></span><span class="track"><i style="width:${v ? (100 * v / (isShare ? 100 : max)).toFixed(1) : 0}%${v ? '' : ';min-width:0'}"></i></span><span class="val">${v == null ? '<small>too few</small>' : show(v)}</span></li>`).join('')}</ol><p class="src">${esc(label)}${isShare ? ', of the fact-checks that carry a finding. A full bar is 100%' : ''}.</p>`); }
   /* key message */
   const lines = [];
-  if (inCountry('US') && us.length) lines.push(isShare ? `Among the ${plural(us.length, 'US state or territory', 'US states and territories')} with 20 or more fact-checks tied to them, the share rated false or mostly false runs from ${show(us[us.length - 1][1])} to ${show(us[0][1])}.`
+  if (inCountry('US') && us.length) lines.push(isShare ? `Among the ${plural(us.length, 'US state or territory', 'US states and territories')} with ${PL.MIN_FINDINGS} or more fact-checks that carry a finding, the share rated false or mostly false runs from ${show(us[us.length - 1][1])} to ${show(us[0][1])}.`
     : `Of the US states and territories listed, ${names.get(us[0][0]) || us[0][0]} has the most ${by === 'claims' ? 'fact-checks tied to it' : by === 'people' ? 'people on record' : 'promises in view'}, ${show(us[0][1])}; ${(n => `${fmt(n)} of them ${n === 1 ? 'has' : 'have'}`)(us.filter(e => e[1] > 0).length)} at least one.`);
   const ukv = uk.filter(e => e[1] != null && e[1] > 0);
-  if (inCountry('UK') && ukv.length) lines.push(isShare ? `For the UK nations with 20 or more it runs from ${show(Math.min(...ukv.map(e => e[1])))} to ${show(Math.max(...ukv.map(e => e[1])))}.` : `Of the UK nations, ${ukv.slice().sort((a, b) => b[1] - a[1])[0][0]} has the most, ${show(Math.max(...ukv.map(e => e[1])))}.`);
+  if (inCountry('UK') && ukv.length) lines.push(isShare ? `For the UK nations with ${PL.MIN_FINDINGS} or more it runs from ${show(Math.min(...ukv.map(e => e[1])))} to ${show(Math.max(...ukv.map(e => e[1])))}.` : `Of the UK nations, ${ukv.slice().sort((a, b) => b[1] - a[1])[0][0]} has the most, ${show(Math.max(...ukv.map(e => e[1])))}.`);
   say('pMap', lines.join(' '));
 }
 
