@@ -9,9 +9,14 @@ Reads three rosters that were cloned from GitHub into <dir>
     openstates-people/      state legislators, governors and other statewide officers, big-city mayors
     parlparse/members/      MPs, peers, MSPs, Senedd members, MLAs and government ministers
 
+and two lists kept by hand in this repository, for offices no downloaded roster has
+
+    pipeline/config/cabinet.yml     the US Cabinet since 2016 (its members need not have sat in Congress)
+    pipeline/config/governors.yml   governors the sources lack, until the sources catch up
+
 and writes one file per shard to ledger/people/, one person per line:
 
-    us-federal.jsonl   us-state-<ST>.jsonl   uk-commons.jsonl   uk-lords.jsonl   uk-devolved.jsonl
+    us-federal.jsonl   us-state-<ST>.jsonl   us-cabinet.jsonl   uk-commons.jsonl   uk-lords.jsonl   uk-devolved.jsonl
 
 Each line is the person record described in pipeline/DATA.md (without the claim and promise
 counts, which build.py adds) plus `aliases`: the other names the sources record for that person,
@@ -24,6 +29,8 @@ Rules this file keeps:
     current and its end is written as "". A role whose end date has passed has ended, whichever
     folder the source keeps the file in: nobody is assumed to have been re-elected.
   * Back-to-back terms in the same seat for the same party are shown as one role.
+  * Nobody is listed twice for having been in the Cabinet. Someone the sources already have gets the
+    Cabinet role added to that record; only the others get a record of their own (us:cab-<name>).
   * One source failing does not stop the others, and a source that suddenly returns far fewer
     people than last time does not overwrite what is already there.
 """
@@ -37,6 +44,7 @@ import json
 import re
 import sys
 import unicodedata
+import urllib.parse
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -45,7 +53,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # lets tests and other
 import yaml  # noqa: E402
 
 import schema  # noqa: E402
-from common import FIRST_YEAR, LEDGER, clean, http_url, iso_date, name_key, read_jsonl, today as today_utc, write_jsonl  # noqa: E402
+from common import (CONFIG, FIRST_YEAR, LEDGER, clean, gen_suffix, http_url, iso_date, name_key, read_jsonl,  # noqa: E402
+                    today as today_utc, write_jsonl)
 from places import NATION_OF_GSS_LETTER, STATE_NAME, find_file, uk_constituencies  # noqa: E402
 
 YamlLoader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)   # the C loader is many times faster
@@ -162,8 +171,9 @@ def settle_roles(raw: list[dict], today: str, joins, notes: list[str], who: str 
 
 
 def latest_seat(roles: list[dict]) -> dict | None:
-    """The seat a person holds now or held last. Ministerial offices do not count: the record's
-    body, party and place always come from a seat."""
+    """The seat a person holds now or held last. UK ministerial offices do not count: a minister
+    also sits in Parliament, and the record's body, party and place always come from that seat.
+    A US Cabinet office does count: nobody may hold one and sit in Congress at the same time."""
     seats = [r for r in roles if r["body"] != GOVERNMENT]
     if not seats:
         return None
@@ -721,20 +731,248 @@ def build_uk(sources: Path, today: str, notes: list[str]) -> dict[str, list[dict
     return shards
 
 
+# ================================================================ lists kept by hand (config/cabinet.yml and config/governors.yml)
+
+CABINET, CABINET_SHARD = "US Cabinet", "us-cabinet"
+CABINET_FILE, GOVERNORS_FILE = CONFIG / "cabinet.yml", CONFIG / "governors.yml"
+PERSON_KEYS = {"name", "aliases", "party", "is", "not", "official", "source", "roles"}
+ROLE_KEYS = {CABINET: {"title", "department", "start", "end", "president", "source"}, "Governor": {"state", "start", "end", "source"}}
+PARTY_WORD = {"D": "Democratic", "R": "Republican", "I": "Independent"}
+
+
+def read_list(path: Path) -> list[dict]:
+    rows = yaml.load(Path(path).read_text(encoding="utf-8"), Loader=YamlLoader) or []
+    if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
+        raise ValueError(f"{Path(path).name} should be a list with one entry for each person")
+    return rows
+
+
+def listed_roles(row: dict, body: str) -> tuple[list[dict], list[str]]:
+    """(the roles on one row as raw roles, everything that is wrong with the row).
+
+    These files are typed by hand, so the check is strict: a row with anything wrong is not used, and the run fails and says why.
+    """
+    wrong = [f"unknown entry {k!r}" for k in sorted(set(map(str, row)) - PERSON_KEYS)]
+    aliases, names_not = row.get("aliases") or [], row.get("not") or []
+    if not clean(row.get("name")):
+        wrong.append("no name")
+    if not isinstance(aliases, list) or not isinstance(names_not, list):
+        wrong.append("`aliases` and `not` must be lists")
+        aliases = []
+    wrong += [f"the alias {a!r} is one word, which is never matched" for a in aliases if len(name_key(str(a)).split()) < 2 and not gen_suffix(str(a))]
+    if row.get("official") and not http_url(row["official"]):
+        wrong.append("`official` is not a web address")
+    party, party_name = us_party(row.get("party"))
+    out = []
+    for role in row.get("roles") or []:
+        wrong += [f"unknown entry {k!r} in a role" for k in sorted(set(map(str, role)) - ROLE_KEYS[body])]
+        start, end = iso_date(role.get("start")), iso_date(role.get("end"))
+        if not start or (role.get("end") and not end) or (end and end < start):
+            wrong.append(f"{role.get('start')!r} to {role.get('end')!r} is not a start and an end written as full dates")
+        if role.get("end") is None:
+            wrong.append('no `end`: write `end: ""` for someone in office now')
+        if not http_url(role.get("source") or row.get("source")):
+            wrong.append("a role with no source address")
+        if body == CABINET:
+            title = clean(role.get("title"))
+            if not title or not clean(role.get("department")) or not clean(role.get("president")):
+                wrong.append("a Cabinet role needs a title, a department and a president")
+            out.append(raw_role(body, "national", start, end, party=party, party_name=party_name, title=title))
+        else:
+            state = clean(role.get("state"))
+            if state not in STATE_NAME:
+                wrong.append(f"{state!r} is not a state's two-letter code")
+            out.append(raw_role(body, "state", start, end, party=party, party_name=party_name, area=state))
+    if not out:
+        wrong.append("no roles")
+    return out, wrong
+
+
+def listed_links(row: dict) -> list[dict]:
+    """The row's official page, then every address its dates were read on, so the profile page shows where they come from."""
+    links = [{"label": urllib.parse.urlsplit(row["official"]).hostname.removeprefix("www."), "url": row["official"]}] if row.get("official") else []
+    for role in row["roles"]:
+        url = role.get("source") or row["source"]
+        if url not in [l["url"] for l in links]:
+            links.append({"label": f"Dates in office ({source_name(url)})", "url": url})
+    return links
+
+
+def source_name(url: str) -> str:
+    """'Wikipedia: Cabinet of Joe Biden', 'GitHub: fivethirtyeight/data', or the site's own name."""
+    u = urllib.parse.urlsplit(url)
+    host, parts = (u.hostname or "").removeprefix("www."), [urllib.parse.unquote(x) for x in u.path.split("/") if x]
+    if host.endswith("wikipedia.org") and parts:
+        return "Wikipedia: " + parts[-1].replace("_", " ")
+    if host in ("github.com", "raw.githubusercontent.com") and len(parts) > 1:
+        return "GitHub: " + "/".join(parts[:2])
+    return host
+
+
+def listed_aliases(name: str, had: list[str], given: list[str]) -> list[str]:
+    """tidy_aliases(), and any one-word form with a generational suffix ("RFK Jr."): someone typed that one by hand, and link.py matches it only with the suffix."""
+    return tidy_aliases(name, had + given) + [a for a in map(clean, given) if len(name_key(a).split()) == 1 and gen_suffix(a) and a not in had]
+
+
+def name_slug(name: str) -> str:
+    """'Robert F. Kennedy Jr.' -> 'robert-f-kennedy-jr'."""
+    s = "".join(c for c in unicodedata.normalize("NFKD", name) if not unicodedata.combining(c)).lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def sort_name(name: str) -> str:
+    """'Robert F. Kennedy Jr.' -> 'Kennedy, Robert F.'"""
+    words = re.sub(r",?\s+(?:jr|sr|ii|iii|iv)\.?$", "", name, flags=re.I).split()
+    return f"{words[-1]}, {' '.join(words[:-1])}" if len(words) > 1 else name
+
+
+def overlap_days(a: dict, b: dict) -> int:
+    """How many days two roles have in common. An empty start or end counts as open."""
+    start = max(a["start"] or "0001-01-01", b["start"] or "0001-01-01")
+    end = min(a["end"] or "9999-12-31", b["end"] or "9999-12-31")
+    return max(0, days_apart(start, end) or 0)
+
+
+def full_names(names: list[str]) -> set[tuple[str, str]]:
+    """Each full name as (comparison key, "jr", "iii" ... or "")."""
+    return {(name_key(n), gen_suffix(n)) for n in names if len(name_key(n).split()) >= 2}
+
+
+def share_a_name(a: set[tuple[str, str]], b: set[tuple[str, str]]) -> bool:
+    """True if two people have a full name in common and no "Jr." or the like tells them apart."""
+    gens_a, gens_b = {g for _, g in a if g}, {g for _, g in b if g}
+    return bool({k for k, _ in a} & {k for k, _ in b}) and (not gens_a or not gens_b or bool(gens_a & gens_b))
+
+
+def add_roles(person: dict, more: list[dict], aliases: list[str], links: list[dict]) -> None:
+    """Put more roles on someone's record, and read its body, party, place and dates again from the seat that is now the latest.
+
+    A role that carries straight on from one already there (same office and party, a week apart at most) extends it.
+    A role whose party the list does not state takes the party of the seat the person last held before it.
+    """
+    roles = [dict(r) for r in person["roles"]]
+    latest_seat(roles).update(level=person["level"], party_name=person["party_name"])
+    for new in (dict(r) for r in more):
+        before = [r for r in roles if r["body"] != GOVERNMENT and r["party"] and (r["start"] or "0000") <= new["start"]]
+        if not new["party"] and before:
+            new["party"] = max(before, key=lambda r: (r["start"], r["end"] or "9999"))["party"]
+            new["party_name"] = person["party_name"] if new["party"] == person["party"] else PARTY_WORD.get(new["party"], "Other")
+        same = next((r for r in roles if all(r[k] == new[k] for k in ("body", "party", "area", "district", "title"))
+                     and (r["start"] or "0000") <= new["start"] and (r["end"] == "" or follows_on(r, new, 7))), None)
+        if same is None:
+            roles.append(new)
+        elif same["end"] and (new["end"] == "" or new["end"] > same["end"]):
+            same.update(end=new["end"], level=new["level"], party_name=new["party_name"])
+    roles.sort(key=lambda r: (r["start"] or r["end"] or "9999-12-31", r["end"] or "9999-12-31", r["body"], r["title"]))
+    seat = latest_seat(roles)
+    person.update({k: seat[k] for k in ("level", "body", "party", "party_name", "area", "district", "start", "end")})
+    person.update(area_name=STATE_NAME.get(seat["area"], seat["area"]), current=any(r["end"] == "" for r in roles if r["body"] != GOVERNMENT),
+                  roles=[{k: r[k] for k in ROLE_FIELDS} for r in roles], aliases=listed_aliases(person["name"], person["aliases"], aliases),
+                  links=person["links"] + [l for l in links if l["url"] not in {x["url"] for x in person["links"]}])
+
+
+def add_cabinet(rows: list[dict], shards: dict[str, list[dict]], kept: dict[str, list[dict]], today: str, notes: list[str], errors: list[str]) -> dict:
+    """The US Cabinet: a role on the record of everyone the sources have, and the shard us-cabinet for the rest.
+
+    `is:` on a row says who someone is. Without it, a person in national office with the same full name is taken to be the same
+    person (that is how someone who enters Congress after the Cabinet keeps one record), unless the two were in office at
+    the same time, which the Constitution rules out, or the row's `not:` says otherwise. Every such match is printed as a note.
+    `kept` holds the people of a source that failed this time: their file is left as it was, with the roles it was given last time.
+    """
+    done = {"people": 0, "roles": 0, "added_to_a_record": 0}
+    people = {p["id"]: p for group in (kept, shards) for name, rows_ in group.items() if name.startswith("us-") for p in rows_}
+    unchanged = {p["id"] for rows_ in kept.values() for p in rows_}
+    named = [(p, full_names([p["name"]] + p["aliases"])) for p in people.values()]
+    national = {p["id"] for p in people.values() if p["level"] == "national"}
+    own: list[dict] = []
+    for row in rows:
+        name = clean(row.get("name"))
+        raw, wrong = listed_roles(row, CABINET)
+        if wrong:
+            errors.append(f"cabinet.yml: {name or row}: {'; '.join(wrong)}")
+            continue
+        roles = settle_roles(raw, today, lambda a, b: follows_on(a, b, 1), notes, name)
+        if not roles:
+            continue                                       # not in office yet, or only before the ledger begins
+        aliases = [clean(a) for a in row.get("aliases") or []]
+        pid = clean(row.get("is"))
+        if pid and pid not in people:
+            notes.append(f"cabinet.yml: {name}: {pid} is not in the roster, so {name} gets a separate record")
+            pid = ""
+        elif not pid:
+            mine = full_names([name] + aliases)
+            alike = [p for p, names in named if share_a_name(mine, names) and p["id"] not in (row.get("not") or [])]
+            same = [p for p in alike if p["id"] in national and not any(overlap_days(r, c) > 31 for r in p["roles"] for c in roles)]
+            if len(same) == 1:
+                pid = same[0]["id"]
+                notes.append(f"cabinet.yml: {name} is taken to be {pid}, who has the same name; write `is: {pid}`, or `not: [{pid}]` if that is somebody else")
+            elif alike:
+                notes.append(f"cabinet.yml: {name} has the same name as {', '.join(p['id'] for p in alike)}; write `is:` or `not:` once you know")
+        done["people"] += 1
+        done["roles"] += len(roles)
+        if pid:
+            done["added_to_a_record"] += 1
+            if pid not in unchanged:
+                add_roles(people[pid], roles, [name] + aliases, listed_links(row))
+        else:
+            person = person_record(pid=f"us:cab-{name_slug(name)}", name=name, sort=sort_name(name), country="US", roles=roles,
+                                   aliases=[], ids={}, links=listed_links(row))
+            own.append({**person, "aliases": listed_aliases(name, [], aliases)})
+    shards[CABINET_SHARD] = own
+    return done
+
+
+def add_governors(rows: list[dict], shards: dict[str, list[dict]], today: str, notes: list[str], errors: list[str]) -> dict:
+    """Governors the sources lack. A row stands down as soon as the source lists a governor of that state for the same time."""
+    done = {"people": 0, "not_needed": 0}
+    people = {p["id"]: p for name, rows_ in shards.items() if name.startswith("us-state-") for p in rows_}
+    held = [(p["name"], dict(r)) for p in people.values() for r in p["roles"] if r["body"] == "Governor"]
+    for row in rows:
+        name = clean(row.get("name"))
+        raw, wrong = listed_roles(row, "Governor")
+        if wrong:
+            errors.append(f"governors.yml: {name or row}: {'; '.join(wrong)}")
+            continue
+        wanted = []
+        for role in raw:
+            there = next((who for who, r in held if r["area"] == role["area"] and overlap_days(r, role) > 7), "")
+            if there:
+                done["not_needed"] += 1
+                notes.append(f"governors.yml: {name}, {role['area']} from {role['start']}: the source now lists {there} for that time, so the row is not used and can go")
+            elif f"us-state-{role['area']}" in shards:     # if not, the source failed this time and last time's file is kept
+                wanted.append(role)
+        roles = settle_roles(wanted, today, lambda a, b: follows_on(a, b, 7), notes, name)
+        if not roles:
+            continue
+        aliases, pid = [clean(a) for a in row.get("aliases") or []], clean(row.get("is"))
+        done["people"] += 1
+        if pid in people:
+            add_roles(people[pid], roles, [name] + aliases, listed_links(row))
+            continue
+        if pid:
+            notes.append(f"governors.yml: {name}: {pid} is not in the roster, so {name} gets a separate record")
+        shards[f"us-state-{latest_seat(roles)['area']}"].append(person_record(
+            pid=f"usst:gov-{name_slug(name)}", name=name, sort=sort_name(name), country="US", roles=roles, aliases=aliases, ids={},
+            links=listed_links(row), area_names=STATE_NAME))
+    return done
+
+
 # ================================================================ run
 
 SOURCES = (("US federal", build_us_federal), ("US states", build_us_states), ("UK", build_uk))
 
 
-def build(sources: Path, out: Path = LEDGER / "people", today: str = "") -> dict:
+def build(sources: Path, out: Path = LEDGER / "people", today: str = "", cabinet: Path | None = CABINET_FILE,
+          governors: Path | None = GOVERNORS_FILE) -> dict:
     """Build every shard and write it. Returns a summary.
 
-    `errors` lists what makes the run fail: a source that could not be read, or a shard that shrank so much the
-    old file was kept. `rejected` lists single records left out because they failed the schema check; they are
-    reported, and only fail the run when there are many (see main).
+    `errors` lists what makes the run fail: a source that could not be read, a mistake in one of the lists kept by hand,
+    or a shard that shrank so much the old file was kept. `rejected` lists single records left out because they failed
+    the schema check; they are reported, and only fail the run when there are many (see main).
+    `cabinet` and `governors` are the two lists kept by hand; None leaves one out (for tests).
     """
     today = today or today_utc()
-    summary: dict = {"today": today, "shards": {}, "current_by_body": {}, "errors": [], "rejected": [], "notes": []}
+    summary: dict = {"today": today, "shards": {}, "listed": {}, "current_by_body": {}, "errors": [], "rejected": [], "notes": []}
     notes: list[str] = []
     shards: dict[str, list[dict]] = {}
     for label, builder in SOURCES:
@@ -742,6 +980,14 @@ def build(sources: Path, out: Path = LEDGER / "people", today: str = "") -> dict
             shards.update(builder(sources, today, notes))
         except Exception as e:  # noqa: BLE001 - one roster failing must not lose the others
             summary["errors"].append(f"{label}: {type(e).__name__}: {e}")
+    try:                                                      # governors first: a governor may be on the Cabinet list too
+        if governors:
+            summary["listed"]["governors"] = add_governors(read_list(governors), shards, today, notes, summary["errors"])
+        if cabinet:
+            kept = {f.stem: read_jsonl(f) for f in sorted(Path(out).glob("us-*.jsonl")) if f.stem not in shards and f.stem != CABINET_SHARD}
+            summary["listed"]["cabinet"] = add_cabinet(read_list(cabinet), shards, kept, today, notes, summary["errors"])
+    except Exception as e:  # noqa: BLE001 - as above
+        summary["errors"].append(f"lists kept by hand: {type(e).__name__}: {e}")
 
     seen: dict[str, str] = {}
     current: Counter = Counter()
