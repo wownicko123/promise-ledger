@@ -564,6 +564,11 @@ def read_section(rows: list[dict], tally: "Tally") -> list[dict]:
         if likeness(a, b) < 0.3:
             tally.note("the original and the corrected words have little in common")
         row = said[0] if member_of(said[0]) else corrected[0]
+        attributed = clean(row.get("AttributedTo"))
+        name = clean(row.get("MemberName") or attributed, 120)
+        if not name:                                       # nobody's correction is of no use to anybody
+            tally.unread(date, title, unit, "no member is named", address(date, section, title, ""))
+            continue
         if not member_of(row):
             tally.note("no Parliament id for the member")
         said_on = day_in(unit.ref) or day_in(unit.source)
@@ -572,12 +577,11 @@ def read_section(rows: list[dict], tally: "Tally") -> list[dict]:
             said_on = ""
         ext = str(corrected[0].get("ContributionExtId") or corrected[0].get("ItemId") or "")
         used[ext] += 1
-        attributed = clean(row.get("AttributedTo"))
-        out.append({
+        rec = {
             "id": common.make_id("cor", date, section or title, ext, *([used[ext]] if used[ext] > 1 else [])),
             "date": date,
             "said_on": said_on,
-            "member_name": clean(row.get("MemberName") or attributed, 120),
+            "member_name": name,
             "member_id": member_of(row),
             "person_id": None,
             "office": office_in(unit.letter) or (office_in(attributed) if attributed.lower().startswith("the ") else ""),
@@ -587,7 +591,12 @@ def read_section(rows: list[dict], tally: "Tally") -> list[dict]:
             "subject": clean(unit.subject, 160),
             "url": address(date, section, title, ext if corrected[0].get("ContributionExtId") else ""),
             "retrieved": common.today(),
-        })
+        }
+        wrong = schema.check_correction(rec)
+        if wrong:                                          # one odd record is set aside: it must not stop the whole site from being published
+            tally.unread(date, title, unit, wrong[0], address(date, section, title, ""))
+            continue
+        out.append(rec)
     return out
 
 

@@ -505,6 +505,21 @@ def test_texts_with_nothing_in_common_are_kept_only_under_the_members_own_id():
     assert got == [] and tally.why == {"cannot tell which words were corrected": 1}
 
 
+def test_a_correction_that_names_nobody_or_breaks_the_record_check_is_set_aside_and_stops_nothing(ledger, monkeypatch):
+    """The first live run (24 December 2026): one printed correction in 1,125 named no member, and the strict check then held back the whole site."""
+    nobody = [{**r, "MemberName": None, "MemberId": None, "AttributedTo": None} for r in old_section("2026-12-08")]
+    got, tally = read(nobody)
+    assert got == [] and tally.why == {"no member is named": 2}
+    info = go(ledger, Api(nobody + new_sections("2026-12-10")), "--max-days", "0")
+    assert info["ok"] is True and info["unread_why"] == {"no member is named": 2}
+    kept = [r for f in (ledger / "corrections").glob("*.jsonl") for r in read_jsonl(f)]
+    assert kept and all(schema.check_correction(r) == [] for r in kept)
+    real = schema.check_correction
+    monkeypatch.setattr(co.schema, "check_correction", lambda r: ["something new is wrong"] if r["member_name"] == ADA[1] else real(r))
+    got, tally = read(new_sections())
+    assert [r["member_name"] for r in got] == [BO[1]] and tally.why == {"something new is wrong": 1}
+
+
 def test_the_request_budget_ends_a_run_cleanly(ledger):
     class Small(Api):
         def get(self, *a, **k):
