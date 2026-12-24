@@ -6,7 +6,9 @@ each paragraph of an answer carries its own number, so that a missing one is see
 """
 from __future__ import annotations
 
+import base64
 import html
+import json
 import re
 import textwrap
 
@@ -171,3 +173,18 @@ def debate(turns, own_id: int = 77) -> list[dict]:
 def answer(items: list[dict], day: str = DAY, ident: str = "00000000-0000-4000-8000-000000000000", children=()) -> dict:
     return {"Overview": {"Id": 1, "ExtId": ident, "Title": "Engagements", "Date": f"{day}T00:00:00", "House": "Commons"}, "Navigator": [],
             "Items": items, "ChildDebates": list(children)}
+
+
+# ---------------------------------------------------------------- the web, as far as these tests need it
+
+def evidence(page: str, **over) -> str:
+    """The Committees API's answer for one transcript, in the shape its specification gives."""
+    return json.dumps({"fileName": "invented.html", "fileSize": len(page), "fileDataFormat": "Html", "url": None, "documentPurpose": "Default", "format": "text/html",
+                       "data": base64.b64encode(page.encode("utf-8")).decode("ascii"), **over})
+
+
+def served(layout: str, page: str) -> dict[str, str]:
+    """{address: answer} for a page of one of the official sources, at the address where it is really read."""
+    if layout == "committee":
+        return {interviews.evidence_address(ADDRESS[layout]): evidence(page)}
+    return {ADDRESS[layout]: page}
