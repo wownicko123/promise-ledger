@@ -435,7 +435,7 @@ function pPair() {
   plot('pPair', [{ type: 'scatter', mode: 'lines+markers', name: px(obj(q.series).name || 'Official figure'), x: pts.map(p => p.x), y: pts.map(p => p.v), text: pts.map(p => p.label), line: { color: CAT[0], width: 2 }, marker: { color: CAT[0], size: all.length > 60 ? 4 : 6 },
     hovertemplate: '%{text}: %{y:,.2~f}' + px(u === '%' ? '%' : u ? ' ' + u : '') + '<extra></extra>' }],
     LAY({ showlegend: false, margin: { l: 54, r: 14, t: 46, b: 36 }, shapes, annotations: ann, xaxis: AX({ type: 'date', range: [new Date(t0 - padX).toISOString().slice(0, 10), new Date(t1 + padX).toISOString().slice(0, 10)] }),
-      yaxis: AX({ title: { text: px(obj(q.series).units || u || '') }, range: [lo - padY, hi + padY], ticksuffix: u === '%' ? '%' : '' }) }), 'pair');
+      yaxis: AX({ title: { text: px(String(obj(q.series).units || u || '').split(/[,(]/)[0].trim().slice(0, 44)) }, range: [lo - padY, hi + padY], ticksuffix: u === '%' ? '%' : '' }) }), 'pair');
   twin('pPair', ['Period', obj(q.series).name || 'Official figure'], pts.map(p => [p.label, withUnit(p.v, u)]).reverse(), [false, true]);
   /* The key message states figures and nothing else. */
   const base = isM(q.baseline_date) ? pointAt(all, q.baseline_date) : null, made = !base && isM(q.date_made) ? pointAt(all, q.date_made) : null, latest = pts[pts.length - 1];
@@ -676,10 +676,11 @@ function credits() {
   if (ch.length) parts.push('Fact-checkers: ' + ch.map(c => link(site(c), c.name) + (c.country ? ` (${esc(c.country)})` : '')).join(', ') + '.');
   if (pubs.length) parts.push('Official figures: ' + pubs.map(esc).join(', ') + '.');
   $('credits').innerHTML = parts.length ? parts.join(' ') + ' Ratings and wording belong to the organisations named. The ledger stores a short quotation and a link, and sends you to the source for the rest.' : 'No sources have been loaded yet. The first refresh lists them here.';
-  const src = Object.entries(obj(META.sources)).filter(e => e[1] && typeof e[1] === 'object').sort((a, b) => a[0].localeCompare(b[0])), bad = src.filter(e => !e[1].ok);
+  const off = x => !x.ok && /\bno (?:key\b|\w+ is set)/i.test(x.error || '');        /* a source that needs a key nobody has set has not failed */
+  const src = Object.entries(obj(META.sources)).filter(e => e[1] && typeof e[1] === 'object').sort((a, b) => a[0].localeCompare(b[0])), bad = src.filter(e => !e[1].ok && !off(e[1]));
   $('sourcebox').hidden = !src.length; $('sourcebox').open = bad.length > 0;
-  $('sourcebox').querySelector('summary').textContent = `Every source and when it last worked${bad.length ? `: ${bad.length} of ${src.length} failed on the last run` : ''}`;
-  $('srows').innerHTML = src.map(([name, s]) => `<tr><td>${esc(name)}</td><td class="d">${esc(day(String(s.last_success || '').slice(0, 10)))}</td><td class="d">${esc(day(String(s.ran || '').slice(0, 10)))}</td><td${s.ok ? '' : ' class="failed"'}>${s.ok ? 'Working' : 'Failed on the last run'}</td><td>${esc(s.error || '')}</td></tr>`).join('');
+  $('sourcebox').querySelector('summary').textContent = `Every source and when it last worked${bad.length ? `: ${bad.length} of ${src.length} failed on the last run` : ''}${src.some(([, x]) => off(x)) ? `${bad.length ? ', ' : ': '}${src.filter(([, x]) => off(x)).length} not switched on` : ''}`;
+  $('srows').innerHTML = src.map(([name, s]) => `<tr><td>${esc(name)}</td><td class="d">${esc(day(String(s.last_success || '').slice(0, 10)))}</td><td class="d">${esc(day(String(s.ran || '').slice(0, 10)))}</td><td${s.ok || off(s) ? '' : ' class="failed"'}>${s.ok ? 'Working' : off(s) ? 'Not switched on' : 'Failed on the last run'}</td><td>${off(s) ? 'It needs a key, and none is set.' : esc(s.error || '')}</td></tr>`).join('');
 }
 
 /* ---------- drawing only what is on screen ---------- */
