@@ -24,6 +24,7 @@ the same for both countries:
 Nothing is guessed. A source that cannot be reached, or answers in a shape this was not written for,
 changes nothing and is named in the run report. To keep a session off the site, take it out of
 `sessions` and put its address under `passed_over`: {"https://…": {"on": "2026-12-24", "why": "…"}}.
+The next run of interviews.py then removes what it had prepared, unless it has been published already.
 """
 from __future__ import annotations
 

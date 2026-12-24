@@ -1569,6 +1569,12 @@ def found_sessions(ledger: Path) -> list[dict]:
     return [e for e in data.get("sessions") or [] if isinstance(e, dict)] if isinstance(data, dict) else []
 
 
+def passed_over(ledger: Path) -> list[str]:
+    """The addresses of sessions that are to stay off the site: refused when they were found, or put there by hand."""
+    data = read_json(Path(ledger) / "ai" / "sessions.json")
+    return [str(a) for a in data.get("passed_over") or {}] if isinstance(data, dict) else []
+
+
 def prepare(ledger: Path = common.LEDGER, queue: Path | None = None, config: Path = common.CONFIG, http=None) -> dict:
     ledger = Path(ledger)
     queue = Path(queue) if queue else common.CONFIG / "interviews.yml"
@@ -1581,6 +1587,9 @@ def prepare(ledger: Path = common.LEDGER, queue: Path | None = None, config: Pat
     floor, k = float(ai.get("similarity_floor", 0.72)), int(ai.get("candidates_per_statement", 5))
     # `sessions` and `refused` say in one line each what was made of a transcript: labels and counts, never its text
     info = {"queued": len(entries), "prepared": 0, "unchanged": 0, "sessions": [], "refused": [], "waiting": [], "needs_transcript": [], "problems": []}
+    for address in passed_over(ledger):
+        if (ledger / "ai" / "work" / "interviews" / f"{interview_id(address)}.json").exists() and interview_id(address) not in by_hand:
+            info["refused"].append(f"{address}: passed over in ledger/ai/sessions.json." + forget(ledger, interview_id(address)))
     people = series = None
     for place, e in enumerate(entries, 1):
         why = check_entry(e)

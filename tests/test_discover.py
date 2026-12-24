@@ -161,6 +161,20 @@ def test_nothing_that_is_known_is_added_again(place):
     assert interviews.prepare(place.ledger, place.queue, place.ledger, web)["queued"] == 2
 
 
+def test_a_session_passed_over_by_hand_is_withdrawn_and_stays_away(place):
+    web = Web()
+    place.run(web)
+    interviews.prepare(place.ledger, place.queue, place.ledger, web)
+    state = common.read_json(place.file)
+    uk, us = state["sessions"]
+    common.write_json(place.file, {"sessions": [us], "passed_over": {uk["url"]: {"on": TODAY, "why": "taken out by hand"}}})
+    info = interviews.prepare(place.ledger, place.queue, place.ledger, web)
+    assert info["queued"] == 1 and "What an earlier run had prepared was removed." in info["refused"][0]
+    assert [f.stem for f in (place.ledger / "ai" / "work" / "interviews").glob("*.json")] == [interviews.interview_id(us["url"])]
+    assert interviews.prepare(place.ledger, place.queue, place.ledger, web)["refused"] == []          # said once
+    assert place.run(web)["added"] == ["Prime Minister's Questions, 9 December 2026"]                   # and it does not come back
+
+
 def test_a_session_the_gate_refuses_is_passed_over_and_the_next_newest_tried(place):
     broken = write(session(8), "compilation", lose=range(0, 16, 2))[0].replace("November 24, 2026", "December 12, 2026")
     web = Web(pages={discover.DOCUMENT.format("DCPD-202600744"): broken})
