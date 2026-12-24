@@ -1,0 +1,771 @@
+# The US Cabinet since 1 January 2016, kept by hand. pipeline/people.py reads this file; no downloaded roster lists these offices.
+# UK ministers need no such list: they sit in Parliament, so the UK roster already has them.
+#
+# WHO IS HERE
+#   * Everyone who has headed one of the 15 executive departments, once confirmed by the Senate.
+#   * Holders of the other posts that the White House of the day gave Cabinet rank:
+#       Obama             Chief of Staff, EPA, OMB, Trade Representative, UN Ambassador, Council of Economic Advisers, SBA
+#       Trump, 2017-2021  Chief of Staff, EPA, OMB, Trade Representative, SBA, National Intelligence, CIA, and the UN Ambassador
+#                         until the end of 2018 (nbcnews.com/politics/white-house/un-ambassador-no-longer-be-cabinet-level-position-n945356)
+#       Biden             Chief of Staff, EPA, OMB, Trade Representative, UN Ambassador, Council of Economic Advisers, SBA,
+#                         National Intelligence, Science and Technology Policy, and the CIA from 21 July 2023
+#       Trump, from 2025  the posts on whitehouse.gov/administration/cabinet/ (read 24 December 2026): EPA, OMB, Trade
+#                         Representative, SBA, National Intelligence, CIA. That page lists neither the Chief of Staff nor the UN Ambassador.
+#   * Acting heads only if they served 90 days or more. Vice Presidents are in the Congress roster already.
+#
+# HOW TO KEEP IT UP TO DATE
+#   When someone leaves, fill in `end`. When someone takes office, add a role to their row, or a new row.
+#   One row for each person, by surname:
+#     name       the name most people use
+#     aliases    other forms fact-checkers print. One word is never matched, unless it carries "Jr.", "III" or the like ("RFK Jr.").
+#     party      only where a source states it: the party under which the person last held elected office, or has joined since.
+#                Left out for someone already in the roster, whose Cabinet role then takes the party of the seat they last held.
+#     is         the id of someone already in the roster (a member of Congress, a governor, a mayor). The roles below are added to
+#                that record; nobody is listed twice. Someone here who enters Congress later is recognised by name (people.py says so
+#                in its notes); write `is:` to settle it, or `not:` with the id of a namesake who is somebody else.
+#     official   an official page about the person, if there is one
+#     source     the address the dates were read on. A role read somewhere else carries its own.
+#     roles      title, department, start and end (days in office; `end: ""` means in office now), president
+#
+# WHERE THE DATES COME FROM (read 24 December 2026)
+#   The addresses on each row. Starts and ends were set side by side in FiveThirtyEight's table of Cabinet turnover and in the
+#   Wikipedia page for each Cabinet; where the two differ, the day the person was sworn in or their last day in office is used and
+#   a comment says so. Every confirmation since 2025 was checked against the Senate's own list
+#   (senate.gov/legislative/nominations/Trump_47_cabinet.htm), and everyone in office now against the White House's page.
+
+- name: Alexander Acosta
+  aliases: [Alex Acosta, R. Alexander Acosta]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Labor, department: Department of Labor, start: 2017-04-28, end: 2019-07-19, president: Donald Trump}
+
+- name: Lloyd Austin
+  aliases: [Lloyd J. Austin III]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Secretary of Defense, department: Department of Defense, start: 2021-01-22, end: 2025-01-20, president: Joe Biden}
+
+- name: Alex Azar
+  aliases: [Alex M. Azar II]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Health and Human Services, department: Department of Health and Human Services, start: 2018-01-29, end: 2021-01-20, president: Donald Trump}
+
+- name: William Barr
+  aliases: [Bill Barr, William P. Barr]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Attorney General, department: Department of Justice, start: 2019-02-14, end: 2020-12-23, president: Donald Trump}
+
+- name: Xavier Becerra
+  is: us:B000287
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Secretary of Health and Human Services, department: Department of Health and Human Services, start: 2021-03-19, end: 2025-01-20, president: Joe Biden}
+
+- name: David Bernhardt
+  aliases: [David L. Bernhardt]
+  source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump
+  roles:
+  - {title: Acting Secretary of the Interior, department: Department of the Interior, start: 2019-01-02, end: 2019-04-11, president: Donald Trump}
+  - {title: Secretary of the Interior, department: Department of the Interior, start: 2019-04-11, end: 2021-01-20, president: Donald Trump}
+
+- name: Jared Bernstein
+  source: https://en.wikipedia.org/wiki/Council_of_Economic_Advisers
+  roles:
+  - {title: Chair of the Council of Economic Advisers, department: Council of Economic Advisers, start: 2023-07-10, end: 2025-01-20, president: Joe Biden}
+
+- name: Scott Bessent
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Secretary of the Treasury, department: Department of the Treasury, start: 2025-01-28, end: "", president: Donald Trump}
+
+- name: Todd Blanche
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Acting Attorney General, department: Department of Justice, start: 2026-04-02, end: 2026-08-10, president: Donald Trump}
+  - {title: Attorney General, department: Department of Justice, start: 2026-08-10, end: "", president: Donald Trump}
+
+- name: Antony Blinken
+  aliases: [Tony Blinken, Anthony Blinken, Antony J. Blinken]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Secretary of State, department: Department of State, start: 2021-01-26, end: 2025-01-20, president: Joe Biden}
+
+- name: Pam Bondi
+  aliases: [Pamela Bondi, Pamela Jo Bondi]
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Attorney General, department: Department of Justice, start: 2025-02-05, end: 2026-04-02, president: Donald Trump}
+
+- name: Dan Brouillette
+  aliases: [Dan R. Brouillette]
+  source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump      # acting 1 to 4 December 2019, then sworn in; FiveThirtyEight has 11 December
+  roles:
+  - {title: Secretary of Energy, department: Department of Energy, start: 2019-12-04, end: 2021-01-20, president: Donald Trump}
+
+- name: Doug Burgum
+  is: usst:60943317-fcc2-4cdf-be4e-54c6335483f6                            # Governor of North Dakota to December 2024
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Secretary of the Interior, department: Department of the Interior, start: 2025-02-01, end: "", president: Donald Trump}
+
+- name: William Burns
+  aliases: [Bill Burns, William J. Burns]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: "Director of the Central Intelligence Agency (Cabinet rank from 21 July 2023)", department: Central Intelligence Agency, start: 2021-03-19, end: 2025-01-20, president: Joe Biden}
+
+- name: Sylvia Mathews Burwell
+  aliases: [Sylvia Burwell, Sylvia M. Burwell]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Health and Human Services, department: Department of Health and Human Services, start: 2014-06-09, end: 2017-01-20, president: Barack Obama}
+
+- name: Pete Buttigieg
+  aliases: [Peter Buttigieg]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Secretary of Transportation, department: Department of Transportation, start: 2021-02-03, end: 2025-01-20, president: Joe Biden}
+
+- name: Miguel Cardona
+  aliases: [Miguel A. Cardona]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Secretary of Education, department: Department of Education, start: 2021-03-02, end: 2025-01-20, president: Joe Biden}
+
+- name: Jovita Carranza
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Administrator of the Small Business Administration, department: Small Business Administration, start: 2020-01-14, end: 2021-01-20, president: Donald Trump}
+
+- name: Ben Carson
+  aliases: [Benjamin Carson, Benjamin S. Carson Sr.]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Housing and Urban Development, department: Department of Housing and Urban Development, start: 2017-03-02, end: 2021-01-20, president: Donald Trump}
+
+- name: Ash Carter
+  aliases: [Ashton Carter, Ashton B. Carter]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Defense, department: Department of Defense, start: 2015-02-17, end: 2017-01-19, president: Barack Obama}
+
+- name: Julián Castro
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Housing and Urban Development, department: Department of Housing and Urban Development, start: 2014-07-28, end: 2017-01-20, president: Barack Obama}
+
+- name: Elaine Chao
+  aliases: [Elaine L. Chao]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Transportation, department: Department of Transportation, start: 2017-01-31, end: 2021-01-11, president: Donald Trump}
+
+- name: Lori Chavez-DeRemer
+  is: us:C001135
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Secretary of Labor, department: Department of Labor, start: 2025-03-11, end: 2026-04-20, president: Donald Trump}
+
+- name: Jay Clayton
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Director of National Intelligence, department: Office of the Director of National Intelligence, start: 2026-08-03, end: "", president: Donald Trump}
+
+- name: Dan Coats
+  is: us:C000542
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Director of National Intelligence, department: Office of the Director of National Intelligence, start: 2017-03-16, end: 2019-08-15, president: Donald Trump}
+
+- name: Doug Collins
+  is: us:C001093
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Secretary of Veterans Affairs, department: Department of Veterans Affairs, start: 2025-02-05, end: "", president: Donald Trump}
+
+- name: Maria Contreras-Sweet
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Administrator of the Small Business Administration, department: Small Business Administration, start: 2014-04-07, end: 2017-01-20, president: Barack Obama}
+
+- name: Betsy DeVos
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Education, department: Department of Education, start: 2017-02-07, end: 2021-01-08, president: Donald Trump}
+
+- name: Shaun Donovan
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv     # Wikipedia's Cabinet page has 5 August 2014
+  roles:
+  - {title: Director of the Office of Management and Budget, department: Office of Management and Budget, start: 2014-07-28, end: 2017-01-20, president: Barack Obama}
+
+- name: Sean Duffy
+  is: us:D000614
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Secretary of Transportation, department: Department of Transportation, start: 2025-01-28, end: "", president: Donald Trump}
+
+- name: Elaine Duke
+  aliases: [Elaine C. Duke]
+  source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump
+  roles:
+  - {title: Acting Secretary of Homeland Security, department: Department of Homeland Security, start: 2017-07-31, end: 2017-12-06, president: Donald Trump}
+
+- name: Mark Esper
+  aliases: [Mark T. Esper]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Defense, department: Department of Defense, start: 2019-07-23, end: 2020-11-09, president: Donald Trump}
+
+- name: Anthony Foxx
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Transportation, department: Department of Transportation, start: 2013-07-02, end: 2017-01-20, president: Barack Obama}
+
+- name: Michael Froman
+  aliases: [Mike Froman]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: United States Trade Representative, department: Office of the United States Trade Representative, start: 2013-06-21, end: 2017-01-20, president: Barack Obama}
+
+- name: Marcia Fudge
+  is: us:F000455
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden               # end: the day Adrianne Todman began to act
+  roles:
+  - {title: Secretary of Housing and Urban Development, department: Department of Housing and Urban Development, start: 2021-03-10, end: 2024-03-22, president: Joe Biden}
+
+- name: Jason Furman
+  source: https://en.wikipedia.org/wiki/Council_of_Economic_Advisers       # FiveThirtyEight has 4 August 2013 to 18 January 2017
+  roles:
+  - {title: Chair of the Council of Economic Advisers, department: Council of Economic Advisers, start: 2013-08-02, end: 2017-01-20, president: Barack Obama}
+
+- name: Tulsi Gabbard
+  is: us:G000571
+  party: Republican                                                        # a Democrat in the House; joined the Republican Party on 22 October 2024 (staradvertiser.com/2024/10/22/breaking-news/tulsi-gabbard-says-shes-joining-gop-at-campaign-stop-with-trump/)
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Director of National Intelligence, department: Office of the Director of National Intelligence, start: 2025-02-12, end: 2026-06-19, president: Donald Trump}
+
+- name: Merrick Garland
+  aliases: [Merrick B. Garland]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Attorney General, department: Department of Justice, start: 2021-03-11, end: 2025-01-20, president: Joe Biden}
+
+- name: Jennifer Granholm
+  aliases: [Jennifer M. Granholm]
+  party: Democrat                                                          # Governor of Michigan 2003 to 2011 (github.com/jacobkap/governors, from the National Governors Association)
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Secretary of Energy, department: Department of Energy, start: 2021-02-25, end: 2025-01-20, president: Joe Biden}
+
+- name: Jamieson Greer
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: United States Trade Representative, department: Office of the United States Trade Representative, start: 2025-02-27, end: "", president: Donald Trump}
+
+- name: Richard Grenell
+  aliases: [Ric Grenell]
+  source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump      # end: the day John Ratcliffe took office
+  roles:
+  - {title: Acting Director of National Intelligence, department: Office of the Director of National Intelligence, start: 2020-02-21, end: 2020-05-26, president: Donald Trump}
+
+- name: Isabel Guzman
+  aliases: [Isabella Guzman, Isabella Casillas Guzman, Isabel Casillas Guzman]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Administrator of the Small Business Administration, department: Small Business Administration, start: 2021-03-17, end: 2025-01-20, president: Joe Biden}
+
+- name: Deb Haaland
+  is: us:H001080
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Secretary of the Interior, department: Department of the Interior, start: 2021-03-16, end: 2025-01-20, president: Joe Biden}
+
+- name: Avril Haines
+  aliases: [Avril D. Haines]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Director of National Intelligence, department: Office of the Director of National Intelligence, start: 2021-01-21, end: 2025-01-20, president: Joe Biden}
+
+- name: Nikki Haley
+  aliases: [Nikki R. Haley]
+  party: Republican                                                        # Governor of South Carolina 2011 to 2017 (github.com/jacobkap/governors, from the National Governors Association)
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Ambassador to the United Nations, department: United States Mission to the United Nations, start: 2017-01-25, end: 2018-12-31, president: Donald Trump}
+
+- name: Eric Hargan
+  aliases: [Eric D. Hargan]
+  source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump
+  roles:
+  - {title: Acting Secretary of Health and Human Services, department: Department of Health and Human Services, start: 2017-10-10, end: 2018-01-29, president: Donald Trump}
+
+- name: Gina Haspel
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Director of the Central Intelligence Agency, department: Central Intelligence Agency, start: 2018-05-21, end: 2021-01-20, president: Donald Trump}
+
+- name: Pete Hegseth
+  aliases: [Peter Hegseth, Peter B. Hegseth]
+  official: https://www.whitehouse.gov/administration/cabinet/             # which styles him "Secretary of War"; the Senate confirmed him as Secretary of Defense
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Secretary of Defense, department: Department of Defense, start: 2025-01-25, end: "", president: Donald Trump}
+
+- name: Sally Jewell
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of the Interior, department: Department of the Interior, start: 2013-04-12, end: 2017-01-20, president: Barack Obama}
+
+- name: Jeh Johnson
+  aliases: [Jeh Charles Johnson]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Homeland Security, department: Department of Homeland Security, start: 2013-12-23, end: 2017-01-20, president: Barack Obama}
+
+- name: John Kelly
+  aliases: [John F. Kelly]
+  not: [usst:d0ccc086-f346-4f74-9e6b-38e0fc6ce105]                         # John R. Kelly of the West Virginia House of Delegates
+  source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump      # FiveThirtyEight has 31 December 2018 as his last day; Mick Mulvaney acted from 2 January
+  roles:
+  - {title: Secretary of Homeland Security, department: Department of Homeland Security, start: 2017-01-20, end: 2017-07-28, president: Donald Trump}
+  - {title: White House Chief of Staff, department: White House Office, start: 2017-07-31, end: 2019-01-02, president: Donald Trump}
+
+- name: Robert F. Kennedy Jr.
+  aliases: [RFK Jr., Robert Kennedy Jr., Robert Francis Kennedy Jr., Bobby Kennedy Jr.]
+  # Without the "Jr." the name could be his father's, so config/aliases.yml switches "Robert F. Kennedy" and the like off.
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Secretary of Health and Human Services, department: Department of Health and Human Services, start: 2025-02-13, end: "", president: Donald Trump}
+
+- name: John Kerry
+  aliases: [John F. Kerry]
+  party: Democrat                                                          # Senator for Massachusetts to 1 February 2013 (unitedstates/congress-legislators)
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of State, department: Department of State, start: 2013-02-01, end: 2017-01-20, president: Barack Obama}
+
+- name: John B. King Jr.
+  # "John King" is left off the aliases: a member of the South Carolina House and others share it. He was acting secretary
+  # from 1 January to 14 March 2016, under 90 days.
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Education, department: Department of Education, start: 2016-03-14, end: 2017-01-20, president: Barack Obama}
+
+- name: Ron Klain
+  aliases: [Ronald Klain, Ronald A. Klain]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: White House Chief of Staff, department: White House Office, start: 2021-01-20, end: 2023-02-07, president: Joe Biden}
+
+- name: Eric Lander
+  aliases: [Eric S. Lander]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Director of the Office of Science and Technology Policy, department: Office of Science and Technology Policy, start: 2021-06-02, end: 2022-02-18, president: Joe Biden}
+
+- name: Jack Lew
+  aliases: [Jacob Lew, Jacob J. Lew]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of the Treasury, department: Department of the Treasury, start: 2013-02-28, end: 2017-01-20, president: Barack Obama}
+
+- name: Robert Lighthizer
+  aliases: [Bob Lighthizer, Robert E. Lighthizer]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: United States Trade Representative, department: Office of the United States Trade Representative, start: 2017-05-15, end: 2021-01-20, president: Donald Trump}
+
+- name: Kelly Loeffler
+  is: us:L000594
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Administrator of the Small Business Administration, department: Small Business Administration, start: 2025-02-20, end: "", president: Donald Trump}
+
+- name: Howard Lutnick
+  aliases: [Howard W. Lutnick]
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Secretary of Commerce, department: Department of Commerce, start: 2025-02-21, end: "", president: Donald Trump}
+
+- name: Loretta Lynch
+  aliases: [Loretta E. Lynch]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Attorney General, department: Department of Justice, start: 2015-04-27, end: 2017-01-20, president: Barack Obama}
+
+- name: Joseph Maguire
+  source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump
+  roles:
+  - {title: Acting Director of National Intelligence, department: Office of the Director of National Intelligence, start: 2019-08-16, end: 2020-02-21, president: Donald Trump}
+
+- name: Jim Mattis
+  aliases: [James Mattis, James N. Mattis]
+  source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump      # FiveThirtyEight has 31 December 2018; Patrick Shanahan acted from 1 January
+  roles:
+  - {title: Secretary of Defense, department: Department of Defense, start: 2017-01-20, end: 2019-01-01, president: Donald Trump}
+
+- name: Alejandro Mayorkas
+  aliases: [Ali Mayorkas, Alejandro N. Mayorkas]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Secretary of Homeland Security, department: Department of Homeland Security, start: 2021-02-02, end: 2025-01-20, president: Joe Biden}
+
+- name: Kevin McAleenan
+  aliases: [Kevin K. McAleenan]
+  source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump
+  roles:
+  - {title: Acting Secretary of Homeland Security, department: Department of Homeland Security, start: 2019-04-11, end: 2019-11-13, president: Donald Trump}
+
+- name: Gina McCarthy
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv     # Wikipedia's Cabinet page has 18 July 2013
+  roles:
+  - {title: Administrator of the Environmental Protection Agency, department: Environmental Protection Agency, start: 2013-07-19, end: 2017-01-20, president: Barack Obama}
+
+- name: Bob McDonald
+  aliases: [Robert McDonald, Robert A. McDonald]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Veterans Affairs, department: Department of Veterans Affairs, start: 2014-07-30, end: 2017-01-20, president: Barack Obama}
+
+- name: Denis McDonough
+  aliases: [Denis R. McDonough]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: White House Chief of Staff, department: White House Office, start: 2013-01-25, end: 2017-01-20, president: Barack Obama,
+     source: "https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv"}
+  - {title: Secretary of Veterans Affairs, department: Department of Veterans Affairs, start: 2021-02-09, end: 2025-01-20, president: Joe Biden}
+
+- name: Linda McMahon
+  aliases: [Linda E. McMahon]
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Administrator of the Small Business Administration, department: Small Business Administration, start: 2017-02-14, end: 2019-04-12, president: Donald Trump,
+     source: "https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv"}
+  - {title: Secretary of Education, department: Department of Education, start: 2025-03-03, end: "", president: Donald Trump}
+
+- name: Mark Meadows
+  is: us:M001187
+  not: [usst:aad0fad7-d397-40b2-98b0-fbcd8438636b]                         # Mark S. Meadows, mayor of East Lansing, Michigan
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: White House Chief of Staff, department: White House Office, start: 2020-03-31, end: 2021-01-20, president: Donald Trump}
+
+- name: Steven Mnuchin
+  aliases: [Steve Mnuchin, Steven T. Mnuchin]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of the Treasury, department: Department of the Treasury, start: 2017-02-13, end: 2021-01-20, president: Donald Trump}
+
+- name: Ernest Moniz
+  aliases: [Ernest J. Moniz]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Energy, department: Department of Energy, start: 2013-05-21, end: 2017-01-20, president: Barack Obama}
+
+- name: Markwayne Mullin
+  is: us:M001190
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Secretary of Homeland Security, department: Department of Homeland Security, start: 2026-03-24, end: "", president: Donald Trump}
+
+- name: Mick Mulvaney
+  is: us:M001182
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Director of the Office of Management and Budget, department: Office of Management and Budget, start: 2017-02-16, end: 2020-03-31, president: Donald Trump}
+  - {title: Acting White House Chief of Staff, department: White House Office, start: 2019-01-02, end: 2020-03-31, president: Donald Trump,
+     source: "https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump"}
+
+- name: Kirstjen Nielsen
+  aliases: [Kirstjen M. Nielsen]
+  # She resigned on Sunday 7 April 2019 and stayed until Wednesday the 10th ("Nielsen to stay on at DHS through Wednesday", The Hill); Kevin McAleenan acted from the 11th.
+  source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump
+  roles:
+  - {title: Secretary of Homeland Security, department: Department of Homeland Security, start: 2017-12-06, end: 2019-04-10, president: Donald Trump}
+
+- name: Kristi Noem
+  is: usst:e76e3662-0567-4615-9142-655989f08ff4                            # Governor of South Dakota to January 2025. Her years in the House are a separate record, us:N000184.
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Secretary of Homeland Security, department: Department of Homeland Security, start: 2025-01-25, end: 2026-03-24, president: Donald Trump}
+
+- name: Sonny Perdue
+  party: Republican                                                        # Governor of Georgia 2003 to 2011 (github.com/jacobkap/governors, from the National Governors Association)
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Agriculture, department: Department of Agriculture, start: 2017-04-25, end: 2021-01-20, president: Donald Trump}
+
+- name: Tom Perez
+  aliases: [Thomas Perez, Thomas E. Perez]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Labor, department: Department of Labor, start: 2013-07-23, end: 2017-01-20, president: Barack Obama}
+
+- name: Rick Perry
+  party: Republican                                                        # Governor of Texas 2000 to 2015 (github.com/jacobkap/governors, from the National Governors Association)
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Energy, department: Department of Energy, start: 2017-03-02, end: 2019-12-01, president: Donald Trump}
+
+- name: Chris Pilkerton
+  aliases: [Christopher Pilkerton]
+  source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump
+  roles:
+  - {title: Acting Administrator of the Small Business Administration, department: Small Business Administration, start: 2019-04-13, end: 2020-01-14, president: Donald Trump}
+
+- name: Mike Pompeo
+  is: us:P000602
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Director of the Central Intelligence Agency, department: Central Intelligence Agency, start: 2017-01-23, end: 2018-04-26, president: Donald Trump}
+  - {title: Secretary of State, department: Department of State, start: 2018-04-26, end: 2021-01-20, president: Donald Trump}
+
+- name: Samantha Power
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Barack_Obama            # end: the day the administration ended; FiveThirtyEight has the day after
+  roles:
+  - {title: Ambassador to the United Nations, department: United States Mission to the United Nations, start: 2013-08-05, end: 2017-01-20, president: Barack Obama}
+
+- name: Arati Prabhakar
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Director of the Office of Science and Technology Policy, department: Office of Science and Technology Policy, start: 2022-10-03, end: 2025-01-20, president: Joe Biden}
+
+- name: Tom Price
+  is: us:P000591
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Health and Human Services, department: Department of Health and Human Services, start: 2017-02-10, end: 2017-09-29, president: Donald Trump}
+
+- name: Reince Priebus
+  source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump      # he resigned on 28 July 2017 and John Kelly took over on the 31st
+  roles:
+  - {title: White House Chief of Staff, department: White House Office, start: 2017-01-20, end: 2017-07-31, president: Donald Trump}
+
+- name: Penny Pritzker
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Commerce, department: Department of Commerce, start: 2013-06-26, end: 2017-01-20, president: Barack Obama}
+
+- name: Scott Pruitt
+  aliases: [E. Scott Pruitt]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Administrator of the Environmental Protection Agency, department: Environmental Protection Agency, start: 2017-02-17, end: 2018-07-06, president: Donald Trump}
+
+- name: Gina Raimondo
+  is: usst:eb4a7402-08be-4950-a5f5-c0743bcfcae4                            # Governor of Rhode Island to March 2021
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Secretary of Commerce, department: Department of Commerce, start: 2021-03-03, end: 2025-01-20, president: Joe Biden}
+
+- name: John Ratcliffe
+  is: us:R000601
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Director of National Intelligence, department: Office of the Director of National Intelligence, start: 2020-05-26, end: 2021-01-20, president: Donald Trump,
+     source: "https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv"}
+  - {title: Director of the Central Intelligence Agency, department: Central Intelligence Agency, start: 2025-01-23, end: "", president: Donald Trump}
+
+- name: Michael Regan
+  aliases: [Michael S. Regan]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden               # end: the day before Jane Nishida began to act
+  roles:
+  - {title: Administrator of the Environmental Protection Agency, department: Environmental Protection Agency, start: 2021-03-11, end: 2024-12-31, president: Joe Biden}
+
+- name: Brooke Rollins
+  aliases: [Brooke L. Rollins]
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Secretary of Agriculture, department: Department of Agriculture, start: 2025-02-13, end: "", president: Donald Trump}
+
+- name: Wilbur Ross
+  aliases: [Wilbur L. Ross Jr.]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Commerce, department: Department of Commerce, start: 2017-02-28, end: 2021-01-20, president: Donald Trump}
+
+- name: Cecilia Rouse
+  aliases: [Cecilia E. Rouse]
+  source: https://en.wikipedia.org/wiki/Council_of_Economic_Advisers
+  roles:
+  - {title: Chair of the Council of Economic Advisers, department: Council of Economic Advisers, start: 2021-03-12, end: 2023-03-31, president: Joe Biden}
+
+- name: Marco Rubio
+  is: us:R000595
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Secretary of State, department: Department of State, start: 2025-01-21, end: "", president: Donald Trump}
+
+- name: Eugene Scalia
+  source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump      # FiveThirtyEight has 27 September 2019; Patrick Pizzella acted until the 30th
+  roles:
+  - {title: Secretary of Labor, department: Department of Labor, start: 2019-09-30, end: 2021-01-20, president: Donald Trump}
+
+- name: Jeff Sessions
+  is: us:S001141
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Attorney General, department: Department of Justice, start: 2017-02-09, end: 2018-11-07, president: Donald Trump}
+
+- name: Patrick Shanahan
+  aliases: [Pat Shanahan, Patrick M. Shanahan]
+  source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump
+  roles:
+  - {title: Acting Secretary of Defense, department: Department of Defense, start: 2019-01-01, end: 2019-06-23, president: Donald Trump}
+
+- name: David Shulkin
+  aliases: [David J. Shulkin]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Veterans Affairs, department: Department of Veterans Affairs, start: 2017-02-14, end: 2018-03-28, president: Donald Trump}
+
+- name: Keith Sonderling
+  aliases: [Keith E. Sonderling]
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Acting Secretary of Labor, department: Department of Labor, start: 2026-04-20, end: 2026-10-02, president: Donald Trump}
+  - {title: Secretary of Labor, department: Department of Labor, start: 2026-10-02, end: "", president: Donald Trump}
+
+- name: Julie Su
+  aliases: [Julie A. Su]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Acting Secretary of Labor, department: Department of Labor, start: 2023-03-11, end: 2025-01-20, president: Joe Biden}
+
+- name: Katherine Tai
+  aliases: [Katherine C. Tai]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: United States Trade Representative, department: Office of the United States Trade Representative, start: 2021-03-18, end: 2025-01-20, president: Joe Biden}
+
+- name: Linda Thomas-Greenfield
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Ambassador to the United Nations, department: United States Mission to the United Nations, start: 2021-02-25, end: 2025-01-20, president: Joe Biden}
+
+- name: Rex Tillerson
+  aliases: [Rex W. Tillerson]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of State, department: Department of State, start: 2017-02-01, end: 2018-03-31, president: Donald Trump}
+
+- name: Adrianne Todman
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Acting Secretary of Housing and Urban Development, department: Department of Housing and Urban Development, start: 2024-03-22, end: 2025-01-20, president: Joe Biden}
+
+- name: Scott Turner
+  is: usst:0056333d-ac42-4e10-a608-4c6876cedb01                            # Texas House, District 33 ("Former Texas lawmaker Scott Turner confirmed to lead HUD", texastribune.org, 5 February 2025)
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Secretary of Housing and Urban Development, department: Department of Housing and Urban Development, start: 2025-02-05, end: "", president: Donald Trump}
+
+- name: Tom Vilsack
+  aliases: [Thomas Vilsack, Thomas J. Vilsack]
+  party: Democrat                                                          # Governor of Iowa 1999 to 2007 (github.com/jacobkap/governors, from the National Governors Association)
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Secretary of Agriculture, department: Department of Agriculture, start: 2009-01-20, end: 2017-01-13, president: Barack Obama,
+     source: "https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv"}
+  - {title: Secretary of Agriculture, department: Department of Agriculture, start: 2021-02-24, end: 2025-01-20, president: Joe Biden}
+
+- name: Russell Vought
+  aliases: [Russ Vought, Russell T. Vought]
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Acting Director of the Office of Management and Budget, department: Office of Management and Budget, start: 2019-01-02, end: 2020-07-22, president: Donald Trump,
+     source: "https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump"}
+  - {title: Director of the Office of Management and Budget, department: Office of Management and Budget, start: 2020-07-22, end: 2021-01-20, president: Donald Trump,
+     source: "https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump"}
+  - {title: Director of the Office of Management and Budget, department: Office of Management and Budget, start: 2025-02-07, end: "", president: Donald Trump}
+
+- name: Marty Walsh
+  is: usst:c5d2b098-b520-48a3-956e-98710ac0baec                            # Martin J. Walsh, mayor of Boston. The source dates the end of his term as mayor to 2022; he left for this post.
+  party: Democratic                                                        # openstates/people, his record as a state representative to 2014
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden               # end: the day Julie Su began to act
+  roles:
+  - {title: Secretary of Labor, department: Department of Labor, start: 2021-03-23, end: 2023-03-11, president: Joe Biden}
+
+- name: Andrew Wheeler
+  aliases: [Andrew R. Wheeler]
+  source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump
+  roles:
+  - {title: Acting Administrator of the Environmental Protection Agency, department: Environmental Protection Agency, start: 2018-07-09, end: 2019-02-28, president: Donald Trump}
+  - {title: Administrator of the Environmental Protection Agency, department: Environmental Protection Agency, start: 2019-02-28, end: 2021-01-20, president: Donald Trump}
+
+- name: Matthew Whitaker
+  aliases: [Matt Whitaker, Matthew G. Whitaker]
+  source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump      # from the day Jeff Sessions resigned to the day William Barr was sworn in
+  roles:
+  - {title: Acting Attorney General, department: Department of Justice, start: 2018-11-07, end: 2019-02-14, president: Donald Trump}
+
+- name: Robert Wilkie
+  aliases: [Robert L. Wilkie]
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of Veterans Affairs, department: Department of Veterans Affairs, start: 2018-07-30, end: 2021-01-20, president: Donald Trump}
+
+- name: Chad Wolf
+  aliases: [Chad F. Wolf]
+  source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump
+  roles:
+  - {title: Acting Secretary of Homeland Security, department: Department of Homeland Security, start: 2019-11-13, end: 2021-01-11, president: Donald Trump}
+
+- name: Chris Wright
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Secretary of Energy, department: Department of Energy, start: 2025-02-03, end: "", president: Donald Trump}
+
+- name: Janet Yellen
+  aliases: [Janet L. Yellen]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Secretary of the Treasury, department: Department of the Treasury, start: 2021-01-26, end: 2025-01-20, president: Joe Biden}
+
+- name: Shalanda Young
+  aliases: [Shalanda D. Young]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: Acting Director of the Office of Management and Budget, department: Office of Management and Budget, start: 2021-03-24, end: 2022-03-17, president: Joe Biden}
+  - {title: Director of the Office of Management and Budget, department: Office of Management and Budget, start: 2022-03-17, end: 2025-01-20, president: Joe Biden}
+
+- name: Lee Zeldin
+  is: us:Z000017
+  official: https://www.whitehouse.gov/administration/cabinet/
+  source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
+  roles:
+  - {title: Administrator of the Environmental Protection Agency, department: Environmental Protection Agency, start: 2025-01-29, end: "", president: Donald Trump}
+
+- name: Jeff Zients
+  aliases: [Jeffrey Zients, Jeffrey D. Zients]
+  source: https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden
+  roles:
+  - {title: White House Chief of Staff, department: White House Office, start: 2023-02-08, end: 2025-01-20, president: Joe Biden}
+
+- name: Ryan Zinke
+  is: us:Z000018
+  source: https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv
+  roles:
+  - {title: Secretary of the Interior, department: Department of the Interior, start: 2017-03-01, end: 2019-01-02, president: Donald Trump}
