@@ -40,6 +40,8 @@ The dry run (`--check`) applies exactly the same checks as Apply, prints one lin
 ```
 
 `candidates` are stored fact-checks whose wording is close to the statement (similarity 0 to 1, best first, at most 5).
+`context`, on the first statement of an answer, is `{"label", "text"}`: what was said just before, under the label of whoever said it. It is never the speaker's words, never checked and never published.
+`order` is the session's place in `config/interviews.yml`.
 `series` are official series whose everyday names appear in the statement, with the published values nearest the interview date.
 
 `ledger/ai/work/summaries.json`
@@ -69,9 +71,9 @@ before the deadline or when the target cannot be read against the series). `targ
 promise of the form "lower than when we came in" it is the series' own figure on the baseline date.
 
 - A daily or weekly series may have no figure for the very day. The last one before it is then used if it is at most ten days older, and `figure_note` says which day it is for.
-- `deadline`, `deadline_note` and `deadline_passed` are on every item, with or without a `pair`. A promise with no date of its own, whose words say nothing else, falls due when the
-  government that made it leaves office: `deadline` is then its last day and `deadline_note` is "end of the term". The figure is the one for the last whole period before that day, and `figure_note` says which.
-  A government whose promises pass to its successor (`carries_over_to` in `config/governments.yml`) has not reached the end of its term.
+- `deadline`, `deadline_note` and `deadline_passed` are on every item, with or without a `pair`. A promise with no date of its own, whose words say nothing else, falls due at the end
+  of the presidential term it was made in (US) or of the Parliament it was made for (UK, `config/parliaments.yml`), whoever led that party's government by then: a manifesto does not lapse when a party changes its leader.
+  `deadline` is then that day and `deadline_note` is "end of the term" or "end of the Parliament". The figure is the one for the last period inside that term (nine tenths of it are enough), and `figure_note` says which.
 - A promise by a governor, a devolved government or a mayor has `gov: ""` and carries `level`, `area` and `government` ("Governor of Texas, Greg Abbott").
 - `last_assessed` (`{"status": "…", "run": "…"}`) is there when the promise was assessed before: its facts have changed since, its deadline has passed, or the assessment is old.
 

@@ -391,7 +391,7 @@ def test_promises_of_states_and_nations_belong_to_their_place_and_person(tmp_pat
     assert load(out, "people/records/usst-gov-tx.json")["promises"].count(bridges["id"]) == 1
 
 
-def test_a_promise_for_the_term_shows_the_governments_last_day_once_it_has_left(tmp_path):
+def test_a_promise_with_no_date_shows_the_end_of_its_term_once_that_has_come(tmp_path):
     ledger = sample.tiny_ledger(tmp_path)
     doc = "https://documents.example.org/manifesto"
     ledger_store.upsert_promises([sample.promise(title=t, made_by="The governing party", status_label="", tracker=sample.REGISTER, url=doc, uid=t, source_made=doc, country=c, gov=g,
@@ -400,7 +400,7 @@ def test_a_promise_for_the_term_shows_the_governments_last_day_once_it_has_left(
                                  "register", root=ledger, complete=False)
     b = sample.run_build(ledger, tmp_path / "out", write=False)
     got = {p["title"]: (p["deadline"], p["deadline_note"]) for p in b.files["promises.json"]["promises"]}
-    assert got["Ended"] == ("2022-01-01", "end of the term") and got["Running"] == ("", "end of the term") and got["Unsaid"] == ("", "")
+    assert got["Ended"] == ("2022-01-01", "end of the term") and got["Running"] == ("", "end of the term") and got["Unsaid"] == ("2022-01-01", "end of the term")
 
 
 def test_a_state_file_carries_at_most_fifty_claims(tmp_path):

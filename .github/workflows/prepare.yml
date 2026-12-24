@@ -33,6 +33,7 @@ jobs:
     env:
       PL_CONTACT: ${{ secrets.PL_CONTACT }}
       HF_HOME: ${{ github.workspace }}/.cache/huggingface
+      PL_AI_LIMITS: ${{ vars.PL_AI_LIMITS }}      # optional: raises the limits in pipeline/config/ai.yml, for example "candidates=3000"
     steps:
       - uses: actions/checkout@v5
         with:
@@ -48,6 +49,12 @@ jobs:
         with:
           path: .cache/huggingface
           key: models-${{ hashFiles('pipeline/embed.py', 'pipeline/reaction.py') }}
+      - name: Keep the documents already read this week
+        uses: actions/cache@v4
+        with:
+          path: pipeline/cache/documents
+          key: documents-${{ github.run_id }}
+          restore-keys: documents-
 
       - name: Take in anything the AI pass left in its inbox   # it was written from the work files this run replaces
         id: ai_apply

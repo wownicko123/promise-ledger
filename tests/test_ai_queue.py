@@ -331,19 +331,40 @@ def test_a_promise_with_no_date_falls_due_when_its_government_leaves(site):
     assert (w["pair"]["deadline"], w["deadline"], w["deadline_note"], w["deadline_passed"]) == ("2024-07-05", "2024-07-05", "end of the term", True)
     assert (got[dated["id"]]["deadline"], got[dated["id"]]["deadline_passed"]) == ("2023-12-31", True)
     assert (got[vague["id"]]["deadline"], got[vague["id"]]["deadline_note"], got[vague["id"]]["deadline_passed"]) == ("", "once the law is passed", False)
-    # still in office, or its promises passed to a successor who is: no end yet
-    for change in ({"end": ""}, {"carries_over_to": "uk-next"}):
-        governments(site, **change)
-        w = next(w for w in ai_queue.promise_items(site.ledger, site.config) if w["id"] == p["id"])
-        assert (w["deadline"], w["deadline_passed"]) == ("", False) and w["pair"]["outcome"]["met"] is None, change
+    governments(site, end="")                                                                               # still in office: no end yet
+    w = next(w for w in ai_queue.promise_items(site.ledger, site.config) if w["id"] == p["id"])
+    assert (w["deadline"], w["deadline_passed"]) == ("", False) and w["pair"]["outcome"]["met"] is None
 
 
-def test_a_government_whose_promises_carry_over_ends_with_its_successor(site):
-    path = site.config / "governments.yml"
-    path.write_text(yaml.safe_dump([{"key": "a", "end": "2024-01-01", "carries_over_to": "b"}, {"key": "b", "end": "2025-01-01", "carries_over_to": "a"}, {"key": "c", "end": "2023-05-05"}]))
-    assert ai_queue.last_days(site.config) == {"a": "2025-01-01", "b": "2024-01-01", "c": "2023-05-05"}      # and a circle written by mistake does not hang
-    path.write_text("not: [valid")
-    assert ai_queue.last_days(site.config) == {}
+def test_a_period_that_had_all_but_ended_with_the_term_is_the_one_it_is_judged_on():
+    monthly = {"key": "m", "frequency": "monthly", "points": [["2024-04", 92.9], ["2024-05", 94.0], ["2024-06", 95.0]]}
+    quarterly = {"key": "q", "frequency": "quarterly", "points": [["2024-Q1", 0.7], ["2024-Q2", 0.6]]}
+    assert ai_queue.figure_at(monthly, "2024-05-30", ai_queue.PARLIAMENT) == (["2024-05", 94.0], "2024-05 had all but ended on 2024-05-30")
+    assert ai_queue.figure_at(monthly, "2024-05-20", ai_queue.TERM)[0] == ["2024-04", 92.9]                  # a third of May came after
+    assert ai_queue.figure_at(quarterly, "2024-05-30", ai_queue.PARLIAMENT)[0] == ["2024-Q1", 0.7]
+    assert ai_queue.figure_at(monthly, "2024-05-20")[0] == ["2024-05", 94.0]                                 # a promise's own date: the period it falls in
+
+
+def test_a_uk_promise_runs_to_the_end_of_its_parliament_whoever_leads_the_party(site):
+    (site.config / "governments.yml").write_text(yaml.safe_dump([
+        {"key": "uk-a", "country": "UK", "start": "2016-07-13", "end": "2019-07-24"}, {"key": "uk-b", "country": "UK", "start": "2024-07-05", "end": "2026-07-20"},
+        {"key": "us-c", "country": "US", "start": "2017-01-20", "end": "2021-01-20"}, {"key": "us-d", "country": "US", "start": "2025-01-20", "end": ""}]))
+    (site.config / "parliaments.yml").write_text(yaml.safe_dump([
+        {"elected": "2024-07-04", "dissolved": ""}, {"elected": "2015-05-07", "dissolved": "2017-05-03"}, {"elected": "2017-06-08", "dissolved": "2019-11-06"},
+        {"elected": "2019-12-12", "dissolved": "2024-05-30"}]))
+    terms = ai_queue.Terms(site.config)
+
+    def due(gov, made, **kw):
+        return ai_queue.due({"gov": gov, "made_on": made, **kw}, terms)
+    assert due("uk-a", "2016-10-05") == ("2017-05-03", "end of the Parliament")
+    assert due("uk-a", "2017-05-18") == ("2019-11-06", "end of the Parliament")                              # the manifesto of the campaign: the next Parliament
+    assert due("uk-a", "2018-02-01") == ("2019-11-06", "end of the Parliament")                              # not the day the Prime Minister left
+    assert due("uk-b", "2024-06-13") == ("", "") == due("uk-b", "2024-06-13", deadline_note="end of the Parliament")      # still sitting, though the leader changed
+    assert due("us-c", "2016-10-22") == ("2021-01-20", "end of the term") and due("us-d", "2025-03-04") == ("", "")
+    assert due("uk-a", "2017-05-18", deadline="2022-03-31") == ("2022-03-31", "") and due("uk-a", "2017-05-18", deadline_note="once the law is passed") == ("", "")
+    assert due("", "2017-05-18") == ("", "") == due("nobody", "2017-05-18")                                  # a state's or a nation's: no term is known
+    (site.config / "governments.yml").write_text("not: [valid")
+    assert ai_queue.due({"gov": "uk-a", "made_on": "2016-10-05"}, ai_queue.Terms(site.config)) == ("", "")
 
 
 def assess(site, rec, status, run_on):

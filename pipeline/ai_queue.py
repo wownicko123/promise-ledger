@@ -58,6 +58,7 @@ SECTION = {"person": "people", "place": "places", "government": "governments"}
 REASSESS_DAYS = 60                       # config/ai.yml: reassess_after_days
 UNSETTLED = ("in-progress", "stalled", "not-rated")     # statuses that time alone can change
 TERM = "end of the term"                 # what the register writes when a promise gives no date of its own
+PARLIAMENT = "end of the Parliament"     # the same for a UK promise
 NEAR_DAYS = 10                           # a daily or weekly series: how long before a deadline its last figure may be
 
 
@@ -244,41 +245,54 @@ def summary_items(data, minimum: bool = True) -> tuple[list[dict], list[str]]:
 
 # ---------------------------------------------------------------- promises
 
-def last_days(governments: Path = common.CONFIG) -> dict[str, str]:
-    """The last day in office of every government that has left: {government key: date}. Takes governments.yml or its folder.
+class Terms:
+    """When a promise with no date of its own falls due. The same rule for every party and both countries:
 
-    A government whose promises pass to its successor (`carries_over_to` in config/governments.yml: Labour's
-    2024 pledges did not lapse when the Prime Minister changed) has not come to its end until that one has.
+    a US promise at the end of the presidential term (governments.yml); a UK promise at the end of the Parliament
+    it was made for (parliaments.yml), whoever led that party's government by then. While that day has not come, nothing is due.
     """
-    path = Path(governments)
+
+    def __init__(self, config: Path = common.CONFIG):
+        folder = Path(config)
+        path = folder / "governments.yml" if folder.is_dir() else folder
+        self.governments = {str(g["key"]): g for g in _listed(path, "governments") if g.get("key")}
+        self.parliaments = sorted((iso_date(p.get("elected")), iso_date(p.get("dissolved")))
+                                  for p in _listed(path.parent / "parliaments.yml", "parliaments") if iso_date(p.get("elected")))
+
+    def end(self, rec: dict) -> tuple[str, str]:
+        """(the day, what it rests on) for a promise of a national government; ("", "") while its term is still running or unknown."""
+        gov = self.governments.get(str(rec.get("gov") or ""))
+        if not gov:
+            return "", ""
+        if gov.get("country") == "UK" and self.parliaments:
+            made = iso_date(rec.get("made_on")) or iso_date(gov.get("start"))
+            for _elected, dissolved in self.parliaments:
+                if not dissolved or made < dissolved:      # made during a campaign: the Parliament that election chose
+                    return (dissolved, PARLIAMENT) if dissolved else ("", "")
+            return "", ""
+        return (iso_date(gov.get("end")), TERM) if iso_date(gov.get("end")) else ("", "")
+
+
+def _listed(path: Path, name: str) -> list[dict]:
     try:
-        raw = yaml.safe_load((path / "governments.yml" if path.is_dir() else path).read_text(encoding="utf-8")) or []
+        raw = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or []
     except (OSError, yaml.YAMLError):
-        return {}
-    raw = raw.get("governments") if isinstance(raw, dict) else raw
-    govs = {str(g["key"]): g for g in raw or [] if isinstance(g, dict) and g.get("key")}
-    out = {}
-    for key, last in govs.items():
-        seen = {key}
-        while last.get("carries_over_to") in govs and last["carries_over_to"] not in seen:
-            seen.add(last["carries_over_to"])
-            last = govs[last["carries_over_to"]]
-        if iso_date(last.get("end")):
-            out[key] = iso_date(last["end"])
-    return out
+        return []
+    raw = raw.get(name) if isinstance(raw, dict) else raw
+    return [r for r in raw or [] if isinstance(r, dict)]
 
 
-def due(rec: dict, ends: dict[str, str]) -> tuple[str, str]:
+def due(rec: dict, terms: Terms | None) -> tuple[str, str]:
     """When a promise (or a pair) falls due: (date, what that rests on).
 
-    Its own deadline, with nothing more to say. With none, and nothing else said ("by the end of the Parliament"),
-    the last day of the government that made it, once that has come: (that day, TERM). ("", "") when neither is known.
+    Its own deadline, with nothing more to say. With none, and nothing else said than "end of the term" or
+    "end of the Parliament", the day that term ended, once it has: (that day, TERM or PARLIAMENT). ("", "") when neither is known.
     """
     day = iso_date(rec.get("deadline"))
     if day:
         return day, ""
-    if clean(rec.get("deadline_note")).casefold() in ("", TERM) and ends.get(rec.get("gov") or ""):
-        return ends[rec["gov"]], TERM
+    if terms and clean(rec.get("deadline_note")).casefold() in ("", TERM, PARLIAMENT.casefold()):
+        return terms.end(rec)
     return "", ""
 
 
@@ -286,8 +300,8 @@ def figure_at(series: dict, day: str, basis: str = "") -> tuple[list | None, str
     """The stored figure a deadline is judged on, and a note when it is not that day's own.
 
     Monthly, quarterly and yearly series: the period the deadline falls in, or the latest one while that is not
-    published. At the end of a term, the last whole period inside it: a Prime Minister who left on 5 July is not
-    judged on July to September. Daily and weekly series often have no figure for the very day (20 January 2025
+    published. At the end of a term, the last period inside it: a Parliament dissolved on 30 May is judged on May,
+    which had all but ended, and not on April to June, a third of which came after it. Daily and weekly series often have no figure for the very day (20 January 2025
     was a public holiday): the last one before it stands in if it is at most ten days older.
     """
     if figures._frequency(series) in ("daily", "weekly"):
@@ -296,13 +310,17 @@ def figure_at(series: dict, day: str, basis: str = "") -> tuple[list | None, str
         if not bounds or (dt.date.fromisoformat(day) - bounds[1]).days > NEAR_DAYS:
             return None, f"no figure for {day} or the {NEAR_DAYS} days before it"
         return found, "" if bounds[0] <= dt.date.fromisoformat(day) <= bounds[1] else f"no figure for {day}: the last one before it, for {found[0]}, is used"
-    if basis == TERM:
+    if basis in (TERM, PARLIAMENT):
+        found = figures.containing(series, day)
+        bounds = figures.period_bounds(found[0]) if found else None
+        if bounds and (dt.date.fromisoformat(day) - bounds[0]).days >= 0.9 * ((bounds[1] - bounds[0]).days + 1):
+            return found, f"{found[0]} had all but ended on {day}"
         found = figures.published_before(series, day)
         return found, f"the last whole period before {day} is {found[0]}" if found else f"no figure before {day}"
     return figures.containing(series, day) or figures.latest(series), ""
 
 
-def pair_outcome(pair: dict, series: dict, today: str, ends: dict[str, str] | None = None) -> dict:
+def pair_outcome(pair: dict, series: dict, today: str, terms: Terms | None = None) -> dict:
     """What the stored figures say about a promise that named a number. All of it is arithmetic done here.
 
     target       the number promised. "Lower than when we came in" (target_from: baseline) is the
@@ -310,15 +328,15 @@ def pair_outcome(pair: dict, series: dict, today: str, ends: dict[str, str] | No
     figure       once the deadline has passed: the figure it is judged on (figure_at). None before the deadline.
     met          True or False once there is a figure and a target to hold it against, else None.
     figure_note  only when the figure is not the deadline's own: which day or period it is for.
-    deadline,    only when the promise gave no date and the government has left: its last day,
-    deadline_basis  and "end of the term".
+    deadline,    only when the promise gave no date and its term has ended: that day,
+    deadline_basis  and "end of the term" or "end of the Parliament".
     """
     start = iso_date(pair.get("baseline_date"))
     target = pair.get("target_value")
     if pair.get("target_from") == "baseline" and target is None and start:
         base = figures.containing(series, start) or figures.published_before(series, start)
         target = base[1] if base else None
-    deadline, basis = due(pair, ends or {})
+    deadline, basis = due(pair, terms)
     passed = bool(deadline) and deadline <= today
     figure, note = figure_at(series, deadline, basis) if passed else (None, "")
     met = None
@@ -342,7 +360,7 @@ def promise_items(ledger: Path, config: Path = common.CONFIG) -> list[dict]:
     ledger = Path(ledger)
     series = figures.load_series(ledger)
     pairs = {p.get("id"): p for p in (read_json(ledger / "pairs.json") or {}).get("pairs") or [] if isinstance(p, dict)}
-    today, ends = common.today(), last_days(config)
+    today, terms = common.today(), Terms(config)
     items = []
     for p in read_jsonl(ledger / "promises.jsonl"):
         if p.get("tracker") != REGISTER:
@@ -359,8 +377,8 @@ def promise_items(ledger: Path, config: Path = common.CONFIG) -> list[dict]:
             # "at made": the figure for the period the promise (or its stated baseline) falls in, else the last before it.
             start = iso_date(pair.get("baseline_date")) or iso_date(p.get("made_on"))
             at_made = (figures.containing(s, start) or figures.published_before(s, start)) if start else None
-            pair = {"gov": p.get("gov", ""), **pair}
-            outcome = pair_outcome(pair, s, today, ends)
+            pair = {"gov": p.get("gov", ""), "made_on": p.get("made_on", ""), **pair}
+            outcome = pair_outcome(pair, s, today, terms)
             item["pair"] = {"target_value": outcome["target"], "target_unit": pair.get("target_unit", ""),
                             "target_direction": pair.get("target_direction", ""), "deadline": outcome.get("deadline") or pair.get("deadline", ""),
                             "series": {"key": s["key"], "name": s.get("name", ""), "units": s.get("units", ""), "page_url": s.get("page_url", ""),
@@ -370,7 +388,7 @@ def promise_items(ledger: Path, config: Path = common.CONFIG) -> list[dict]:
             # the assessment. Before it, each new figure does.
             facts = [at_made, outcome["figure"], None if outcome["deadline_passed"] else figures.latest(s),
                      outcome["target"], pair.get("target_direction", ""), pair.get("deadline", "")]
-        day, basis = due(p, ends) if not iso_date((pair or {}).get("deadline")) else (iso_date(pair["deadline"]), "")
+        day, basis = due(p, terms) if not iso_date((pair or {}).get("deadline")) else (iso_date(pair["deadline"]), "")
         passed = bool(day) and day <= today
         item.update({"deadline": day, "deadline_note": basis or p.get("deadline_note") or "", "deadline_passed": passed})
         item["tracker_url"] = p.get("tracker_url", "")
@@ -389,7 +407,7 @@ def is_old(assessment: dict, today: str, days: int) -> bool:
 # ---------------------------------------------------------------- interviews
 
 def pending_interviews(ledger: Path) -> list[dict]:
-    """Prepared interviews that need checking: [{id, date, failed}].
+    """Prepared interviews that need checking: [{id, date, failed, order}].
 
     One with no published check of the same transcript, or one whose published finding no longer
     agrees with a matched fact-check because the fact-checker changed its rating since. For the
@@ -426,7 +444,7 @@ def pending_interviews(ledger: Path) -> list[dict]:
                 if fresh:
                     write_json(f, work)
         if due:
-            out.append({"id": f.stem, "date": work.get("date", ""), "failed": failed.get(f.stem, 0)})
+            out.append({"id": f.stem, "date": work.get("date", ""), "failed": failed.get(f.stem, 0), "order": work.get("order") or 0})
     return out
 
 
@@ -447,7 +465,8 @@ def refresh_index(ledger: Path, config: Path = common.CONFIG, counts: dict | Non
     pending = pending_interviews(ledger)
     since = _waiting(state.get("interviews") or {}, [p["id"] for p in pending], today)
     # an interview whose every finding was rejected twice goes to the back, so it cannot hold the three places for ever
-    pending.sort(key=lambda p: (p["failed"] >= 2, since[p["id"]], p["id"]))
+    # those that started waiting on the same day go in the order of config/interviews.yml, which alternates countries and parties
+    pending.sort(key=lambda p: (p["failed"] >= 2, since[p["id"]], p["order"], p["id"]))
     state["interviews"] = since
     if counts is None:
         old = read_json(work / "index.json") or {}

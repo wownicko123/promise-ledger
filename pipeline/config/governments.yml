@@ -1,7 +1,6 @@
 # National governments the ledger groups promises by, oldest first within each country.
 # Dates are the days the leader took and left office. `end: ""` means in office.
-# carries_over_to: the government that took this one's promises over when only the leader changed. A promise with no
-# date of its own is tested on its government's last day in office; for these, on the last day of the one named here.
+# A promise with no date of its own is tested at the end of the presidential term (US) or of the Parliament it was made for (UK: parliaments.yml).
 # Sources: unitedstates/congress-legislators executive.yaml (US); UK Parliament Members API and GOV.UK (UK).
 # Checked 24 December 2026. When a government changes, add a row here; nothing else needs editing.
 
@@ -85,7 +84,6 @@
   start: "2024-07-05"
   end: "2026-07-20"
   note: Labour's 2024 manifesto pledges were made under Keir Starmer and carry over to the Burnham government.
-  carries_over_to: uk-burnham
 
 - key: uk-burnham
   country: UK

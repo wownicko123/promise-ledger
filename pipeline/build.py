@@ -488,7 +488,7 @@ class Build:
         self.promise_place: dict[str, tuple] = {}                    # id -> (country, area)
         self.unknown_statuses = Counter()
         import ai_queue
-        ends = ai_queue.last_days(self.governments_path)
+        terms = ai_queue.Terms(self.governments_path)
         order = sorted(raw.values(), key=lambda r: (r.get("country", ""), r.get("tracker", ""), r.get("title", ""), r["id"]))
         for src in order:
             pid_ = src["id"]
@@ -510,8 +510,12 @@ class Build:
             rec["topic"] = src.get("topic") or self.topics.match(src.get("title", ""), src.get("quote", ""), limit=1)[0]
             rec["tracker_url"] = src.get("tracker_url") or ""
             rec["deadline_note"] = src.get("deadline_note") or ""
-            # "end of the term": once that government has left, its last day is the deadline
-            rec["deadline"] = ai_queue.due(src, ends)[0] if src.get("deadline") or rec["deadline_note"] else ""
+            # No date of its own: once its term or its Parliament has ended, that day is the deadline, and the note says which.
+            # A tracker's promise keeps what the tracker says about it.
+            rec["deadline"] = iso_date(src.get("deadline")) or ""
+            if not rec["deadline"] and src.get("tracker") == ai_queue.REGISTER:
+                rec["deadline"], basis = ai_queue.due(src, terms)
+                rec["deadline_note"] = basis or rec["deadline_note"]
             rec.update({k: src[k] for k in sorted(src) if k not in rec and k not in PROMISE_LEDGER_ONLY})
 
             # Who gave the rating is always explicit. A tracker's own label wins: an AI assessment is
