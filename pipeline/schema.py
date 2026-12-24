@@ -91,13 +91,15 @@ def claim(*, text, speaker, rating_label, checker, url, title="", said_on="", re
 
 def promise(*, title, made_by, status_label, tracker, url, quote="", made_on="", updated_on="", country="",
             area="", party="", gov="", topic="", via="", source_made="", level="national", uid="",
-            tracker_url="", said_in="") -> dict:
+            tracker_url="", said_in="", deadline="", deadline_note="") -> dict:
     """A commitment, and where one exists a named tracker's published rating of whether it was delivered.
 
     `url` is the record's source: the tracker's page for the promise, or for the ledger's own register
     the document the promise was made in. Several promises can come from one document, so `uid`
     (for example a short slug of the promise) is added to the id when given.
     `tracker_url` is a plain link to an independent tracker's page about the same promise.
+    `deadline` is the day the promise itself falls due; `deadline_note` says in words what it rests on, or
+    what the promise says instead of a date ("end of the term").
     """
     from common import make_id, now_iso
     url = http_url(url)
@@ -116,6 +118,8 @@ def promise(*, title, made_by, status_label, tracker, url, quote="", made_on="",
         "source_made": http_url(source_made),
         "said_in": clean(said_in, 160),      # the speech or document, in words
         "tracker_url": http_url(tracker_url),
+        "deadline": iso_date(deadline),
+        "deadline_note": clean(deadline_note, 80),
         "status": norm_status(status_label),
         "status_label": clean(status_label, LIMITS["label"]),
         "tracker": clean(tracker, 80),
@@ -179,8 +183,12 @@ def check_promise(r: dict) -> list[str]:
         e.append("status does not match the tracker's label")
     if r.get("country") not in COUNTRIES:
         e.append(f"country {r.get('country')!r}")
-    for f in ("made_on", "updated_on"):
-        if not _date_ok(r.get(f, "")):
+    if r.get("level", "national") not in LEVELS:
+        e.append(f"level {r.get('level')!r}")
+    if r.get("government") and not r.get("gov") and (r.get("level", "national") == "national" or not r.get("area")):
+        e.append("made in an office that is not a national government's, yet no state, nation or level is given")
+    for f in ("made_on", "updated_on", "deadline"):
+        if not _date_ok(r.get(f) or ""):
             e.append(f"bad date in {f}")
     return e
 

@@ -51,6 +51,7 @@ WHY_WORD_LIMIT = 60                   # words an AI finding on a promise may use
 AI_CONFIG = common.CONFIG / "ai.yml"  # holds `banned_words`; the file may not exist yet
 AI_RULES = common.CONFIG              # the folder ai_apply.Rules reads for the strict re-check of AI-written ledger files
 NATIONS = ["England", "Scotland", "Wales", "Northern Ireland"]
+REGISTER = "Promise ledger register"  # the ledger's own promises; every other tracker is somebody else's
 
 # ---- the shapes DATA.md asks for (required keys only; optional ones are listed in DATA.md)
 PERSON_COLS = ["id", "name", "country", "level", "body", "party", "area", "district", "current", "claims", "promises", "shard"]
@@ -180,6 +181,12 @@ def ai_rules() -> tuple[re.Pattern | None, int]:
     return pattern, limit if isinstance(limit, int) and limit > 0 else WHY_WORD_LIMIT
 
 
+def opened_ok(ev: dict) -> bool:
+    """`opened` is the day code opened the link, or "" when the page could not be read. Older records have no such field."""
+    day = ev.get("opened", "")
+    return day == "" or isinstance(day, str) and iso_date(day) == day and day <= latest_allowed()
+
+
 def promise_ai_problems(ai, word_limit: int = WHY_WORD_LIMIT) -> list[str]:
     """What is wrong with the AI assessment attached to a promise (an empty list if nothing is)."""
     if not isinstance(ai, dict):
@@ -202,6 +209,8 @@ def promise_ai_problems(ai, word_limit: int = WHY_WORD_LIMIT) -> list[str]:
     if ai.get("reviewed") not in (True, False):
         e.append("ai block without reviewed flag")
     evidence = ai.get("evidence") or []
+    if isinstance(evidence, list) and any(isinstance(x, dict) and not opened_ok(x) for x in evidence):
+        e.append("an evidence item's `opened` is not a date")
     if not isinstance(evidence, list) or not all(isinstance(x, dict) and http_url(x.get("url")) for x in evidence):
         e.append("an evidence item has no http(s) url")
     elif not evidence and ai.get("status") != "not-rated":
@@ -289,6 +298,8 @@ def check_interview(t: Checks, iv: dict, where: str, group: str, claim_ids: set 
                 problems.append(f"evidence kind {ev.get('kind')!r}")
             if not ev.get("title"):
                 problems.append("an evidence item has no title")
+            if not opened_ok(ev):
+                problems.append(f"evidence `opened` {ev.get('opened')!r} is not a date")
             if ev.get("kind") == "official-data":
                 data = ev.get("data")
                 gone = [k for k in NEED["official-data comparison"] if not isinstance(data, dict) or k not in data]
@@ -582,6 +593,7 @@ def check_data(t: Checks, root: Path, strict: bool) -> None:
     # ---- promises
     banned, why_limit = ai_rules()
     k_rated = t.begin(G, "who rated each promise is explicit and sound")
+    k_owner = t.begin(G, "every register promise names its government, or its state or nation")
     k_words = t.begin(G, "AI-written text uses no banned words")
     if banned is None:
         t.notes.append(f"{AI_CONFIG.name} is absent or lists no banned_words: AI-written text was not screened for them")
@@ -595,6 +607,10 @@ def check_data(t: Checks, root: Path, strict: bool) -> None:
         promises[p["id"]] = p
         t.test(k_scale, p["status"] in schema.STATUSES, where, f"status {p['status']!r} is not on the scale")
         t.test(k_scale, p["country"] in schema.COUNTRIES, where, f"country {p['country']!r}")
+        t.test(k_scale, (p["level"] or "national") in schema.LEVELS, where, f"level {p['level']!r}")
+        t.test(k_owner, bool(p["gov"]) or p["tracker"] != REGISTER or p["level"] in ("state", "devolved", "local") and bool(p["area"]), where,
+               "a register promise with no national government must name its level and its state or nation")
+        t.test(k_keys, not p.get("deadline") or iso_date(p["deadline"]) == p["deadline"], where, f"deadline {p.get('deadline')!r} is not a date")
         t.test(k_urls, bool(http_url(p["url"])), where, "promise has no http(s) url")
         t.test(k_future, max(p.get("updated_on") or "", p.get("made_on") or "") <= latest, where, "dated after today")
         for h in p["history"] or []:
@@ -683,6 +699,9 @@ def check_data(t: Checks, root: Path, strict: bool) -> None:
             t.test(k_keys, n["name"] in NATIONS, where, "not one of the four nations")
             rating_keys((n["claims"] or {}).get("ratings"), where)
             status_keys((n["promises"] or {}).get("statuses"), where)
+            ids = n.get("promise_ids") or []
+            t.test(k_promise, all(i in promises for i in ids), where, "lists a promise that is not in promises.json")
+            t.test(k_count, len(ids) == (n["promises"] or {}).get("n"), where, "promise list does not match the nation's promise count")
     for r in uk.get("regions") or []:
         need(t, k_keys, r, "region", f"places/uk.json region {r.get('name', '?') if isinstance(r, dict) else '?'}")
     mp_seen = Counter()

@@ -167,7 +167,7 @@ def find_dates(text: str) -> list[Found]:
     """Every date in a text, in words or in figures. "4/7/2021" is given both ways round: nothing says which was meant."""
     text = text or ""
     out: list[Found] = []
-    work = text
+    work = list(text)
 
     def add(m, year, month, day):
         try:
@@ -181,7 +181,7 @@ def find_dates(text: str) -> list[Found]:
         add(m, int(m["y"] or 0), _month(m["mon"]), int(m["d"]))
     for form in _DATE_FORMS:
         hits = []
-        for m in form.finditer(work):
+        for m in form.finditer("".join(work)):
             g = m.groupdict()
             year = int(g.get("y") or 0)
             if 0 < year < 100:
@@ -199,7 +199,7 @@ def find_dates(text: str) -> list[Found]:
             if ok:
                 hits.append((m.start(), m.end()))
         for a, b in hits:                                 # a date is found once: the shorter forms do not see its parts
-            work = work[:a] + "\x00" * (b - a) + work[b:]
+            work[a:b] = "\x00" * (b - a)
     out.sort()
     return out
 

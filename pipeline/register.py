@@ -30,15 +30,23 @@ def load_config() -> list[dict]:
 
 
 def to_record(e: dict) -> dict:
-    """One config entry as a ledger promise. The id comes from the source link and the entry's key."""
+    """One config entry as a ledger promise. The id comes from the source link and the entry's key.
+
+    Its deadline is the entry's own `deadline` and `deadline_note`, or those of its `pair`: a promise falls due
+    whether or not there is a series to measure it.
+    """
+    own = e if e.get("deadline") or e.get("deadline_note") else e.get("pair") or {}
     r = schema.promise(
         title=e["title"], made_by=e["made_by"], status_label="", tracker=TRACKER, url=e["source_url"],
         quote=e.get("quote", ""), made_on=e.get("made_on", ""), country=e["country"], party=e.get("party", ""),
         gov=e.get("gov", ""), topic=e.get("topic", ""), via="register", source_made=e["source_url"],
         level=e.get("level", "national"), area=e.get("area", ""), uid=e["key"],
         tracker_url=e.get("tracker_url", ""), said_in=e.get("said_in", ""),
+        deadline=own.get("deadline") or "", deadline_note=own.get("deadline_note") or "",
     )
     r["key"] = e["key"]
+    if e.get("office") and not e.get("gov"):          # "Governor of Texas, Greg Abbott", as ai_apply.py writes it for documents.yml
+        r["government"] = e["office"] if e["office"] == e["made_by"] else f"{e['office']}, {e['made_by']}"
     return r
 
 
@@ -59,6 +67,9 @@ def check_config(entries: list[dict], governments: set[str]) -> list[str]:
             errs.append(f"{name}: country {e.get('country')!r}")
         if not schema.http_url(e.get("source_url")):
             errs.append(f"{name}: source_url is not an http(s) link")
+        for part in (e, e.get("pair") or {}):
+            if part.get("deadline") and not schema.iso_date(part["deadline"]):
+                errs.append(f"{name}: deadline {part['deadline']!r} is not a date in the form YYYY-MM-DD")
         pair = e.get("pair")
         if pair:
             if pair.get("target_direction") not in ("at_or_below", "at_or_above", "equals"):

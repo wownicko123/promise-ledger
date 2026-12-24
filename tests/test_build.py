@@ -67,7 +67,7 @@ def test_exact_output_for_one_promise(built):
         "government": "Leaderman 2021 to now", "country": "US", "area": "", "level": "national", "made_on": "2021-02-01",
         "source_made": "", "status": "kept", "status_label": "Promise Kept", "tracker": "Tracker One",
         "url": "https://tracker.example.org/p/1", "updated_on": "2024-05-01", "topic": "Health", "first_seen": "2024-07-01",
-        "rated_by": "tracker", "tracker_url": "", "said_in": "",
+        "rated_by": "tracker", "tracker_url": "", "said_in": "", "deadline": "", "deadline_note": "",
         "history": [
             {"date": "2021-06-01", "status": "not-rated", "status_label": "Not Yet Rated", "title": "Work has not started",
              "url": "https://tracker.example.org/p/1/u1", "kind": "tracker-update"},

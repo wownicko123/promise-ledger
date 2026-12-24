@@ -103,7 +103,7 @@ def test_who_gets_a_summary_and_what_the_item_holds(site):
     # Wales: its page counts 11 claims but only 3 can be found, so it is not summarised from a part
     assert any(n.startswith("UK-Wales") for n in info["notes"])
     index = common.read_json(site.ledger / "ai" / "work" / "index.json")
-    assert index["summaries"] == 5 and index["limits"] == {"interviews": 3, "summaries": 60, "promises": 15, "new_promises": 20}
+    assert index["summaries"] == 5 and index["limits"] == {"interviews": 3, "summaries": 60, "promises": 15, "new_promises": 60, "candidates": 600}
     assert index["interviews"] == [] and index["promises"] == 0 and index["waiting"]["summaries"] == 5
 
 
