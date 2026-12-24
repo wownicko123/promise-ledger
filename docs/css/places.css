@@ -102,9 +102,9 @@ table.small th,table.small td{padding:6px 10px 6px 0}
 abbr{text-decoration:none}
 table.small tbody th{color:var(--haze);font-weight:500;font-size:13px;white-space:normal}
 .more{justify-self:start;margin-top:12px}
-#sclist,#sprlist{display:grid;gap:12px}
-#sclist .more,#sprtable .more{margin-top:0}
-#sprtable{display:grid;gap:12px}
+#sclist,#sprlist,#nprlist{display:grid;gap:12px}
+#sclist .more,#sprlist .more,#nprlist .more{margin-top:0}
+#sprlist-t,#nprlist-t{display:grid;gap:12px}
 h2[tabindex]:focus:not(:focus-visible),h3[tabindex]:focus:not(:focus-visible){outline:none}
 .stats:empty{display:none}
 .ntiles > .empty{grid-column:1/-1;background:var(--asphalt);border:0}

@@ -130,7 +130,8 @@ window.PL = (() => {
   /* The standard drawer body for a promise and for a fact-checked claim. */
   /* The label every AI finding wears. */
   const aiTag = a => `<span class="ai${a && a.reviewed ? ' soft' : ''}">${a && a.reviewed ? 'AI-assessed, reviewed' : 'AI-assessed, not reviewed'}</span>`;
-  const evidenceHtml = list => (list || []).length ? `<ul class="plain">${list.map(e => `<li>${link(e.url, e.title || host(e.url))} <span class="src">${esc(host(e.url))}</span></li>`).join('')}</ul>` : '';
+  /* `opened` is the day the pipeline itself fetched the page. Where it could not, nothing is said beside the link. */
+  const evidenceHtml = list => (list || []).length ? `<ul class="plain">${list.map(e => `<li>${link(e.url, e.title || host(e.url))} <span class="src">${esc(host(e.url))}${e.opened ? ', link opened by code on ' + day(e.opened) : ''}</span></li>`).join('')}</ul>` : '';
   /* Who gave a promise its status: a named tracker, the AI pass, or nobody yet. */
   const ratedBy = p => p.rated_by === 'tracker' || p.rated_by === 'ai' || p.rated_by === 'none' ? p.rated_by : p.status_label ? 'tracker' : 'none';
   /* A promise's status as a table cell. A tracker's rating is in the tracker's words with its name; an AI assessment
@@ -165,11 +166,12 @@ window.PL = (() => {
   }
   function promiseHtml(p) {
     const steps = (p.history || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    const src = p.source_made || p.url;
+    const src = p.source_made || p.url, due = [p.deadline ? day(p.deadline) : '', p.deadline && p.deadline_note ? `(${esc(p.deadline_note)})` : esc(p.deadline_note || '')].filter(Boolean).join(' ');
     return `<h2>${esc(p.title)}</h2>
       ${promiseRating(p)}
       ${p.quote ? `<blockquote>${esc(p.quote)}</blockquote>` : ''}
-      <p>${esc(p.made_by || '')}${p.government ? ' · ' + esc(p.government) : ''}${p.made_on ? ' · made ' + day(p.made_on) : ''}${p.topic ? ' · ' + esc(p.topic) : ''}</p>
+      <p>${esc(p.made_by || '')}${p.government ? ' · ' + esc(p.government) : ''}${p.made_on ? ' · made ' + day(p.made_on) + (p.date_note ? ` (${esc(p.date_note)})` : '') : ''}${p.topic ? ' · ' + esc(p.topic) : ''}</p>
+      ${due ? `<p>Deadline: ${due}</p>` : ''}
       ${p.summary ? `<h3>Summary <span class="ai soft">AI summary</span></h3><p>${esc(p.summary)}</p>` : ''}
       ${steps.length ? `<h3>How the status has moved</h3><ul class="steps">${steps.map(s => `<li><time>${day(s.date)}</time><span>${chip('status', s.status, s.status_label || (ST[s.status] || {}).label)}${s.kind === 'ai-assessment' ? ' ' + aiTag(null) : ''}${s.title ? '<br>' + link(s.url, s.title) : ''}</span></li>`).join('')}</ul>` : ''}
       <p class="src">Where it was promised: ${p.said_in ? esc(p.said_in) + ' (' + link(src, host(src) || 'source') + ')' : link(src, host(src) || 'source')}.${safeUrl(p.tracker_url) ? ' An independent tracker follows this promise: ' + link(p.tracker_url, host(p.tracker_url)) + '.' : ''} ${p.person_id ? `<a href="people.html?id=${encodeURIComponent(p.person_id)}">Everything on ${esc(p.made_by)}</a>` : ''}</p>`;

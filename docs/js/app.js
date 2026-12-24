@@ -73,7 +73,7 @@ const inCountry = c => S.country === 'Both' || c === S.country;
 const baseP = p => inCountry(p.country) && (!S.gov || p.gov === S.gov) && (!S.party || p.party === S.party) && (!S.topic || p.topic === S.topic) && p._y0 >= S.from;
 /* A promise holds the rating of its latest recorded event on or before the month in view. */
 const eventAt = (p, c) => { let e = p._ev[0]; for (const x of p._ev) { if (x.m > c) break; e = x; } return e; };
-const nonePromises = () => !PROM.length ? 'No promises have been loaded yet. The first refresh fills this in.' : cutAt() != null ? `No promise in view had been made, or added to this ledger, by ${monthName(P.m)}.` : 'No promises match these filters.';
+const nonePromises = () => !PROM.length ? 'No promises have been loaded yet. The first refresh fills this in.' : view().places.R.length ? 'Only states and nations have promises in view. They are listed by place under “States and nations”.' : cutAt() != null ? `No promise in view had been made, or added to this ledger, by ${monthName(P.m)}.` : 'No promises match these filters.';
 const noneClaims = () => !HASC ? 'No fact-checks have been loaded yet. The first refresh fills this in.' : cutAt() != null ? `No fact-checks in view had been published by ${monthName(P.m)}.` : 'No fact-checks match these filters.';
 
 /* Put a promise's dated events in order. It counts from the first of them; with no history it counts from the date it was last updated.
@@ -112,14 +112,19 @@ function claimScope() {
   return { rows, tot, n, unit, m0, m1, y0: yr(m0), y1: yr(m1), gov: g, okC, whole: m0 % 12 === 0 && (m1 % 12 === 11 || m1 === END) };
 }
 
+/* A promise by a governor, a devolved government or a mayor belongs to its place and to no national government. It counts in the
+   tiles, the map and the search; the walls and the charts of promises keep to national governments and trackers' national lists. */
+const ofPlace = p => !GOV.has(p.gov) && ['state', 'devolved', 'local'].includes(p.level);
+const tally = () => ({ R: [], n: zero(SK), ai: zero(SK), by: { tracker: 0, ai: 0, none: 0 } });
 let VKEY = '', V = null;
+/* What is in view: { R, n, ai, by } for national promises, the same again as `places` for the states and nations and `all` for both. */
 function view() {
   const key = [S.country, S.gov, S.party, S.topic, S.by, S.from, P.m].join('|');
   if (key === VKEY) return V;
-  const R = [], n = zero(SK), ai = zero(SK), by = { tracker: 0, ai: 0, none: 0 };
+  const national = tally(), places = tally(), all = tally();
   for (const p of PROM) if (baseP(p) && p._m0 <= P.m) { const e = eventAt(p, P.m); if (S.by && e.by !== S.by) continue;
-    p._now = e.status; p._byNow = e.by; n[e.status]++; by[e.by]++; if (e.by === 'ai') ai[e.status]++; R.push(p); }
-  VKEY = key; V = { R, n, ai, by, claims: claimScope() };
+    p._now = e.status; p._byNow = e.by; for (const t of [all, ofPlace(p) ? places : national]) { t.n[e.status]++; t.by[e.by]++; if (e.by === 'ai') t.ai[e.status]++; t.R.push(p); } }
+  VKEY = key; V = { ...national, places, all, claims: claimScope() };
   return V;
 }
 /* Who gave the statuses in view, in words. Used under every promise chart so an AI assessment is never read as a tracker's rating. */
@@ -139,7 +144,7 @@ function peopleCount() {
 const ivCountry = v => { const ids = arr(v.speakers).map(s => s && s.person_id).filter(Boolean); return !ids.length ? '' : ids.every(i => /^uk:/.test(i)) ? 'UK' : ids.every(i => /^us/.test(i)) ? 'US' : 'Both'; };
 const ivCount = () => IV.filter(v => { if (!v) return false; const m = mi(v.date), c = ivCountry(v); return (!(m === m) || (m <= P.m && yr(m) >= S.from)) && (S.country === 'Both' || c === S.country || c === 'Both'); }).length;
 function stats() {
-  const v = view(), c = v.claims, all = S.party ? ', all parties' : '', small = n => `${n ? fmt(n) : 'none'} AI-assessed`;
+  const v = view().all, c = view().claims, all = S.party ? ', all parties' : '', small = n => `${n ? fmt(n) : 'none'} AI-assessed`;
   const tiles = [[v.R.length, 'promises on record', v.by.none ? `${fmt(v.by.none)} awaiting assessment` : ''], [v.n.kept, 'kept', small(v.ai.kept)], [v.n.broken, 'broken', small(v.ai.broken)], [v.n['in-progress'] + v.n.stalled, 'in progress or stalled', small(v.ai['in-progress'] + v.ai.stalled)],
     [c.n, 'fact-checks stored' + all], [c.tot.false + c.tot['mostly-false'], 'rated false or mostly false by fact-checkers' + all], [peopleCount(), 'people on record'], [ivCount(), 'interviews checked']];
   $('stats').innerHTML = tiles.map(([n, t, s]) => `<div class="stat"><b>${fmt(n)}</b>${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}</div>`).join('');
@@ -196,8 +201,18 @@ function wallSide(g) {
   const x = g.gov;
   return `<div class="side"><h3>${esc(g.label)}</h3>${x ? `<small>${esc(govDates(x))}</small>` : ''}${x && x.party ? `<small>${dot(x.party)}${esc(party(x.party)[0])}</small>` : ''}${x && x.note ? `<small>${esc(x.note)}</small>` : ''}<small class="count">${plural(g.list.length, 'promise')}</small></div>`;
 }
+/* Promises by state and nation: how many, and a link to the place that lists them. */
+function pPlaces() {
+  const v = view().places, names = new Map(US.filter(s => s && s.code).map(s => [s.code, s.name || s.code])), by = new Map();
+  for (const p of v.R) { const k = (p.country || '') + ':' + (p.area || ''); by.set(k, (by.get(k) || 0) + 1); }
+  const rows = [...by].map(([k, n]) => { const c = k.slice(0, 2), a = k.slice(3); return { c, a, n, name: (c === 'US' && names.get(a)) || a || 'Place not recorded' }; }).sort((x, y) => x.name.localeCompare(y.name)), cs = COUNTRIES.filter(c => rows.some(r => r.c === c));
+  if (!rows.length) return blank('byplace', !PROM.some(ofPlace) ? 'No promises by states or nations have been loaded yet.' : 'No promises by states or nations match these filters.');
+  fill('byplace', cs.map(c => `<div class="byplace"><h4>${esc(CNAME[c])}</h4><ul>${rows.filter(r => r.c === c).map(r => `<li>${r.a ? `<a href="places.html?${c === 'US' ? 'state' : 'nation'}=${encodeURIComponent(r.a)}">${esc(r.name)}</a>` : esc(r.name)} <b>${fmt(r.n)}</b></li>`).join('')}</ul></div>`).join(''));
+  say('byplace', `${plural(v.R.length, 'promise')} in view by ${listing(cs.map(c => { const n = rows.filter(r => r.c === c).length; return c === 'US' ? plural(n, 'US state or territory', 'US states and territories') : plural(n, 'UK nation'); }))}: ${listing(STATUS.filter(s => v.n[s.k]).map(s => `${fmt(v.n[s.k])} ${lower(s.label)}`))}. ${whoRated(v)}`);
+}
 let wallKeys = null; const wallSigs = new Map();
 function pWalls(level) {
+  pPlaces();
   const v = view(), { groups, gaps } = wallGroups(v), el = $('walls');
   if (!groups.length || !PROM.length) { wallKeys = null; blank('walls', nonePromises()); return; }
   const keys = groups.map(g => g.key).concat(gaps.map(x => '-' + x.gov.key)).join('\n'), cs = [...new Set(groups.map(g => g.country))];
@@ -214,7 +229,7 @@ function pWalls(level) {
   }
   twin('walls', ['Government or list', 'Country', 'Promises', ...STATUS.map(s => s.label), 'AI-assessed', 'Rated by a tracker', 'Awaiting assessment'], groups.map(g => [g.label, g.country, g.list.length, ...SK.map(k => g.n[k]), ...['ai', 'tracker', 'none'].map(w => g.list.filter(p => p._byNow === w).length)]), [false, false, true, ...SK.map(() => true), true, true, true]);
   const N = v.R.length, n = v.n;
-  say('walls', `${cutAt() == null ? 'The ledger holds' : `In ${monthName(P.m)} the ledger held`} ${plural(N, 'promise')} in view across ${plural(groups.length, 'government or list', 'governments and lists')}: ${fmt(n.kept)} kept (${pct(n.kept, N)}), ${fmt(n['partly-kept'])} partly kept (${pct(n['partly-kept'], N)}), ${fmt(n['in-progress'])} in progress (${pct(n['in-progress'], N)}), ${fmt(n.stalled)} stalled (${pct(n.stalled, N)}), ${fmt(n.broken)} broken (${pct(n.broken, N)}) and ${fmt(n['not-rated'])} not yet rated (${pct(n['not-rated'], N)}). ${whoRated(v)}`);
+  say('walls', `${cutAt() == null ? 'The ledger holds' : `In ${monthName(P.m)} the ledger held`} ${plural(N, v.places.R.length ? 'national promise' : 'promise')} in view across ${plural(groups.length, 'government or list', 'governments and lists')}: ${fmt(n.kept)} kept (${pct(n.kept, N)}), ${fmt(n['partly-kept'])} partly kept (${pct(n['partly-kept'], N)}), ${fmt(n['in-progress'])} in progress (${pct(n['in-progress'], N)}), ${fmt(n.stalled)} stalled (${pct(n.stalled, N)}), ${fmt(n.broken)} broken (${pct(n.broken, N)}) and ${fmt(n['not-rated'])} not yet rated (${pct(n['not-rated'], N)}). ${whoRated(v)}`);
 }
 
 /* ---------- how the ratings moved ---------- */
@@ -226,7 +241,7 @@ function flow() {
   const a = Math.max(START, S.from * 12), n = Math.max(0, END - a + 1), d = SK.map(() => new Array(n + 1).fill(0)), w = { ai: new Array(n + 1).fill(0), tracker: new Array(n + 1).fill(0), none: new Array(n + 1).fill(0) };
   const span = (e, i, j) => { if (S.by && e.by !== S.by) return; d[SI[e.status]][i - a]++; d[SI[e.status]][j - a]--; w[e.by][i - a]++; w[e.by][j - a]--; };
   for (const p of PROM) {
-    if (!baseP(p) || p._m0 < a) continue;
+    if (!baseP(p) || ofPlace(p) || p._m0 < a) continue;
     let cur = eventAt(p, p._m0), at = p._m0;
     for (const e of p._ev) { if (e.m <= p._m0 || (e.status === cur.status && e.by === cur.by)) continue; span(cur, at, e.m); cur = e; at = e.m; }
     span(cur, at, END + 1);
@@ -248,7 +263,7 @@ function pFlow() {
   if (f.who.ai[now]) who.push(`${fmt(f.who.ai[now])} of the statuses were AI assessments`);
   if (f.who.tracker[now]) who.push(`${fmt(f.who.tracker[now])} were ratings by a named tracker`);
   if (f.who.none[now]) who.push(`${fmt(f.who.none[now])} promises were awaiting assessment`);
-  say('pFlow', `In ${monthName(f.a + now)} the ledger held ${plural(f.total[now], 'promise')} in view${b ? `, against ${fmt(f.total[was])} twelve months earlier` : ''}. ${fmt(c[SI.kept])} stood as kept and ${fmt(c[SI.broken])} as broken${b ? `, against ${fmt(b[SI.kept])} and ${fmt(b[SI.broken])}` : ''}; ${fmt(c[SI['in-progress']] + c[SI.stalled])} were in progress or stalled. ${who.length ? listing(who).replace(/^./, x => x.toUpperCase()) + '.' : ''}`);
+  say('pFlow', `In ${monthName(f.a + now)} the ledger held ${plural(f.total[now], view().places.R.length ? 'national promise' : 'promise')} in view${b ? `, against ${fmt(f.total[was])} twelve months earlier` : ''}. ${fmt(c[SI.kept])} stood as kept and ${fmt(c[SI.broken])} as broken${b ? `, against ${fmt(b[SI.kept])} and ${fmt(b[SI.broken])}` : ''}; ${fmt(c[SI['in-progress']] + c[SI.stalled])} were in progress or stalled. ${who.length ? listing(who).replace(/^./, x => x.toUpperCase()) + '.' : ''}`);
 }
 
 function pSankey() {
@@ -530,7 +545,7 @@ function pSpeakers() {
 const DRAWN = new Set('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '));
 const MAPS = { claims: 'Fact-checked claims', falseshare: 'Share rated false or mostly false', people: 'People on record', promises: 'Promises' };
 function mapData() {
-  const by = S.mapBy, area = { US: new Map(), UK: new Map() }, v = view();
+  const by = S.mapBy, area = { US: new Map(), UK: new Map() }, v = view().all;
   if (by === 'claims' || by === 'falseshare') {
     const rows = arr(CI && CI.by_area);
     for (const r of rows) { if (!r || !area[r.country] || !r.area) continue; const m = area[r.country]; if (!m.has(r.area)) m.set(r.area, zero(RK)); m.get(r.area)[rk(r.rating)] += +r.n || 0; }
@@ -607,10 +622,10 @@ function pSearch() {
   const q = S.q.trim().toLowerCase(), mine = ++searchJob, sel = $('cyear');
   if (S.kind === 'promises') {
     sel.hidden = true;
-    const rows = view().R.filter(p => (!S.rate || p._now === S.rate) && (!q || hayP(p).includes(q)));
+    const rows = view().all.R.filter(p => (!S.rate || p._now === S.rate) && (!q || hayP(p).includes(q)));
     const when = p => eventAt(p, P.m).date || p.updated_on || '';
     rows.sort((a, b) => when(b).localeCompare(when(a)) || String(a.title || '').localeCompare(String(b.title || '')));
-    $('searchcount').textContent = PROM.length ? `${plural(rows.length, 'promise')} of the ${fmt(view().R.length)} in view ${rows.length === 1 ? 'matches' : 'match'}.` : '';
+    $('searchcount').textContent = PROM.length ? `${plural(rows.length, 'promise')} of the ${fmt(view().all.R.length)} in view ${rows.length === 1 ? 'matches' : 'match'}.` : '';
     return table(rows, 'promises');
   }
   const c = view().claims, years = arr(CI && CI.years).map(Number).filter(y => y >= c.y0 && y <= c.y1 && c.m0 <= c.m1).sort((a, b) => b - a);
