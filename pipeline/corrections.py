@@ -73,7 +73,7 @@ MAX_DAYS, RECHECK_DAYS, WINDOW_DAYS, BUDGET = 1200, 21, 31, 150
 PAGE, SMALL_PAGE = 100, 20            # results asked for at once; the smaller number is the one seen to work
 MAX_PAGES = 60                        # for one range of days
 GIVE_UP_AFTER = 3                     # ranges in a row that may fail before the run stops
-QUIET_DAYS = 200                      # this many older days with no correction at all means something is wrong
+QUIET_DAYS = 120                      # longer than any recess or election: this many days with no correction at all cannot be right
 TEXT = schema.LIMITS["text"]          # characters kept of the words as said, and of the words as corrected
 NEWEST = 10                           # corrections.json carries this many of the newest records
 DEBUG_SAMPLES, DEBUG_LINES = 20, 14
@@ -523,7 +523,8 @@ def choose(unit: Unit) -> tuple:
     """Which of the words as said go with which of the words as corrected, or why that cannot be told.
 
     An extract often repeats a whole exchange. The pair wanted is by one member, and alike without being
-    the same. One text on each side leaves no doubt; with more, the best pair must be clearly alike.
+    the same. One text on each side, both under the member's id, leaves no doubt; otherwise the best pair
+    must be clearly alike.
     """
     said, corrected = blocks(unit.said), blocks(unit.corrected)
     if not corrected:
@@ -537,7 +538,8 @@ def choose(unit: Unit) -> tuple:
     if not pairs:
         return None, None, "no difference between the two texts"
     best = max(pairs, key=lambda x: (bool(x[1][2]), round(x[2], 3)))       # words in bold mark the text that was changed
-    if len(said) + len(corrected) > 2 and best[2] < 0.3:
+    sure = len(said) == len(corrected) == 1 and member_of(best[0][0]) and member_of(best[1][0])
+    if best[2] < 0.3 and not sure:
         return None, None, "cannot tell which words were corrected"
     return best[0], best[1], ""
 
@@ -559,6 +561,8 @@ def read_section(rows: list[dict], tally: "Tally") -> list[dict]:
         if why:
             tally.unread(date, title, unit, why, address(date, section, title, ""))
             continue
+        if likeness(a, b) < 0.3:
+            tally.note("the original and the corrected words have little in common")
         row = said[0] if member_of(said[0]) else corrected[0]
         if not member_of(row):
             tally.note("no Parliament id for the member")
@@ -750,6 +754,11 @@ def plan(today: str, done, recheck: int, max_days: int, size: int, first: str = 
     return windows(recent, today, size), older
 
 
+def silences(read: list[tuple[str, str, int]]) -> list[list[str]]:
+    """Stretches of QUIET_DAYS or more, among the ranges just read, in which not one result came back."""
+    return [[a, b] for a, b in merged([a, b] for a, b, n in read if not n) if span(a, b) >= QUIET_DAYS]
+
+
 # ---------------------------------------------------------------- the ledger
 
 def load(root: Path) -> dict[str, dict]:
@@ -844,8 +853,7 @@ def run(args, http=None) -> dict:
     done, unread = merged(state.get("done")), dict(state.get("unread") or {})
     recent, older = plan(today, done, args.recheck_days, args.max_days, args.window_days)
     found: dict[str, list[dict]] = {}
-    read_now, errors, results, failed = [], {}, 0, 0
-    stopped = ""
+    read_now, errors, failed, stopped = [], {}, 0, ""      # read_now: (first day, last day, how many results)
     for start, end in recent + older:
         try:
             rows = read_window(http, start, end, tally, size)
@@ -859,32 +867,47 @@ def run(args, http=None) -> dict:
                 break
             continue
         failed = 0
-        results += len(rows)
         for day in [d for d in unread if start <= d <= end]:
             del unread[day]                                # counted again below from what was read just now
         found.update(corrections_in(rows, tally))
-        read_now.append((start, end))
+        read_now.append((start, end, len(rows)))
     if not read_now:
         raise RuntimeError(f"nothing could be read: {next(iter(errors.values()), 'no days were asked for')}")
-    old_days = sum(span(a, b) for a, b in read_now if (a, b) in older)
-    if not results and old_days >= QUIET_DAYS:
-        raise Unexpected(f"no result for {old_days} days in a row, which cannot be right: nothing was marked as read")
+
+    # Does it make sense? Nobody is watching when this runs, so doubt means nothing is stored or marked as read.
+    results, n_found, n_unread = sum(n for _a, _b, n in read_now), sum(map(len, found.values())), sum(tally.unread_on.values())
+    quiet = silences(read_now)
+    if quiet and not results:
+        raise Unexpected(f"no result for any day from {quiet[0][0]} to {quiet[-1][1]}, which cannot be right: nothing was marked as read")
+    if n_unread > n_found and n_unread + n_found >= 20:
+        write_debug(root, tally)
+        raise Unexpected(f"{n_unread} of {n_unread + n_found} corrections could not be read, so the way they are printed has probably "
+                         f"changed: nothing was stored (samples in ledger/debug/corrections_unread.json; reasons: {dict(tally.why)})")
 
     stats = merge(root, found)
     unread.update(tally.unread_on)
-    done = merged(done + [w for w in read_now if w in older])
-    latest = [w for w in read_now if w in recent]
+    in_quiet = lambda a, b: any(x <= a and b <= y for x, y in quiet)   # noqa: E731
+    older_read = [(a, b) for a, b, _n in read_now if (a, b) in older and not in_quiet(a, b)]
+    done, latest = merged(done + older_read), merged((a, b) for a, b, _n in read_now if (a, b) in recent)
     write_json(root / "corrections" / "state.json", {
         "about": "The days of Commons Hansard already read for corrections. Written by pipeline/corrections.py. "
                  "`latest` is read again on every run. `unread` counts corrections, by day, that could not be read.",
         "done": done,
-        "latest": merged(latest)[-1] if latest else state.get("latest") or [],
+        "latest": latest[-1] if latest else state.get("latest") or [],
         "unread": {d: unread[d] for d in sorted(unread)}}, pretty=True)
     write_debug(root, tally)
-    left = span(FIRST_DAY, shift(today, -args.recheck_days)) - sum(span(a, b) for a, b in done)
-    return {**stats, "found": sum(map(len, found.values())), "unread": sum(tally.unread_on.values()), "results": results,
-            "requests": getattr(http, "count", 0), "read": f"{min(a for a, _b in read_now)} to {max(b for _a, b in read_now)}",
-            "older_days_read": old_days, "older_days_left": max(0, left), "stopped": stopped, "failed_ranges": errors, **tally.info()}
+
+    info = {**stats, "found": n_found, "unread": n_unread, "results": results, "requests": getattr(http, "count", 0),
+            "read": f"{min(a for a, _b, _n in read_now)} to {max(b for _a, b, _n in read_now)}",
+            "older_days_read": sum(span(a, b) for a, b in older_read),
+            "older_days_left": max(0, span(FIRST_DAY, shift(today, -args.recheck_days)) - sum(span(a, b) for a, b in done)),
+            "stopped": stopped, "failed_ranges": errors, **tally.info()}
+    last = max((r["date"] for r in load(root).values()), default="")
+    doubt = [f"no result for any day from {a} to {b}: too long to be right, so those days will be asked for again" for a, b in quiet]
+    if last and span(last, today) > QUIET_DAYS:
+        doubt.append(f"no correction printed since {last} has been found, which is unusual: the source may have changed")
+    # What was read is kept, but the status table on the site shows the doubt instead of "Working".
+    return {**info, "ok": False, "error": ". ".join(doubt)} if doubt else info
 
 
 # ---------------------------------------------------------------- what the pages read (called by build.py)

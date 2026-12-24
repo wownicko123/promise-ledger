@@ -322,6 +322,14 @@ class Api:
         return types.SimpleNamespace(json=lambda: {"SearchTerms": None, "CorrectionsResultCount": 0, "TotalResultCount": len(hits), "Results": page})
 
 
+def steady(first, last, every=60):
+    """Two corrections every so often from `first` to `last`, so that no stretch is too silent to be believed."""
+    days = [first]
+    while co.shift(days[-1], every) <= last:
+        days.append(co.shift(days[-1], every))
+    return [r for d in days for r in old_section(d)], days
+
+
 MP = sample.person("uk:201", "Ada Exampleton", "House of Commons", country="UK", party="Lab", area="England", district="Exampleton North", start="2015-05-07")
 MP["ids"] = {"parliament": "9001"}
 
@@ -355,12 +363,13 @@ def test_a_first_run_stores_links_and_remembers(ledger):
 
 
 def test_a_second_run_changes_nothing_and_carries_on_further_back(ledger):
-    api = Api(new_sections() + old_section())
+    earlier, days = steady("2016-01-10", "2026-10-01")
+    api = Api(new_sections() + earlier)
     go(ledger, api, "--max-days", "60")
-    before = (ledger / "corrections" / "2026.jsonl").read_bytes()
+    before = read_jsonl(ledger / "corrections" / "2026.jsonl")
     info = go(ledger, api, "--max-days", "4000")
-    assert info["records"] == 4 and info["new"] == 2 and info["changed"] == 0 and info["older_days_left"] == 0
-    assert (ledger / "corrections" / "2026.jsonl").read_bytes() == before
+    assert info["ok"] is True and info["records"] == 2 + 2 * len(days) and info["new"] == 2 * len(days) and info["changed"] == 0 and info["older_days_left"] == 0
+    assert [r for r in read_jsonl(ledger / "corrections" / "2026.jsonl") if r["date"] > "2026-10-04"] == before
     assert read_json(ledger / "corrections" / "state.json")["done"] == [["2016-01-01", "2026-12-03"]]
     api.asked.clear()
     assert go(ledger, api)["older_days_read"] == 0 and len(api.asked) == 1                             # from now on, the recent days only
@@ -428,7 +437,43 @@ def test_nothing_is_lost_when_the_whole_source_fails(ledger):
 
 def test_a_long_silence_is_not_taken_for_an_empty_record(ledger):
     info = go(ledger, Api([]), "--max-days", "400")
-    assert info["ok"] is False and "cannot be right" in info["error"] and not (ledger / "corrections" / "state.json").exists()
+    assert info["ok"] is False and "from 2025-10-30 to 2026-12-24, which cannot be right" in info["error"] and not (ledger / "corrections" / "state.json").exists()
+
+
+def test_a_silent_stretch_beside_good_days_is_reported_and_asked_for_again(ledger):
+    """The list could stop short of a change in how Hansard is published. That must never look like a clean record."""
+    api = Api(old_section("2026-05-20"))                                                                # nothing at all for the seven months since
+    info = go(ledger, api, "--max-days", "300")
+    assert info["ok"] is False and "from 2026-06-01 to 2026-12-24" in info["error"] and "since 2026-05-20" in info["error"]
+    assert info["records"] == 2                                                                         # what was found is kept
+    done = read_json(ledger / "corrections" / "state.json")["done"]
+    assert done and done[-1][1] == "2026-05-31"                                                         # and the silent days are not marked as read
+    assert co.silences([("2024-05-25", "2024-07-08", 0), ("2024-07-09", "2024-07-31", 4), ("2024-08-01", "2024-09-02", 0)]) == []   # an election and a recess
+
+
+def test_nothing_is_stored_when_most_corrections_cannot_be_read(ledger):
+    """If Hansard changes its fixed phrases, the run stops and says so. It does not store the few it can still make out."""
+    rows = []
+    for n in range(24):
+        day = common.iso_date(f"2026-12-{4 + n % 20:02d}")
+        for r in old_section(day)[:4]:
+            r = dict(r, DebateSectionExtId=f"SECTION-{n:03d}", ItemId=r["ItemId"] * 100 + n, ContributionExtId=f"{r['ContributionExtId']}-{n}")
+            r["ContributionTextFull"] = r["ContributionTextFull"].replace("Letter of correction from", "Amended version supplied by").replace("The correct response should have been:", "Now reads")
+            rows.append(r)
+    info = go(ledger, Api(rows), "--max-days", "0")
+    assert info["ok"] is False and "48 of 48 corrections could not be read" in info["error"]          # each sample also opens a second one
+    assert not (ledger / "corrections").exists() and len(read_json(ledger / "debug" / "corrections_unread.json")["samples"]) == 20
+
+
+def test_texts_with_nothing_in_common_are_kept_only_under_the_members_own_id():
+    def rows(member):
+        return [row(1, "<em>The following is an extract from questions on 1 March 2016.</em>", day=OLD),
+                row(2, "Yes. " + ref("1 March 2016", 5) + "\r\n\r\n<em>Letter of correction from Ada Exampleton:</em>\r\n\r\nThe correct response should have been:", *ADA, day=OLD),
+                row(3, "I will write to the hon. Gentleman.", member, "Ada Exampleton" if member else "", day=OLD)]
+    (r,), tally = read(rows(9001))
+    assert (r["said"], r["corrected"]) == ("Yes.", "I will write to the hon. Gentleman.") and tally.oddities["the original and the corrected words have little in common"] == 1
+    got, tally = read(rows(None))
+    assert got == [] and tally.why == {"cannot tell which words were corrected": 1}
 
 
 def test_the_request_budget_ends_a_run_cleanly(ledger):
@@ -465,21 +510,24 @@ def test_a_member_who_joins_the_roster_later_is_linked_then(ledger):
 # ---------------------------------------------------------------- what the pages read
 
 def test_the_site_files_count_by_year_and_by_person(ledger):
-    go(ledger, Api(new_sections() + old_section()), "--max-days", "4000")
+    earlier, days = steady("2016-03-09", "2026-09-30", every=100)
+    go(ledger, Api(new_sections() + earlier), "--max-days", "4000")
     files, counts = co.site_files(ledger, {"uk:201": {**MP, "name": "Ada B. Exampleton"}})
     doc = files["corrections.json"]
-    assert (doc["n"], doc["people"], doc["unread"], doc["read_from"], doc["read_to"]) == (4, 1, 0, "2016-01-01", "2026-12-24")
-    assert [y["year"] for y in doc["years"]] == list(range(2016, 2027)) and [y["n"] for y in doc["years"]] == [2] + [0] * 9 + [2]
-    assert all(y["complete"] for y in doc["years"]) and doc["by_month"] == [{"m": "2016-03", "n": 2}, {"m": "2026-12", "n": 2}]
-    assert counts == {"uk:201": 3} and set(files) == {"corrections.json", "corrections/uk-201.json"}
+    n = 2 + 2 * len(days)
+    assert (doc["n"], doc["people"], doc["unread"], doc["read_from"], doc["read_to"]) == (n, 1, 0, "2016-01-01", "2026-12-24")
+    assert [y["year"] for y in doc["years"]] == list(range(2016, 2027)) and sum(y["n"] for y in doc["years"]) == sum(m["n"] for m in doc["by_month"]) == n
+    assert doc["years"][0] == {"year": 2016, "n": 2 * sum(d < "2017" for d in days), "complete": True} and all(y["complete"] for y in doc["years"])
+    assert doc["by_month"][0] == {"m": "2016-03", "n": 2} and doc["by_month"][-1] == {"m": "2026-12", "n": 2} and len(doc["newest"]) == 10
+    assert counts == {"uk:201": n - 1} and set(files) == {"corrections.json", "corrections/uk-201.json"}  # the other member is in no roster
     mine = files["corrections/uk-201.json"]["corrections"]
-    assert [r["date"] for r in mine] == [NEW, OLD, OLD] and all("retrieved" not in r for r in mine)
+    assert mine[0]["date"] == NEW and mine[-1]["date"] == OLD and all("retrieved" not in r for r in mine)
     assert {r["member_name"] for r in mine} == {"Ada B. Exampleton"}                                     # the roster's name, as on the rest of the site
     assert [mine[0]["corrected"][a:b] for a, b in mine[0]["marks"]["corrected"]] == ["0.4%"]
 
 
 def test_a_year_that_is_only_partly_read_says_so(ledger):
-    go(ledger, Api(new_sections()), "--max-days", "400")
+    go(ledger, Api(new_sections() + steady("2025-11-05", "2026-10-31")[0]), "--max-days", "400")
     years = {y["year"]: y["complete"] for y in co.site_files(ledger, {})[0]["corrections.json"]["years"]}
     assert years == {2025: False, 2026: True}
 
