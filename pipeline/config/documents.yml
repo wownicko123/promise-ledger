@@ -26,6 +26,7 @@
 #   format   html or pdf. A note for whoever keeps this list: the code goes by what the site sends.
 #   journal  true when the document is a legislature's journal that holds other business too. Only the leader's
 #            own address in it is read, and nothing at all if it cannot be told apart from the rest.
+#   pages    a number: only the first so many pages of a PDF are read (a budget book that opens with the governor's letter).
 #   text     for tests and private working copies only: a path to a plain-text copy, used instead of
 #            fetching. Do NOT commit a manifesto's text to this repository: that would republish it.
 #            Only the quote, a fingerprint of the document and the date it was checked are ever stored.
@@ -538,17 +539,17 @@
   licence: open
   format: html
 
-- url: https://www.colorado.gov/governor/news/governor-polis-delivers-2026-and-final-state-state-address-state-our-state-strong-resilient
+- url: https://content.leg.colorado.gov/sites/default/files/11-12-2025%20Governor%20Slides.pdf
   country: US
   level: state
   area: CO
   office: Governor of Colorado
-  title: State of the State address, 15 January 2026
+  title: Governor’s budget request for 2026-27, slides of 12 November 2025
   made_by: Jared Polis
   party: D
-  date: "2026-01-15"
+  date: "2025-11-12"
   licence: open
-  format: html
+  format: pdf
 
 - url: https://portal.ct.gov/governor/news/speeches/governor-lamont-2026-state-of-the-state-address?language=en_US
   country: US
@@ -586,6 +587,18 @@
   licence: open
   format: pdf
   journal: true
+
+- url: https://www.flgov.com/eog/news/press/2025/governor-ron-desantis-announces-floridians-first-2026-2027-budget
+  country: US
+  level: state
+  area: FL
+  office: Governor of Florida
+  title: Floridians First Budget 2026-27, release of 10 December 2025
+  made_by: Ron DeSantis
+  party: R
+  date: "2025-12-10"
+  licence: open
+  format: html
 
 - url: https://gov.georgia.gov/press-releases/2026-01-15/governor-kemps-2026-state-state-address
   country: US
@@ -635,6 +648,18 @@
   licence: open
   format: pdf
 
+- url: https://www.in.gov/gov/newsroom/2025-state-of-the-state-address
+  country: US
+  level: state
+  area: IN
+  office: Governor of Indiana
+  title: State of the State address, 29 January 2025
+  made_by: Mike Braun
+  party: R
+  date: "2025-01-29"
+  licence: open
+  format: html
+
 - url: https://governor.iowa.gov/press-release/2026-01-13/gov-reynolds-delivers-2026-condition-state
   country: US
   level: state
@@ -647,18 +672,17 @@
   licence: open
   format: html
 
-- url: https://www.kslegislature.gov/li/b2025_26/chamber/documents/daily_journal_house_20260113112828.pdf
+- url: https://content.govdelivery.com/attachments/KSOG/2025/01/15/file_attachments/3133603/Governor%20Kelly's%202025%20State%20of%20the%20State%20Address.pdf
   country: US
   level: state
   area: KS
   office: Governor of Kansas
-  title: Legislative journal containing the State of the State address, 13 January 2026
+  title: State of the State address, 15 January 2025
   made_by: Laura Kelly
   party: D
-  date: "2026-01-13"
+  date: "2025-01-15"
   licence: open
   format: pdf
-  journal: true
 
 - url: https://governor.ky.gov/attachments/20260107_State-of-the-Commonwealth-Address.pdf
   country: US
@@ -817,6 +841,18 @@
   date: "2026-02-05"
   licence: open
   format: html
+
+- url: https://gc.nh.gov/LBA/Budget/operating_budgets/2026-2027/House_Finance/Governor_Executive_Summary_FY_2026-2027.pdf
+  country: US
+  level: state
+  area: NH
+  office: Governor of New Hampshire
+  title: Governor’s budget for 2026 and 2027, executive summary
+  made_by: Kelly Ayotte
+  party: R
+  date: "2025-02"
+  licence: open
+  format: pdf
 
 - url: https://www.nj.gov/governor/news/remarks/20260310a_budget.shtml
   country: US
@@ -1024,6 +1060,18 @@
   licence: open
   format: html
 
+- url: https://www.governor.virginia.gov/newsroom/news-releases/2026/january-releases/name-1111414-en.html
+  country: US
+  level: state
+  area: VA
+  office: Governor of Virginia
+  title: Address to the General Assembly, 19 January 2026
+  made_by: Abigail Spanberger
+  party: D
+  date: "2026-01-19"
+  licence: open
+  format: html
+
 - url: https://governor.wa.gov/news/speeches/state-state-2026
   country: US
   level: state
@@ -1036,18 +1084,17 @@
   licence: open
   format: html
 
-- url: http://www.wvlegislature.gov/Bulletin_Board/2026/RS/s_journal/sdj2026-01-14-01.pdf
+- url: https://governor.wv.gov/article/governor-morrisey-highlights-major-victories-looks-ahead-cutting-taxes-improving-healthcare
   country: US
   level: state
   area: WV
   office: Governor of West Virginia
-  title: Legislative journal containing the State of the State address, 14 January 2026
+  title: State of the State address, 14 January 2026, excerpts from his office
   made_by: Patrick Morrisey
   party: R
   date: "2026-01-14"
   licence: open
-  format: pdf
-  journal: true
+  format: html
 
 - url: https://content.govdelivery.com/accounts/WIGOV/bulletins/40a439e
   country: US
@@ -1062,17 +1109,17 @@
   format: html
 
 # Linked from nga.org. A file on Google Drive: the code asks for the file, not for the page that shows it.
-- url: https://drive.google.com/file/d/1yK0Mv0gKQs0EHx2xJN-nFNBrJhuQaS8f/view
+- url: https://content.govdelivery.com/accounts/WYGOV/bulletins/3fbdece
   country: US
   level: state
   area: WY
   office: Governor of Wyoming
-  title: State of the State address, 9 February 2026
+  title: The Essentials Budget, letter to the Legislature, 18 November 2025
   made_by: Mark Gordon
   party: R
-  date: "2026-02-09"
+  date: "2025-11-18"
   licence: open
-  format: pdf
+  format: html
 
 # ================================================================ Scotland, Wales, Northern Ireland
 # Each government's current programme. There is none for England, which has no government of its own, and none yet
@@ -1112,3 +1159,16 @@
   date: "2025"
   licence: open
   format: pdf
+
+- url: https://budget.illinois.gov/content/dam/soi/en/web/budget/documents/budget-book/fy2027-budget/Fiscal-Year-2027-Operating-Budget.pdf
+  country: US
+  level: state
+  area: IL
+  office: Governor of Illinois
+  title: Budget for 2026-27, the governor’s letter to the General Assembly, 18 February 2026
+  made_by: J. B. Pritzker
+  party: D
+  date: "2026-02-18"
+  licence: open
+  format: pdf
+  pages: 15

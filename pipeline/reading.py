@@ -500,13 +500,13 @@ def own_spaces(text: str) -> set[str]:
     return found
 
 
-def pdf_pages(data: bytes, seconds: int = 120) -> list[str]:
-    """The text of each page. Stops after `seconds`, so one odd file cannot hold up a run."""
+def pdf_pages(data: bytes, seconds: int = 120, first: int = 0) -> list[str]:
+    """The text of each page, or of the `first` so many. Stops after `seconds`, so one odd file cannot hold up a run."""
     from pypdf import PdfReader
     started, out = time.time(), []
     for page in PdfReader(io.BytesIO(data)).pages:
         out.append(page.extract_text() or "")
-        if time.time() - started > seconds:
+        if len(out) == first or time.time() - started > seconds:
             break
     space = own_spaces("\n".join(out))
     return [_UNKNOWN.sub(lambda m: " " if m[0] in space else "\ufffd", p) for p in out]
@@ -796,7 +796,8 @@ class Reader:
             if path.is_relative_to(common.ROOT.resolve()) and path.is_file():
                 return Reading(from_text(path.read_text(encoding="utf-8", errors="replace")), "", 0, "file")
         base = common.ROOT / "pipeline" / "cache" / "documents" / hashlib.sha1(url.encode("utf-8")).hexdigest()
-        kept = self._cached(base, url)
+        first = entry.get("pages") if isinstance(entry.get("pages"), int) else 0
+        kept = self._cached(base, url, first)
         if kept:
             return kept
         if self.closed:
@@ -822,7 +823,7 @@ class Reader:
         if body[:5] == b"%PDF-" or "pdf" in sent:
             kind = "pdf"
             try:
-                stored = "\f".join(pdf_pages(body))
+                stored = "\f".join(pdf_pages(body, first=first))
             except Exception as e:  # noqa: BLE001 - pypdf raises many kinds
                 raise Unreadable(f"the PDF could not be read ({type(e).__name__})", status) from e
         elif body[:4] == b"PK\x03\x04" or re.match(r"(?:image|audio|video|application/(?:zip|msword|vnd))", sent):
@@ -836,15 +837,15 @@ class Reader:
         if self.keep:
             base.parent.mkdir(parents=True, exist_ok=True)
             base.with_suffix(".txt").write_text(stored, encoding="utf-8")
-            about = {"url": url, "kind": kind, "status": status, "fetched": common.today(), **({"pdf_text": PDF_TEXT} if kind == "pdf" else {})}
+            about = {"url": url, "kind": kind, "status": status, "fetched": common.today(), **({"pdf_text": PDF_TEXT, "pages": first} if kind == "pdf" else {})}
             base.with_suffix(".json").write_text(json.dumps(about), encoding="utf-8")
         return Reading(doc, "", status, "fetched")
 
-    def _cached(self, base: Path, url: str) -> Reading | None:
+    def _cached(self, base: Path, url: str, first: int = 0) -> Reading | None:
         about = common.read_json(base.with_suffix(".json"))
         if not isinstance(about, dict) or about.get("url") != url or not base.with_suffix(".txt").is_file():
             return None
-        if about.get("kind") == "pdf" and about.get("pdf_text") != PDF_TEXT:
+        if about.get("kind") == "pdf" and (about.get("pdf_text"), about.get("pages")) != (PDF_TEXT, first):
             return None
         try:
             age = (dt.date.fromisoformat(common.today()) - dt.date.fromisoformat(str(about.get("fetched")))).days

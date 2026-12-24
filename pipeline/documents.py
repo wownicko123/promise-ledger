@@ -239,7 +239,8 @@ def _quoted_by(text: str, at: int) -> str | None:
 # ---- a legislature's journal: only the address
 
 _ADDRESS = re.compile(r"\bstate\s+of\s+the\s+(?:state|commonwealth)\b|\bgovernor['’]?s?\s+(?:address|message|remarks|speech)\b|"
-                      r"\b(?:address|message|remarks|speech)\s+(?:of|by|from)\s+(?:the\s+)?(?:honorable\s+)?(?:the\s+)?gov(?:ernor|\.)|\bgovernor\b.{0,120}\bas\s+follows\b", re.I)
+                      r"\b(?:address|message|remarks|speech)\s+(?:of|by|from)\s+(?:the\s+)?(?:honorable\s+)?(?:the\s+)?gov(?:ernor|\.)|\bgovernor\b.{0,120}\bas\s+follows\b|"
+                      r"\bgovernor\b.{0,40}\bthen\s+addressed\s+the\b", re.I)
 _MINUTES = re.compile(r"^(?:on\s+motion|the\s+(?:president|speaker|joint|committee|house|senate|governor\s+(?:retired|was|withdrew|and))|pursuant\s+to|by\s+direction|"
                       r"whereupon|thereupon|at\s+\d|upon\s+motion|motions?\b|reports?\s+of|messages?\s+from|introduction|bills?\b|adjourn|dissolution|call\s+of|roll\s+call|"
                       r"senate\s+(?:bill|resolution|concurrent)|house\s+(?:bill|resolution|concurrent)|[HS]\.?\s?[BR]\.?\s?\d)", re.I)

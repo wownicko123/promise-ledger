@@ -177,6 +177,11 @@ def test_what_counts_as_a_files_own_space(text, spaces):
         assert reading.own_spaces(text.replace("#", sign)) == {sign for _ in spaces}
 
 
+def test_only_the_first_pages_are_read_where_the_list_says_so():
+    book = tiny_pdf.make([["We will hire 300 invented teachers by 2027."], ["We will build 9 invented clinics by 2028."], ["We will plant trees."]])
+    assert len(reading.pdf_pages(book)) == 3 and [("teachers" in t, "clinics" in t) for t in reading.pdf_pages(book, first=2)] == [(True, False), (False, True)]
+
+
 def test_signs_that_stand_alone_begin_a_list_item():
     doc = reading.from_pages(["We will:\n\ufffd cut the invented fee by 5% this year,\n\ufffd hire 300 invented teachers by 2027,\n\uf138 build 9 invented clinics.\n" + FILL * 2])
     assert [b.text for b in doc.blocks if b.kind == "li"] == ["cut the invented fee by 5% this year,", "hire 300 invented teachers by 2027,", "build 9 invented clinics."]
@@ -299,6 +304,9 @@ def test_what_cannot_be_read_says_why(place, site, why, status):
 def test_a_stored_pdf_from_before_a_change_to_the_reader_is_read_again(place):
     site = Site(tiny_pdf.make([[FILL.strip()] * 8]), "application/pdf")
     assert [reading.Reader(site).read({"url": URL}).source for _ in range(2)] == ["fetched", "cache"]
+    assert reading.Reader(site).read({"url": URL, "pages": 1}).source == "fetched"                  # another number of pages is another text
+    site.asked.clear()
+    assert reading.Reader(site).read({"url": URL}).source == "fetched"
     about = next(place.rglob("*.json"))
     kept = json.loads(about.read_text(encoding="utf-8"))
     about.write_text(json.dumps({**kept, "pdf_text": kept["pdf_text"] - 1}), encoding="utf-8")

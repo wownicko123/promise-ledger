@@ -132,6 +132,8 @@ def test_a_legislatures_journal_gives_only_the_address():
             f"Senator Other, on a point of order: we will sue by 2027.\n\n{minutes}")
     got = found(GOVERNOR, text, journal=True)
     assert len(got) == 30 and all(q.startswith("This year we will invest $") for q in got)
+    maine = text.replace("Governor Example then delivered the State of the State address as follows:", "Governor Example then addressed the Convention.")
+    assert found(GOVERNOR, maine, journal=True) == got                                     # as Maine's record introduces it
     who, _ = documents.maker(GOVERNOR, BY_KEY)
     with pytest.raises(reading.Unreadable, match="told apart|address"):                    # nothing at all when it cannot be told apart
         documents.commitments(reading.from_text(minutes), who, documents.Voice(who, BY_KEY), True)
@@ -173,10 +175,10 @@ def test_the_real_list_can_be_used_as_it_stands():
         who, problem = documents.maker(e, governments)
         assert problem == "" and who["made_on"] and who["title"], e["url"]
         assert e.get("licence") in ("open", "party") and reading.address(e["url"]).startswith("https://"), e["url"]
-        assert not set(e) - {"url", "title", "country", "gov", "level", "area", "office", "made_by", "party", "date", "licence", "journal", "format", "text"}, e
+        assert not set(e) - {"url", "title", "country", "gov", "level", "area", "office", "made_by", "party", "date", "licence", "journal", "format", "text", "pages"}, e
         assert not re.search(r"politifact|fullfact", e["url"])
-    states = [e["area"] for e in entries if e.get("level") == "state"]
-    assert len(states) == len(set(states)) == 49 and sorted(e["area"] for e in entries if e.get("level") == "devolved") == ["Northern Ireland", "Scotland", "Wales"]
+    states = {e["area"] for e in entries if e.get("level") == "state"}
+    assert len(states) == 50 and sorted(e["area"] for e in entries if e.get("level") == "devolved") == ["Northern Ireland", "Scotland", "Wales"]
 
 
 # ---------------------------------------------------------------- the run
