@@ -43,9 +43,10 @@ files so browsers fetch the new ones.
 | Promises | The documents they were made in: manifestos, platforms, official speeches (see `pipeline/config/promises.yml` and `documents.yml`) | Quoted briefly, linked |
 | Public reaction | Totals of post tone from Bluesky's public search, optional YouTube comments; Wikipedia pageviews are stored but not yet shown on a page | Counts only: no post text or usernames are stored |
 
-**What is deliberately not used.** PolitiFact's terms prohibit building a database from its content and Full Fact's
-content is all rights reserved, so the site does not copy their promise trackers. It links to them. If either gives
-permission, their ratings can be added beside the ledger's own. FRED's terms forbid storing its data, so US figures
+**What is deliberately not used.** PolitiFact's terms say that creating a database from its content is prohibited, and
+Full Fact's content is all rights reserved. So neither their fact-check records (which do appear in the ClaimReview
+feed) nor their promise trackers are stored: the site links to them instead. If either gives written permission,
+`pipeline/config/checkers.yml` says how to switch its records on. FRED's terms forbid storing its data, so US figures
 come from the agencies that publish them.
 
 **Whose fact-checks are kept.** Only those of people in the roster of office-holders, and of the parties, governments

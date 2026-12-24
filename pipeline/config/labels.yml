@@ -13,8 +13,12 @@
 #     It's complicated (FactCheckNI), Satire, Outdated, Miscaptioned, Misattributed, Scam, Legend;
 #   * PolitiFact's Flip-O-Meter (No Flip, Half Flip, Full Flop), which rates consistency, not truth;
 #   * free-text verdicts (Full Fact writes a sentence or two) and ratings given only as a number;
-#   * The Washington Post's Pinocchio scale and Snopes's labels beyond True-to-False: their lists
-#     have not been confirmed from the publishers' own pages. Add them here once they have been.
+#   * The Washington Post's "Bottomless Pinocchio" (a claim repeated many times, not a point on the scale);
+#   * Snopes's labels beyond True-to-False: its list has not been confirmed from its own pages.
+#
+# The Washington Post Fact Checker's scale is listed as its own guide describes it: the Geppetto Checkmark
+# is "the truth, the whole truth, and nothing but the truth"; One Pinocchio "you could view this as
+# 'mostly true'"; Two "similar to 'half true'"; Three "the realm of 'mostly false'"; Four "whoppers".
 ratings:
   "true":
     # PolitiFact, The Ferret, Snopes
@@ -23,6 +27,8 @@ ratings:
     - "Accurate"
     # plain wording, not tied to one fact-checker
     - "Correct"
+    # The Washington Post Fact Checker
+    - "Geppetto Checkmark"
   mostly-true:
     # PolitiFact, The Ferret, Snopes
     - "Mostly True"
@@ -31,6 +37,8 @@ ratings:
     - "Accurate with consideration"
     # plain wording, not tied to one fact-checker
     - "Mostly Correct"
+    # The Washington Post Fact Checker
+    - "One Pinocchio"
     - "Mostly Accurate"
   mixed:
     # PolitiFact, The Ferret
@@ -40,6 +48,8 @@ ratings:
     # plain wording, not tied to one fact-checker
     - "Mixed"
     - "Half Right"
+    # The Washington Post Fact Checker
+    - "Two Pinocchios"
   mostly-false:
     # PolitiFact, The Ferret, Snopes
     - "Mostly False"
@@ -49,6 +59,8 @@ ratings:
     # plain wording, not tied to one fact-checker
     - "Mostly Incorrect"
     - "Mostly Inaccurate"
+    # The Washington Post Fact Checker
+    - "Three Pinocchios"
   "false":
     # PolitiFact, The Ferret, Snopes
     - "False"
@@ -61,6 +73,8 @@ ratings:
     - "Inaccurate"
     # plain wording, not tied to one fact-checker
     - "Incorrect"
+    # The Washington Post Fact Checker
+    - "Four Pinocchios"
 
 statuses:
   kept:

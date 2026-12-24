@@ -17,17 +17,18 @@
 #                /world/uk/story matches "uk"; /article/uk-factcheck-story does not.
 #
 # To add a fact-checker: add an entry, then add its rating words to labels.yml if it uses a fixed scale.
+#
+# NOT LISTED, WAITING FOR PERMISSION. Both appear in the feed, and both are left out on purpose:
+#   * PolitiFact (politifact.com): its terms say that creating a database using its content is prohibited
+#     (https://politifact.com/copyright/). Storing its records here would be exactly that, whichever channel
+#     they arrive through. Permission requests go to editor@politifact.com.
+#   * Full Fact (fullfact.org): all rights reserved, and its verdicts are free text, not a scale.
+# If either gives written permission, add its entry back (name, sites, country, note) and its records are
+# picked up on the next run. Their rating words (True ... Pants on Fire) are already in labels.yml.
 
 checkers:
 
   # ---- United States
-  - name: PolitiFact
-    sites: [politifact.com]
-    country: US
-    note: >-
-      Truth-O-Meter scale (True to Pants on Fire). Seen in Google's index of ClaimReview records.
-      Records after its 2026 move to a new platform may be missing from both channels.
-
   - name: FactCheck.org
     sites: [factcheck.org]
     country: US
@@ -80,13 +81,6 @@ checkers:
     note: CNN Facts First. No fixed scale.
 
   # ---- United Kingdom
-  - name: Full Fact
-    sites: [fullfact.org]
-    country: UK
-    note: >-
-      Writes each verdict as a sentence or two, with no fixed scale, so its records show the verdict's
-      opening words and "No rating given". Seen in Google's index of ClaimReview records.
-
   - name: Channel 4 FactCheck
     sites: [channel4.com]
     country: UK

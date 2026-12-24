@@ -57,14 +57,13 @@ QUANT = "int8"                                # stored as round(value x 127) in 
 
 # The exact version of the model files, as a Hugging Face commit hash.
 #
-# NOT YET PINNED. Hugging Face could not be reached from where this was written, so the hash could
-# not be looked up, and a made-up one would be worse than none. "main" means "whatever is newest".
-# To pin it, on a machine that can reach huggingface.co run
+# Pinned to the commit Hugging Face listed for the model on 1 October 2026 (the files had not changed since
+# July 2025). To move to a newer version, run
 #     python pipeline/embed.py --print-revision
-# and paste the 40-character hash it prints here, and in the page script that loads the model
-# (the `revision` option of transformers.js). Changing this value makes the next run rebuild the
-# whole index, which is what you want: vectors from two versions must never be mixed.
-MODEL_REVISION = "main"
+# on a machine that can reach huggingface.co and paste the hash it prints here. The page reads the revision
+# from the search index, so the browser always loads the same files. Changing this value makes the next run
+# rebuild the whole index, which is what you want: vectors from two versions must never be mixed.
+MODEL_REVISION = "ea104dacec62c0de699686887e3f920caeb4f3e3"   # Xenova/bge-small-en-v1.5 as last changed on 22 July 2025
 
 MAX_TOKENS = 256      # a claim is at most 400 characters, about 100 tokens; longer input is cut here
 CHUNK = 1024          # claims embedded between two looks at the clock (see `minutes` in build_index)

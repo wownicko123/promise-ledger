@@ -209,7 +209,7 @@ Split by year so that old years never change (the repository stays small) and th
 ```
 
 ```json
-{"year": 2026, "rows": [["c_…", "claim text", "false", "Pants on Fire", "PolitiFact", "https://…", "Speaker", "2026-01-01"]]}
+{"year": 2026, "rows": [["c_…", "claim text", "false", "Four Pinocchios", "The Washington Post Fact Checker", "https://…", "Speaker", "2026-01-01"]]}
 ```
 
 `rows` columns: id, text, rating, rating_label, checker, url, speaker, reviewed_on. `search/<year>.bin` is `n × dim` signed bytes in the same

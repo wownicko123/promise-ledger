@@ -71,21 +71,21 @@ def one(checkers, **changes) -> dict:
 # ---------------------------------------------------------------- config/checkers.yml (the real list)
 
 def test_real_list_names_the_expected_fact_checkers(real):
+    # PolitiFact and Full Fact are deliberately absent: their terms do not allow their records to be stored without permission
     assert [c.name for c in real.entries] == [
-        "PolitiFact", "FactCheck.org", "The Washington Post Fact Checker", "Snopes", "AP Fact Check",
+        "FactCheck.org", "The Washington Post Fact Checker", "Snopes", "AP Fact Check",
         "Reuters Fact Check", "USA Today", "Lead Stories", "Check Your Fact", "CNN",
-        "Full Fact", "Channel 4 FactCheck", "BBC", "The Ferret Fact Service", "FactCheckNI"]
+        "Channel 4 FactCheck", "BBC", "The Ferret Fact Service", "FactCheckNI"]
     assert {c.name: c.country for c in real.entries if c.country == "UK"} == {
-        "Full Fact": "UK", "Channel 4 FactCheck": "UK", "BBC": "UK", "The Ferret Fact Service": "UK", "FactCheckNI": "UK"}
+        "Channel 4 FactCheck": "UK", "BBC": "UK", "The Ferret Fact Service": "UK", "FactCheckNI": "UK"}
     assert all(c.country in ("US", "UK") and c.sites and c.note for c in real.entries)
-    assert len(real.sites()) == len(set(real.sites())) == 16
+    assert len(real.sites()) == len(set(real.sites())) == 14
 
 
 @pytest.mark.parametrize("url, name, country", [
-    ("https://www.politifact.com/factchecks/2020/jan/01/someone/a-claim/", "PolitiFact", "US"),
-    ("https://politifact.com/factchecks/2026/dec/16/someone/a-claim/", "PolitiFact", "US"),
-    ("HTTPS://WWW.POLITIFACT.COM/factchecks/x/", "PolitiFact", "US"),
     ("https://www.factcheck.org/2024/05/a-check/", "FactCheck.org", "US"),
+    ("https://factcheck.org/2026/12/a-check/", "FactCheck.org", "US"),
+    ("HTTPS://WWW.FACTCHECK.ORG/2024/05/a-check/", "FactCheck.org", "US"),
     ("https://www.washingtonpost.com/politics/2024/05/01/a-check/", "The Washington Post Fact Checker", "US"),
     ("https://www.snopes.com/fact-check/a-check/", "Snopes", "US"),
     ("https://apnews.com/article/fact-check-a-check-0123456789", "AP Fact Check", "US"),
@@ -94,7 +94,6 @@ def test_real_list_names_the_expected_fact_checkers(real):
     ("https://leadstories.com/hoax-alert/2024/05/a-check.html", "Lead Stories", "US"),
     ("https://checkyourfact.com/2024/05/01/a-check/", "Check Your Fact", "US"),
     ("https://edition.cnn.com/2024/05/01/politics/fact-check-a-check/index.html", "CNN", "US"),
-    ("https://fullfact.org/economy/a-check/", "Full Fact", "UK"),
     ("https://www.channel4.com/news/factcheck/a-check", "Channel 4 FactCheck", "UK"),
     ("https://www.bbc.co.uk/news/12345678", "BBC", "UK"),
     ("https://www.bbc.com/news/articles/abc123", "BBC", "UK"),
@@ -109,8 +108,10 @@ def test_real_list_matches_each_site_with_or_without_www_in_any_case(real, url, 
 
 
 @pytest.mark.parametrize("url", [
-    "https://notpolitifact.com/factchecks/x/",              # a different site that ends the same way
-    "https://politifact.com.elsewhere.example/x/",          # a listed name used as a subdomain of another site
+    "https://notfactcheck.org/2024/05/x/",                  # a different site that ends the same way
+    "https://factcheck.org.elsewhere.example/x/",           # a listed name used as a subdomain of another site
+    "https://www.politifact.com/factchecks/2020/jan/01/someone/a-claim/",   # not listed until PolitiFact gives permission
+    "https://fullfact.org/economy/a-check/",                # not listed until Full Fact gives permission
     "https://factcheck.afp.com/a-check",                    # a real fact-checker that is not on the list
     "https://example.org/checks/1",
     "https://co.uk/x", "https://uk/x", "https:///nohost", "not a url", "", None,
@@ -163,6 +164,9 @@ MAPPED = [
     ("False", "false"), ("Pants on Fire", "false"), ("Pants on Fire!", "false"),
     # The Ferret
     ("FFS!", "false"), ("FFS", "false"),
+    # The Washington Post Fact Checker, as its own guide describes the scale
+    ("Geppetto Checkmark", "true"), ("One Pinocchio", "mostly-true"), ("Two Pinocchios", "mixed"),
+    ("Three Pinocchios", "mostly-false"), ("Four Pinocchios", "false"),
     # FactCheckNI, as its ratings page and as its cards print them
     ("Accurate", "true"), ("Accurate with considerations", "mostly-true"), ("ACCURATE WITH CONSIDERATION", "mostly-true"),
     ("Mixture", "mixed"), ("Inaccurate with considerations", "mostly-false"), ("INACCURATE WITH CONSIDERATION", "mostly-false"),
@@ -179,8 +183,8 @@ NOT_ON_THE_SCALE = [
     "Originated as Satire", "Outdated", "Unsupported", "Unsubstantiated", "It's complicated", "Unfounded",
     "No Flip", "Half Flip", "Full Flop", "Miscaptioned", "Misattributed", "Correct Attribution", "Scam", "Legend",
     "Legit", "Fake", "Research In Progress", "Exaggerated", "Cherry picking", "No evidence", "Verdict Pending",
-    # The Washington Post's scale is not mapped until its list has been confirmed
-    "Geppetto Checkmark", "One Pinocchio", "Two Pinocchios", "Three Pinocchios", "Four Pinocchios", "Bottomless Pinocchio",
+    # The Washington Post: a claim repeated many times, not a point on its scale
+    "Bottomless Pinocchio",
     # a sentence is not a label, even when it starts with one
     "False, because the figures are for a different year.", "Incorrect. The published figures show a fall of a tenth.",
     "True but misleading", "Not true", "2/5", "",

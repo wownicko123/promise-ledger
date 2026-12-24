@@ -27,10 +27,11 @@ def test_source_wording_maps_to_the_common_scale():
 
 
 def test_unknown_wording_is_never_guessed():
-    assert schema.norm_rating("Four Pinocchios") == "unrated"
+    assert schema.norm_rating("Bottomless Pinocchio") == "unrated"
+    assert schema.norm_rating("Misleading") == "unrated"
     assert schema.norm_rating("") == "unrated"
     assert schema.norm_status("Sort of done") == "not-rated"
-    assert not schema.known_label("Four Pinocchios", "rating")
+    assert not schema.known_label("Bottomless Pinocchio", "rating")
     assert schema.known_label("pants on fire", "rating")
     assert schema.known_label("Stalled", "status")
     assert not schema.known_label("Stalled", "rating")

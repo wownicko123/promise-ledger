@@ -87,10 +87,9 @@ MODEL_ID = "cardiffnlp/twitter-roberta-base-sentiment-latest"   # CC BY 4.0, cre
 MODEL_REPO = "Xenova/twitter-roberta-base-sentiment-latest"     # the same model as ONNX files
 MODEL_FILE = "onnx/model_quantized.onnx"                        # the int8 file, about 120 MiB
 TOKENIZER_FILE = "tokenizer.json"
-# The commit of MODEL_REPO to download. NOT YET PINNED: Hugging Face could not be reached where this was
-# written, so the commit hash could not be read. The first run reports the commit it was given under
-# "reaction: tone model" in the run report; put that 40-character hash here so the weights can never change unseen.
-MODEL_REVISION = "main"
+# The commit of MODEL_REPO to download, pinned so the weights can never change unseen. The run report shows
+# the commit in use under "reaction: tone model".
+MODEL_REVISION = "f3ec4d0925f90c3ca7ee7814f52d6ee7cf180445"   # the commit the first live run downloaded (24 December 2026)
 MAX_TOKENS = 128
 LABELS = ("neg", "neu", "pos")            # the model's output order: 0 negative, 1 neutral, 2 positive
 

@@ -1,0 +1,70 @@
+name: Weekly rosters
+
+# Rebuilds who holds which office (Congress, state legislatures, Parliament, the devolved legislatures)
+# and the places they represent, from the open data sets named in the README.
+
+on:
+  schedule:
+    - cron: "41 4 * * 1"   # Mondays, 04:41 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["pipeline/people.py", "pipeline/places.py", ".github/workflows/rosters.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ledger
+  cancel-in-progress: false
+
+jobs:
+  rosters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main        # the tip of the branch, not the commit that queued this run
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: pip install -r pipeline/requirements.txt
+      - name: Get the roster and geography sources
+        run: |
+          mkdir -p sources/parlparse/members sources/2025-constituencies sources/hexmaps/maps sources/us-atlas
+          git clone --depth 1 https://github.com/unitedstates/congress-legislators sources/congress-legislators
+          git clone --depth 1 https://github.com/openstates/people sources/openstates-people
+          git clone --depth 1 https://github.com/tonmcg/US_County_Level_Election_Results_08-24 sources/US_County_Level_Election_Results_08-24
+          for f in people.json ministers.json ministers-2010.json; do
+            curl -fsSL --retry 3 -o "sources/parlparse/members/$f" "https://raw.githubusercontent.com/mysociety/parlparse/master/members/$f"
+          done
+          # small files that rarely change are kept in the repository (see pipeline/static/README.md)
+          cp pipeline/static/parl_constituencies_2025_nogeom.csv sources/2025-constituencies/
+          cp pipeline/static/constituencies.hexjson pipeline/static/uk-constituencies-2023.hexjson sources/hexmaps/maps/
+          cp docs/topojson/us-counties-10m.json sources/us-atlas/counties-10m.json
+          echo '{"version": "3.0.1"}' > sources/us-atlas/package.json
+      - name: People
+        run: python pipeline/people.py --sources sources
+      - name: Places
+        run: python pipeline/places.py --sources sources --census
+      - name: Keep ratings in step with the label map
+        run: python pipeline/ledger.py remap
+      - name: Build the site data
+        run: python pipeline/build.py
+      - name: Check everything before it is published
+        run: python pipeline/validate.py --strict
+      - name: Publish if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ledger docs/data docs/topojson
+          if git diff --cached --quiet; then
+            echo "No changes this week."
+          else
+            git commit -m "Rosters $(date -u +%F)"
+            git pull --rebase --autostash
+            git push
+          fi
