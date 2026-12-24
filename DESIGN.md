@@ -18,7 +18,7 @@ Every page is the same shell. `PL.chrome()` fills the header and footer so they 
 <meta name="description" content="…">
 <meta name="theme-color" content="#04050b">
 <link rel="icon" href="data:image/svg+xml,…">
-<link rel="stylesheet" href="css/site.css?v=20261224-2">
+<link rel="stylesheet" href="css/site.css?v=20261224-1">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas><div class="shade"></div>
@@ -30,9 +30,9 @@ Every page is the same shell. `PL.chrome()` fills the header and footer so they 
 </div></main>
 <footer></footer>
 <script src="plotly.min.js"></script>
-<script src="js/common.js?v=20261224-2"></script>
-<script src="js/background.js?v=20261224-2"></script>
-<script src="js/<page>.js?v=20261224-2"></script>
+<script src="js/common.js?v=20261224-1"></script>
+<script src="js/background.js?v=20261224-1"></script>
+<script src="js/<page>.js?v=20261224-1"></script>
 </body>
 </html>
 ```
