@@ -1,23 +1,19 @@
 {
- "generated": "2026-12-24T14:31:34Z",
+ "generated": "2026-12-24T18:34:54Z",
  "limits": {
   "interviews": 3,
   "summaries": 60,
-  "promises": 15,
-  "new_promises": 400,
-  "candidates": 2400
+  "promises": 20,
+  "new_promises": 15,
+  "candidates": 300
  },
- "interviews": [
-  "iv_06b40c63820e",
-  "iv_9564a0924138",
-  "iv_f7b42b2f5aa0"
- ],
- "summaries": 43,
- "promises": 15,
+ "interviews": [],
+ "summaries": 45,
+ "promises": 1,
  "candidates": 389,
  "waiting": {
-  "interviews": 16,
-  "summaries": 43,
-  "promises": 28
+  "interviews": 0,
+  "summaries": 45,
+  "promises": 1
  }
 }

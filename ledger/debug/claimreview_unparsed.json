@@ -1,20 +1,20 @@
 {
  "about": "Records the fact-check pipeline could not read, shortened, with what each channel saw. Written by pipeline/factchecks.py for debugging. Nothing on the site reads this file.",
  "datacommons-feed": {
-  "ran": "2026-12-24T13:08:07Z",
+  "ran": "2026-12-24T18:18:57Z",
   "seen": {
    "records": 3987,
    "warning": "",
    "source": {
     "url": "https://storage.googleapis.com/datacommons-feeds/factcheck/latest/data.json",
-    "bytes": 209557589,
-    "last_modified": "Thu, 24 Dec 2026 13:05:37 GMT"
+    "bytes": 209561679,
+    "last_modified": "Thu, 24 Dec 2026 18:10:27 GMT"
    },
-   "read_seconds": 19.5,
-   "entries": 94716,
-   "reviews": 107609,
+   "read_seconds": 12.6,
+   "entries": 94722,
+   "reviews": 107615,
    "skipped": {
-    "site is not in checkers.yml": 96953,
+    "site is not in checkers.yml": 96959,
     "not a ClaimReview (other @type, no claimReviewed)": 6544,
     "Spanish translation of an English check": 108,
     "feed entry has no item (null)": 15,
@@ -98,9 +98,9 @@
     "pesacheck.org": 2883
    },
    "oddities": {
-    "review has no datePublished; the feed entry has dateCreated (not used)": 10826,
+    "review has no datePublished; the feed entry has dateCreated (not used)": 10833,
     "review date missing: month taken from the address": 1610,
-    "no reviewRating": 626,
+    "no reviewRating": 631,
     "rating given only as a number: no label kept": 541,
     "review date missing: day taken from the address": 392,
     "reviewRating has no label": 147,
@@ -111,43 +111,43 @@
    "top_keys": {
     "@context": "text 'http://schema.org'",
     "@type": "text 'DataFeed'",
-    "dataFeedElement": "list of 94716",
-    "dateModified": "text '2026-12-24T13:05:19.722885281+00:00'",
+    "dataFeedElement": "list of 94722",
+    "dateModified": "text '2026-12-24T18:10:14.094942551+00:00'",
     "name": "text ''"
    },
    "element_keys": {
-    "@type": 94716,
-    "item": 94716,
-    "url": 94716,
-    "dateCreated": 86131,
+    "@type": 94722,
+    "item": 94722,
+    "url": 94722,
+    "dateCreated": 86137,
     "dateModified": 8585
    },
    "item_shapes": {
-    "list of 1": 86201,
+    "list of 1": 86207,
     "list of 2": 7131,
     "list of 4 or more": 889,
     "list of 3": 480,
     "null": 15
    },
    "review_types": {
-    "ClaimReview": 101065,
+    "ClaimReview": 101071,
     "MediaReview": 6544
    },
    "key_paths": {
-    "@context:text": 107609,
-    "@type:text": 107609,
-    "author.@type:text": 107608,
-    "author.url:text": 107608,
-    "url:text": 107608,
-    "sdPublisher.@type:text": 107589,
-    "sdPublisher.name:text": 107589,
-    "sdPublisher.url:text": 107589,
+    "@context:text": 107615,
+    "@type:text": 107615,
+    "author.@type:text": 107614,
+    "author.url:text": 107614,
+    "url:text": 107614,
+    "sdPublisher.@type:text": 107595,
+    "sdPublisher.name:text": 107595,
+    "sdPublisher.url:text": 107595,
     "author.name:text": 105848,
     "itemReviewed.@type:text": 102318,
-    "reviewRating.@type:text": 100439,
-    "claimReviewed:text": 100345,
-    "reviewRating.alternateName:text": 100283,
-    "datePublished:text": 96711,
+    "reviewRating.@type:text": 100440,
+    "claimReviewed:text": 100346,
+    "reviewRating.alternateName:text": 100284,
+    "datePublished:text": 96710,
     "itemReviewed.author.@type:text": 89874,
     "itemReviewed.author.name:text": 89274,
     "itemReviewed.datePublished:text": 78530,
