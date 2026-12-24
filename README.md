@@ -87,7 +87,9 @@ drop more than a tenth of the promises or claims refuses to publish.
 - `ai/`: what the AI pass was asked (`work/`), what it wrote and was accepted (`summaries.json`, `promise_assessments.json`), what was refused and why (`rejected.jsonl`), and a log of runs.
 - `reaction.json`: tone totals.
 
-Records are never deleted. If a source stops listing something it stays, with the date it was last seen.
+Records are kept for good: if a source stops listing something it stays, with the date it was last seen. The one exception is a
+record that should never have been stored (a translation of a fact-check already held, a claimant who is not a politician):
+it is taken out, and git keeps the history.
 
 ### The AI pass
 

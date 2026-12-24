@@ -128,6 +128,7 @@ class Linker:
         # what each fact-checker covers besides its own country's national politics
         listed = _read("checkers.yml") if checkers is None else checkers
         listed = listed.get("checkers") if isinstance(listed, dict) else listed
+        self.checker_country = {c.get("name"): c.get("country") for c in listed or [] if isinstance(c, dict)}
         self.reach = {c.get("name"): (tuple(c.get("also_covers") or ()), c.get("area") or "") for c in listed or [] if isinstance(c, dict)}
 
     def match_claim(self, rec: dict) -> str | None:

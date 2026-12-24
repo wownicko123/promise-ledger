@@ -939,7 +939,9 @@ class Build:
             k["rating"][c["rating"]] += 1
             if self.claim_date[cid]:
                 k["dates"].append(self.claim_date[cid])
-        checker_rows = [{"name": name, "site": most_common(k["site"]), "country": most_common(k["country"]),
+        # a fact-checker's country is its own (checkers.yml), not that of the politicians it happens to have checked most
+        home = self.linker.checker_country
+        checker_rows = [{"name": name, "site": most_common(k["site"]), "country": home.get(name) or most_common(k["country"]),
                          "n": sum(k["rating"].values()), "from": min(k["dates"], default=""), "to": max(k["dates"], default=""),
                          "ratings": on_scale(k["rating"], schema.RATINGS)} for name, k in checkers.items()]
         checker_rows.sort(key=lambda r: (r["country"], r["name"]))
