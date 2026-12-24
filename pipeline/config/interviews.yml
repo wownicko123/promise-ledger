@@ -4,7 +4,7 @@
 #   1. Get a transcript. Best: an official one (GOV.UK, Hansard, the White House, the Congressional
 #      Record). Either give its https address under `transcript`, or save the text as a file in this
 #      repository (for example transcripts/2026-11-30-example.txt) and give that path.
-#   2. Add an entry to the list at the bottom of this file, shaped like the example.
+#   2. Add an entry to the list at the bottom of this file, shaped like the ones there.
 #   3. Commit. The next daily run splits the transcript into statements and queues it; the scheduled
 #      AI pass checks it; the page appears once the checks have passed the code that validates them.
 #
@@ -20,11 +20,25 @@
 #     under an open licence". You may still list it, so it is ready if that ever changes.
 #   * Do not save a broadcaster's transcript as a file in this repository.
 #   * Only https addresses are fetched, only the one you give under `transcript`, and only if that
-#     site's robots.txt allows it.
+#     site's robots.txt allows it. One exception: a hansard.parliament.uk debate is read from
+#     Parliament's own data service (hansard-api.parliament.uk), which names the speaker of every
+#     contribution. The page itself is read only when that service cannot be used.
+#
+# WHEN A TRANSCRIPT IS REFUSED
+#   A question must never be published as the politician's own words, so nothing is prepared or
+#   stored unless it is certain who is speaking. The run report (docs/data/status.json, "Interview
+#   transcripts") says why in one line, with the number of turns under each label. All of these must hold:
+#   * the date on the page is the `date` of the entry;
+#   * a job title used as a label ("The Prime Minister") is the office our roster gives that person on that day;
+#   * the politician's label and at least one questioner's were found, with at least 5 turns of each;
+#   * no turn of the politician contains another speaker's label or a question marker;
+#   * at most 1 turn in 50 is by somebody the code cannot name.
+#   Single turns that seem to have swallowed a question ("Mr. President, ...") are left out and counted.
+#   Do not get round a refusal with `sole_speaker`: it is refused as well when anybody asks a question.
 #
 # FIELDS
 #   title        what the page calls it
-#   date         the day it took place, YYYY-MM-DD
+#   date         the day it took place, YYYY-MM-DD (not the day the transcript was published)
 #   outlet       who published or broadcast it
 #   url          the public page for it (this is the link shown as the source; it is not fetched)
 #   speakers     the politicians whose statements are to be checked, by full name. Leave the
@@ -35,24 +49,198 @@
 #   format       optional: text | vtt | srt | json | html. Worked out from the file when left out.
 #   country      optional: US or UK. Decides which official statistics are looked up. Worked out
 #                from the speakers when left out.
-#   labels       optional. How the transcript names each speaker, when it does not use their name:
+#   labels       how the transcript names each speaker, when it does not use their full name:
 #                  labels: {"THE PRESIDENT": "Donald Trump", "PM": "Keir Starmer"}
+#                A title with a surname ("Mr. Trump") has to be listed too: it could be a relative.
 #   sole_speaker optional: true when the whole transcript is one listed person speaking (a speech)
-#                and the text carries no speaker names at all.
+#                and nobody asks anything.
 #
-# A plain-text transcript should start each turn with the speaker's name and a colon:
+# LAYOUTS THAT ARE READ AS THEY STAND (chosen by the address)
+#   committees.parliament.uk/oralevidence/...     "Q1  Name: ...", "1. Chair: ...", "The Prime Minister: ..."
+#   hansard.parliament.uk/.../debates/...         the speaker's name on a line of its own
+#   www.govinfo.gov/content/pkg/DCPD-...          "The President. ...", "Q. ..."
+#   archived White House sites (*.archives.gov)   "THE PRESIDENT:  ...", "Q    ..."
+# Anywhere else, a plain-text transcript should start each turn with the speaker's name and a colon:
 #     Laura Example: How many homes were built last year?
 #     Keir Starmer: We built 200,000 homes last year.
 # Captions (.vtt, .srt) are accepted as they are.
 #
-# EXAMPLE (remove the # signs and edit)
-# - title: Prime Minister's press conference on the economy
-#   date: "2026-11-30"
-#   outlet: GOV.UK
-#   url: https://www.gov.uk/government/speeches/example
-#   speakers: [Andy Burnham]
-#   licence: open
-#   transcript: https://www.gov.uk/government/speeches/example
-#   labels: {"PRIME MINISTER": "Andy Burnham"}
+# ORDER
+#   The four groups below take turns (UK Conservative, US Democratic, UK Labour, US Republican),
+#   newest first within each, so that no party is checked ahead of the others. Keep it that way.
 
-[]
+- title: "Liaison Committee, 26 March 2024"
+  date: "2024-03-26"
+  outlet: House of Commons Liaison Committee
+  url: https://committees.parliament.uk/oralevidence/14571/html
+  speakers: [Rishi Sunak]
+  licence: open
+  transcript: https://committees.parliament.uk/oralevidence/14571/html
+  format: html
+  country: UK
+  labels: {"The Prime Minister": "Rishi Sunak", "Rishi Sunak": "Rishi Sunak"}
+
+- title: "Vice President Harris's press gaggle, Battle Creek, Michigan, 26 October 2024"
+  date: "2024-10-26"
+  outlet: The White House (archived)
+  url: https://bidenwhitehouse.archives.gov/briefing-room/speeches-remarks/2024/10/26/remarks-by-vice-president-harris-in-press-gaggle-battle-creek-mi/
+  speakers: [Kamala Harris]
+  licence: open
+  transcript: https://bidenwhitehouse.archives.gov/briefing-room/speeches-remarks/2024/10/26/remarks-by-vice-president-harris-in-press-gaggle-battle-creek-mi/
+  format: html
+  country: US
+  labels: {"THE VICE PRESIDENT": "Kamala Harris"}
+
+- title: "Prime Minister's Questions, 2 December 2026"
+  date: "2026-12-02"
+  outlet: Hansard, House of Commons
+  url: https://hansard.parliament.uk/Commons/2026-12-02/debates/C49E4388-F994-4420-AD5D-1E55E0D3EBFE/Engagements
+  speakers: [Andy Burnham]
+  licence: open
+  transcript: https://hansard.parliament.uk/Commons/2026-12-02/debates/C49E4388-F994-4420-AD5D-1E55E0D3EBFE/Engagements
+  format: html
+  country: UK
+  labels: {"The Prime Minister (Andy Burnham)": "Andy Burnham", "The Prime Minister": "Andy Burnham"}
+
+- title: "The President's exchange with reporters before leaving for Wasilla, Alaska, 13 October 2026"
+  date: "2026-10-13"
+  outlet: Compilation of Presidential Documents
+  url: https://www.govinfo.gov/content/pkg/DCPD-202600703/html/DCPD-202600703.htm
+  speakers: [Donald Trump]
+  licence: open
+  transcript: https://www.govinfo.gov/content/pkg/DCPD-202600703/html/DCPD-202600703.htm
+  format: html
+  country: US
+  labels: {"The President.": "Donald Trump", "The President": "Donald Trump"}
+
+- title: "Liaison Committee, 7 July 2021"
+  date: "2021-07-07"
+  outlet: House of Commons Liaison Committee
+  url: https://committees.parliament.uk/oralevidence/2308/html/
+  speakers: [Boris Johnson]
+  licence: open
+  transcript: https://committees.parliament.uk/oralevidence/2308/html/
+  format: html
+  country: UK
+  labels: {"The Prime Minister": "Boris Johnson"}
+
+- title: "The President's news conference, 11 July 2024"
+  date: "2024-07-11"
+  outlet: Compilation of Presidential Documents
+  url: https://www.govinfo.gov/content/pkg/DCPD-202400602/html/DCPD-202400602.htm
+  speakers: [Joe Biden]
+  licence: open
+  transcript: https://www.govinfo.gov/content/pkg/DCPD-202400602/html/DCPD-202400602.htm
+  format: html
+  country: US
+  labels: {"The President.": "Joe Biden", "The President": "Joe Biden"}
+
+- title: "Liaison Committee, 30 November 2026"
+  date: "2026-11-30"
+  outlet: House of Commons Liaison Committee
+  url: https://committees.parliament.uk/oralevidence/18397/html/
+  speakers: [Andy Burnham]
+  licence: open
+  transcript: https://committees.parliament.uk/oralevidence/18397/html/
+  format: html
+  country: UK
+  labels: {"The Prime Minister": "Andy Burnham"}
+
+- title: "The President's press conference, 7 September 2020"
+  date: "2020-09-07"
+  outlet: The White House (archived)
+  url: https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-press-conference-september-7-2020/
+  speakers: [Donald Trump]
+  licence: open
+  transcript: https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-press-conference-september-7-2020/
+  format: html
+  country: US
+  labels: {"THE PRESIDENT": "Donald Trump"}
+
+- title: "Prime Minister's Questions, 6 September 2017"
+  date: "2017-09-06"
+  outlet: Hansard, House of Commons
+  url: https://hansard.parliament.uk/commons/2017-09-06/debates/7FC771C4-3D86-4591-A8CB-5FEE951FC7A2/Engagements
+  speakers: [Theresa May]
+  licence: open
+  transcript: https://hansard.parliament.uk/commons/2017-09-06/debates/7FC771C4-3D86-4591-A8CB-5FEE951FC7A2/Engagements
+  format: html
+  country: UK
+  labels: {"The Prime Minister": "Theresa May"}
+
+- title: "The President's news conference, 19 January 2022"
+  date: "2022-01-19"
+  outlet: Compilation of Presidential Documents
+  url: https://www.govinfo.gov/content/pkg/DCPD-202200023/html/DCPD-202200023.htm
+  speakers: [Joe Biden]
+  licence: open
+  transcript: https://www.govinfo.gov/content/pkg/DCPD-202200023/html/DCPD-202200023.htm
+  format: html
+  country: US
+  labels: {"The President.": "Joe Biden", "The President": "Joe Biden"}
+
+- title: "Liaison Committee, 23 March 2026"
+  date: "2026-03-23"
+  outlet: House of Commons Liaison Committee
+  url: https://committees.parliament.uk/oralevidence/17382/html/
+  speakers: [Keir Starmer]
+  licence: open
+  transcript: https://committees.parliament.uk/oralevidence/17382/html/
+  format: html
+  country: UK
+  labels: {"The Prime Minister": "Keir Starmer"}
+
+- title: "The President's press briefing, 10 August 2020"
+  date: "2020-08-10"
+  outlet: The White House (archived)
+  url: https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-press-briefing-august-10-2020/
+  speakers: [Donald Trump]
+  licence: open
+  transcript: https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-press-briefing-august-10-2020/
+  format: html
+  country: US
+  labels: {"THE PRESIDENT": "Donald Trump"}
+
+- title: "Prime Minister's Questions, 11 May 2016"
+  date: "2016-05-11"
+  outlet: Hansard, House of Commons
+  url: https://hansard.parliament.uk/Commons/2016-05-11/debates/16051142000014/Engagements
+  speakers: [David Cameron]
+  licence: open
+  transcript: https://hansard.parliament.uk/Commons/2016-05-11/debates/16051142000014/Engagements
+  format: html
+  country: UK
+  labels: {"The Prime Minister": "David Cameron"}
+
+- title: "The President's press conference, 16 December 2016"
+  date: "2016-12-16"
+  outlet: The White House (archived)
+  url: https://obamawhitehouse.archives.gov/the-press-office/2016/12/16/press-conference-president
+  speakers: [Barack Obama]
+  licence: open
+  transcript: https://obamawhitehouse.archives.gov/the-press-office/2016/12/16/press-conference-president
+  format: html
+  country: US
+  labels: {"THE PRESIDENT": "Barack Obama"}
+
+- title: "Liaison Committee, 19 December 2024"
+  date: "2024-12-19"
+  outlet: House of Commons Liaison Committee
+  url: https://committees.parliament.uk/oralevidence/15164/html
+  speakers: [Keir Starmer]
+  licence: open
+  transcript: https://committees.parliament.uk/oralevidence/15164/html
+  format: html
+  country: UK
+  labels: {"The Prime Minister": "Keir Starmer"}
+
+- title: "The President's news conference, 16 February 2017"
+  date: "2017-02-16"
+  outlet: Compilation of Presidential Documents
+  url: https://www.govinfo.gov/content/pkg/DCPD-201700125/html/DCPD-201700125.htm
+  speakers: [Donald Trump]
+  licence: open
+  transcript: https://www.govinfo.gov/content/pkg/DCPD-201700125/html/DCPD-201700125.htm
+  format: html
+  country: US
+  labels: {"The President.": "Donald Trump", "The President": "Donald Trump"}

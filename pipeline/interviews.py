@@ -287,8 +287,8 @@ class _Page(html.parser.HTMLParser):
         elif not self.skip:
             self._put("text", data)
 
-    def lines(self, core: bool, opens) -> list[Line]:
-        """The lines of <main>/<article>, or of the whole page. `opens` is as for wrapped()."""
+    def lines(self, core: bool, opens, strict: bool = True) -> list[Line]:
+        """The lines of <main>/<article>, or of the whole page. `opens` and `strict` are as for wrapped()."""
         out: list[Line] = []
         held: list[tuple[str, bool, bool]] = []
         numbered = False
@@ -299,7 +299,7 @@ class _Page(html.parser.HTMLParser):
                 held.append((text, emphasised, pre))
                 continue
             if any(p for _, _, p in held):
-                out += wrapped("".join(t if p else re.sub(r"\s+", " ", t) for t, _, p in held), opens)
+                out += wrapped("".join(t if p else re.sub(r"\s+", " ", t) for t, _, p in held), opens, strict)
             else:
                 whole = squash("".join(t for t, _, _ in held))
                 if whole:
@@ -315,33 +315,34 @@ class _Page(html.parser.HTMLParser):
         return out
 
 
-def wrapped(text: str, opens) -> list[Line]:
+def wrapped(text: str, opens, strict: bool = True) -> list[Line]:
     """Plain text, hard-wrapped or not, as one Line per paragraph.
 
     `opens(line)` says whether a line begins with a speaker's label: such a line always starts a new
     paragraph. How those lines are set out shows how this text marks a paragraph: by a blank line, by
-    indenting its first line, or by indenting all the others. If nothing marks one, no line is joined
-    to the line before, because a lost label could hide in the join.
+    indenting its first line, or by indenting all the others. If nothing marks one, every line stands
+    alone. Where sentences then run on from line to line, a lost label could hide anywhere, so
+    `strict` (every official layout) refuses such a text.
     """
     text = re.sub(r"\[\[Page [^\]\n]*\]\]", " ", text.replace("\r\n", "\n").replace("\r", "\n").replace("\f", "\n\n"))
     if "``" in text:                                   # the quotation marks and dashes of the government printer's plain text
         text = re.sub(r"(?<!-)--(?!-)", "—", text.replace("``", "“").replace("''", "”"))
     rows: list[tuple[str, int, bool]] = []             # text, indent, after a blank line
-    blank = True
+    blank = False
     for raw in text.translate(_INVISIBLE).replace("\xa0", " ").expandtabs().split("\n"):
         if raw.strip():
             rows.append((squash(raw), len(raw) - len(raw.lstrip()), blank))
-        blank = not raw.strip()
+        blank = bool(rows) and not raw.strip()
     first = [opens(t) for t, _, _ in rows]
     heads = Counter(indent for (_, indent, _), f in zip(rows, first) if f)
     bodies = Counter(indent for (_, indent, after), f in zip(rows, first) if not f and not after)
     head = heads.most_common(1)[0][0] if heads else 0
     # the lines that carry a paragraph on: the usual indent that is not the labels' own, if a good part of the lines has it
     body = next((i for i, n in bodies.most_common() if i != head and 5 * n >= sum(bodies.values())), head) if heads else 0
-    if heads:
-        spaced = 2 * sum(after for (_, _, after), f in zip(rows, first) if f) > sum(heads.values())
-    else:
-        spaced = any(after for _, _, after in rows[1:])
+    gaps = [after for (_, _, after), f in zip(rows[1:], first[1:]) if f] or [any(after for _, _, after in rows)]
+    spaced = 2 * sum(gaps) > len(gaps)
+    if strict and head == body and not spaced and sum(t[0].islower() and not f for (t, _, _), f in zip(rows, first)) > max(2, len(rows) // 10):
+        raise NeedsTranscript("its lines are cut at a fixed width and nothing marks where a paragraph begins")
     out: list[Line] = []
     for (t, indent, after), f in zip(rows, first):
         new = after or f or (indent >= head if head > body else indent <= head if head < body else not spaced)
@@ -356,7 +357,7 @@ def wrapped(text: str, opens) -> list[Line]:
 # ---------------------------------------------------------------- speakers' labels
 
 _CONNECTORS = {"of", "the", "for", "and", "de", "van", "von", "da", "di", "la", "le", "del", "der", "bin", "al", "to",
-               "du", "dos", "den", "ten", "ter", "el", "ibn", "ap", "hon"}
+               "du", "dos", "den", "ten", "ter", "el", "ibn", "ap", "hon", "from"}
 # Openers that end in a colon but are the same person carrying on ("Look: we did it").
 _DISCOURSE = {"look", "listen", "well", "so", "now", "remember", "first", "second", "third", "firstly", "secondly", "finally",
               "yes", "no", "ok", "okay", "right", "again", "but", "and", "because", "also", "one", "two", "three"}
@@ -372,6 +373,7 @@ _ROLE = re.compile(
     r"speakers?|participants?|audience(?:\s+members?)?|crowd|members?\s+of\s+the\s+(?:audience|public|press)|interpreter|translator|aide|staff(?:er)?|"
     r"announcer|operator|chair(?:man|woman|person)?|clerk|witness(?:es)?|hon\.?\s+members?|voices?|man|woman|child|student|guest|attendee|caller)"
     r"(?:\s*#?\s*\d{1,2})?", re.I)
+_ROLE_WORD = re.compile(r"\b(?:reporter|journalist|questioner|question from|interviewer|presenter|moderator|correspondent|audience member)\b", re.I)
 _ASKING = re.compile(r"(?:the\s+)?(?:q|questions?|questioners?|interviewers?|reporters?|journalists?|press|media)", re.I)
 
 
@@ -390,14 +392,14 @@ def label_of(text: str) -> str | None:
     alarm only loses a sentence from the record; a missed label would put one person's words in
     another's mouth.
     """
-    label = without_brackets(text).strip(" *•–—-")
+    label = re.sub(r"^[\W\d_]+", "", without_brackets(text)).strip(" *•–—-")               # "12 Chair", "• Chair"
     low = label.lower().replace("’", "'").strip(". ")
     if low in _NOTES or re.match(r"(?:note|correction|clarification) (?:by|from) ", low):
         return NOTE
     words = label.split()
     if not low or low in _DISCOURSE or len(words) > 14:
         return None
-    if _ROLE.fullmatch(low):
+    if _ROLE.fullmatch(low) or len(words) <= 6 and _ROLE_WORD.search(low):
         return label
     if re.search(r"[?!;:“”\"…]", label) or not words[0][:1].isupper():
         return None
@@ -455,7 +457,7 @@ class Found(NamedTuple):
 
 
 _STAMP = r"(?:\d{1,2}:)?\d{1,2}:\d{2}"
-_Q = re.compile(r"Q(?:\s?\d{1,4})?(?![\w&'’])[.:)]*\s*(?P<rest>.*)|Q(?P<joined>[A-ZÀ-Þ][a-zà-ÿ’'].*)", re.S)        # "Q", "Q.", "Q12", and "QWhen"
+_Q = re.compile(r"[Qq](?:\s?\d{1,4})?(?![\w&'’])[.:)]*\s*(?P<rest>.*)|Q(?P<joined>[A-ZÀ-Þ][a-zà-ÿ’'].*)", re.S)     # "Q", "Q.", "Q12", and "QWhen"
 _NUMBER = re.compile(r"(?:Q\s?\d{1,4}(?!\d)[.:)]*|\d{1,4}(?:[.)](?!\d)|$))\s*(?P<rest>.*)", re.S)                   # "Q12", "12."
 _CLOSED = re.compile(r"[.?!:;,…—–\-\"”’'\])*]$")
 _SMALL = _CONNECTORS | {"in", "on", "at", "with", "from", "by", "a", "an", "as", "or", "vs"}
@@ -507,7 +509,7 @@ def find_committee(line: Line, cur: dict | None, own) -> Found | None:
     if hit:
         front = hit[0] == NOTE or hit[0].lower().strip(".") in ("witness", "witnesses", "i", "ii", "iii", "iv", "present")
         return Found(GAP) if front else Found(WHO, *hit)
-    if m and line.text[0] == "Q":
+    if m and line.text[0] in "Qq":
         return Found(WHO, "Q", rest or m.groupdict().get("joined") or "")
     if m or line.numbered:                             # a question's number with no name: nobody can say whose words these are
         return Found(WHO, NOBODY, rest)
@@ -531,8 +533,8 @@ def find_hansard(line: Line, cur: dict | None, own) -> Found | None:
         return None if cur is not None and not own(cur["label"]) else Found(WHO, "Q", rest)
     if _ACTION.fullmatch(text):
         return Found(GAP)
-    if heading(text):
-        return Found(ASIDE if named else GAP)          # between a name and the words, only the page's own buttons can stand
+    if heading(text):                                  # between a name and the words, only the page's own buttons can stand
+        return Found(ASIDE if named and len(text.split()) <= 6 and not re.search(r"[.?!,;]", text) else GAP)
     hit = colon_label(text)
     if hit and hit[0] != NOTE and (len(hit[0].split()) > 1 or own(hit[0])):
         return Found(WHO, *hit)
@@ -547,7 +549,7 @@ _TITLES = set("""mr mrs ms miss mx dr prof professor sir dame lord lady king que
     archbishop cardinal rabbi pope first crown sheikh emir sultan taoiseach coach officer sheriff inspector special national""".split())
 _SHORT = {"mr", "mrs", "ms", "mx", "dr", "prof", "gen", "sen", "rep", "gov", "lt", "col", "adm", "sgt", "capt", "maj", "rev", "hon", "st", "amb", "cmdr", "brig"}
 _ROLE_STOP = re.compile(r"((?:(?:Unidentified|Male|Female)\s+)?(?:Audience(?:\s+members?)?|Participants?|Reporters?|Interpreter|Translator|Moderator|"
-                        r"Questioner|Interviewer|Staff|Aide|Member\s+of\s+the\s+audience))\.\s*(.*)$", re.I | re.S)
+                        r"Question(?:er)?|Interviewer|Staff|Aide|Member\s+of\s+the\s+audience))\.\s*(.*)$", re.I | re.S)
 
 
 def stop_label(text: str, own=lambda label: "", sure: bool = False) -> tuple[str, str] | None:
@@ -585,11 +587,14 @@ def find_compilation(line: Line, cur: dict | None, own) -> Found | None:
         # "Invented Name. He said …" opens a sentence about him: only the label the entry gives is his
         by_name = own(hit[0]) and name_key(own(hit[0])).split()[-1:] == name_key(hit[0]).split()[-1:]
         return Found(WHO, NOBODY if by_name else hit[0], hit[1])
+    hit = colon_label(line.text)                       # a colon typed for the full stop
+    if hit:
+        return Found(GAP) if hit[0] == NOTE else Found(WHO, *hit)
     return Found(GAP) if heading(line.text) else None
 
 
 _THE_END = re.compile(r"END(?:\s*|\s+(?:\d{1,2}:\d{2}|OF\b).*)|#{3,}|-\s?30\s?-")
-_CAPITALS = re.compile(r"[A-ZÀ-Þ][A-ZÀ-Þ.'’-]+(?:\s+[A-ZÀ-Þ][A-ZÀ-Þ.'’-]+){1,5}\s+(?=\S*[a-zà-ÿ])(?P<rest>.*)", re.S)
+_CAPITALS = re.compile(r"(?:[A-ZÀ-Þ][A-ZÀ-Þ.'’-]+(?:\s+[A-ZÀ-Þ][A-ZÀ-Þ.'’-]+){1,5}|QUESTION|REPORTER|PRESS|AIDE|STAFF)\s*[;,–—-]?\s+(?=\S*[a-zà-ÿ])(?P<rest>.*)", re.S)
 
 
 def find_whitehouse(line: Line, cur: dict | None, own) -> Found | None:
@@ -603,7 +608,7 @@ def find_whitehouse(line: Line, cur: dict | None, own) -> Found | None:
     if hit:
         return Found(GAP) if hit[0] == NOTE else Found(WHO, *hit)
     m = _CAPITALS.fullmatch(line.text)
-    if m:                                              # "MS. EXAMPLE  Thank you": a label that lost its colon
+    if m:                                              # "MS. EXAMPLE  Thank you", "MS. EXAMPLE; Thank you": a label without its colon
         return Found(WHO, NOBODY, m["rest"])
     return Found(GAP) if heading(line.text) else None
 
@@ -680,12 +685,13 @@ def page_dates(reading: Reading) -> list[str]:
     only when there is nothing else, because a transcript can come out days after the session.
     """
     ranks: dict[int, list[str]] = {}
-    for text in [reading.title, *reading.head]:
+    for text, said in [(reading.title, False), *reading.head]:
         for iso, start, end in find_dates(text):
             alone = not re.sub(r"\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|\bon\b|\bdate\b|[\W_]", "", text[:start] + text[end:], flags=re.I)
             before = text[max(0, start - 60):start].lower()
             rank = (0 if "debated on" in before else 3 if re.search(r"publish|issued|release|updated|printed|posted|uploaded", before) else 1 if alone else 2)
-            ranks.setdefault(rank, []).append(iso)
+            if rank < 2 or not said:                   # a date somebody mentions while speaking says nothing about the session
+                ranks.setdefault(rank, []).append(iso)
     if reading.layout not in ("committee", "compilation"):              # elsewhere a line with only a date can be the day it was posted
         ranks = {**ranks, 1: ranks.get(1, []) + ranks.pop(2, [])}
     return next((list(dict.fromkeys(ranks[r])) for r in sorted(ranks) if ranks[r]), [])
@@ -702,7 +708,7 @@ class Reading:
     """What a reader made of a transcript, before the gate has looked at it."""
     layout: str
     turns: list[dict] = field(default_factory=list)      # {"label", "pieces": [(seconds or None, paragraph)], "gap"}, in order
-    head: list[str] = field(default_factory=list)        # every line above the first words of a listed speaker
+    head: list[tuple] = field(default_factory=list)      # (line, whether it is part of somebody's turn), above a listed speaker's first words
     loose: list[tuple] = field(default_factory=list)     # words above the first label: nobody is named for them
     title: str = ""
     dated: str = ""                                      # the day of the session, when the source gives it as data
@@ -734,52 +740,49 @@ def collect(lines: list[Line], layout: str, own, title: str = "", page: bool = F
     """Turns from lines. Words belong to a speaker only while an unbroken run of paragraphs leads back to that speaker's label."""
     find = LAYOUTS[layout]
     turns: list[dict] = []
-    head: list[str] = []
+    head: list[tuple] = []
     loose: list[tuple] = []
     cur: dict | None = None
-    gap = begun = ended = False
+    gap = begun = False
     for line in lines:
         t, text = stamped(line.text) if layout == "plain" else (None, line.text)
+        set_apart = bool(line.lead) and line.lead == line.text
         bare = _LEADING_NOTE.sub("", text, count=1) if text[:1] in "[(" else text        # "(Applause.) THE PRESIDENT: …"
         if _BUTTONS.fullmatch(text):
             found = Found(ASIDE)
         elif not re.search(r"\w", text) or _FOOTNOTE.fullmatch(text):
             found = Found(GAP)                         # "* * *", "[1] Note by the witness: …"
-        elif re.fullmatch(r"[\[(][^\[\]()]*[\])][.,]?", text) and layout != "hansard" or re.fullmatch(r"\[[^\[\]]*\]", text):
-            found = Found(ASIDE if _REACTION.search(text) else GAP)
+        elif re.fullmatch(r"\[[^\[\]]*\]" if layout == "hansard" else r"[\[(][^\[\]()]*[\])][.,]?", text):
+            found = Found(ASIDE if _REACTION.search(text) and len(text.split()) <= 4 else GAP)
         else:
-            line = line._replace(text=bare)
-            found = find(line, cur, own) or _bold_label(line, own)
+            found = find(line._replace(text=bare), cur, own) or _bold_label(line, own)
             if found is None and page and heading(text):
                 found = Found(GAP)
+            if found is None and cur and set_apart and not cur["set_apart"]:
+                found = Found(WHO, NOBODY, text)       # a whole paragraph in bold among plain ones: an unlabelled question, perhaps
         if found and found.kind == END and any(x["pieces"] for x in turns):
-            ended = True
             break
         begun = begun or bool(cur and cur["pieces"] and own(cur["label"])) or bool(found and found.kind == WHO and found.rest and own(found.label))
         if not begun:
-            head.append(line.text)
+            head.append((text, bool(found and found.kind == WHO and found.rest or not found and cur)))
         if found and found.kind == WHO:
-            cur = {"label": found.label, "pieces": [(t, found.rest)] if found.rest else [], "gap": gap}
+            cur = {"label": found.label, "pieces": [(t, found.rest)] if found.rest else [], "gap": gap, "set_apart": set_apart}
             turns.append(cur)
             gap = False
         elif found and found.kind != ASIDE:
+            if cur and cur["pieces"] and heading(text) and not _CLOSED.search(cur["pieces"][-1][1]):
+                cur["label"] = NOBODY                  # the line may be the rest of an unfinished sentence: nobody is quoted with half of one
             cur, gap = None, True
         elif found:
             continue
         elif cur is not None:
             cur["pieces"].append((t, text))
         elif any(x["pieces"] for x in turns):          # words after a heading or a break, and nobody named: whose are they?
-            cur = {"label": NOBODY, "pieces": [(t, text)], "gap": gap}
+            cur = {"label": NOBODY, "pieces": [(t, text)], "gap": gap, "set_apart": set_apart}
             turns.append(cur)
             gap = False
         else:
             loose.append((t, text))
-    if page and not ended:
-        # Nothing shows where the transcript stops and the page's own small print starts. When a listed speaker
-        # has the last word, only the paragraph under the label is sure to be theirs.
-        last = next((i for i in range(len(turns) - 1, -1, -1) if own(turns[i]["label"])), None)
-        if last is not None and not {t["label"] for t in turns[:last]} & {t["label"] for t in turns[last + 1:]}:
-            turns[last]["pieces"] = turns[last]["pieces"][:1]
     return Reading(layout, turns, head, loose, squash(title))
 
 
@@ -894,11 +897,11 @@ def read_transcript(raw: str, fmt: str, own, layout: str = "plain") -> Reading:
         page.feed(raw)
         page.close()
         for core in (True, False):                     # the page's main part, or all of it when nobody we know speaks there
-            reading = collect(page.lines(core, opens), layout, own, page.title, page=True)
+            reading = collect(page.lines(core, opens, layout != "plain"), layout, own, page.title, page=True)
             if any(own(t["label"]) for t in reading.turns):
                 break
         return reading
-    return collect(wrapped(raw, opens), layout, own)
+    return collect(wrapped(raw, opens, layout != "plain"), layout, own)
 
 
 # ---------------------------------------------------------------- Hansard from Parliament's data service
@@ -985,7 +988,7 @@ def _clarifies(note: str, before: str, after: str) -> bool:
 
 def tidy(text: str) -> str:
     """What was said, without the notes put in afterwards: "[Laughter]", "(Applause.)", "[Harris; White House correction]"."""
-    text = re.sub(r"Toggle showing location of Column\s+\w+", " ", text)
+    text = re.sub(r"Toggle showing location of Column\s+\w+|[\[(]\d{5,7}[\])]", " ", text)     # Hansard's column marks and question numbers
     text = _ROUND_NOTE.sub(lambda m: " " if m[0][-2] in ".!?…" or _REACTION.search(m[0]) or _INSERTED.search(m[0]) else m[0], text)
     text = _SQUARE_NOTE.sub(lambda m: m[0] if _clarifies(m[1].strip(), text[:m.start()].rstrip(), text[m.end():].lstrip()) else " ", text)
     text = re.sub(r"—\s*—", "—", squash(text))
@@ -1003,6 +1006,7 @@ class Checked:
     refused: str = ""
     counts: Counter = field(default_factory=Counter)     # turns with words in them, by label
     left_out: Counter = field(default_factory=Counter)   # a listed speaker's turns that were not used, by reason
+    note: str = ""
 
 
 _OFFICES = ("prime minister", "vice president", "president")
@@ -1044,7 +1048,7 @@ def asks(paragraph: str) -> bool:
     return bool(mark) and len(after.split()) <= 5 and len(before.split()) >= 6 and not _CALLS_ON.search(paragraph)
 
 
-_Q_INSIDE = re.compile(r"(?<![\w&'’./-])(?<!John )(?<!Jane )Q(?![\w&'’])(?!\s*(?:and|&)\s*A\b)|\bQ\s?\d{1,4}[.:]?\s+(?:[A-ZÀ-Þ][\w.'’-]*\s+){0,6}[A-ZÀ-Þ][\w.'’-]*\s*:")
+_Q_INSIDE = re.compile(r"(?<![\w&'’./-])(?<!John )(?<!Jane )[Qq](?![\w&'’])(?!\s*(?:and|&)\s*A\b)|\bQ\s?\d{1,4}[.:]?\s+(?:[A-ZÀ-Þ][\w.'’-]*\s+){0,6}[A-ZÀ-Þ][\w.'’-]*\s*:")
 _SEATED = re.compile(r"\b[A-ZÀ-Þ][\w'’-]+(?:\s[A-ZÀ-Þ][\w'’-]+)+\s\([A-ZÀ-Þ][^()]{2,60}\)\s\([A-Z][\w/ -]{1,20}\)")       # Name (Place) (Party)
 _NAMED_INSIDE = re.compile(r"(?:^|[.?!…—”\"’)\]]\s+)(?P<label>[A-ZÀ-Þ][\w.'’-]*(?:\s+(?:(?:of|the|for|and|de|van|von)\s+)*[A-ZÀ-Þ][\w.'’-]*){1,6}|[A-Z]{3,})\s*(?:\([^()]*\)\s*)?:\s")
 
@@ -1061,6 +1065,8 @@ def label_inside(text: str, layout: str, known: set[str]) -> str:
         return "maybe" if names and re.search(rf"(?:^|[.?!…—”\"\]]\s*)(?:{names})\.\s+(?=[“\"(\[—]?[A-Z0-9])", text) else ""
     if names and re.search(rf"(?<![\w'’-])(?:{names})\s*(?:\([^()]*\)\s*)?:(?!//)", text):
         return "sure"
+    if names and re.search(rf"(?:^|[.?!…—”\"’)\]]\s+)(?:{names})\s*[;–—]?\s+(?=[“\"]?[A-ZÀ-Þ])", text):
+        return "maybe"                                 # "Invented Member  Thank you": the colon is missing
     return "maybe" if any(label_of(m["label"]) not in (None, NOTE) for m in _NAMED_INSIDE.finditer(text)) else ""
 
 
@@ -1077,6 +1083,7 @@ def check_turns(reading: Reading, speakers: list[str], labels: dict[str, str] | 
       * its last paragraph, just before somebody else speaks, puts a question, or any paragraph after
         the first asks "you" one.
     More than one in DROPPED_ONE_IN of those, and the labels of this transcript cannot be trusted at all.
+    Of a listed speaker's closing turn, when nobody speaks after it, only the first paragraph is used.
 
     `sole_speaker` is for a real speech: one listed person and no other label or question marker anywhere.
     """
@@ -1108,7 +1115,7 @@ def check_turns(reading: Reading, speakers: list[str], labels: dict[str, str] | 
         return out
 
     # two people's words run together
-    known = {label for label, n in out.counts.items() if (n > 1 or any(resolve(label, speakers, labels) == s for s in speakers)) and not _ASKING.fullmatch(label)}
+    known = {t["label"] for t in said if t["who"] is not None and (t["who"] or out.counts[t["label"]] > 1 or " " in t["label"]) and not _ASKING.fullmatch(t["label"])}
     for t in said:
         found = {label_inside(w, reading.layout, known) for _, w in t["pieces"]}
         if t["who"] and "sure" in found:
@@ -1125,6 +1132,14 @@ def check_turns(reading: Reading, speakers: list[str], labels: dict[str, str] | 
     if unplaced * UNPLACED_ONE_IN > len(span):
         out.refused = f"for {unplaced} of {len(span)} turns it is not clear who is speaking (at most 1 in {UNPLACED_ONE_IN} may be unclear)"
         return out
+
+    # The last word. No label follows that could give away a lost one, nor show where the page's own small print
+    # begins, so when a listed speaker has it, only the paragraph under the label is sure to be theirs.
+    last = max((i for i, t in enumerate(turns) if t["who"] and t["pieces"]), default=None)
+    if last is not None and not (reading.certain or reading.layout == "captions"
+                                 or {t["label"] for t in turns[:last]} & {t["label"] for t in turns[last + 1:] if t["pieces"]}):
+        turns[last]["pieces"] = [x for x in turns[last]["pieces"][:1] if _CLOSED.search(x[1])]
+        said = [t for t in turns if t["pieces"]]
 
     # turns that seem to have swallowed a question
     real = {t["label"] for t in said}
@@ -1286,15 +1301,6 @@ def statements_from(turns: list[dict]) -> list[dict]:
     return out
 
 
-def parse(raw: str, fmt: str, speakers: list[str], labels: dict | None = None, sole_speaker: bool = False,
-          address: str = "") -> tuple[list[dict], Checked]:
-    """Transcript text in any supported format -> (statements, what the gate decided). No statements when it refused."""
-    labels = labels or {}
-    reading = read_transcript(raw, fmt, lambda label: resolve(label, speakers, labels), layout_for(address))
-    checked = check_turns(reading, speakers, labels, sole_speaker)
-    return ([] if checked.refused else statements_from(checked.turns)), checked
-
-
 # ---------------------------------------------------------------- one entry
 
 ENTRY_FIELDS = ("title", "date", "outlet", "url", "speakers", "licence", "transcript", "format", "country", "labels", "sole_speaker")
@@ -1422,8 +1428,8 @@ def read_session(e: dict, speakers: list[str], labels: dict[str, str], members: 
     except NeedsTranscript as err:
         raise NeedsTranscript(f"{err}; Parliament's data service: {instead}" if instead else str(err)) from err
     checked = decide(reading)
-    if instead and checked.refused:
-        checked.refused += f" (Parliament's data service, tried first: {instead})"
+    if instead:
+        checked.note = f"read from the page, because Parliament's data service did not do: {instead}"
     return raw, reading, checked
 
 
@@ -1486,7 +1492,8 @@ def prepare(ledger: Path = common.LEDGER, queue: Path | None = None, config: Pat
             info["problems"].append(f"{name} ({iid}): the transcript could not be read ({type(err).__name__})")
             continue
         if checked.refused:
-            info["refused"].append(f"{name} ({iid}): not prepared: {checked.refused}. Turns per label: {tally(checked.counts)}." + forget(ledger, iid))
+            info["refused"].append(f"{name} ({iid}): not prepared: {checked.refused}. Turns per label: {tally(checked.counts)}."
+                                   + (f" Note: {checked.note}." if checked.note else "") + forget(ledger, iid))
             continue
         raw_sha = hashlib.sha1(raw.encode("utf-8")).hexdigest()
         if old == {"entry": entry_sha, "transcript": raw_sha}:
@@ -1525,7 +1532,7 @@ def prepare(ledger: Path = common.LEDGER, queue: Path | None = None, config: Pat
         write_json(work_path, work)
         info["prepared"] += 1
         notes = [f"{n} turn{'s' if n > 1 else ''} left out ({reason})" for reason, n in checked.left_out.items()]
-        notes += ["read from Parliament's data service"] if reading.certain else []
+        notes += ["read from Parliament's data service"] if reading.certain else [checked.note] if checked.note else []
         notes += [] if reading.dated or page_dates(reading) else ["no date was found on the page to compare with the entry's"]
         info["sessions"].append(f"{name} ({iid}): prepared, {len(statements)} statements. Turns per label: {tally(checked.counts)}." + (f" Note: {'; '.join(notes)}." if notes else ""))
     ai_queue.refresh_index(ledger, config)
