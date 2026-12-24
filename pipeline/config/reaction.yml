@@ -17,7 +17,7 @@ max_classified_per_run: 40000   # posts and comments labelled in one run, all so
 # ---------------------------------------------------------------- who is tracked
 
 tracked:
-  max_names: 200          # the most prominent UK and US figures
+  max_names: 180          # the most prominent UK and US figures: 4 requests each, which leaves room for the interview days
   interview_days: 30      # anyone who spoke in an interview on the site in the last 30 days is added
 
   # Always tracked, in this order of priority:
@@ -71,7 +71,7 @@ sources:
     windows_per_day: 4    # four 6-hour windows per name per day (a search without a login returns one page only)
     limit: 100            # posts per call, the most the search allows
     delay_seconds: 0.4    # between requests; the public search allows several a second
-    max_requests: 800     # per run: 200 names x 4 windows
+    max_requests: 800     # per run: 180 names x 4 windows, and up to 20 interview days
     max_minutes: 16       # then stop and keep what was read: names not reached are gaps, and each day starts at a different name
     sample_per_name_day: 200   # after duplicates are removed, a random 200 posts per name per day are labelled
     signed_in_pages: 3    # with BLUESKY_HANDLE and BLUESKY_APP_PASSWORD set: pages read per window, while requests remain

@@ -239,12 +239,32 @@ def test_deadline_figure_is_only_given_once_the_deadline_has_passed(site):
     series = pair["series"]
     assert series["at_made"] == ["2026-01", 3.0] and series["at_deadline"] is None and series["latest"] == ["2026-11", 2.0]
     assert pair["outcome"] == {"deadline_passed": False, "figure": None, "met": None}
-    before = work_promises(site)[0]["digest"]
-    s = common.read_json(site.ledger / "series" / "s.json")
-    s["points"].append(["2026-12", 1.5])            # before the deadline each new figure reopens the assessment
+
+
+def test_a_new_figure_before_the_deadline_leaves_the_assessment_published_and_asks_again_later(site, monkeypatch):
+    p = register(site, "future", "2026-01-01")
+    series = {"key": "s", "country": "UK", "name": "Invented", "units": "%", "page_url": "https://statistics.invented.example/s", "frequency": "weekly",
+              "points": [["2025-12-25", 3.0], ["2026-12-17", 2.0]]}
+    common.write_json(site.ledger / "series" / "s.json", series)
+    common.write_json(site.ledger / "pairs.json", {"pairs": [{"id": p["id"], "target_value": 1, "target_direction": "at_or_below", "deadline": "2027-06-30", "series_key": "s"}]})
+    assess(site, p, "in-progress", "2026-12-24")
+    digest = ai_queue.promise_items(site.ledger, site.config)[0]["digest"]
+
+    def on(day):
+        monkeypatch.setattr(common, "today", lambda: day)
+        run(site)
+        assert ai_queue.promise_items(site.ledger, site.config)[0]["digest"] == digest      # the same digest: the build goes on publishing the assessment
+        return [w["id"] for w in work_promises(site)]
+    assert on("2027-01-31") == []                                                           # a month on, and no newer figure
+    series["points"].append(["2027-01-21", 1.5])
+    common.write_json(site.ledger / "series" / "s.json", series)
+    assert on("2027-01-22") == [] and on("2027-01-24") == [p["id"]]                         # a newer figure, and more than thirty days
+    assess(site, p, "kept", "2026-12-24")
+    assert on("2027-01-24") == []                                                           # settled already
+    s = {**series, "points": [["2025-12-25", 3.3], *series["points"][1:]]}                  # the figure it started from was revised: that does change the facts
     common.write_json(site.ledger / "series" / "s.json", s)
-    run(site)
-    assert work_promises(site)[0]["digest"] != before
+    monkeypatch.setattr(common, "today", lambda: "2027-01-24")
+    assert ai_queue.promise_items(site.ledger, site.config)[0]["digest"] != digest
 
 
 def test_promise_limit_and_no_starving(site, monkeypatch):

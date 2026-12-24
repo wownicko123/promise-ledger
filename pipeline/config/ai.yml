@@ -22,6 +22,8 @@ candidates_per_document:
 # A promise found in progress, stalled or not ratable is put to the AI pass again after this many days,
 # because time alone may have changed the answer. Its published assessment stands until then.
 reassess_after_days: 60
+# Sooner for a promise measured by an official series, once that series has a figure newer than the assessment.
+reassess_figures_after_days: 30
 
 # A stored fact-check is offered as a candidate for a statement only at or above this similarity
 # (0 to 1, cosine). 0.72 is a starting value for Xenova/bge-small-en-v1.5: it has not yet been

@@ -15,7 +15,8 @@ What goes in:
     claims, a government with at least 5 promises: enough to say something, not so few that a
     summary would only restate one record;
   * a promise in the ledger's own register that has no assessment, whose facts moved, or whose deadline has
-    passed since; and one found in progress, stalled or not ratable more than `reassess_after_days` ago.
+    passed since; and one found in progress, stalled or not ratable more than `reassess_after_days` ago
+    (`reassess_figures_after_days` if an official series measures it and has a newer figure).
 Each item carries a `digest` of the records it was built from. It is queued only when that differs
 from the digest stored with the last accepted summary or assessment, so unchanged records cost nothing,
 and ai_apply.py drops any answer whose digest is no longer current.
@@ -56,6 +57,7 @@ DEFAULT_LIMITS = {"interviews": 3, "summaries": 60, "promises": 20, "new_promise
 UK_NATIONS = ["England", "Scotland", "Wales", "Northern Ireland"]
 SECTION = {"person": "people", "place": "places", "government": "governments"}
 REASSESS_DAYS = 60                       # config/ai.yml: reassess_after_days
+REASSESS_FIGURES = 30                    # config/ai.yml: reassess_figures_after_days
 UNSETTLED = ("in-progress", "stalled", "not-rated")     # statuses that time alone can change
 TERM = "end of the term"                 # what the register writes when a promise gives no date of its own
 PARLIAMENT = "end of the Parliament"     # the same for a UK promise
@@ -394,10 +396,9 @@ def promise_items(ledger: Path, config: Path = common.CONFIG) -> list[dict]:
                             "series": {"key": s["key"], "name": s.get("name", ""), "units": s.get("units", ""), "page_url": s.get("page_url", ""),
                                        "at_made": at_made, "at_deadline": outcome["figure"], "latest": figures.latest(s)},
                             "outcome": {k: outcome[k] for k in ("deadline_passed", "figure", "met", "figure_note", "deadline_basis") if k in outcome}}
-            # Once the deadline has passed its figure settles the matter: later figures do not reopen
-            # the assessment. Before it, each new figure does.
-            facts = [at_made, outcome["figure"], None if outcome["deadline_passed"] else figures.latest(s),
-                     outcome["target"], pair.get("target_direction", ""), pair.get("deadline", "")]
+            # Once the deadline has passed its figure settles the matter: later figures do not reopen the assessment. Before it a new
+            # figure does not either, for a finding that gives its figure and its date is still true: it is only looked at again (due_again).
+            facts = [at_made, outcome["figure"], None, outcome["target"], pair.get("target_direction", ""), pair.get("deadline", "")]
         day, basis = due(p, terms) if not iso_date((pair or {}).get("deadline")) else (iso_date(pair["deadline"]), "")
         passed = bool(day) and day <= today
         item.update({"deadline": day, "deadline_note": basis or p.get("deadline_note") or "", "deadline_passed": passed})
@@ -412,6 +413,15 @@ def is_old(assessment: dict, today: str, days: int) -> bool:
     """An assessment that time alone may have overtaken: still open, and made more than `days` days ago. It stays published meanwhile."""
     run = iso_date(assessment.get("run"))
     return bool(run) and assessment.get("status") in UNSETTLED and (dt.date.fromisoformat(today) - dt.date.fromisoformat(run)).days > days
+
+
+def due_again(item: dict, assessment: dict, today: str, days: int, figure_days: int) -> bool:
+    """Time for a second look: after `days`, or after `figure_days` for a promise measured by an official series that has a newer figure since."""
+    if is_old(assessment, today, days):
+        return True
+    latest = ((item.get("pair") or {}).get("series") or {}).get("latest")
+    bounds = figures.period_bounds(latest[0]) if latest and not item.get("deadline_passed") else None
+    return bool(bounds) and bounds[1].isoformat() > iso_date(assessment.get("run")) and is_old(assessment, today, figure_days)
 
 
 # ---------------------------------------------------------------- interviews
@@ -517,11 +527,11 @@ def run(ledger: Path = common.LEDGER, data: Path = common.DOCS_DATA, config: Pat
 
     # ---- promises: register promises with no assessment of their current facts, and open ones assessed long ago
     assessed = read_json(ledger / "ai" / "promise_assessments.json") or {}
-    days = int(_settings(config).get("reassess_after_days", REASSESS_DAYS))
+    days, figure_days = int(_settings(config).get("reassess_after_days", REASSESS_DAYS)), int(_settings(config).get("reassess_figures_after_days", REASSESS_FIGURES))
     waiting = []
     for it in promise_items(ledger, config):
         old = assessed.get(it["id"]) or {}
-        if old.get("digest") != it["digest"] or is_old(old, today, days):
+        if old.get("digest") != it["digest"] or due_again(it, old, today, days, figure_days):
             if old:
                 it["last_assessed"] = {"status": old.get("status", ""), "run": old.get("run", "")}
             waiting.append(it)
