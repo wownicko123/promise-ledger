@@ -9,10 +9,11 @@ Rules, in order:
      A name set to nothing there (`Mike Rogers:` or `Mike Rogers: null`) is never linked: that is
      how a known namesake outside the roster is switched off.
   2. The whole name must match a roster name or one of its recorded alternatives, ignoring case,
-     accents, titles and offices ("Defense Secretary"). Surnames alone never match. "Jr.", "Sr.", "II" and the like must agree:
-     "Donald Trump Jr." is never "Donald Trump". A bare name may match a roster "X Jr." only when
-     nobody in the roster is plain "X". ("Robert F. Kennedy" is switched off by rule 1: without the
-     "Jr." it could be the father. "RFK Jr." is one word, but the "Jr." makes it safe to match.)
+     accents, titles and a Cabinet or ministerial office in front ("Defense Secretary"). Surnames
+     alone never match. "Jr.", "Sr.", "II" and the like must agree: "Donald Trump Jr." is never
+     "Donald Trump". A bare name may match a roster "X Jr." only when nobody in the roster is plain
+     "X". ("Robert F. Kennedy" is switched off by rule 1: without the "Jr." it could be the father.
+     "RFK Jr." is one word, but the "Jr." makes it safe to match.)
   3. One candidate in the record's own country at national level: linked, unless someone else in
      that country's roster shares the name and sits in a different state or nation (then nobody
      can tell from the name alone who is meant), or the record names a state that is not theirs.

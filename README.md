@@ -34,7 +34,7 @@ files so browsers fetch the new ones.
 | --- | --- | --- |
 | Members of Congress, presidents, vice presidents | [unitedstates/congress-legislators](https://github.com/unitedstates/congress-legislators) | Public domain (CC0) |
 | US state legislators, governors, big-city mayors | [openstates/people](https://github.com/openstates/people) | Public domain (CC0) |
-| US Cabinet members; governors the source above lacks | Kept by hand in `pipeline/config/cabinet.yml` and `governors.yml`, each row with the address it was read on | Names, offices and dates only |
+| US Cabinet members; governors the source above lacks | Kept by hand in `pipeline/config/cabinet.yml` and `governors.yml`: chiefly Wikipedia's pages on each Cabinet and FiveThirtyEight's [table of Cabinet turnover](https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv), checked against senate.gov and whitehouse.gov. Every row carries the address it was read on. | Facts only: names, offices and dates |
 | MPs, peers, MSPs, Senedd members, MLAs, ministers | [mySociety parlparse](https://github.com/mysociety/parlparse) | See the repository |
 | UK constituencies (2024 boundaries) | [mySociety 2025-constituencies](https://github.com/mysociety/2025-constituencies) | See the repository |
 | Map shapes | US counties and states from [us-atlas](https://github.com/topojson/us-atlas) (US Census Bureau); UK constituency hex layout from Open Innovations | See `docs/topojson/README.md` |
