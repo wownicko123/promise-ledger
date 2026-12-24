@@ -27,7 +27,7 @@ import yaml
 
 import common
 from common import CONFIG, LEDGER, name_key
-from link import Linker
+from link import Linker, bare_name
 
 
 def _plain(name: str) -> str:
@@ -60,7 +60,7 @@ class Scope:
         if not isinstance(speaker, str) or not speaker.strip():
             return ""
         bare = re.sub(r"\([^)]*\)", " ", speaker)            # "Democratic Unionist Party (DUP)"
-        return self.names.get(_plain(speaker)) or self.names.get(_plain(bare)) or self.listed_people.get(name_key(speaker)) or ""
+        return self.names.get(_plain(speaker)) or self.names.get(_plain(bare)) or self.listed_people.get(name_key(bare_name(speaker))) or ""
 
     def keep(self, rec: dict) -> bool:
         """True when this fact-check record belongs in the ledger."""

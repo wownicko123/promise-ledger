@@ -9,7 +9,7 @@ Rules, in order:
      A name set to nothing there (`Mike Rogers:` or `Mike Rogers: null`) is never linked: that is
      how a known namesake outside the roster is switched off.
   2. The whole name must match a roster name or one of its recorded alternatives, ignoring case,
-     accents and titles. Surnames alone never match. "Jr.", "Sr.", "II" and the like must agree:
+     accents, titles and offices ("Defense Secretary"). Surnames alone never match. "Jr.", "Sr.", "II" and the like must agree:
      "Donald Trump Jr." is never "Donald Trump". A bare name may match a roster "X Jr." only when
      nobody in the roster is plain "X". ("Robert F. Kennedy" is switched off by rule 1: without the
      "Jr." it could be the father. "RFK Jr." is one word, but the "Jr." makes it safe to match.)
@@ -40,6 +40,7 @@ and shares a full name with someone who is. Rule 1's switch-off is the remedy on
 """
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 
 import yaml
@@ -75,8 +76,29 @@ def _active(p: dict, on: str, slack_years: int = 3) -> bool:
     return False
 
 
+# An office printed in front of a name. common.name_key() drops short titles (Sen., President, Secretary); these are the longer
+# ones used for US Cabinet members and UK ministers: "Defense Secretary …", "US Secretary of State …", "former Attorney General …".
+# Only these exact offices are dropped. "Press secretary …" or "defense lawyer …" is somebody else, and stays unmatched.
+_OFFICE = re.compile(
+    r"^(?:the )?(?:(?:former|then|acting|shadow|u\.?s\.?|uk|british)[ -])*"
+    r"(?:(?:state|treasury|defen[cs]e|war|interior|agriculture|commerce|labou?r|health(?: and (?:human services|social care))?|hhs|housing(?: and urban development)?|hud|"
+    r"transport(?:ation)?|energy|education|veterans affairs|va|homeland security|dhs|foreign|home|justice|business|trade|culture|environment|work and pensions) secretary"
+    r"|secretary of (?:the )?(?:state|treasury|defen[cs]e|war|interior|agriculture|commerce|labou?r|health and human services|housing and urban development|"
+    r"transportation|energy|education|veterans affairs|homeland security)"
+    r"|attorney general|(?:epa|sba) administrator|(?:cia|omb|budget) director|director of national intelligence|white house chief of staff|trade representative"
+    r"|u\.?n\.? ambassador|ambassador to the (?:united nations|u\.?n\.?)) (?=\S)", re.I)
+_FORMER = re.compile(r"^(?:the )?(?:former|then)[ -](?=\S)", re.I)          # "former President …", "then-Sen. …"
+
+
+def bare_name(name: str) -> str:
+    """The name without an office in front of it, when the office is one of those above."""
+    s = " ".join((name or "").split())
+    return _FORMER.sub("", _OFFICE.sub("", s))
+
+
 def _full(name: str) -> tuple[str, str]:
     """(comparison key, generational suffix): the two things that must both agree."""
+    name = bare_name(name)
     return name_key(name), gen_suffix(name)
 
 

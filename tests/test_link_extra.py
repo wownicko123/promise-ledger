@@ -207,3 +207,21 @@ def test_a_son_s_bare_name_can_be_switched_off_while_his_full_name_links():
     lk = Linker([junior], aliases={"Dale R. Invented": None})                                  # but his father is known outside it
     assert lk.match("Dale R. Invented", "US") is None and not lk.national_namesake("Dale R. Invented", "US")
     assert lk.match("Dale R. Invented Jr.", "US") == junior["id"]
+
+
+def test_an_office_in_front_of_the_name_is_no_bar():
+    secretary = person("us:cab-dale-invented-jr", "Dale Invented Jr.", "US Cabinet")
+    minister = person("uk:7", "Terry Invented", "House of Commons", country="UK", area="England")
+    pres = person("us:P8", "Lee Invented", "President")
+    lk = Linker([secretary, minister, pres], aliases={}, claim_links={}, checkers=[])
+    for office in ("Defense Secretary", "US Defence Secretary", "U.S. Secretary of Defense", "Secretary of State", "Former Secretary of the Treasury", "Acting Attorney General",
+                   "then-Attorney General", "HHS Secretary", "Health and Human Services Secretary", "Secretary of Health and Human Services", "The US Health Secretary", "EPA Administrator",
+                   "White House chief of staff", "U.S. Trade Representative", "U.N. Ambassador", "US Ambassador to the UN", "Director of National Intelligence", "Secretary", "former"):
+        assert lk.match(f"{office} Dale Invented Jr.", "US") == secretary["id"], office
+        assert lk.match(f"{office} Dale Invented Sr.", "US") is None, office                   # the suffix still has to agree
+    for office in ("Health Secretary", "Shadow Health Secretary", "The Foreign Secretary", "UK Home Secretary", "Work and Pensions Secretary", "former Health and Social Care Secretary"):
+        assert lk.match(f"{office} Terry Invented", "UK") == "uk:7", office
+    assert lk.match("Former President Lee Invented", "US") == lk.match("then-President Lee Invented", "UK") == "us:P8"
+    for printed in ("Press Secretary Dale Invented Jr.", "Defense lawyer Dale Invented Jr.", "Assistant Secretary of State Dale Invented Jr.", "Florida Attorney General Dale Invented Jr.",
+                    "The Defense Secretary", "Secretary of State", "Attorney General", "Former", "Former Dale", "Health Secretary Invented"):
+        assert lk.match(printed, "US") is None and lk.match(printed, "UK") is None, printed
