@@ -1,28 +1,29 @@
 {
  "about": "Records the fact-check pipeline could not read, shortened, with what each channel saw. Written by pipeline/factchecks.py for debugging. Nothing on the site reads this file.",
  "datacommons-feed": {
-  "ran": "2026-12-24T11:45:39Z",
+  "ran": "2026-12-24T13:08:07Z",
   "seen": {
-   "records": 4094,
+   "records": 3987,
    "warning": "",
    "source": {
     "url": "https://storage.googleapis.com/datacommons-feeds/factcheck/latest/data.json",
     "bytes": 209557589,
-    "last_modified": "Thu, 24 Dec 2026 11:40:30 GMT"
+    "last_modified": "Thu, 24 Dec 2026 13:05:37 GMT"
    },
-   "read_seconds": 16.5,
+   "read_seconds": 19.5,
    "entries": 94716,
    "reviews": 107609,
    "skipped": {
     "site is not in checkers.yml": 96953,
     "not a ClaimReview (other @type, no claimReviewed)": 6544,
+    "Spanish translation of an English check": 108,
     "feed entry has no item (null)": 15,
     "same review and claim seen again in the feed": 11,
-    "no claim text": 6,
-    "no usable date (neither the review nor the claim has one)": 1
+    "no claim text": 6
    },
+   "translations_left_out": 108,
    "by_checker": {
-    "FactCheck.org": 2467,
+    "FactCheck.org": 2360,
     "The Washington Post Fact Checker": 867,
     "BBC": 557,
     "USA Today": 109,
@@ -31,53 +32,56 @@
     "CNN": 1
    },
    "ratings": {
-    "false": 1674,
-    "mixed": 75,
-    "mostly-false": 113,
-    "true": 35,
-    "unrated": 2197
+    "false": 1755,
+    "misleading": 990,
+    "mixed": 93,
+    "mostly-false": 121,
+    "mostly-true": 8,
+    "true": 54,
+    "unrated": 624,
+    "unsupported": 342
    },
    "unmapped_labels": {
-    "Misleading": 401,
-    "Distorts the Facts": 168,
-    "No Evidence": 131,
-    "Not the Whole Story": 104,
-    "Unsupported": 102,
-    "Spins the Facts": 53,
-    "Exaggerates": 47,
-    "Falso": 47,
-    "Lacks context": 28,
-    "Out of Context": 28,
-    "Not the whole story": 18,
-    "Engañoso": 17,
-    "Needs context": 17,
-    "Lacks Context": 16,
-    "Missing context": 16,
-    "No evidence": 16,
-    "Disputed": 15,
-    "Exaggerated": 15,
-    "Partly false": 12,
-    "Cherry Picks": 11,
-    "Wrong": 11,
     "False and Misleading": 10,
-    "Distorts the facts": 9,
-    "In dispute": 9,
-    "Missing Context": 9,
-    "No hay evidencia": 8,
-    "Distorsiona los hechos": 7,
-    "Cherry-picked number": 5,
-    "No hay pruebas": 5,
-    "Partly False": 5,
-    "This is correct.": 5,
-    "Doubtful": 4,
-    "Needs Context": 4,
-    "no toda la historia": 4,
-    "Baseless": 3,
     "Conspiracy theory": 3,
-    "Deforma los hechos": 3,
-    "Experts Disagree": 3,
     "Satire": 3,
-    "Spins the facts": 3
+    "We Explain the Number": 3,
+    "We Provide The Context": 3,
+    "We Review The Facts": 3,
+    "Bottomless Pinocchio": 2,
+    "DOJ: Killed, Not Murdered": 2,
+    "Events Proved Him Wrong": 2,
+    "Fantasy math": 2,
+    "No evidence of this. The World Health…": 2,
+    "No evidence to support this claim. \"Masks may…": 2,
+    "Not What Data Show": 2,
+    "Old photos, fake claims": 2,
+    "Outdated Figure": 2,
+    "The cards are fake and the agency is not a…": 2,
+    "There's no evidence we've seen to support this…": 2,
+    "This is correct but needs context.": 2,
+    "Unconfirmed": 2,
+    "We Explain Who Benefits": 2,
+    "We Explain Why": 2,
+    "We Explain Zelensky Comments": 2,
+    "We Explain the Research": 2,
+    "We Explain the Science": 2,
+    "We Provide Context": 2,
+    "We Provide the Facts": 2,
+    "\"He did not. Senator Harris criticised…": 1,
+    "\"The claim is misleading. We believe it…": 1,
+    "\"The video has been taken out of context and…": 1,
+    "1.2% Get Mailed Checks": 1,
+    "1/8 Inch PER YEAR": 1,
+    "10-Year Average Tax Cut": 1,
+    "6% is too low": 1,
+    "A National Audit Office report cites surveys…": 1,
+    "A New York Times analysis from August shows…": 1,
+    "A US Centers for Disease Control study…": 1,
+    "A database showed more cases of the Delta…": 1,
+    "ACA Already Did That": 1,
+    "ACCURATE WITH CONSIDERATION: On 28 June 2017…": 1,
+    "ACCURATE: Data from annual reports from the…": 1
    },
    "unlisted_sites": {
     "factly.in": 12560,
@@ -95,18 +99,20 @@
    },
    "oddities": {
     "review has no datePublished; the feed entry has dateCreated (not used)": 10826,
+    "review date missing: month taken from the address": 1610,
     "no reviewRating": 626,
     "rating given only as a number: no label kept": 541,
+    "review date missing: day taken from the address": 392,
     "reviewRating has no label": 147,
     "claim date not understood: left empty": 1,
     "review has no url of its own; the feed entry has one (not used)": 1
    },
-   "unparsed_samples": 7,
+   "unparsed_samples": 6,
    "top_keys": {
     "@context": "text 'http://schema.org'",
     "@type": "text 'DataFeed'",
     "dataFeedElement": "list of 94716",
-    "dateModified": "text '2026-12-24T11:40:14.311982324+00:00'",
+    "dateModified": "text '2026-12-24T13:05:19.722885281+00:00'",
     "name": "text ''"
    },
    "element_keys": {
@@ -277,41 +283,6 @@
       "url": "https://g.co/factchecktools"
      },
      "url": "https://www.factcheck.org/2025/02/posts-share-bogus-audio-of-donald-trump-jr-supporting-arms-for-russia-not-ukraine/"
-    }
-   },
-   {
-    "why": "no usable date (neither the review nor the claim has one)",
-    "record": {
-     "@context": "http://schema.org",
-     "@type": "ClaimReview",
-     "author": {
-      "@type": "Organization",
-      "image": "https://d10r9aj6omusou.cloudfront.net/factstream-logo-image-d669a00c-15d4-409e-811c-e82135db8000.png",
-      "name": "FactCheck.org",
-      "url": "https://www.factcheck.org/"
-     },
-     "claimReviewed": "Is the Biden administration selling crude oil from the Strategic Petroleum Reserve to other countries?",
-     "itemReviewed": {
-      "@type": "Claim",
-      "author": {
-       "@type": "Person",
-       "image": "https://www.factstream.co/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBc3JmIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--32ded03dad8c3129679aed93…",
-       "jobTitle": "FactCheck.org readers",
-       "name": "Ask FactCheck"
-      },
-      "datePublished": "12022-07-08"
-     },
-     "reviewRating": {
-      "@type": "Rating",
-      "alternateName": "We Explain the Process",
-      "ratingExplanation": "The oil is sold to eligible companies that make the highest offers. Some that purchased oil have then exported a portion to buyers overseas."
-     },
-     "sdPublisher": {
-      "@type": "Organization",
-      "name": "Google Fact Check Tools API",
-      "url": "https://g.co/factchecktools"
-     },
-     "url": "https://www.factcheck.org/2022/07/u-s-selling-oil-from-the-strategic-petroleum-reserve-to-the-highest-bidding-companies/"
     }
    },
    {

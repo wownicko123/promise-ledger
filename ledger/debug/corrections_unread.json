@@ -1,0 +1,268 @@
+{
+ "about": "Printed corrections that pipeline/corrections.py could not read, shortened. Written for debugging.",
+ "ran": "2026-12-24T13:12:25Z",
+ "seen": {
+  "answer_keys": [
+   "CorrectionsResultCount",
+   "DivisionsResultCount",
+   "Results",
+   "SearchTerms",
+   "SpokenResultCount",
+   "TotalResultCount",
+   "WrittenResultCount"
+  ],
+  "result_keys": [
+   "AttributedTo",
+   "ContributionExtId",
+   "ContributionText",
+   "ContributionTextFull",
+   "DebateSection",
+   "DebateSectionExtId",
+   "DebateSectionId",
+   "DebateSectionOrder",
+   "HRSTag",
+   "HansardSection",
+   "House",
+   "ItemId",
+   "MemberId",
+   "MemberName",
+   "OrderInDebateSection",
+   "Rank",
+   "Section",
+   "SittingDate",
+   "Timecode"
+  ],
+  "sections": {
+   "Written Corrections": 5183
+  },
+  "headings": {
+   "Education": 764,
+   "Work and Pensions": 390,
+   "Health and Social Care": 386,
+   "Transport": 302,
+   "Ministerial Correction": 269,
+   "Defence": 247,
+   "Cabinet Office": 227,
+   "Treasury": 215,
+   "Ministerial Corrections": 189,
+   "Justice": 174,
+   "Foreign, Commonwealth and Development Office": 166,
+   "Foreign and Commonwealth Office": 161
+  },
+  "tags": {
+   "hs_Para": 3631,
+   "hs_8Correction": 801,
+   "hs_6fDate": 629,
+   "Question": 64,
+   "hs_6bMember": 58
+  },
+  "line_kinds": {
+   "words": 3185,
+   "ref": 1150,
+   "letter": 1119,
+   "source": 964,
+   "head": 801,
+   "intro": 790,
+   "error": 733,
+   "skip": 629
+  },
+  "unread_why": {
+   "no corrected words found": 30,
+   "no original words found": 4,
+   "cannot tell which words were corrected": 2,
+   "no member is named": 1
+  },
+  "oddities": {
+   "the original and the corrected words have little in common": 3
+  }
+ },
+ "samples": [
+  {
+   "date": "2026-12-07",
+   "section": "Other Correction",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-12-07/debates/26120758000001/OtherCorrection",
+   "lines": [
+    "words: … I warmly welcome many of the measures outlined in this important Bill, and I look…"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "section": "Other Correction",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-12-08/debates/26120854000001/OtherCorrection",
+   "lines": [
+    "words: Does the Minister acknowledge the extreme financial hardship that the Capita pension…"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "section": "Other Corrections",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-12-10/debates/26121050000001/OtherCorrections",
+   "lines": [
+    "words: … Just today, we have news of a 13-year-old child being convicted of attempted murder on…",
+    "words: Terminally Ill Adults (End of Life) Bill"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "section": "Cabinet Office",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-12-16/debates/3DF0D758-3101-4CAE-8D99-8F6895FC56D1/CabinetOffice",
+   "lines": [
+    "words: The impact of these cyber-attacks is very real: cars stuck on the production line unable…"
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "section": "Digital, Culture, Media and Sport",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-12-17/debates/F5B93BAC-1301-40EA-A313-C1CA53B470CC/DigitalCultureMediaAndSport",
+   "lines": [
+    "words: …the BBC’s funding fell by 30% under the last Government, and for all that the…"
+   ]
+  },
+  {
+   "date": "2026-11-10",
+   "section": "Women and Equalities",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-11-10/debates/5FA4C90A-7BE8-4254-9FDE-4C0CF2EF2846/WomenAndEqualities",
+   "lines": [
+    "words: We want to ensure that all employers are supporting their employees’ health and…"
+   ]
+  },
+  {
+   "date": "2026-11-12",
+   "section": "Housing, Communities and Local Government",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-11-12/debates/26153145-1F7D-4522-BAD3-92477C9918C2/HousingCommunitiesAndLocalGovernment",
+   "lines": [
+    "words: …The hon. Member for Bristol Central (Carla Denyer) detailed the tragic case of her…"
+   ]
+  },
+  {
+   "date": "2026-11-17",
+   "section": "Foreign, Commonwealth and Development Office",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-11-17/debates/D7EAF79E-6765-4967-BE36-F33294D75DDC/ForeignCommonwealthAndDevelopmentOffice",
+   "lines": [
+    "words: …We announced a new resilient infrastructure programme worth up to £40 million, building…"
+   ]
+  },
+  {
+   "date": "2026-11-18",
+   "section": "Work and Pensions",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-11-18/debates/51FCCC54-39A9-4EB6-AF8E-0F99895CBCD3/WorkAndPensions",
+   "lines": [
+    "words: … The Conservatives’ changes to housing benefit would exacerbate homelessness and add…"
+   ]
+  },
+  {
+   "date": "2026-11-23",
+   "section": "Other Correction",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-11-23/debates/2611232000001/OtherCorrection",
+   "lines": [
+    "words: …Analysis of Ofcom data reveals that mine ranks 644th out of 650 constituencies in the…"
+   ]
+  },
+  {
+   "date": "2026-11-25",
+   "section": "Other Correction",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-11-25/debates/26112525000001/OtherCorrection",
+   "lines": [
+    "words: …The Leader of the House will also be aware that Cornwall Insight yesterday published…",
+    "words: Cyber Security and Resilience (Network and Information Systems) Bill"
+   ]
+  },
+  {
+   "date": "2026-11-26",
+   "section": "Education",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-11-26/debates/C7113101-DFB7-4C91-B7FE-F1E78F75ADDF/Education",
+   "lines": [
+    "words: …Leaders need to feel more empowered by Government to make schools genuinely mobile…"
+   ]
+  },
+  {
+   "date": "2026-11-27",
+   "section": "Digital, Culture, Media and Sport",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-11-27/debates/6D76E88F-1EEA-49DD-9155-039BE4065A7E/DigitalCultureMediaAndSport",
+   "lines": [
+    "words: … The reason we have not accepted Lords amendment 107, which would require a 12-month…"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "section": "Prime Minister",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-11-30/debates/4D2BBE7E-2F08-440B-8A5A-85F985C4D5AC/PrimeMinister",
+   "lines": [
+    "words: That is a very unfair comment, if I may say so, on the very day that the National Wealth…"
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "section": "Work and Pensions",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-12-01/debates/58DD3AC7-644F-4EDF-8A91-E57709DDA105/WorkAndPensions",
+   "lines": [
+    "words: I just listed some of the interventions we have already made, but it is essential to…"
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "section": "Work and Pensions",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-12-02/debates/46BAF6FD-D26F-4298-88BC-2D0D28FF7787/WorkAndPensions",
+   "lines": [
+    "words: A number of hon. Members noted that BSP needs to be claimed within three months to be…"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "section": "Treasury",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-12-03/debates/51BA347C-D726-480C-8031-201DC6CA5EDB/Treasury",
+   "lines": [
+    "words: We have heard particular concerns about the referral mechanism. As I said, that is why…"
+   ]
+  },
+  {
+   "date": "2026-10-20",
+   "section": "Health and Social Care",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-10-20/debates/CF0F82C0-0191-432D-8410-F5A70C5F1A24/HealthAndSocialCare",
+   "lines": [
+    "words: The clinical strategy will make greater use of neighbourhood and community care in line…"
+   ]
+  },
+  {
+   "date": "2026-05-13",
+   "section": "Business and Trade",
+   "why": "cannot tell which words were corrected",
+   "url": "https://hansard.parliament.uk/Commons/2026-05-13/debates/C8D25D38-8153-4A67-8228-63C55B2DA9E4/BusinessAndTrade",
+   "lines": [
+    "ref: [Official Report, 12 March 2026; Vol. 782, c. 489-490.]",
+    "letter: Written correction submitted by the Secretary of State for Business and Trade, the right…",
+    "words: The shadow Secretary of State knows that the private sector has created 386,000 jobs…",
+    "words: Yesterday I met representatives of the British Chambers of Commerce, who relayed the…",
+    "words: The hon. Member’s question is incredibly important. He will know that my ministerial…"
+   ]
+  },
+  {
+   "date": "2026-04-22",
+   "section": "Health and Social Care",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-04-22/debates/8EE5EB32-0BA2-4F0A-B676-60E61DF4DE45/HealthAndSocialCare",
+   "lines": [
+    "ref: [Official Report, 16 April 2026; Vol. 783, c. 487WH.]",
+    "words: … The FDP is part of an infrastructure—it is not the infrastructure or the only…"
+   ]
+  }
+ ]
+}
