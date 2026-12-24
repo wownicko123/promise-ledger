@@ -99,6 +99,42 @@
   licence: open
   format: html
 
+- url: https://obamawhitehouse.archives.gov/the-press-office/2016/07/06/statement-president-afghanistan
+  country: US
+  gov: us-obama
+  title: Statement on Afghanistan, 6 July 2016
+  made_by: Barack Obama
+  date: "2016-07-06"
+  licence: open
+  format: html
+
+- url: https://obamawhitehouse.archives.gov/the-press-office/2016/03/31/us-china-joint-presidential-statement-climate-change
+  country: US
+  gov: us-obama
+  title: Joint statement with China on climate change, 31 March 2016
+  made_by: Barack Obama
+  date: "2016-03-31"
+  licence: open
+  format: html
+
+- url: https://obamawhitehouse.archives.gov/the-press-office/2016/03/10/us-canada-joint-statement-climate-energy-and-arctic-leadership
+  country: US
+  gov: us-obama
+  title: Joint statement with Canada on climate, energy and the Arctic, 10 March 2016
+  made_by: Barack Obama
+  date: "2016-03-10"
+  licence: open
+  format: html
+
+- url: https://obamawhitehouse.archives.gov/blog/2016/01/30/computer-science-all
+  country: US
+  gov: us-obama
+  title: Computer Science for All, 30 January 2016
+  made_by: White House
+  date: "2016-01-30"
+  licence: open
+  format: html
+
 # ---- Donald Trump, 2017 to 2021
 
 - url: https://www.presidency.ucsb.edu/documents/2016-republican-party-platform

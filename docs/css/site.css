@@ -97,6 +97,20 @@ th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid #171d36;ver
 th{color:var(--haze);font-weight:500;font-size:13px;white-space:nowrap}
 td.n,th.n{text-align:right}td.d{white-space:nowrap}
 td small{color:var(--haze);font-size:13px;display:block}
+/* a wide table of records on a phone: each row a block, see PL.rows() */
+@media(max-width:640px){
+  .scroll:has(>table.rows){overflow:visible}
+  table.rows,table.rows tbody{display:block}
+  table.rows thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table.rows tr{display:flex;flex-direction:column;gap:5px;padding:14px 0;border-bottom:1px solid #171d36}
+  table.rows tbody tr:first-child{border-top:1px solid #171d36}
+  table.rows tbody td{display:block;border:0;padding:0!important;min-width:0!important;width:auto;text-align:left}
+  table.rows td:empty{display:none}
+  table.rows td.says{order:-1;font-size:15px}
+  table.rows td[data-l]::before{content:attr(data-l) ": ";color:var(--haze);font-size:13px}
+  table.rows td.d{color:var(--haze);font-size:13px}
+  .stats>.stat:last-child:nth-child(odd){grid-column:1/-1}
+}
 details summary{cursor:pointer;color:var(--ice);font-weight:600}
 ul.plain{padding-left:20px;color:var(--haze);font-size:15px;display:grid;gap:8px;max-width:58em}
 footer{border-top:1px solid var(--line);margin-top:64px;padding-block:24px;font-size:14px;color:var(--haze);background:rgba(4,5,11,.8)}

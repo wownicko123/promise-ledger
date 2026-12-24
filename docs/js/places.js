@@ -67,7 +67,7 @@ function mixes(claims, promises, name) {
 /* A table that shows its first rows, with a button for the rest. Rows carry a button[data-i] that opens record i. */
 function longTable(el, head, rows, onOpen, first = 12) {
   const draw = all => { el.innerHTML = `<div class="scroll"><table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${(all ? rows : rows.slice(0, first)).join('')}</tbody></table></div>` +
-    (rows.length > first ? `<button class="mini more" type="button" aria-expanded="${all}">${all ? `Show the first ${first} only` : `Show all ${fmt(rows.length)}`}</button>` : ''); };
+    (rows.length > first ? `<button class="mini more" type="button" aria-expanded="${all}">${all ? `Show the first ${first} only` : `Show all ${fmt(rows.length)}`}</button>` : ''); PL.rows(el); };
   el.onclick = e => { const m = e.target.closest('button.more'); if (m) { draw(m.getAttribute('aria-expanded') !== 'true'); el.querySelector('button.more').focus(); return; }
     const b = e.target.closest('button[data-i]'); if (b) onOpen(+b.dataset.i); };
   draw(false);

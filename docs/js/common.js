@@ -184,7 +184,7 @@ window.PL = (() => {
     return `<div class="row">${chip('status', p.status, label)}<span class="src">rated “${esc(p.status_label || '')}” by ${link(p.url, p.tracker || host(p.url))}${p.updated_on ? ', ' + day(p.updated_on) : ''}</span></div>`;
   }
   function promiseHtml(p) {
-    const steps = (p.history || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    const turn = h => h.kind === 'first-seen' ? 0 : 1, steps = (p.history || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || turn(b) - turn(a));      /* newest first; on one day, assessed after recorded */
     const src = p.source_made || p.url, due = [p.deadline ? day(p.deadline) : '', p.deadline && p.deadline_note ? `(${esc(p.deadline_note)})` : esc(p.deadline_note || '')].filter(Boolean).join(' ');
     return `<h2>${esc(p.title)}</h2>
       ${promiseRating(p)}
@@ -216,6 +216,19 @@ window.PL = (() => {
     wrap.lastChild.innerHTML = `<table><thead><tr>${cols.map((c, i) => `<th${num[i] ? ' class="n"' : ''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(0, 500).map(r => `<tr>${r.map((v, i) => `<td${num[i] ? ' class="n"' : ''}>${typeof v === 'number' ? fmt(v) : esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
 
+  /* On a phone each row of a wide table of records stands as a small block (site.css, table.rows): what the record says first, then its
+     rating or status, then the rest with the column's name in front. The roles keep it a table for a screen reader. */
+  function rows(root) {
+    const el = typeof root === 'string' ? $(root) : root; if (!el) return;
+    el.querySelectorAll('.scroll>table').forEach(t => {
+      const heads = [...t.querySelectorAll('thead th')], plain = /^(date|checked|published|status|rating|claim|promise|fact-checker|$)/i;
+      t.classList.add('rows'); t.setAttribute('role', 'table');
+      t.querySelectorAll('thead,tbody').forEach(x => x.setAttribute('role', 'rowgroup')); t.querySelectorAll('tr').forEach(x => x.setAttribute('role', 'row')); heads.forEach(x => x.setAttribute('role', 'columnheader'));
+      t.querySelectorAll('tbody tr').forEach(r => [...r.children].forEach((c, i) => { const h = heads[i] ? heads[i].textContent.trim() : ''; c.setAttribute('role', 'cell');
+        if (/^(claim|promise)$/i.test(h)) c.classList.add('says'); if (h && !plain.test(h) && c.textContent.trim()) c.dataset.l = h; }));
+    });
+  }
+
   /* Wire a .seg group: buttons carry data-v, the group carries data-k. */
   function seg(state, onChange) {
     document.querySelectorAll('.seg[data-k]').forEach(g => { const k = g.dataset.k;
@@ -225,5 +238,5 @@ window.PL = (() => {
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   return { $, esc, fmt, pct, day, param, short, safeUrl, link, host, STATUS, RATING, AIV, ST, RT, AV, meta, MIN_FINDINGS, findings, falseShare, CAT, OTHER, TONE, COUNTRY, SEQ, DIVERGE, PARTY, party, dot,
-    chip, legend, plotLegend, share, FONT, LAY, AX, CFG, refline, draw, load, empty, chrome, asOf, drawer, closeDrawer, aiTag, evidenceHtml, ratedBy, statusCell, statusSource, statusSummary, promiseRating, promiseHtml, claimHtml, tableView, seg, reduced };
+    chip, legend, plotLegend, share, FONT, LAY, AX, CFG, refline, draw, load, empty, chrome, asOf, drawer, closeDrawer, aiTag, evidenceHtml, ratedBy, statusCell, statusSource, statusSummary, promiseRating, promiseHtml, claimHtml, tableView, rows, seg, reduced };
 })();

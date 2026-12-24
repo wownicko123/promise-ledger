@@ -7,8 +7,8 @@
 #q{flex:1 1 220px;min-width:160px}
 .bar select{max-width:230px}
 #count{outline:none}
-#psum:empty,#plinks:empty,#pnone:empty,#prshare:empty,#cshare:empty{display:none}
-#pnone,#cyears,#clistwrap,#prshare,#cshare{display:grid;gap:12px}
+#psum:empty,#plinks:empty,#pnone:empty,#prown:empty,#prgov:empty,#cshare:empty{display:none}
+#pnone,#cyears,#clistwrap,#prown,#prgov,#cshare{display:grid;gap:12px}
 
 /* the head of a person's page */
 .lede .pline{white-space:nowrap}
@@ -64,3 +64,4 @@ abbr{text-decoration:none}
 .query{color:var(--ice);background:rgba(160,175,255,.08);padding:1px 6px;border-radius:2px}
 #rlist{gap:26px}
 .stats:empty{display:none}
+#prgov{gap:28px}

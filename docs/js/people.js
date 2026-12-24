@@ -3,7 +3,7 @@
    their roles since 2016, the fact-checks and promises linked to them and, kept apart, the tone of public posts. */
 {
 const { $, esc, fmt, pct, day, chip, link } = PL;
-const PER_PAGE = 60, PER_TABLE = 25, SURFACE = '#0a0e1d';
+const PHONE = matchMedia('(max-width:640px)').matches, PER_PAGE = PHONE ? 30 : 60, PER_TABLE = PHONE ? 10 : 25, SURFACE = '#0a0e1d';
 const STATES = Object.fromEntries('AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming|AS American Samoa|GU Guam|MP Northern Mariana Islands|PR Puerto Rico|VI U.S. Virgin Islands'.split('|').map(s => [s.slice(0, 2), s.slice(3)]));
 const COUNTRY = { US: 'United States', UK: 'United Kingdom' };
 const LEVELS = ['national', 'devolved', 'state', 'local'];
@@ -203,6 +203,9 @@ async function profile(id) {
   const p = full || { id, name: at(row, 'name'), country: at(row, 'country'), level: at(row, 'level'), body: at(row, 'body'), party: at(row, 'party'), area: at(row, 'area'), district: at(row, 'district'), current: !!at(row, 'current'), roles: [], links: [] };
   const claims = rec && Array.isArray(rec.claims) ? rec.claims : [], pids = rec && Array.isArray(rec.promises) ? rec.promises : [];
   const nC = claims.length || cnt(p.claims) || num(at(row, 'claims')), nP = pids.length || cnt(p.promises) || num(at(row, 'promises'));
+  /* A Prime Minister or President answers for a government: what the party or a minister promised for it stands on this page too, apart from their own words. */
+  const heads = ((META && META.governments) || []).filter(g => g && g.leader_id === id), file = nP || heads.length ? await PL.load('promises.json') : null, all = file && Array.isArray(file.promises) ? file.promises : null;
+  const led = heads.map(g => [g, (all || []).filter(x => x.gov === g.key && !pids.includes(x.id))]).filter(x => x[1].length).sort((a, b) => String(b[0].start).localeCompare(String(a[0].start))), nG = led.reduce((t, x) => t + x[1].length, 0);
 
   $('dir').hidden = true; $('profile').hidden = false;
   document.title = `${p.name} · People · Promise ledger`;
@@ -218,21 +221,21 @@ async function profile(id) {
   /* on record */
   const roles = Array.isArray(p.roles) ? p.roles : [];
   $('ptiles').innerHTML = [[p.current ? 'In office' : 'Not in office', p.current ? (p.start ? `in this role since ${day(p.start)}` : 'now') : gone ? gone.replace(/^Left office on /, 'left on ').replace(/^No longer in office$/, 'date of leaving not recorded') : ''],
-    [fmt(nC) || 0, 'fact-checked claims linked'], [fmt(nP) || 0, 'promises on record'], [fmt(roles.length) || 0, roles.length === 1 ? 'role since 2016' : 'roles since 2016']].map(([b, l]) => `<div class="stat"><b>${esc(b)}</b>${esc(l)}</div>`).join('');
+    [fmt(nC) || 0, 'fact-checked claims linked'], [fmt(nP) || 0, nG ? 'promises made in person' : 'promises on record'], ...(nG ? [[fmt(nG), 'more promises for the government they led']] : []), [fmt(roles.length) || 0, roles.length === 1 ? 'role since 2016' : 'roles since 2016']].map(([b, l]) => `<div class="stat"><b>${esc(b)}</b>${esc(l)}</div>`).join('');
   const links = (Array.isArray(p.links) ? p.links : []).filter(l => l && PL.safeUrl(l.url));
   $('plinks').innerHTML = links.length ? `<p class="src">Links: ${links.map(l => link(l.url, l.label || PL.host(l.url))).join(' · ')}</p>` : '';
   $('psum').innerHTML = aiSummary(sums && sums.people && sums.people[id]);
   $('pnone').innerHTML = (!full ? `<p class="note">The full record for this person (people/${esc(shardName || '?')}.json) could not be loaded, so their roles and links are missing.</p>` : '') +
-    (!nC && !nP ? `<div class="empty">No fact-checks or promises on record are linked to this person. That says nothing about their record: it means no source we read has published one under this name.</div>` : '') +
+    (!nC && !nP && !nG ? `<div class="empty">No fact-checks or promises on record are linked to this person. That says nothing about their record: it means no source we read has published one under this name.</div>` : '') +
     (has && !rec ? `<p class="note">The index lists records for this person, but their record file (people/records/${esc(id.replace(/:/g, '-'))}.json) could not be loaded.</p>` : '');
 
   timeline(roles, p);
   $('claims').hidden = !nC; if (nC) claimsBlock(claims, p, nC);
-  $('promises').hidden = !nP; if (nP) promisesBlock(pids, p);
+  $('promises').hidden = !nP && !nG; if (nP || nG) promisesBlock(pids, p, all, led);
   const nK = cnt(p.corrections); $('corrections').hidden = !nK; if (nK) PL.corrections.person(id);
   const rx = react && react.people && Array.isArray(react.people[id]) ? react.people[id] : [];
   $('reaction').hidden = !rx.length; if (rx.length) reactionBlock(rx, react);
-  PL.chrome('people', [['#about', 'On record'], ['#roles', 'Roles'], nC ? ['#claims', 'Claims'] : null, nP ? ['#promises', 'Promises'] : null, nK ? ['#corrections', 'Corrections'] : null, rx.length ? ['#reaction', 'Reaction'] : null].filter(Boolean));
+  PL.chrome('people', [['#about', 'On record'], ['#roles', 'Roles'], nC ? ['#claims', 'Claims'] : null, nP || nG ? ['#promises', 'Promises'] : null, nK ? ['#corrections', 'Corrections'] : null, rx.length ? ['#reaction', 'Reaction'] : null].filter(Boolean));
   fitBars();
 }
 
@@ -289,6 +292,7 @@ function claimsBlock(claims, p, n) {
   const paint = () => { const list = claims.filter(c => !st.rating || key(c) === st.rating), pages = Math.max(1, Math.ceil(list.length / PER_TABLE)); st.page = Math.min(st.page, pages); const from = (st.page - 1) * PER_TABLE, view = list.slice(from, from + PER_TABLE);
     $('ccount').textContent = `${fmt(from + 1)} to ${fmt(from + view.length)} of ${fmt(list.length)}`;
     $('ctable').innerHTML = `<div class="scroll"><table><thead><tr><th>Checked</th><th>Claim</th><th>Rating</th><th>Fact-checker</th></tr></thead><tbody>` + view.map((c, i) => `<tr><td class="d">${day(dateOf(c)) || 'Not dated'}</td><td><button class="open" type="button" data-open data-i="${from + i}">${esc(PL.short(c.text, 220))}</button>${c.said_on && c.said_on !== c.reviewed_on ? `<small>Said ${day(c.said_on)}${c.context ? ', ' + esc(c.context) : ''}</small>` : ''}</td><td>${chip('rating', key(c), PL.RT[key(c)].label)}${c.rating_label ? `<small>“${esc(c.rating_label)}”</small>` : ''}</td><td>${link(c.url, c.checker || PL.host(c.url))}</td></tr>`).join('') + '</tbody></table></div>';
+    PL.rows('ctable');
     $('ctable').onclick = e => { const b = e.target.closest('button[data-i]'); if (b && list[+b.dataset.i]) PL.drawer(PL.claimHtml(list[+b.dataset.i])); };
     pager($('cpager'), st.page, pages, pg => { st.page = pg; paint(); $('clistwrap').scrollIntoView({ behavior: PL.reduced() ? 'auto' : 'smooth', block: 'start' }); }); };
   $('crate').onchange = e => { st.rating = e.target.value; st.page = 1; paint(); };
@@ -296,26 +300,37 @@ function claimsBlock(claims, p, n) {
 }
 
 /* ---------- promises ---------- */
-async function promisesBlock(ids, p) {
-  if (!ids.length) { $('prshare').innerHTML = ''; const s = (p.promises && p.promises.statuses) || {};
-    $('prshare').innerHTML = PL.share('status', PL.STATUS.map(m => ({ k: m.k, n: num(s[m.k]) }))) + PL.legend('status', PL.STATUS.filter(m => num(s[m.k])).map(m => m.k));
-    return PL.empty('prlist', 'The list of this person’s promises could not be loaded.'); }
-  $('prshare').innerHTML = ''; $('prlist').innerHTML = '<p class="src">Loading the promises…</p>';
-  const all = await PL.load('promises.json');
-  if (!all || !Array.isArray(all.promises)) return PL.empty('prlist', `${plural(ids.length, 'promise')} ${ids.length === 1 ? 'is' : 'are'} linked to this person, but the promise file (promises.json) could not be loaded.`);
-  const by = new Map(all.promises.map(x => [x.id, x])), list = ids.map(i => by.get(i)).filter(Boolean), lost = ids.length - list.length, key = x => PL.ST[x.status] ? x.status : 'not-rated';
-  if (!list.length) return PL.empty('prlist', `${plural(ids.length, 'promise')} ${ids.length === 1 ? 'is' : 'are'} linked to this person, but none could be found in promises.json.`);
-  $('prshare').innerHTML = PL.share('status', PL.STATUS.map(m => ({ k: m.k, n: list.filter(x => key(x) === m.k).length }))) + PL.legend('status', PL.STATUS.filter(m => list.some(x => key(x) === m.k)).map(m => m.k));
-  const cntS = k => list.filter(x => key(x) === k).length;
-  $('prshare').innerHTML += `<p class="msg">Of ${plural(list.length, 'promise')} on record linked to ${esc(p.name)}: ${PL.statusSummary(list)}.</p>`;
-  $('prlist').innerHTML = '<div id="prtable"></div><div class="pager" id="prpager"></div>' + (lost ? `<p class="src">${plural(lost, 'promise')} linked to this person could not be found in promises.json and ${lost === 1 ? 'is' : 'are'} not shown.</p>` : '');
-  let page = 1; const pages = Math.max(1, Math.ceil(list.length / PER_TABLE));
+/* One list of promises: the mix of statuses, a line that sums it up, and the table. */
+function promiseList(el, list, intro, maker) {
+  const key = x => PL.ST[x.status] ? x.status : 'not-rated', pages = Math.max(1, Math.ceil(list.length / PER_TABLE)); let page = 1;
+  el.innerHTML = PL.share('status', PL.STATUS.map(m => ({ k: m.k, n: list.filter(x => key(x) === m.k).length }))) + PL.legend('status', PL.STATUS.filter(m => list.some(x => key(x) === m.k)).map(m => m.k)) +
+    `<p class="msg">${intro}: ${PL.statusSummary(list)}.</p><div class="ptab"></div><div class="pager"></div>`;
+  const tab = el.querySelector('.ptab');
   const paint = () => { const from = (page - 1) * PER_TABLE;
-    $('prtable').innerHTML = `<div class="scroll"><table><thead><tr><th>Promise</th><th>Status, and who gave it</th><th>Source</th><th>Updated</th></tr></thead><tbody>` +
-      list.slice(from, from + PER_TABLE).map((x, i) => `<tr><td><button class="open" type="button" data-open data-i="${from + i}">${esc(PL.short(x.title, 200))}</button>${x.government || x.topic ? `<small>${esc([x.government, x.topic].filter(Boolean).join(' · '))}</small>` : ''}</td><td>${PL.statusCell(x)}</td><td>${PL.statusSource(x)}</td><td class="d">${day(x.updated_on)}</td></tr>`).join('') + '</tbody></table></div>';
-    pager($('prpager'), page, pages, pg => { page = pg; paint(); $('promises').scrollIntoView({ behavior: PL.reduced() ? 'auto' : 'smooth', block: 'start' }); }); };
-  $('prlist').onclick = e => { const b = e.target.closest('button[data-i]'); if (b && list[+b.dataset.i]) PL.drawer(PL.promiseHtml(list[+b.dataset.i])); };
+    tab.innerHTML = `<div class="scroll"><table><thead><tr><th>Promise</th>${maker ? '<th>Made by</th>' : ''}<th>Status, and who gave it</th><th>Source</th><th>Updated</th></tr></thead><tbody>` +
+      list.slice(from, from + PER_TABLE).map((x, i) => `<tr><td><button class="open" type="button" data-open data-i="${from + i}">${esc(PL.short(x.title, 200))}</button>${x.government || x.topic ? `<small>${esc([maker ? '' : x.government, x.topic].filter(Boolean).join(' · '))}</small>` : ''}</td>${maker ? `<td>${esc(x.made_by || '')}</td>` : ''}<td>${PL.statusCell(x)}</td><td>${PL.statusSource(x)}</td><td class="d">${day(x.updated_on || (x.ai && x.ai.run) || '')}</td></tr>`).join('') + '</tbody></table></div>';
+    PL.rows(tab);
+    pager(el.querySelector('.pager'), page, pages, pg => { page = pg; paint(); el.scrollIntoView({ behavior: PL.reduced() ? 'auto' : 'smooth', block: 'start' }); }); };
+  tab.onclick = e => { const b = e.target.closest('button[data-i]'); if (b && list[+b.dataset.i]) PL.drawer(PL.promiseHtml(list[+b.dataset.i])); };
   paint();
+}
+/* The person's own promises, then those of each government they led that the party or another minister made. */
+function promisesBlock(ids, p, all, led) {
+  const own = $('prown'), gov = $('prgov'); own.innerHTML = gov.innerHTML = '';
+  if (p.promises && !ids.length && cnt(p.promises)) {      /* counts are known from the roster, the list is not */
+    const s = p.promises.statuses || {};
+    own.innerHTML = PL.share('status', PL.STATUS.map(m => ({ k: m.k, n: num(s[m.k]) }))) + PL.legend('status', PL.STATUS.filter(m => num(s[m.k])).map(m => m.k)) + '<div class="empty">The list of this person’s promises could not be loaded.</div>';
+  } else if (ids.length && !all) own.innerHTML = `<div class="empty">${plural(ids.length, 'promise')} ${ids.length === 1 ? 'is' : 'are'} linked to this person, but the promise file (promises.json) could not be loaded.</div>`;
+  else if (ids.length) {
+    const by = new Map(all.map(x => [x.id, x])), list = ids.map(i => by.get(i)).filter(Boolean), lost = ids.length - list.length;
+    if (list.length) promiseList(own, list, `Of ${plural(list.length, 'promise')} on record made by ${esc(p.name)} in person`);
+    if (lost) own.insertAdjacentHTML('beforeend', `<p class="src">${plural(lost, 'promise')} linked to this person could not be found in promises.json and ${lost === 1 ? 'is' : 'are'} not shown.</p>`);
+  }
+  for (const [g, list] of led) {
+    const box = document.createElement('div'); box.className = 'sub'; gov.append(box);
+    box.innerHTML = `<h3>The government they led: ${esc(g.label)}</h3><p>Made for this government by the party, by the government itself or by another of its members, not by ${esc(p.name)} in person.</p><div class="sub"></div>`;
+    promiseList(box.lastElementChild, list, `Of ${plural(list.length, 'such promise')} on record`, true);
+  }
 }
 
 /* ---------- public reaction: shown apart from every rating ---------- */

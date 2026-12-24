@@ -533,7 +533,7 @@ class Build:
             else:
                 rec["rated_by"], rec["status"] = "none", "not-rated"
 
-            steps = sorted(history.get(pid_, []), key=lambda h: (h.get("date", ""), h.get("kind", ""), h.get("status_label", ""), h.get("url", "")))
+            steps = sorted(history.get(pid_, []), key=lambda h: (h.get("date", ""), h.get("kind") != "first-seen", h.get("kind", ""), h.get("status_label", ""), h.get("url", "")))
             rec["history"] = [{k: h.get(k, "") for k in HISTORY_FIELDS} for h in steps]
             if ai:
                 rec["ai"] = {k: ai.get(k) for k in PROMISE_AI_FIELDS}

@@ -49,7 +49,7 @@ function blank(id, msg) {
   for (const x of ['-tv', '-lg']) { const part = $(id + x); if (part) part.hidden = true; }
   say(id, '');
 }
-const fill = (id, html) => { const el = $(id); el.classList.remove('is-empty'); el.innerHTML = html; };
+const fill = (id, html) => { const el = $(id); el.classList.remove('is-empty'); el.innerHTML = html; if (id === 'results' || id === 'changes') PL.rows(el); };
 function plot(id, traces, layout, kind, cfg) {
   const el = $(id);
   if (el.classList.contains('is-empty')) { el.classList.remove('is-empty'); el.innerHTML = ''; }
@@ -82,8 +82,9 @@ function prep(p) {
   const by = p.rated_by === 'tracker' || p.rated_by === 'ai' || p.rated_by === 'none' ? p.rated_by : p.status_label ? 'tracker' : 'none';
   p._by = by; p.status = by === 'none' ? 'not-rated' : sk(p.status);
   const whose = h => h.kind === 'ai-assessment' ? 'ai' : by === 'tracker' ? 'tracker' : by === 'ai' && sk(h.status) !== 'not-rated' ? 'ai' : 'none';
-  const ev = arr(p.history).filter(h => h && isM(h.date) && !(by === 'tracker' && h.kind === 'ai-assessment')).map(h => { const w = whose(h); return { date: h.date, m: mi(h.date), status: w === 'none' ? 'not-rated' : sk(h.status), by: w, label: h.status_label || '', url: h.url || '', title: h.title || '' }; })
-    .sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+  /* On one day, being put on the register comes before being assessed. */
+  const turn = h => h.kind === 'first-seen' ? 0 : 1;
+  const ev = arr(p.history).filter(h => h && isM(h.date) && !(by === 'tracker' && h.kind === 'ai-assessment')).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : turn(a) - turn(b)).map(h => { const w = whose(h); return { date: h.date, m: mi(h.date), status: w === 'none' ? 'not-rated' : sk(h.status), by: w, label: h.status_label || '', url: h.url || '', title: h.title || '' }; });
   const g = GOV.get(p.gov), ran = by === 'ai' && p.ai && isM(p.ai.run) ? p.ai.run : p.updated_on, first = [ran, p.updated_on, p.made_on, p.first_seen, g && g.start].find(isM) || '';
   const now = (date, m) => ({ date, m, status: p.status, by, label: p.status_label || '', url: p.url || '', title: '' });
   if (!ev.length) ev.push(now(first, first ? mi(first) : END));
@@ -610,10 +611,10 @@ const hayP = p => p._hay || (p._hay = [p.title, p.quote, p.made_by, p.tracker, p
 const hayC = c => c._hay || (c._hay = [c.text, c.title, c.speaker, c.checker, c.rating_label, c.context].filter(Boolean).join(' \n ').toLowerCase());
 let rowsNow = [], rowsKind = '', searchJob = 0;
 function table(rows, kind) {
-  const pages = Math.max(1, Math.ceil(rows.length / 50)); S.page = Math.max(0, Math.min(pages - 1, S.page));
-  const part = rows.slice(S.page * 50, S.page * 50 + 50); rowsNow = part; rowsKind = kind;
-  $('pager').hidden = rows.length <= 50; $('prev').disabled = S.page === 0; $('next').disabled = S.page >= pages - 1;
-  $('pageinfo').textContent = rows.length ? `Rows ${fmt(S.page * 50 + 1)} to ${fmt(S.page * 50 + part.length)} of ${fmt(rows.length)}` : '';
+  const per = matchMedia('(max-width:640px)').matches ? 15 : 50, pages = Math.max(1, Math.ceil(rows.length / per)); S.page = Math.max(0, Math.min(pages - 1, S.page));
+  const part = rows.slice(S.page * per, S.page * per + per); rowsNow = part; rowsKind = kind;
+  $('pager').hidden = rows.length <= per; $('prev').disabled = S.page === 0; $('next').disabled = S.page >= pages - 1;
+  $('pageinfo').textContent = rows.length ? `Rows ${fmt(S.page * per + 1)} to ${fmt(S.page * per + part.length)} of ${fmt(rows.length)}` : '';
   if (!rows.length) return blank('results', kind === 'promises' ? (S.q || S.rate ? 'No promise in view matches this search.' : nonePromises()) : (S.q || S.rate ? `No fact-check from ${S.cyear} in view matches this search.` : `No fact-check from ${S.cyear} matches these filters.`));
   fill('results', `<div class="scroll"><table><thead><tr><th>${kind === 'promises' ? 'Status set on' : 'Published'}</th><th>Who</th><th>${kind === 'promises' ? 'Promise' : 'Claim'}</th><th>${kind === 'promises' ? 'Status, and who gave it' : 'Rating, in the fact-checker’s words'}</th><th>Source</th></tr></thead><tbody>${part.map((r, i) => {
     if (kind === 'promises') { const e = eventAt(r, P.m);
