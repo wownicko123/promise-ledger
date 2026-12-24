@@ -98,7 +98,7 @@ and say so in your report.
 
 - `supported`: the evidence you cite says the same as the statement.
 - `contradicted`: the evidence you cite says otherwise.
-- `mixed`: partly right, right only on one reading, or the sources disagree.
+- `mixed`: partly right, right only on one reading, or the sources disagree. The site shows it as “partly supported”, so in a session's `summary` write the page's own words: supported, partly supported, contradicted, not enough evidence.
 - `no-evidence`: nothing you found settles it. This is the right answer whenever you are unsure.
 
 `confidence` is how firmly the cited evidence settles the statement, from 0 to 1. Use 0.9 or more only when

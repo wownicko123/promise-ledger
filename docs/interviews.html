@@ -7,8 +7,8 @@
 <meta name="description" content="Political interviews from the UK and the US, one statement at a time, set against published fact-checks, official figures and the public record.">
 <meta name="theme-color" content="#04050b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%2304050b'/%3E%3Cpath d='M6 5h16v18H6z' fill='none' stroke='%23d9b25f' stroke-width='1.4'/%3E%3Cpath d='M10 10h8M10 14h8M10 18h5' fill='none' stroke='%23d9b25f' stroke-width='1.4'/%3E%3Ccircle cx='20.5' cy='19' r='2.4' fill='%23d9b25f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/site.css?v=20261224-5">
-<link rel="stylesheet" href="css/interviews.css?v=20261224-5">
+<link rel="stylesheet" href="css/site.css?v=20261224-6">
+<link rel="stylesheet" href="css/interviews.css?v=20261224-6">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas><div class="shade"></div>
@@ -28,7 +28,8 @@
       <input type="search" id="q" placeholder="Search title, speaker or outlet" aria-label="Search the checked interviews by title, speaker or outlet" autocomplete="off" spellcheck="false" hidden>
     </div>
     <p id="pickernote" hidden></p>
-    <p class="src" id="pickerkey" hidden><span class="ai">AI-assessed, not reviewed</span> The bar on each card shows how the AI findings for its checked statements divide. A finding that a person has reviewed says so when you open it.</p>
+    <p class="src" id="pickerkey" hidden><span class="ai">AI-assessed, not reviewed</span> The bar on each card shows how the AI findings for its checked statements divide. Statements are picked because they can be tested and matter to listeners, not at random, so a bar is not a score for the speaker, and one person’s bar should not be set against another’s. A finding that a person has reviewed says so when you open it.</p>
+    <div class="legend" id="pickerlegend" hidden></div>
     <div id="cards" aria-live="polite"></div>
     <div class="row" id="morerow" hidden><button class="mini" id="more" type="button"></button></div>
   </section>
@@ -92,7 +93,7 @@
 
   <section class="panel" id="statements" aria-labelledby="stmh" hidden>
     <h2 id="stmh">Every statement</h2>
-    <p id="stmnote">The whole transcript in order. Lines with a coloured edge were picked out as checkable claims: select one to see what was found for it.</p>
+    <p id="stmnote">The whole transcript in order. Lines with a coloured edge were picked out and checked: select one to see what was found for it. The rest were not checked, which says nothing about whether they are right.</p>
     <div class="stats" id="tiles"></div>
     <div class="row">
       <div class="seg" role="group" aria-label="Which statements to list" data-k="show">
@@ -140,8 +141,8 @@
 </div></main>
 <footer></footer>
 <script src="plotly.min.js"></script>
-<script src="js/common.js?v=20261224-5"></script>
-<script src="js/background.js?v=20261224-5"></script>
-<script src="js/interviews.js?v=20261224-5"></script>
+<script src="js/common.js?v=20261224-6"></script>
+<script src="js/background.js?v=20261224-6"></script>
+<script src="js/interviews.js?v=20261224-6"></script>
 </body>
 </html>

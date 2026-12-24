@@ -18,7 +18,7 @@ const BRIEF = { supported: 'Supported', mixed: 'Partly supported', contradicted:
 /* Reaction colours are deliberately not the rating colours. */
 const TONE = PL.TONE;
 const NONE = '<span class="quiet">none found</span>';
-const S = { list: [], shown: 12, q: '', id: null, iv: null, at: null, reaction: null, show: 'all', walk: 0 };
+const S = { list: [], shown: innerWidth < 640 ? 4 : 12, q: '', id: null, iv: null, at: null, reaction: null, show: 'all', walk: 0 };
 /* `licence` says how much of the transcript may be kept: all of it ("open") or only the checked statements ("excerpts"). */
 const excerpts = iv => iv.licence === 'excerpts';
 
@@ -73,17 +73,21 @@ const kindOf = (s, ...kinds) => s._ev.filter(e => kinds.includes(e.kind));
 const recordOf = s => s._ev.filter(e => e.kind !== 'fact-check' && e.kind !== 'official-data');
 
 /* ---------- B. picker ---------- */
+const BAR_MIN = 5;
 function card(v) {
   const who = (v.speakers || []).map(p => p && p.name).filter(Boolean).join(', ');
   const parts = PL.AIV.map(m => ({ k: m.k, n: +((v.verdicts || {})[m.k]) || 0 }));
-  /* PL.share builds a div; inside a button it has to be a span. */
-  const bar = PL.share('ai', parts, true).replace(/^<div/, '<span').replace(/<\/div>$/, '</span>');
+  /* PL.share builds a div; inside a button it has to be a span. One finding would fill the whole bar with one colour,
+     which says far more than one finding can: below BAR_MIN the counts are written out instead. */
+  const few = parts.reduce((t, m) => t + m.n, 0) < BAR_MIN, said = parts.filter(m => m.n).map(m => `${fmt(m.n)} ${BRIEF[m.k].toLowerCase()}`).join(', ');
+  const bar = few ? said && `<span class="quiet">Too few for a bar: ${esc(said)}</span>` : PL.share('ai', parts, true).replace(/^<div/, '<span').replace(/<\/div>$/, '</span>');
   return `<button class="card" type="button" data-id="${esc(v.id)}" aria-pressed="${v.id === S.id}"><b>${esc(v.title || 'Untitled interview')}</b>
     ${who ? `<span class="by">${esc(who)}</span>` : ''}<span>${esc([v.outlet, day(v.date)].filter(Boolean).join(' · '))}</span>
     <span class="count">${num(v.checked) ? fmt(v.checked) : 'No'} of ${num(v.statements) ? fmt(v.statements) : 'its'} statements checked</span>${bar || '<span class="quiet">No AI findings yet</span>'}</button>`;
 }
 function paintPicker() {
-  $('pickerkey').hidden = !S.list.length;
+  $('pickerkey').hidden = $('pickerlegend').hidden = !S.list.length;
+  $('pickerlegend').innerHTML = PL.AIV.map(m => chip('ai', m.k)).join('');
   if (!S.list.length) { PL.empty('cards', 'No interviews have been checked yet. They appear here after the first scheduled run.'); $('q').hidden = true; $('morerow').hidden = true; return; }
   $('q').hidden = S.list.length < 2;
   const q = S.q.trim().toLowerCase();
@@ -112,7 +116,7 @@ function paintHead() {
     esc(iv.outlet || ''), day(iv.date), safeUrl(iv.source_url) ? link(iv.source_url, 'Source: ' + (host(iv.source_url) || 'link')) : '',
     iv.licence === 'open' ? 'Full transcript, open licence' : excerpts(iv) ? 'Checked statements only: the full interview is at the source' : iv.licence ? 'Transcript: ' + esc(iv.licence) : ''].filter(Boolean).join(' · ');
   $('stmnote').innerHTML = excerpts(iv) ? `Only the statements that were checked are kept here, because this transcript is not under an open licence. ${safeUrl(iv.source_url) ? link(iv.source_url, 'The full interview is at the source') : 'The full interview is at the source'}. Select a statement to see what was found for it.`
-    : 'The whole transcript in order. Lines with a coloured edge were picked out as checkable claims: select one to see what was found for it.';
+    : 'The whole transcript in order. Lines with a coloured edge were picked out and checked: select one to see what was found for it. The rest were not checked, which says nothing about whether they are right.';
   $('ivsum').innerHTML = iv.summary ? `<span class="ai soft">AI summary</span>${esc(iv.summary)}` : ''; $('ivsum').hidden = !iv.summary;
 }
 
@@ -203,9 +207,9 @@ function reaction() {
 function paintReadout(s) {
   const iv = S.iv, a = s._ai, m = s._str, p = m.v == null ? null : Math.round(m.v * 100);
   const run = (a && a.run) || (iv.generated || '').slice(0, 10), model = (a && a.model) || iv.model || '';
-  const basis = m.basis === 'ai' ? `The model is ${p}% confident in its finding, shown beside the number. This says how sure the model is, not how true the statement is.` : m.basis === 'match' ? 'How closely the wording of the nearest published fact-check matches this statement. It says nothing about whether the statement is right.' : s._ok ? 'Nothing was found to set this statement against.' : 'This statement was not picked out as a checkable claim, so nothing was looked up.';
+  const basis = m.basis === 'ai' ? `The model is ${p}% confident in its finding, shown beside the number. This says how sure the model is, not how true the statement is.` : m.basis === 'match' ? 'How closely the wording of the nearest published fact-check matches this statement. It says nothing about whether the statement is right.' : s._ok ? 'Nothing was found to set this statement against.' : 'This statement was not checked, so nothing was looked up.';
   const sig = (n, name, html) => `<div class="sig" style="--n:${n}"><dt>${name}</dt><dd>${html}</dd></div>`;
-  const off = '<span class="quiet">not looked up: not a checkable claim</span>';
+  const off = '<span class="quiet">not looked up: this statement was not checked</span>';
   const el = $('readout');
   el.classList.toggle('reveal', !PL.reduced());
   el.innerHTML = `<div class="r-head"><span class="k"><i>Checked</i><span>${run ? day(run) : 'date not stored'}${model ? ' · ' + esc(model) : ''}</span></span>${a ? `<span class="ai${a.reviewed === true ? ' soft' : ''}">${a.reviewed === true ? 'Reviewed' : 'AI-assessed, not reviewed'}</span>` : ''}</div>
@@ -224,7 +228,7 @@ const stripX = s => S.iv._timed ? s.t : s._i + 1;
 /* How many axis labels fit across a chart without turning on their side: fewer on a phone. */
 const ticksFor = id => Math.max(3, Math.min(9, Math.floor(($(id).clientWidth || 900) / 105)));
 const goldLine = s => [{ type: 'line', xref: 'x', yref: 'paper', x0: stripX(s), x1: stripX(s), y0: 0, y1: 1, line: { color: GOLD, width: 1.5 } }];
-const findingOf = s => !s._ok ? 'Not a checkable claim' : s._ai ? PL.AV[s._ai.verdict].label : 'No AI finding recorded';
+const findingOf = s => !s._ok ? 'Not checked' : s._ai ? PL.AV[s._ai.verdict].label : 'No AI finding recorded';
 function drawStrip() {
   const iv = S.iv, st = iv._st, ck = iv._ck, timed = iv._timed, Y = s => s._str.v == null ? 0 : Math.round(s._str.v * 100);
   const un = st.filter(s => !s._ok), sx = [], sy = [];
@@ -245,7 +249,7 @@ function drawStrip() {
     xaxis.tickvals = tv; xaxis.ticktext = tv.map(clock); }
   const sel = cur();
   PL.draw('pStrip', traces, PL.LAY({ margin: { l: 52, r: 16, t: 12, b: 44 }, showlegend: false, hovermode: 'closest', dragmode: false, xaxis,
-    yaxis: PL.AX({ range: [-14, 114], tickvals: [0, 50, 100], ticksuffix: '%', fixedrange: true, zeroline: true, title: { text: 'AI confidence, or fact-check similarity', font: { size: 12 }, standoff: 4 } }),
+    yaxis: PL.AX({ range: [-14, 114], tickvals: [0, 50, 100], ticksuffix: '%', fixedrange: true, zeroline: true, title: { text: ck.some(s => s._ai) ? 'AI confidence' : 'Similarity', font: { size: 12 }, standoff: 4 } }),
     shapes: sel ? goldLine(sel) : [] }), { displayModeBar: false });
   const el = $('pStrip');
   if (el.on && !el._wired) { el._wired = true; el.on('plotly_click', e => { const p = (e.points || []).find(q => q.customdata); if (p) select(p.customdata[0], { by: 'strip' }); }); }
@@ -254,11 +258,11 @@ function drawStrip() {
   const withAi = ck.filter(s => s._ai).length, cnt = k => ck.filter(s => s._ai && s._ai.verdict === k).length;
   $('striph').textContent = timed ? 'The whole interview, by time' : 'The whole interview, by statement';
   $('striplegend').innerHTML = `<div class="legend">${PL.AIV.map(m => chip('ai', m.k)).join('')}${withAi < ck.length ? `<span class="chip round"><i style="background:none;border:1.5px solid ${HAZE}"></i>No AI finding recorded</span>` : ''}${aiTag(iv)}</div>`;
-  $('stripmsg').textContent = !ck.length ? `None of the ${plural(iv._total, 'statement')} in this interview was picked out as a checkable claim.`
-    : `${fmt(ck.length)} of ${plural(iv._total, 'statement')} ${ck.length === 1 ? 'was' : 'were'} checkable. ` + (withAi ? `The evidence found supports ${cnt('supported')}, partly supports ${cnt('mixed')}, contradicts ${cnt('contradicted')} and was not enough for ${cnt('no-evidence')}. ` : 'No AI finding is recorded for them. ')
+  $('stripmsg').textContent = !ck.length ? `None of the ${plural(iv._total, 'statement')} in this interview was checked.`
+    : `${fmt(ck.length)} of ${plural(iv._total, 'statement')} ${ck.length === 1 ? 'was' : 'were'} checked. ` + (withAi ? `The evidence found supports ${cnt('supported')}, partly supports ${cnt('mixed')}, contradicts ${cnt('contradicted')} and was not enough for ${cnt('no-evidence')}. ` : 'No AI finding is recorded for them. ')
       + (best ? `The closest published fact-check (similarity ${(+best._m[0].sim).toFixed(2)}) is for the statement at ${label(best)}.` : 'No published fact-check matched any of them.')
       + (excerpts(iv) ? ' Each mark’s colour is the AI finding and its height is the model’s confidence in that finding (or, with no finding, how closely the nearest fact-check matches). The gold line is the statement in view. Only the checked statements are kept here.'
-        : ' Each mark’s colour is the AI finding and its height is the model’s confidence in that finding (or, with no finding, how closely the nearest fact-check matches). Faint ticks are statements with no checkable claim, and the gold line is the statement in view.');
+        : ' Each mark’s colour is the AI finding and its height is the model’s confidence in that finding (or, with no finding, how closely the nearest fact-check matches). Faint ticks are statements that were not checked, and the gold line is the statement in view.');
   const rows = (st.length > 500 ? ck : st).map(s => [label(s), s.speaker || '', s.text || '', findingOf(s),
     s._m[0] ? `${s._m[0].rating_label || PL.meta('rating', s._m[0].rating).label}, ${s._m[0].checker || host(s._m[0].url)}${num(+s._m[0].sim) ? ' (similarity ' + (+s._m[0].sim).toFixed(2) + ')' : ''}` : '']);
   PL.tableView('pStrip', [timed ? 'Time' : 'No.', 'Speaker', 'Statement', 'AI finding', 'Best fact-check match'], rows, [false, false, false, false, false]);
@@ -292,13 +296,13 @@ function drawTone() {
 /* ---------- D. every statement ---------- */
 function paintTiles() {
   const iv = S.iv, ck = iv._ck, tile = (n, label) => `<div class="stat"><b>${fmt(n)}</b>${label}</div>`;
-  $('tiles').innerHTML = tile(iv._total, 'statements') + tile(ck.length, 'checkable') + tile(ck.filter(s => s._m.length).length, 'with a matching fact-check') + tile(ck.filter(s => kindOf(s, 'official-data').length).length, 'with an official figure')
+  $('tiles').innerHTML = tile(iv._total, 'statements') + tile(ck.length, 'checked') + tile(ck.filter(s => s._m.length).length, 'with a matching fact-check') + tile(ck.filter(s => kindOf(s, 'official-data').length).length, 'with an official figure')
     + PL.AIV.map(m => tile(ck.filter(s => s._ai && s._ai.verdict === m.k).length, `<span title="${esc(m.label)}">${chip('ai', m.k, BRIEF[m.k])}</span>`)).join('');
 }
 function paintScript() {
   const iv = S.iv, f = S.show, list = iv._st.filter(s => f === 'all' ? true : f === 'checked' ? s._ok : s._ok && s._ai && s._ai.verdict === f);
   $('showcount').innerHTML = `${fmt(list.length)} of ${plural(iv._st.length, 'statement')}${excerpts(iv) ? ' kept here' : ''}`; $('stmai').innerHTML = aiTag(iv);
-  if (!list.length) { PL.empty('script', f === 'checked' ? 'No statement in this interview was picked out as a checkable claim.' : 'No statement in this interview has that finding.'); return; }
+  if (!list.length) { PL.empty('script', f === 'checked' ? 'No statement in this interview was checked.' : 'No statement in this interview has that finding.'); return; }
   let last = null;
   $('script').innerHTML = list.map(s => {
     const who = s.speaker && s.speaker !== last ? `<span class="spk">${esc(s.speaker)}</span>` : '', when = `<time>${esc(label(s))}</time>`; last = s.speaker;

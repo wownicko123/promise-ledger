@@ -127,7 +127,7 @@ def check_selecting(site):
 
 
 def check_signals(site):
-    """One statement with an official figure, one with nothing found, one that is not a checkable claim, through the ?id=&s= link."""
+    """One statement with an official figure, one with nothing found, one that was not checked, through the ?id=&s= link."""
     index = load(site, "interviews/index.json")["interviews"]
     fig = none = plain = None
     for v in index:
@@ -180,7 +180,7 @@ def check_signals(site):
     iv, s = plain
     page, errors, outside = open_page(site, f"?id={iv['id']}&s={s['i']}")
     st = state(page)
-    assert st["caption"] == s["text"] and all("not a checkable claim" in v for _, v in st["sigs"]), st
+    assert st["caption"] == s["text"] and all("this statement was not checked" in v for _, v in st["sigs"]), st
     assert not errors, errors
     page.context.close()
 
@@ -251,7 +251,8 @@ def check_mobile(site):
 
 
 def check_empty(docs):
-    page, errors, outside = open_page(docs)
+    """Before the first run there is nothing to show. (docs/ holds interviews by now, so they are withheld here.)"""
+    page, errors, outside = open_page(docs, routes={"**/data/**": lambda route: route.fulfill(status=404, body="")})
     assert "No interviews have been checked yet. They appear here after the first scheduled run." in page.inner_text("#cards")
     assert page.is_hidden("#desk") and page.is_hidden("#statements") and page.is_visible("#check") and page.is_visible("#method")
     assert "github.com/wownicko123/promise-ledger/issues" in page.inner_html("#method")
