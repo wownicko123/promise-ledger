@@ -140,7 +140,22 @@ def test_two_peoples_words_in_one_paragraph(layout):
     glued = rows[:at - 1] + [(rows[at - 1][0], f"{rows[at - 1][1]} {rows[at][0]}{rows[at][1]}")] + rows[at + 1:]
     raw = "\n".join(FRONT[layout] + [a + b for a, b in glued] + BACK.get(layout, []))
     statements, checked = parse(raw, "text", labels=LABELS[layout], address=ADDRESS[layout])
-    assert statements == [] and "contains another speaker's label or a question marker" in checked.refused
+    assert statements == [] and "contain another speaker's label or a question marker (at most 1 in 100 may)" in checked.refused
+
+
+@pytest.mark.parametrize("layout", ["committee", "compilation", "whitehouse"])
+def test_one_such_paragraph_in_a_long_session_costs_its_turn_and_not_the_session(layout):
+    """Nothing is taken from the turn, so leaving it out is as safe as refusing the hundred clearly labelled ones around it."""
+    turns = session(60)
+    glue = {"committee": " Chair: ", "compilation": " Q. ", "whitehouse": " Q    "}[layout]
+    turns[41] = ("answers", 21, [f"We built 2,200,000 invented homes, says answer 21a.{glue}ASKED in the same paragraph?"])
+    statements, checked = read(turns, layout, "p")
+    assert checked.refused == "" and leaked(statements) == [] and checked.left_out == {"holding another speaker's label or a question marker": 1}
+    said = " ".join(texts(statements))
+    assert "answer 21a" not in said and "answer 20a" in said and "answer 22a" in said
+    assert "context" in next(s for s in statements if "answer 22a" in s["text"]) and not any("same paragraph" in s["context"]["text"] for s in statements if "context" in s)
+    turns[81] = ("answers", 41, [f"We built 4,200,000 invented homes, says answer 41a.{glue}ASKED again?"])          # 2 of 121 are more than 1 in 100
+    assert "2 of 121 turns, under the label of Invented Placeholder, contain another speaker's label" in read(turns, layout, "p")[1].refused
 
 
 @pytest.mark.parametrize("inside,layout,verdict", [
@@ -153,7 +168,7 @@ def test_two_peoples_words_in_one_paragraph(layout):
     ("We will. Invented Member Thank you, Chair.", "committee", "maybe"),
     ("We will. Ms. Sample. Why not?", "compilation", "maybe"),
     ("Invented Member (Invented North) (Lab) Will he?", "hansard", "sure"),
-    ("We had a Q&A, and a Q and A, and growth in Q3. Q4 GDP was good.", "whitehouse", ""),
+    ("We had a Q&A, and a Q and A, and a Q-and-A, and growth in Q3. Q4 GDP was good.", "whitehouse", ""),
     ("I will say this: we did it. Look: we built it.", "committee", ""),
     ("I met John Q. Public and Ms. Sample.", "compilation", ""),
     ("Chair, I agree. The Chair is right. Invented Member is right too.", "committee", ""),
@@ -240,7 +255,8 @@ def test_stage_lines_headings_and_buttons_are_not_speech(layout, line):
 def test_words_after_a_heading_belong_to_nobody_until_a_name_is_given():
     late = "Invented words that stand under a heading with no label."
     statements, checked = between("compilation", "Invented Subject Heading", late)
-    assert statements == [] and "for 1 of 18 turns it is not clear who is speaking" in checked.refused          # more than 1 in 50
+    assert statements == [] and checked.refused == (                                                            # more than 1 in 50
+        "for 1 of 18 turns it is not clear who is speaking (at most 1 in 50 may be unclear): no label after a heading or a note 1")
     statements, checked = between("compilation", "Invented Subject Heading", late, n=30)
     assert checked.refused == "" and not any(late in t for t in texts(statements))                              # 1 in 62: read, without those words
     assert len(statements) > 30
@@ -326,7 +342,19 @@ def test_at_most_one_turn_in_ten_may_look_as_if_it_swallowed_a_question():
     assert checked.refused == "" and checked.left_out == {"spoken to them, not by them": 2} and "Mr. President" not in " ".join(texts(statements))
     turns[21] = ("answers", 11, ["They said, “Thank you, Mr. President,” says answer 11a."])
     statements, checked = read(turns, "whitehouse", "text")
-    assert statements == [] and checked.refused == "3 of 20 turns under the label of Invented Placeholder look as if they hold somebody else's question"
+    assert statements == [] and checked.refused == (
+        "3 of 20 turns under the label of Invented Placeholder look as if they hold somebody else's question: spoken to them, not by them 3")
+
+
+def test_a_politicians_own_questions_cost_the_turn_but_do_not_discredit_the_labels():
+    """In the first live run the rule about questions further on fired 13 times, and no label was lost at all."""
+    turns = session(20)
+    for k in (3, 6, 9, 12):
+        turns[2 * k - 1] = ("answers", k, [f"We built them, says answer {k}a.", f"And what is it that they would ever have built, says answer {k}b?"])
+    statements, checked = read(turns, "whitehouse", "text")
+    assert checked.refused == "" and checked.left_out == {"asking a question further on": 4} and "answer 3a" not in " ".join(texts(statements))
+    turns[29] = ("answers", 15, ["We built them, says answer 15a.", "And what is it that they would ever have built, says answer 15b?"])
+    assert "5 of 20 turns" in read(turns, "whitehouse", "text")[1].refused       # one in five is too many, whatever the reason
 
 
 @pytest.mark.parametrize("words,office,spoken_to", [

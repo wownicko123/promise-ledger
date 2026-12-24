@@ -5,9 +5,11 @@
 
 For each entry in the queue that has no work file yet (or whose transcript or entry changed):
 
-  1. read the transcript: a file in this repository, or an https page the entry names. Hansard is
-     read from Parliament's own data service, which names the speaker of every contribution, and
-     from the page itself only when that service cannot be used;
+  1. read the transcript: a file in this repository, or an https page the entry names. Parliament
+     publishes two of these sources for programs, and there they are read: Hansard from its data
+     service, which names the speaker of every contribution (the page itself only when that service
+     cannot be used), and committee evidence through the Committees API (never from the page, which
+     robots.txt keeps programs off);
   2. split it into speaker turns with the reader for that kind of page, chosen by the address (LAYOUTS);
   3. THE GATE (check_turns). A reporter's or an MP's question must never be joined to the answer and
      published as the politician's own words. So a transcript is used only when it is certain who is
@@ -30,8 +32,10 @@ Two more things are checked before a transcript is used: the date on the page mu
 date, and a job title used as a label ("The Prime Minister") must be the office the roster says that
 person held on that day.
 
-Nothing here judges anything. It never fetches an address the queue entry did not give (Hansard's
-data service, for the same debate, is the one exception), never anything but https (redirects
+Besides the hand-kept queue it reads ledger/ai/sessions.json, the sessions discover.py found.
+
+Nothing here judges anything. It never fetches an address the queue entry did not give (Parliament's
+two services, for the same transcript, are the one exception), never anything but https (redirects
 included), and never a page against a site's robots.txt. Whatever cannot be read is reported as
 "needs a transcript" in the run report and the run moves on.
 
@@ -40,6 +44,9 @@ Speech-to-text from audio is NOT built yet: see transcribe_audio() below.
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
+import codecs
 import hashlib
 import html.parser
 import ipaddress
@@ -69,7 +76,9 @@ MAX_BYTES = 5_000_000        # a transcript bigger than this is not a transcript
 # The gate (check_turns).
 MIN_TURNS = 5                # at least this many turns by each listed speaker, and by the people asking
 UNPLACED_ONE_IN = 50         # at most one turn in this many may be by nobody we can name
-DROPPED_ONE_IN = 10          # at most one in this many of a speaker's turns may look as if it swallowed a question
+RUN_TOGETHER_ONE_IN = 100    # at most one turn in this many may be a listed speaker's with somebody else's label inside it
+DROPPED_ONE_IN = 10          # at most one in this many of a speaker's turns may show that a question's label was lost
+LEFT_OUT_ONE_IN = 5          # and at most one in this many may be left out for any reason at all
 
 READER_VERSION = 2           # raise it when the reading or the gate changes: every page is then read again
 
@@ -93,8 +102,9 @@ def transcribe_audio(entry: dict) -> str:
 def fetch_https(url: str, http=None, api: bool = False) -> str:
     """One page, only over https, only from a named public host, only if robots.txt allows it.
 
-    `api=True` is for Hansard's data service alone: a documented public API, not a web page, so
-    robots.txt does not apply to it (the rule in common.Http.get), and it may not redirect elsewhere.
+    `api=True` is for Parliament's two services alone (hansard-api and committees-api.parliament.uk):
+    documented public APIs, not web pages, so robots.txt does not apply to them (the rule in
+    common.Http.get), and they may not redirect elsewhere.
     """
     u = urllib.parse.urlsplit(url)
     host = (u.hostname or "").lower()
@@ -123,7 +133,7 @@ def fetch_https(url: str, http=None, api: bool = False) -> str:
     except Exception as e:  # noqa: BLE001
         status = getattr(getattr(e, "response", None), "status_code", None)
         raise NeedsTranscript(f"could not be fetched ({f'the site answered {status}' if status else type(e).__name__})") from e
-    if len(text) > MAX_BYTES:
+    if len(text) > MAX_BYTES * (2 if api else 1):      # an API's answer can hold the page in base64
         raise NeedsTranscript("the page is too large to be a transcript")
     return text
 
@@ -454,6 +464,7 @@ class Found(NamedTuple):
     kind: str
     label: str = ""
     rest: str = ""
+    why: str = ""              # why nobody can be named, when label is NOBODY
 
 
 _STAMP = r"(?:\d{1,2}:)?\d{1,2}:\d{2}"
@@ -512,7 +523,7 @@ def find_committee(line: Line, cur: dict | None, own) -> Found | None:
     if m and line.text[0] in "Qq":
         return Found(WHO, "Q", rest or m.groupdict().get("joined") or "")
     if m or line.numbered:                             # a question's number with no name: nobody can say whose words these are
-        return Found(WHO, NOBODY, rest)
+        return Found(WHO, NOBODY, rest, "a number with no name")
     return Found(GAP) if heading(rest) else None
 
 
@@ -587,7 +598,7 @@ def find_compilation(line: Line, cur: dict | None, own) -> Found | None:
         # The bare name ("Invented Name. He said …") opens a sentence about him. His label has his office or a title in it.
         bare = name_key(hit[0]).split()
         by_name = own(hit[0]) and bare[-1:] == name_key(own(hit[0])).split()[-1:] and len(bare) == len(hit[0].split())
-        return Found(WHO, NOBODY if by_name else hit[0], hit[1])
+        return Found(WHO, NOBODY, hit[1], "opening with the speaker's own name") if by_name else Found(WHO, *hit)
     hit = colon_label(line.text)                       # a colon typed for the full stop
     if hit:
         return Found(GAP) if hit[0] == NOTE else Found(WHO, *hit)
@@ -610,7 +621,7 @@ def find_whitehouse(line: Line, cur: dict | None, own) -> Found | None:
         return Found(GAP) if hit[0] == NOTE else Found(WHO, *hit)
     m = _CAPITALS.fullmatch(line.text)
     if m:                                              # "MS. EXAMPLE  Thank you", "MS. EXAMPLE; Thank you": a label without its colon
-        return Found(WHO, NOBODY, m["rest"])
+        return Found(WHO, NOBODY, m["rest"], "a label without its colon")
     return Found(GAP) if heading(line.text) else None
 
 
@@ -734,7 +745,9 @@ def _bold_label(line: Line, own) -> Found | None:
     if re.fullmatch(r"Q\s?\d{0,4}", lead):
         return Found(WHO, "Q", rest)
     label = label_of(lead)
-    return Found(WHO, NOBODY if own(label) else label, rest) if label and label != NOTE and len(label.split()) > 1 else None
+    if not label or label == NOTE or len(label.split()) < 2:
+        return None
+    return Found(WHO, NOBODY, rest, "a label without its punctuation") if own(label) else Found(WHO, label, rest)
 
 
 def collect(lines: list[Line], layout: str, own, title: str = "", page: bool = False) -> Reading:
@@ -760,26 +773,27 @@ def collect(lines: list[Line], layout: str, own, title: str = "", page: bool = F
             if found is None and page and heading(text):
                 found = Found(GAP)
             if found is None and cur and set_apart and not cur["set_apart"]:
-                found = Found(WHO, NOBODY, text)       # a whole paragraph in bold among plain ones: an unlabelled question, perhaps
+                found = Found(WHO, NOBODY, text, "a paragraph set apart")       # in bold among plain ones: an unlabelled question, perhaps
         if found and found.kind == END and any(x["pieces"] for x in turns):
             break
         begun = begun or bool(cur and cur["pieces"] and own(cur["label"])) or bool(found and found.kind == WHO and found.rest and own(found.label))
         if not begun:
             head.append((text, bool(found and found.kind == WHO and found.rest or not found and cur)))
         if found and found.kind == WHO:
-            cur = {"label": found.label, "pieces": [(t, found.rest)] if found.rest else [], "gap": gap, "set_apart": set_apart}
+            cur = {"label": found.label, "pieces": [(t, found.rest)] if found.rest else [], "gap": gap, "set_apart": set_apart, "why": found.why}
             turns.append(cur)
             gap = False
         elif found and found.kind != ASIDE:
             if cur and cur["pieces"] and heading(text) and not _CLOSED.search(cur["pieces"][-1][1]):
-                cur["label"] = NOBODY                  # the line may be the rest of an unfinished sentence: nobody is quoted with half of one
+                # the line may be the rest of an unfinished sentence: nobody is quoted with half of one
+                cur["label"], cur["why"] = NOBODY, "a sentence cut in two"
             cur, gap = None, True
         elif found:
             continue
         elif cur is not None:
             cur["pieces"].append((t, text))
         elif any(x["pieces"] for x in turns):          # words after a heading or a break, and nobody named: whose are they?
-            cur = {"label": NOBODY, "pieces": [(t, text)], "gap": gap, "set_apart": set_apart}
+            cur = {"label": NOBODY, "pieces": [(t, text)], "gap": gap, "set_apart": set_apart, "why": "no label after a heading or a note"}
             turns.append(cur)
             gap = False
         else:
@@ -964,8 +978,49 @@ def read_hansard_data(raw: str, own, members: dict[str, str], address: str = "")
         if turns and member and turns[-1]["member"] == member and turns[-1]["who"] == who:
             turns[-1]["pieces"] += [(None, w) for w in words]
         else:
-            turns.append({"label": label, "pieces": [(None, w) for w in words], "gap": False, "who": who, "member": member})
+            turns.append({"label": label, "pieces": [(None, w) for w in words], "gap": False, "who": who, "member": member, "why": "no member's number" if not member else "the number and the name do not agree"})
     return Reading("hansard", turns, dated=iso_date(overview.get("Date")), certain=True)
+
+
+# ---------------------------------------------------------------- committee evidence through Parliament's Committees API
+
+# Documented in https://committees-api.parliament.uk/swagger/v1/swagger.json: "Return a document for an Oral Evidence".
+COMMITTEE_DATA = "https://committees-api.parliament.uk/api/OralEvidence/{}/Document/Html"
+
+
+def evidence_address(address: str) -> str:
+    """Where the Committees API keeps the transcript an oral evidence page shows (both use the same number), or ""."""
+    m = re.match(r"/oralevidence/(\d{1,9})(?:/|$)", urllib.parse.urlsplit(address).path, re.I)
+    return COMMITTEE_DATA.format(m[1]) if m else ""
+
+
+def evidence_page(raw: str) -> str:
+    """The transcript out of the API's answer, {"fileDataFormat": "Html", "data": "<the page in base64>", …}.
+
+    An answer that only points to a file (`url`) is no transcript: that address is not followed.
+    """
+    try:
+        answer = json.loads(raw)
+    except ValueError as e:
+        raise NeedsTranscript("the answer is not JSON") from e
+    if not isinstance(answer, dict) or not isinstance(answer.get("data"), str) or not answer["data"].strip():
+        raise NeedsTranscript("the answer holds no file")
+    if answer.get("fileDataFormat") not in (None, "Html"):
+        raise NeedsTranscript("the file in the answer is not a web page")
+    try:
+        body = base64.b64decode(answer["data"], validate=True)
+    except (binascii.Error, ValueError) as e:
+        raise NeedsTranscript("the file in the answer cannot be decoded") from e
+    for mark, name in ((codecs.BOM_UTF8, "utf-8-sig"), (codecs.BOM_UTF16_LE, "utf-16"), (codecs.BOM_UTF16_BE, "utf-16")):
+        if body.startswith(mark):
+            return body.decode(name, "replace")
+    named = re.search(rb"charset=[\"']?([\w-]{3,20})", body[:4000], re.I)
+    for name in ([named[1].decode("ascii")] if named else []) + ["utf-8", "cp1252"]:
+        try:
+            return body.decode(name)
+        except (UnicodeDecodeError, LookupError):
+            continue
+    return body.decode("utf-8", "replace")
 
 
 # ---------------------------------------------------------------- notes the transcriber put in
@@ -1010,6 +1065,7 @@ class Checked:
     note: str = ""
 
 
+SPOKEN_TO_THEM, LABEL_AGAIN, ASKS_LATER = "spoken to them, not by them", "followed by their own label again", "asking a question further on"
 _OFFICES = ("prime minister", "vice president", "president")
 _LEAD_IN = (r"(?:(?:and|but|so|now|well|yes|no|ok|okay|right|sorry|look|please|finally|again|hello|hi|welcome|with\s+respect|"
             r"good\s+(?:morning|afternoon|evening)|thank\s+you(?:\s+(?:very|so)\s+much)?|thanks(?:\s+very\s+much)?),?\s+)*")
@@ -1049,7 +1105,7 @@ def asks(paragraph: str) -> bool:
     return bool(mark) and len(after.split()) <= 5 and len(before.split()) >= 6 and not _CALLS_ON.search(paragraph)
 
 
-_Q_INSIDE = re.compile(r"(?<![\w&'’./-])(?<!John )(?<!Jane )[Qq](?![\w&'’])(?!\s*(?:and|&)\s*A\b)|\bQ\s?\d{1,4}[.:]?\s+(?:[A-ZÀ-Þ][\w.'’-]*\s+){0,6}[A-ZÀ-Þ][\w.'’-]*\s*:")
+_Q_INSIDE = re.compile(r"(?<![\w&'’./-])(?<!John )(?<!Jane )[Qq](?![\w&'’])(?![\s–-]*(?:and|&|['’]?n['’]?)[\s–-]*A\b)|\bQ\s?\d{1,4}[.:]?\s+(?:[A-ZÀ-Þ][\w.'’-]*\s+){0,6}[A-ZÀ-Þ][\w.'’-]*\s*:")
 _SEATED = re.compile(r"\b[A-ZÀ-Þ][\w'’-]+(?:\s[A-ZÀ-Þ][\w'’-]+)+\s\([A-ZÀ-Þ][^()]{2,60}\)\s\([A-Z][\w/ -]{1,20}\)")       # Name (Place) (Party)
 _NAMED_INSIDE = re.compile(r"(?:^|[.?!…—”\"’)\]]\s+)(?P<label>[A-ZÀ-Þ][\w.'’-]*(?:\s+(?:(?:of|the|for|and|de|van|von)\s+)*[A-ZÀ-Þ][\w.'’-]*){1,6}|[A-Z]{3,})\s*(?:\([^()]*\)\s*)?:\s")
 
@@ -1076,14 +1132,18 @@ def check_turns(reading: Reading, speakers: list[str], labels: dict[str, str] | 
 
     A transcript passes only if
       * each listed speaker's label and at least one questioner's were found, with MIN_TURNS turns of each;
-      * no turn of a listed speaker contains another speaker's label or a question marker;
+      * no turn of a listed speaker contains another speaker's label or a question marker, save for one
+        in RUN_TOGETHER_ONE_IN: nothing is taken from such a turn, so that leaving it out is as safe as
+        refusing the hundred and more clearly labelled turns around it;
       * at most one turn in UNPLACED_ONE_IN has nobody we can name.
     A listed speaker's turn is left out, and counted, when it seems to have swallowed a question that lost its label:
       * it speaks to that very speaker ("Mr. President, …", "Thank you, Prime Minister.");
       * the same label comes again straight after it, so that somebody must have spoken in between;
       * its last paragraph, just before somebody else speaks, puts a question, or any paragraph after
         the first asks "you" one.
-    More than one in DROPPED_ONE_IN of those, and the labels of this transcript cannot be trusted at all.
+    The first two show that a label was lost. More than one in DROPPED_ONE_IN of those, and the labels of
+    this transcript cannot be trusted at all. The third is only a precaution: politicians ask questions
+    too, and in the first eight sessions read live it fired 13 times while the second never did.
     Of a listed speaker's closing turn, when nobody speaks after it, only the first paragraph is used.
 
     `sole_speaker` is for a real speech: one listed person and no other label or question marker anywhere.
@@ -1093,7 +1153,7 @@ def check_turns(reading: Reading, speakers: list[str], labels: dict[str, str] | 
     for t in reading.turns:
         pieces = [(at, w) for at, w in ((at, tidy(p)) for at, p in t["pieces"]) if w]
         who = t["who"] if "who" in t else None if t["label"] == NOBODY else resolve(t["label"], speakers, labels)
-        turns.append({"label": t["label"].strip(" .:") or NOBODY, "who": who, "pieces": pieces, "gap": t["gap"]})
+        turns.append({"label": t["label"].strip(" .:") or NOBODY, "who": who, "pieces": pieces, "gap": t["gap"], "why": t.get("why", "")})
     if sole_speaker:
         return _check_speech(reading, turns, speakers, labels)
 
@@ -1101,7 +1161,7 @@ def check_turns(reading: Reading, speakers: list[str], labels: dict[str, str] | 
     others = {name_key(t["label"]).split()[-1] for t in turns if t["who"] == "" and name_key(t["label"])}
     for t in turns:
         if t["who"] and len(_plain(t["label"]).split()) == 1 and name_key(t["label"]) in others and not any(_plain(k) == _plain(t["label"]) for k in labels):
-            t["who"] = None
+            t["who"], t["why"] = None, "a surname two people share"
 
     out = Checked(turns)
     said = [t for t in turns if t["pieces"]]
@@ -1120,18 +1180,26 @@ def check_turns(reading: Reading, speakers: list[str], labels: dict[str, str] | 
     for t in said:
         found = {label_inside(w, reading.layout, known) for _, w in t["pieces"]}
         if t["who"] and "sure" in found:
-            out.refused = f"a turn of {t['who']} contains another speaker's label or a question marker"
-            return out
-        if "maybe" in found and t["who"] or found != {""} and t["who"] == "":
+            t["run_together"] = True
+        elif found != {""} and t["who"] is not None:
             t["unsure"] = True                         # not somebody's words for certain, nor a question to quote as context
             if t["who"]:
-                t["who"] = None
+                t["who"], t["why"] = None, "a name in the middle"
 
     placed = [i for i, t in enumerate(said) if t["who"] is not None]
     span = said[placed[0]:placed[-1] + 1] if placed else []            # what stands above the first speaker or below the last is the page's own text
-    unplaced = sum(t["who"] is None for t in span)
-    if unplaced * UNPLACED_ONE_IN > len(span):
-        out.refused = f"for {unplaced} of {len(span)} turns it is not clear who is speaking (at most 1 in {UNPLACED_ONE_IN} may be unclear)"
+    mixed = [t for t in span if "run_together" in t]
+    if len(mixed) * RUN_TOGETHER_ONE_IN > len(span):
+        out.refused = (f"{len(mixed)} of {len(span)} turns, under the label of {mixed[0]['who']}, contain another speaker's label or a question marker "
+                       f"(at most 1 in {RUN_TOGETHER_ONE_IN} may)")
+        return out
+    for t in mixed:
+        t["who"] = None
+        out.left_out["holding another speaker's label or a question marker"] += 1
+    unclear = Counter(t["why"] or "no label" for t in span if t["who"] is None and "run_together" not in t)
+    if unclear.total() * UNPLACED_ONE_IN > len(span):
+        out.refused = (f"for {unclear.total()} of {len(span)} turns it is not clear who is speaking (at most 1 in {UNPLACED_ONE_IN} may be unclear): "
+                       + ", ".join(f"{why} {n}" for why, n in unclear.most_common()))
         return out
 
     # The last word. No label follows that could give away a lost one, nor show where the page's own small print
@@ -1149,21 +1217,22 @@ def check_turns(reading: Reading, speakers: list[str], labels: dict[str, str] | 
             continue
         after = next((n for n in turns[i + 1:] if n["pieces"] or n["label"] in real or _ASKING.fullmatch(n["label"])), None)
         if any(speaks_to(w, t["who"], offices_of(t["who"], labels), reading.layout == "hansard") for _, w in t["pieces"]):
-            t["drop"] = "spoken to them, not by them"
+            t["drop"] = SPOKEN_TO_THEM
         elif reading.certain:
             continue
         elif after and after["who"] == t["who"] and not after["gap"]:
             if len(t["pieces"]) > 1 or reading.layout not in ("plain", "captions"):         # some transcripts label every paragraph
-                t["drop"] = "followed by their own label again"
+                t["drop"] = LABEL_AGAIN
         elif len(t["pieces"]) > 1 and (asks(t["pieces"][-1][1]) or any(asks(w) and re.search(r"\byou(?:r|rs)?\b", w, re.I) for _, w in t["pieces"][1:])):
-            t["drop"] = "asking a question further on"
+            t["drop"] = ASKS_LATER
     for s in speakers:
         mine = [t for t in said if t["who"] == s]
-        dropped = sum("drop" in t for t in mine)
-        if len(mine) - dropped < MIN_TURNS:
-            out.refused = f"only {len(mine) - dropped} usable turns by {s} (at least {MIN_TURNS} are needed)"
-        elif dropped > max(1, len(mine) // DROPPED_ONE_IN):
-            out.refused = f"{dropped} of {len(mine)} turns under the label of {s} look as if they hold somebody else's question"
+        why = Counter(t["drop"] for t in mine if "drop" in t)
+        reasons = ", ".join(f"{reason} {n}" for reason, n in why.most_common())
+        if len(mine) - why.total() < MIN_TURNS:
+            out.refused = f"only {len(mine) - why.total()} usable turns by {s} (at least {MIN_TURNS} are needed)" + (f"; left out: {reasons}" if why else "")
+        elif why[SPOKEN_TO_THEM] + why[LABEL_AGAIN] > max(1, len(mine) // DROPPED_ONE_IN) or why.total() > max(1, len(mine) // LEFT_OUT_ONE_IN):
+            out.refused = f"{why.total()} of {len(mine)} turns under the label of {s} look as if they hold somebody else's question: {reasons}"
     asked = sum(t["label"] in asking for t in said)
     if not out.refused and asked < MIN_TURNS:
         out.refused = f"only {asked} turns by the people asking (at least {MIN_TURNS} are needed)"
@@ -1397,7 +1466,8 @@ def read_session(e: dict, speakers: list[str], labels: dict[str, str], members: 
     """(raw text, the reading, the gate's decision) for one entry. NeedsTranscript when there is nothing to read.
 
     A Hansard debate is read from Parliament's data service first. If that cannot be used, or leaves
-    the gate in doubt, the page is read instead, and has to pass the same gate.
+    the gate in doubt, the page is read instead, and has to pass the same gate. Committee evidence is
+    read through the Committees API or not at all: robots.txt keeps programs off its pages.
     """
     src = str(e.get("transcript") or "").strip()
     address = src if is_address(src) else str(e["url"])
@@ -1409,6 +1479,18 @@ def read_session(e: dict, speakers: list[str], labels: dict[str, str], members: 
     def decide(reading: Reading) -> Checked:
         why = date_problem(reading, date)
         return Checked(refused=why) if why else check_turns(reading, speakers, labels, sole)
+
+    if layout == "committee" and is_address(src):
+        try:
+            if not evidence_address(src):
+                raise NeedsTranscript("the address holds no transcript's number")
+            page = evidence_page(fetch_https(evidence_address(src), http, api=True))
+        except NeedsTranscript as err:
+            raise NeedsTranscript(f"Parliament's Committees API: {err}") from err
+        reading = read_transcript(page, "html", own, layout)
+        checked = decide(reading)
+        checked.note = "read through Parliament's Committees API"
+        return page, reading, checked
 
     instead = ""
     if layout == "hansard" and is_address(src) and data_address(src):
@@ -1481,16 +1563,33 @@ def look_again(ledger: Path, work_path: Path, k: int, floor: float, info: dict) 
     info["looked_again"] = info.get("looked_again", 0) + 1
 
 
+def found_sessions(ledger: Path) -> list[dict]:
+    """The sessions discover.py found: entries of the same shape as those in the hand-kept queue."""
+    data = read_json(Path(ledger) / "ai" / "sessions.json")
+    return [e for e in data.get("sessions") or [] if isinstance(e, dict)] if isinstance(data, dict) else []
+
+
+def passed_over(ledger: Path) -> list[str]:
+    """The addresses of sessions that are to stay off the site: refused when they were found, or put there by hand."""
+    data = read_json(Path(ledger) / "ai" / "sessions.json")
+    return [str(a) for a in data.get("passed_over") or {}] if isinstance(data, dict) else []
+
+
 def prepare(ledger: Path = common.LEDGER, queue: Path | None = None, config: Path = common.CONFIG, http=None) -> dict:
     ledger = Path(ledger)
     queue = Path(queue) if queue else common.CONFIG / "interviews.yml"
     entries = (yaml.safe_load(queue.read_text(encoding="utf-8")) if queue.exists() else None) or []
     if not isinstance(entries, list):
         raise ValueError(f"{queue} must be a list of interviews")
+    by_hand = {interview_id(str(e.get("url"))) for e in entries if isinstance(e, dict)}
+    entries = entries + [e for e in found_sessions(ledger) if interview_id(str(e.get("url"))) not in by_hand]
     ai = (yaml.safe_load((Path(config) / "ai.yml").read_text(encoding="utf-8")) if (Path(config) / "ai.yml").exists() else None) or {}
     floor, k = float(ai.get("similarity_floor", 0.72)), int(ai.get("candidates_per_statement", 5))
     # `sessions` and `refused` say in one line each what was made of a transcript: labels and counts, never its text
     info = {"queued": len(entries), "prepared": 0, "unchanged": 0, "sessions": [], "refused": [], "waiting": [], "needs_transcript": [], "problems": []}
+    for address in passed_over(ledger):
+        if (ledger / "ai" / "work" / "interviews" / f"{interview_id(address)}.json").exists() and interview_id(address) not in by_hand:
+            info["refused"].append(f"{address}: passed over in ledger/ai/sessions.json." + forget(ledger, interview_id(address)))
     people = series = None
     for place, e in enumerate(entries, 1):
         why = check_entry(e)

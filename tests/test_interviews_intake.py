@@ -4,6 +4,7 @@ web pages become numbered statements by the listed speakers. Every speaker and s
 (The official layouts and the gate are in tests/test_interviews_readers.py; tests/test_interviews.py is the
 browser test of the interviews page and belongs to the page builder.)
 """
+import base64
 import builtins
 import json
 import re
@@ -17,7 +18,7 @@ import embed
 import interviews
 import ledger as ledger_store
 import schema
-from invented_sessions import ADDRESS, DAY, LABELS, PERSON, answer, debate, parse, session, words_of, write
+from invented_sessions import ADDRESS, DAY, LABELS, PERSON, answer, debate, evidence, parse, served, session, words_of, write
 
 TEXT = """Invented transcript of an invented interview
 Note: this invented transcript has been lightly edited.
@@ -428,7 +429,7 @@ DATA = interviews.data_address(ADDRESS["hansard"])
 @pytest.mark.parametrize("layout", ["committee", "hansard", "compilation", "whitehouse"])
 def test_an_official_page_becomes_a_work_file(repo, layout):
     turns = session(8)
-    info = repo.run(repo.official(layout), http=Http({ADDRESS[layout]: write(turns, layout)[0]}))
+    info = repo.run(repo.official(layout), http=Http(served(layout, write(turns, layout)[0])))
     assert info["prepared"] == 1 and info["refused"] == info["needs_transcript"] == info["problems"] == []
     work, script = repo.files(ADDRESS[layout])
     assert said(work["statements"]) == said(script["statements"]) == words_of(turns, "answers")
@@ -466,19 +467,50 @@ def test_the_page_is_the_fallback_and_passes_the_same_gate(repo):
     assert "the page gives 25 November 2026, but the entry says 24 November 2026" in info["refused"][0] and len(http.calls) == 1
 
 
+EVIDENCE = interviews.evidence_address(ADDRESS["committee"])
+
+
+def test_committee_evidence_is_read_through_the_api_and_never_from_the_page(repo):
+    """robots.txt keeps programs off committees.parliament.uk/oralevidence; Parliament offers the same transcripts to programs."""
+    page = write(session(8), "committee", "list")[0]
+    http = Http({EVIDENCE: evidence(page), ADDRESS["committee"]: page})
+    info = repo.run(repo.official("committee"), http=http)
+    assert info["prepared"] == 1 and "read through Parliament's Committees API" in info["sessions"][0]
+    assert http.calls == [EVIDENCE] == ["https://committees-api.parliament.uk/api/OralEvidence/99999/Document/Html"] and http.asked == [{"robots": False}]
+    assert repo.files(ADDRESS["committee"])[0]["source_url"] == ADDRESS["committee"]        # readers are sent to the page as before
+
+
+@pytest.mark.parametrize("given,why", [
+    ("<html>", "the answer is not JSON"), ("[]", "the answer holds no file"), (evidence("x", data=None, url="https://committees.parliament.uk/oralevidence/99999/html/"), "the answer holds no file"),
+    (evidence("x", fileDataFormat="Pdf"), "the file in the answer is not a web page"), (evidence("x", data="not base64!"), "the file in the answer cannot be decoded"),
+    (None, "the site answered 404"),
+])
+def test_an_answer_without_the_transcript_is_reported_and_nothing_else_is_tried(repo, given, why):
+    http = Http({} if given is None else {EVIDENCE: given})
+    info = repo.run(repo.official("committee"), http=http)
+    assert info["prepared"] == 0 and why in info["needs_transcript"][0] and "Parliament's Committees API" in info["needs_transcript"][0]
+    assert http.calls == [EVIDENCE] and stored(repo) == []                 # not the page, and not the address the answer points to
+
+
+@pytest.mark.parametrize("body", ["Chloë’s £5".encode("utf-8"), b"\xef\xbb\xbf" + "Chloë’s £5".encode("utf-8"), "Chloë’s £5".encode("utf-16"),
+                                  "Chloë’s £5".encode("cp1252"), b'<meta charset="windows-1252">' + "Chloë’s £5".encode("cp1252")])
+def test_the_file_in_the_answer_is_read_in_its_own_alphabet(body):
+    assert interviews.evidence_page(json.dumps({"data": base64.b64encode(body).decode()})).endswith("Chloë’s £5")
+
+
 def stored(repo):
     return [f for f in repo.ledger.rglob("*") if f.is_file() and ("transcripts" in f.parts or "interviews" in f.parts)]
 
 
 def test_a_refused_session_leaves_nothing_behind_and_says_why_without_its_words(repo):
     turns = session(8)
-    page = {ADDRESS["committee"]: write(turns, "committee")[0], ADDRESS["whitehouse"]: write(turns, "whitehouse", lose={4, 8, 12, 14})[0],
-            ADDRESS["compilation"]: write(session(3), "compilation")[0]}
+    page = {**served("committee", write(turns, "committee")[0]), **served("whitehouse", write(turns, "whitehouse", lose={4, 8, 12, 14})[0]),
+            **served("compilation", write(session(3), "compilation")[0])}
     info = repo.run(repo.official("committee", date="2026-11-26"), repo.official("whitehouse"), repo.official("compilation"), http=Http(page))
     assert info["prepared"] == 0 and stored(repo) == []
     assert [r.split(": not prepared: ")[1] for r in info["refused"]] == [
-        "the page gives 24 November 2026, but the entry says 26 November 2026. Turns per label: none.",
-        "only 4 usable turns by Invented Placeholder (at least 5 are needed). Turns per label: THE PRESIDENT 8, Q 5.",
+        "the page gives 24 November 2026, but the entry says 26 November 2026. Turns per label: none. Note: read through Parliament's Committees API.",
+        "only 4 usable turns by Invented Placeholder (at least 5 are needed); left out: followed by their own label again 4. Turns per label: THE PRESIDENT 8, Q 5.",
         "only 3 usable turns by Invented Placeholder (at least 5 are needed). Turns per label: Q 3, The President 3 and 1 other label (1)."]
     assert "ASKED" not in json.dumps(info) and "homes" not in json.dumps(info)
     assert common.read_json(repo.ledger / "ai" / "work" / "index.json")["interviews"] == []
@@ -498,20 +530,20 @@ def test_a_job_title_must_be_the_office_the_person_held_that_day(repo, day, labe
 def test_what_an_earlier_run_prepared_is_removed_when_the_gate_now_refuses(repo):
     entry = repo.official("committee")
     good, bad = write(session(8), "committee")[0], write(session(8), "committee", lose=range(0, 16, 2))[0]
-    assert repo.run(entry, http=Http({ADDRESS["committee"]: good}))["prepared"] == 1 and len(stored(repo)) == 2
+    assert repo.run(entry, http=Http(served("committee", good)))["prepared"] == 1 and len(stored(repo)) == 2
     changed = {**entry, "title": "Invented session with a new title"}      # a changed entry is read again
-    info = repo.run(changed, http=Http({ADDRESS["committee"]: bad}))
+    info = repo.run(changed, http=Http(served("committee", bad)))
     assert "What an earlier run had prepared was removed." in info["refused"][0] and stored(repo) == []
     # one that is already on the site is left for a person to look at
-    repo.run(entry, http=Http({ADDRESS["committee"]: good}))
+    repo.run(entry, http=Http(served("committee", good)))
     published = repo.ledger / "interviews" / f"{interviews.interview_id(entry['url'])}.json"
     common.write_json(published, {"id": published.stem})
-    info = repo.run(changed, http=Http({ADDRESS["committee"]: bad}))
+    info = repo.run(changed, http=Http(served("committee", bad)))
     assert "needs to be looked at by hand" in info["refused"][0] and len(stored(repo)) == 3
 
 
 def test_a_new_reader_reads_every_page_again(repo, monkeypatch):
-    http = Http({ADDRESS["committee"]: write(session(8), "committee")[0]})
+    http = Http(served("committee", write(session(8), "committee")[0]))
     assert repo.run(repo.official("committee"), http=http)["prepared"] == 1
     digest = repo.files(ADDRESS["committee"])[0]["digest"]
     monkeypatch.setattr(interviews, "READER_VERSION", interviews.READER_VERSION + 1)
@@ -521,7 +553,7 @@ def test_a_new_reader_reads_every_page_again(repo, monkeypatch):
 
 def test_all_pages_are_fetched_by_one_polite_client(repo, monkeypatch):
     clients = []
-    monkeypatch.setattr(common, "Http", lambda: clients.append(Http({ADDRESS[k]: write(session(8), k)[0] for k in ("committee", "compilation", "whitehouse")})) or clients[-1])
+    monkeypatch.setattr(common, "Http", lambda: clients.append(Http({a: b for k in ("committee", "compilation", "whitehouse") for a, b in served(k, write(session(8), k)[0]).items()})) or clients[-1])
     assert repo.run(*(repo.official(k) for k in ("committee", "compilation", "whitehouse")))["prepared"] == 3
     assert len(clients) == 1 and len(clients[0].calls) == 3
     assert [repo.files(ADDRESS[k])[0]["order"] for k in ("committee", "compilation", "whitehouse")] == [1, 2, 3]
@@ -542,6 +574,7 @@ def test_every_session_in_the_queue_is_well_formed():
         own = [name for name in e["labels"] if interviews.resolve(name, e["speakers"], e["labels"]) == e["speakers"][0]]
         assert own == list(e["labels"]) and interviews.offices_of(e["speakers"][0], e["labels"])
         assert interviews.layout_for(e["transcript"]) != "hansard" or interviews.data_address(e["transcript"])
+        assert interviews.layout_for(e["transcript"]) != "committee" or interviews.evidence_address(e["transcript"])
         # an address that holds a date, and the title, must agree with the entry
         for found in re.findall(r"/(20\d\d)[-/](\d\d)[-/](\d\d)/", e["transcript"]) + re.findall(r"-(20\d\d)$", e["transcript"].rstrip("/")):
             assert "-".join(found) == e["date"] if isinstance(found, tuple) else found == e["date"][:4]
