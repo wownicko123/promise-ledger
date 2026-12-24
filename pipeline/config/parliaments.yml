@@ -1,6 +1,7 @@
 # Parliaments of the United Kingdom, oldest first: the day each was elected and the day it was dissolved.
 # A pledge by a UK government that gives no date of its own is tested at the end of the Parliament it was made for,
-# whoever led that party's government by then: a manifesto does not lapse when a party changes its leader.
+# whoever led that party's government by then: a manifesto does not lapse when a party changes its leader. If the
+# Prime Minister who made it won the next election and stayed, it is tested at the end of that next Parliament.
 # A pledge made between a dissolution and the election belongs to the Parliament that election chose.
 # `dissolved: ""` means it is still sitting. Same rule for every party.
 # When a Parliament is dissolved, fill in its date and add the next one.

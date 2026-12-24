@@ -249,7 +249,9 @@ class Terms:
     """When a promise with no date of its own falls due. The same rule for every party and both countries:
 
     a US promise at the end of the presidential term (governments.yml); a UK promise at the end of the Parliament
-    it was made for (parliaments.yml), whoever led that party's government by then. While that day has not come, nothing is due.
+    it was made for (parliaments.yml), whoever led that party's government by then. If the Prime Minister who made it won
+    the next election and stayed, it runs on to the end of that Parliament: a snap election a few months later is no
+    test of a promise that had years to run. While that day has not come, nothing is due.
     """
 
     def __init__(self, config: Path = common.CONFIG):
@@ -265,12 +267,20 @@ class Terms:
         if not gov:
             return "", ""
         if gov.get("country") == "UK" and self.parliaments:
-            made = iso_date(rec.get("made_on")) or iso_date(gov.get("start"))
-            for _elected, dissolved in self.parliaments:
-                if not dissolved or made < dissolved:      # made during a campaign: the Parliament that election chose
-                    return (dissolved, PARLIAMENT) if dissolved else ("", "")
+            made, left = iso_date(rec.get("made_on")) or iso_date(gov.get("start")), iso_date(gov.get("end"))
+            for i, (_elected, dissolved) in enumerate(self.parliaments):
+                if dissolved and made >= dissolved:        # made during a campaign: the Parliament that election chose
+                    continue
+                after = self.parliaments[i + 1][0] if i + 1 < len(self.parliaments) else ""
+                if dissolved and after and (not left or left > _days_after(after, 7)):
+                    continue                               # the same Prime Minister went on into the next Parliament
+                return (dissolved, PARLIAMENT) if dissolved else ("", "")
             return "", ""
         return (iso_date(gov.get("end")), TERM) if iso_date(gov.get("end")) else ("", "")
+
+
+def _days_after(day: str, n: int) -> str:
+    return (dt.date.fromisoformat(day) + dt.timedelta(days=n)).isoformat()
 
 
 def _listed(path: Path, name: str) -> list[dict]:
@@ -360,10 +370,10 @@ def promise_items(ledger: Path, config: Path = common.CONFIG) -> list[dict]:
     ledger = Path(ledger)
     series = figures.load_series(ledger)
     pairs = {p.get("id"): p for p in (read_json(ledger / "pairs.json") or {}).get("pairs") or [] if isinstance(p, dict)}
-    today, terms = common.today(), Terms(config)
+    today, terms, gone = common.today(), Terms(config), common.withdrawn(config)
     items = []
     for p in read_jsonl(ledger / "promises.jsonl"):
-        if p.get("tracker") != REGISTER:
+        if p.get("tracker") != REGISTER or p["id"] in gone:
             continue                                   # a tracker's promise keeps the tracker's rating; the AI never assesses it
         item = {"id": p["id"], "title": p.get("title", ""), "quote": p.get("quote", ""), "made_by": p.get("made_by", ""),
                 "made_on": p.get("made_on", ""), "said_in": p.get("said_in", ""), "gov": p.get("gov", ""),

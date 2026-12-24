@@ -7,3 +7,6 @@
 # A promise removed from promises.yml, or whose source link or key was corrected there, keeps its old record in
 # the ledger under the old id: list that old id here.
 c_53a8496ff065: The fact-check names Nancy Pelosi as the claimant, but the statement describes her bill (the HEROES Act) and does not read as hers.
+p_b3142f609c25: The transcript it linked to is no longer there; the same promise is now held as p_8fd36897b024, with a link that works.
+p_b29775f056cb: The transcript it linked to is no longer there; the same promise is now held as p_d34947e446bf, with a link that works.
+p_eaebc3e45ee3: The transcript it linked to is no longer there; the same promise is now held as p_7ff6995f85ca, with a link that works.

@@ -69,7 +69,7 @@ Who gave the rating is always explicit:
 `said_in` (optional) names the speech or document in words, for example "Conservative and Unionist Party manifesto 2019, page 10".
 `deadline` (optional, a date or `""`) is the day the promise itself falls due. `deadline_note` says in words what that rests on, or what the promise hangs on when it gives no date, for example "end of the term".
 A promise in the ledger's own register that gives no date gets one once its term is over: the last day of the presidential term (US, `config/governments.yml`) or the day the Parliament it was made for was dissolved (UK, `config/parliaments.yml`),
-whoever led that party's government by then. The rule is the same for every party. `deadline_note` is then "end of the term" or "end of the Parliament".
+whoever led that party's government by then, or, if the Prime Minister who made it won the next election and stayed, the day the next one was. The rule is the same for every party. `deadline_note` is then "end of the term" or "end of the Parliament".
 `date_note` (optional) is there when only the month or the year of the document is known. `made_on` is then the first day of it, and the note says so.
 `area` is a US state postal code or a UK nation name when the promise is not national.
 A promise by a governor, a devolved government or a mayor has `level` `state`, `devolved` or `local`, its `area`, `gov: ""`, and the office and name in `government` ("Governor of Texas, Greg Abbott").

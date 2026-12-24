@@ -181,7 +181,8 @@
   date: "2024-07-08"
   licence: party
 
-- url: https://econclubny.org/documents/10184/109144/20240905_Trump_Transcript.pdf
+# The club's own PDF has answered 404 since December 2026: this is the only other full text found that a program may read.
+- url: https://singjupost.com/full-transcript-trump-speaks-at-the-economic-club-of-new-york/?singlepage=1
   country: US
   gov: us-trump-2
   title: Speech to the Economic Club of New York, 5 September 2024

@@ -250,9 +250,9 @@
   gov: us-trump-2
   party: R
   made_by: Donald Trump
-  said_in: Speech to the Economic Club of New York, 5 September 2024
+  said_in: Speech to the Economic Club of New York, 5 September 2024, as transcribed by The Singju Post
   made_on: '2024-09-05'
-  source_url: https://econclubny.org/documents/10184/109144/20240905_Trump_Transcript.pdf
+  source_url: https://singjupost.com/full-transcript-trump-speaks-at-the-economic-club-of-new-york/?singlepage=1
   title: Energy prices cut in half within 12 months
   quote: >-
     My plan will cut energy prices in half or more than that within 12 months of taking office.
@@ -282,9 +282,9 @@
   gov: us-trump-2
   party: R
   made_by: Donald Trump
-  said_in: Speech to the Economic Club of New York, 5 September 2024
+  said_in: Speech to the Economic Club of New York, 5 September 2024, as transcribed by The Singju Post
   made_on: '2024-09-05'
-  source_url: https://econclubny.org/documents/10184/109144/20240905_Trump_Transcript.pdf
+  source_url: https://singjupost.com/full-transcript-trump-speaks-at-the-economic-club-of-new-york/?singlepage=1
   title: Petrol below $2 a gallon
   quote: >-
     That means we're going down and getting gasoline below $2 a gallon, bring down the price of everything
@@ -314,11 +314,11 @@
   gov: us-trump-2
   party: R
   made_by: Donald Trump
-  said_in: Speech to the Economic Club of New York, 5 September 2024
+  said_in: Speech to the Economic Club of New York, 5 September 2024, as transcribed by The Singju Post
   made_on: '2024-09-05'
-  source_url: https://econclubny.org/documents/10184/109144/20240905_Trump_Transcript.pdf
+  source_url: https://singjupost.com/full-transcript-trump-speaks-at-the-economic-club-of-new-york/?singlepage=1
   title: Mortgage rates back down to 3%
-  quote: We're going to get them back down to, we think 3%, maybe even lower than that
+  quote: We're going to get them back down to, we think, 3 percent, maybe even lower than that
   topic: Housing
   pair:
     series_hint: FRED MORTGAGE30US

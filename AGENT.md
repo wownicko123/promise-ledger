@@ -136,7 +136,8 @@ Echo the item's `digest` unchanged. Treat every party, person and country the sa
 
 `deadline` and `deadline_passed` are worked out by code. Once the deadline has passed, `in-progress` and `stalled` no longer
 apply. A promise that gives no date falls due at the end of the presidential term it was made in (US) or of the Parliament
-it was made for (UK), whoever led that party's government by then: the same rule for every party.
+it was made for (UK), whoever led that party's government by then; if the Prime Minister who made it won the next election
+and stayed, at the end of that next Parliament. The same rule for every party.
 
 When the item has a `pair`, the stored official figures decide, and code works out whether the target was met:
 `kept` is refused when the figure for the deadline misses the target, `broken` when it meets it, and before the

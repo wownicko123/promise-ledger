@@ -347,6 +347,7 @@ def test_a_period_that_had_all_but_ended_with_the_term_is_the_one_it_is_judged_o
 
 def test_a_uk_promise_runs_to_the_end_of_its_parliament_whoever_leads_the_party(site):
     (site.config / "governments.yml").write_text(yaml.safe_dump([
+        {"key": "uk-0", "country": "UK", "start": "2010-05-11", "end": "2016-07-13"}, {"key": "uk-z", "country": "UK", "start": "2022-10-25", "end": "2024-07-05"},
         {"key": "uk-a", "country": "UK", "start": "2016-07-13", "end": "2019-07-24"}, {"key": "uk-b", "country": "UK", "start": "2024-07-05", "end": "2026-07-20"},
         {"key": "us-c", "country": "US", "start": "2017-01-20", "end": "2021-01-20"}, {"key": "us-d", "country": "US", "start": "2025-01-20", "end": ""}]))
     (site.config / "parliaments.yml").write_text(yaml.safe_dump([
@@ -356,7 +357,9 @@ def test_a_uk_promise_runs_to_the_end_of_its_parliament_whoever_leads_the_party(
 
     def due(gov, made, **kw):
         return ai_queue.due({"gov": gov, "made_on": made, **kw}, terms)
-    assert due("uk-a", "2016-10-05") == ("2017-05-03", "end of the Parliament")
+    assert due("uk-a", "2016-10-05") == ("2019-11-06", "end of the Parliament")                              # a snap election the same Prime Minister won: it runs on
+    assert due("uk-0", "2016-03-16") == ("2017-05-03", "end of the Parliament")                              # left before that election: the Parliament it was made for
+    assert due("uk-z", "2023-01-04") == ("2024-05-30", "end of the Parliament")                              # left the day after losing it: the same
     assert due("uk-a", "2017-05-18") == ("2019-11-06", "end of the Parliament")                              # the manifesto of the campaign: the next Parliament
     assert due("uk-a", "2018-02-01") == ("2019-11-06", "end of the Parliament")                              # not the day the Prime Minister left
     assert due("uk-b", "2024-06-13") == ("", "") == due("uk-b", "2024-06-13", deadline_note="end of the Parliament")      # still sitting, though the leader changed
