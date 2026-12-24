@@ -11,7 +11,7 @@
 
 - name: Jonathan Kreiss-Tomkins
   is: usst:8d0e5fc5-f11a-4c7a-a708-c5db6a96644d            # Alaska House, District 35, to January 2023
-  party: Democratic                                        # "Democrat Jonathan Kreiss-Tomkins sworn in as Alaska governor"
+  party: Democratic                                        # as the report of his swearing-in gives it
   official: https://gov.alaska.gov/
   source: https://alaskabeacon.com/2026/12/07/democrat-jonathan-kreiss-tomkins-sworn-in-as-alaska-governor
   roles:

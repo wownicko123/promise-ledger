@@ -493,7 +493,7 @@
 
 - name: Kirstjen Nielsen
   aliases: [Kirstjen M. Nielsen]
-  # She resigned on Sunday 7 April 2019 and stayed until Wednesday the 10th ("Nielsen to stay on at DHS through Wednesday", The Hill); Kevin McAleenan acted from the 11th.
+  # She resigned on Sunday 7 April 2019 and, The Hill reported that day, was to stay until the Wednesday (the 10th); Kevin McAleenan acted from the 11th.
   source: https://en.wikipedia.org/wiki/First_cabinet_of_Donald_Trump
   roles:
   - {title: Secretary of Homeland Security, department: Department of Homeland Security, start: 2017-12-06, end: 2019-04-10, president: Donald Trump}
@@ -674,7 +674,7 @@
   - {title: Acting Secretary of Housing and Urban Development, department: Department of Housing and Urban Development, start: 2024-03-22, end: 2025-01-20, president: Joe Biden}
 
 - name: Scott Turner
-  is: usst:0056333d-ac42-4e10-a608-4c6876cedb01                            # Texas House, District 33 ("Former Texas lawmaker Scott Turner confirmed to lead HUD", texastribune.org, 5 February 2025)
+  is: usst:0056333d-ac42-4e10-a608-4c6876cedb01                            # Texas House, District 33; the Texas Tribune reported his confirmation on 5 February 2025 as that of a former state lawmaker
   official: https://www.whitehouse.gov/administration/cabinet/
   source: https://en.wikipedia.org/wiki/Second_cabinet_of_Donald_Trump
   roles:
