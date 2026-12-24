@@ -116,6 +116,14 @@
   date: "2016-09-15"
   licence: party
 
+- url: https://www.presidency.ucsb.edu/documents/remarks-proposals-for-the-first-100-days-office-the-eisenhower-complex-gettysburg
+  country: US
+  gov: us-trump-1
+  title: Contract with the American Voter, speech at Gettysburg, 22 October 2016
+  made_by: Donald Trump
+  date: "2016-10-22"
+  licence: party
+
 - url: https://www.govinfo.gov/content/pkg/DCPD-201700150/html/DCPD-201700150.htm
   country: US
   gov: us-trump-1
@@ -277,6 +285,14 @@
   date: "2016-11-23"
   licence: open
   format: html
+
+- url: https://www.gov.uk/government/speeches/pms-florence-speech-a-new-era-of-cooperation-and-partnership-between-the-uk-and-the-eu
+  country: UK
+  gov: uk-may
+  title: Speech in Florence on leaving the EU, 22 September 2017
+  made_by: Theresa May
+  date: "2017-09-22"
+  licence: open
 
 - url: https://www.gov.uk/government/speeches/queens-speech-2017
   country: UK
