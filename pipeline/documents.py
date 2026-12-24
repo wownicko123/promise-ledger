@@ -338,7 +338,8 @@ def _patterns(who: dict) -> list[tuple[str, re.Pattern]]:
     return [(kind, re.compile(p, re.I)) for kind, p in found]
 
 
-_THANKS = re.compile(r"\b(?:thank(?:s|ed|ful)?|grateful|gratitude|congratulat\w*|god\s+bless|honou?red\s+to|proud\s+(?:of|to)|welcome\s+to)\b", re.I)
+_THANKS = re.compile(r"\b(?:thank(?:s|ed|ful)?|grateful|gratitude|congratulat\w*|god\s+bless|honou?red\s+to|proud\s+(?:of|to)|welcome\s+to|"
+                     r"measures\s+will\s+be\s+laid\s+before\s+you)\b", re.I)                                                        # how every King's Speech ends
 _IF = re.compile(r"\b(?:if|unless|provided\s+that|assuming|should\s+(?:they|he|she|the|congress|parliament))\b", re.I)
 _IF_FINE = re.compile(r"\bif\s+(?:(?:I|we)(?:\s+(?:am|are)|['’](?:m|re))?\s+)?(?:re-?)?elected\b|\bif\s+(?:we|I)\s+(?:win|form\s+(?:a|the\s+next)\s+government)\b|"
                       r"\bif\s+(?:necessary|needed|required|possible|appropriate)\b|\b(?:even|as)\s+if\b", re.I)
@@ -420,7 +421,7 @@ def _verb_weight(kind: str, m: re.Match, sentence: str) -> float | None:
         return None                                       # "I will now turn to the public finances": where the speech goes next
     if verb in ("make", "take", "keep", "put", "set", "start", "begin", "end", "finish", "close", "leave", "bring", "give", "turn", "open", "move", "hold", "stop", "call", "add"):
         if re.match(r"\s+(?:sure|clear|no\s+mistake|every|this|that|it|you|with|by\s+\w+ing|on\s+(?:a|the)|my\s+(?:remarks|speech)|our\s+(?:heads?|eyes?|faith|word)|"
-                    r"(?:the\s+)?(?:case|time|moment|opportunity|fight|challenge)|going|fighting|working|moving|pushing|up\s+(?:on|the\s+fight)|"
+                    r"(?:the\s+)?(?:case|time|moment|opportunity|fight|challenge)|going|fighting|working|moving|pushing|up\s+(?:on|the\s+fight)|(?:the\s+|an?\s+)?(?:\w+\s+)?(?:choices?|decisions?|difference|progress)|"
                     r"back\s+(?:to|now)|to\b|together|action\b|steps?\b|everything|questions?|pride|heart|inspiration|hope)\b", rest, re.I) and not figures.has_figure(rest):
             return -1.0
     if verb in _STRONG:
@@ -468,8 +469,8 @@ def weigh(sentence: str, who: dict, patterns: list, implied: bool = False) -> fl
                     if kind == "passive" and _stem(m["verb"].split()[0]) not in _STRONG or not (figure and dated if kind == "effect" and not everyone else figure or dated):
                         continue
                     w = 2.0 if kind == "passive" else 1.0
-                if kind == "there" and w < 3 and not (figure or dated):
-                    continue
+                if kind == "there" and not (figure or dated) and (w < 3 or len(s.split()) < 8 and not _LAW.search(s)):
+                    continue                              # "There will be no more excuses."
                 best = w if best is None else max(best, w)
     if best is None:
         return None
@@ -479,10 +480,10 @@ def weigh(sentence: str, who: dict, patterns: list, implied: bool = False) -> fl
     n = len(s.split())
     score -= (1 if len(s) > 300 else 0) + (1 if n < 8 else 0)
     if not (figure or dated):
-        score -= 1 if _VAGUE.search(s) else 0
-        if n < 6 and not implied:
-            return None
-    return score if score >= 3 and (figure or dated or best >= 3) else None
+        score -= 2 if _VAGUE.search(s) else 0
+        if n < 5 and not implied and not re.search(r"\s[A-Z]\w{2,}", s):
+            return None                                   # "We will cut taxes.", though not "We will repeal Obamacare."
+    return score if score >= (3 if figure or dated else 2) and (figure or dated or best >= 3) else None
 
 
 # ---------------------------------------------------------------- one document
