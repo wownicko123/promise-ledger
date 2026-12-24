@@ -222,6 +222,7 @@ class Areas:
         Presidents and Vice Presidents represent the whole country, so they give no area: otherwise
         everything a President said would be filed under one state. A role with no area of its own
         (a ministerial office, a seat in the Lords) is passed over in favour of the seat held with it.
+        A date that is only a month (YYYY-MM) counts as the start of that month.
         """
         held = [r for r in p.get("roles") or [] if on and (r.get("start") or "0000") <= on <= (r.get("end") or "9999")]
         if held:
@@ -352,7 +353,7 @@ class Build:
     def _claims(self) -> None:
         raw = self._not_withdrawn(ledger_store.load_claims(self.ledger), "fact-check")
         self.claims: dict[str, dict] = {}            # id -> record as published
-        self.claim_date: dict[str, str] = {}         # id -> reviewed_on, else said_on (may be "")
+        self.claim_date: dict[str, str] = {}         # id -> reviewed_on (a day, or YYYY-MM), else said_on (may be "")
         self.claim_place: dict[str, tuple] = {}      # id -> (country, area) where the claim is tied to a place
         self.claims_of: dict[str, list[str]] = defaultdict(list)   # person id -> claim ids
         by_year: dict[int, list[dict]] = defaultdict(list)

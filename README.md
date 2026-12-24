@@ -138,7 +138,7 @@ python tests/make_preview.py             # an invented data set for trying the p
 ## Limits
 
 - Fact-checkers and trackers choose what to look at. Counts reflect attention as well as conduct, and people cannot be ranked by them.
-- Different fact-checkers use different scales. They are mapped to a common five-step scale in `pipeline/config/labels.yml`; a label that does not fit is shown as "No rating given" with the fact-checker's own wording.
+- Different fact-checkers use different scales. They are mapped to a common one in `pipeline/config/labels.yml`: five steps from true to false, and two places for findings that are not a point between them, "Misleading or missing context" and "Unsupported or disputed", which are never counted as false. A label that does not fit is shown as "No rating given" with the fact-checker's own wording.
 - A name is linked to a person only when the roster leaves no doubt who is meant, so some records are not attached to a profile. A House member who shares a full name with a legislator in another state is not linked by name alone; a sitting senator is.
 - A fact-check of a state legislator is stored only once it has been tied to them by hand in `claim_links.yml`, because so many share names with other people. Some state-level fact-checks are therefore missing.
 - The linker cannot see a candidate or commentator who is not in the roster and shares a full name with someone who is. If one turns up on the wrong page, give the name no id in `aliases.yml` and it is never linked again.
