@@ -866,7 +866,8 @@ def test_end_to_end_from_queue_entry_to_published_interview(tmp_path, monkeypatc
     (tmp_path / "invented.txt").write_text(
         "Laura Example: Invented question about jobs?\n"
         "Invented Speaker: Invented unemployment is 4.2 per cent. I think that is an invented triumph for the whole country.\n"
-        "Laura Example: And invented homes?\n"
+        + "".join(f"Laura Example: Invented question {k}?\nInvented Speaker: Invented answer {k}.\n" for k in "ABC")       # intake wants five turns of each
+        + "Laura Example: And invented homes?\n"
         "Invented Speaker: We built 300,000 invented homes, far more than the invented target.\n", encoding="utf-8")
     queue = config / "interviews.yml"
     queue.write_text(yaml.safe_dump([{"title": "Invented interview", "date": "2026-11-30", "outlet": "Invented Outlet", "country": "UK",
