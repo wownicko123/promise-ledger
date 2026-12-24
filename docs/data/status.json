@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T12:56:00Z",
+ "generated": "2026-12-24T12:59:58Z",
  "sources": {
   "Interview transcripts": {
    "ok": true,
@@ -237,8 +237,8 @@
   },
   "promise register": {
    "ok": true,
-   "ran": "2026-12-24T12:56:00Z",
-   "last_success": "2026-12-24T12:56:00Z",
+   "ran": "2026-12-24T12:59:58Z",
+   "last_success": "2026-12-24T12:59:58Z",
    "error": "",
    "fetched": 27,
    "new": 0,
