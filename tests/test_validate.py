@@ -157,6 +157,30 @@ def test_a_record_dated_in_the_future_is_caught(site, capsys):
     assert code == 1 and "dated after today: reviewed_on=2099-01-01" in said
 
 
+def test_a_review_dated_to_the_month_passes_only_when_its_address_gives_that_month(site, capsys):
+    file = site[0] / "claims" / "2024.jsonl"
+    edit_lines(file, lambda rows: rows[0].update(reviewed_on="2024-04", said_on="", url="https://checker.example.org/2024/04/a2/"))
+    code, said = check(site, capsys)
+    assert code == 0 and "FAIL" not in said
+    edit_lines(file, lambda rows: rows[0].update(reviewed_on="2024-05"))
+    code, said = check(site, capsys)
+    assert code == 1 and "reviewed_on is a month that the review's address does not give" in said
+    edit_lines(file, lambda rows: rows[0].update(reviewed_on="2099-04", url="https://checker.example.org/2099/04/a2/"))
+    code, said = check(site, capsys)
+    assert code == 1 and "dated after today: reviewed_on=2099-04" in said
+
+
+def test_a_finding_filed_under_the_wrong_rating_is_caught(site, capsys):
+    """Misleading and unsupported are ratings like the others: each must follow from the fact-checker's own label."""
+    file = site[0] / "claims" / "2024.jsonl"
+    edit_lines(file, lambda rows: rows[0].update(rating_label="Misleading", rating="misleading"))
+    edit_lines(file, lambda rows: rows[1].update(rating_label="No evidence", rating="unsupported"))
+    assert check(site, capsys)[0] == 0
+    edit_lines(file, lambda rows: rows[0].update(rating="false"))
+    code, said = check(site, capsys)
+    assert code == 1 and "rating does not match the checker's label" in said
+
+
 def test_history_for_a_promise_that_does_not_exist_is_caught(site, capsys):
     edit_lines(site[0] / "promise_history.jsonl", lambda rows: rows.append(
         {"id": "p_000000000000", "date": "2024-01-01", "status": "kept", "status_label": "Kept", "title": "", "url": "", "kind": "change"}))
