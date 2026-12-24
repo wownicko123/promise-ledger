@@ -1,0 +1,289 @@
+{
+ "model": "Claude session (Claude Opus 5.6)",
+ "items": [
+  {
+   "id": "p_8fef78a4bda1",
+   "status": "in-progress",
+   "why": "In February 2026 the government widened this pledge to all NHS dental appointments, so the 700,000 no longer have to be urgent. It also set a minimum of urgent care that dentists must offer from April 2026. Official statistics show urgent treatments rising in 2025/26, but we found no official total of extra ones. This Parliament has not ended.",
+   "evidence": [
+    {
+     "title": "Patients to benefit from improved access to dental appointments",
+     "url": "https://www.gov.uk/government/news/patients-to-benefit-from-improved-access-to-dental-appointments",
+     "kind": "official"
+    },
+    {
+     "title": "Dental statistics, England, 2025/26 (NHS Business Services Authority)",
+     "url": "https://www.nhsbsa.nhs.uk/statistical-collections/dental-england/dental-statistics-england-202526",
+     "kind": "official"
+    },
+    {
+     "title": "Dental statistics, England, 2024/25 (NHS Business Services Authority)",
+     "url": "https://www.nhsbsa.nhs.uk/statistical-collections/dental-england/dental-statistics-england-202425",
+     "kind": "official"
+    }
+   ],
+   "digest": "7cd403da09b67c53797655d3d8777a8e4545cd80"
+  },
+  {
+   "id": "p_39866892595c",
+   "status": "kept",
+   "why": "In April 2026 the government announced that the NHS in England had recruited 8,500 additional mental health workers since the end of June 2024. This is its own count and includes support staff. The health department later told Parliament that the workforce, in full-time equivalents, grew by more than that to the end of March. We found no independent count.",
+   "evidence": [
+    {
+     "title": "Key target hit with 8,500 extra mental health workers in the NHS",
+     "url": "https://www.gov.uk/government/news/key-target-hit-with-8500-extra-mental-health-workers-in-the-nhs",
+     "kind": "official"
+    },
+    {
+     "title": "Written answer 7502, June 2026: mental health workforce growth (Parliament's data service)",
+     "url": "https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1913331",
+     "kind": "official"
+    }
+   ],
+   "digest": "9b41508e6e6e4e573146b1c08ae014a347ce3c7f"
+  },
+  {
+   "id": "p_b664666581d7",
+   "status": "in-progress",
+   "why": "In June 2026 the government published a draft Conversion Practices Bill for England and Wales. It would make abusive practices aimed at changing someone's sexual orientation or transgender identity a crime. The draft went to Parliament for scrutiny, and we found no final Bill. A ban is not yet law, and this Parliament has not ended.",
+   "evidence": [
+    {
+     "title": "Government pushes forward with conversion practices ban",
+     "url": "https://www.gov.uk/government/news/government-pushes-forward-with-conversion-practices-ban-to-protect-lgbt-people-from-abuse",
+     "kind": "official"
+    },
+    {
+     "title": "Draft Conversion Practices Bill",
+     "url": "https://www.gov.uk/government/publications/draft-conversion-practices-bill/conversion-practices-draft-bill",
+     "kind": "official"
+    }
+   ],
+   "digest": "9ba6827cfc1fc6b6e381a83145fc8ceb73d097d2"
+  },
+  {
+   "id": "p_a90283ba7ed1",
+   "status": "kept",
+   "why": "The Border Security Command was created in July 2024, and a 2025 Act gives its Commander a legal role. In August 2026 the government said nearly 800 National Crime Agency officers were working on immigration crime, up from 376 at the start of 2025, with money from the Command's budget. This status does not judge the effect on Channel crossings.",
+   "evidence": [
+    {
+     "title": "Border Security Commander's annual report 2025 to 2026",
+     "url": "https://www.gov.uk/government/publications/border-security-commanders-annual-report-2025-to-2026/border-security-commanders-annual-report-2025-to-2026-accessible",
+     "kind": "official"
+    },
+    {
+     "title": "Record number of NCA officers deployed to tackle people smugglers",
+     "url": "https://www.gov.uk/government/news/record-number-of-nca-officers-deployed-to-tackle-people-smugglers",
+     "kind": "official"
+    },
+    {
+     "title": "Border Security, Asylum and Immigration Act 2025",
+     "url": "https://www.legislation.gov.uk/ukpga/2025/31",
+     "kind": "official"
+    }
+   ],
+   "digest": "d07a170f808f0978b649f528e60c7e44c4c42ca9"
+  },
+  {
+   "id": "p_f3de8fa03e00",
+   "status": "in-progress",
+   "why": "The number is rising slowly. The government says the NHS had 125 more CT and MRI scanners in March 2026 than in March 2024, most of them in community diagnostic centres. That is a small share of those in use, so far from double. We found no fund of the promised name and no official plan to double the number.",
+   "evidence": [
+    {
+     "title": "One million more scans to help catch cancer sooner",
+     "url": "https://www.gov.uk/government/news/one-million-more-scans-to-help-catch-cancer-sooner",
+     "kind": "official"
+    },
+    {
+     "title": "Written answer on the number of CT and MRI scanners, July 2026 (Parliament's data service)",
+     "url": "https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1925383",
+     "kind": "official"
+    }
+   ],
+   "digest": "9d1f3604f608c5cc5c96105ade833d56e52e84ff"
+  },
+  {
+   "id": "p_f6fdb8e23e84",
+   "status": "in-progress",
+   "why": "Holding so far, but it covers the whole Parliament. In November 2026 the government still ruled out rejoining the customs union or single market before the Parliament ends, and said its youth scheme with the EU, capped and time-limited, is unlike freedom of movement. Its December plan, Hope for Britain, lists joining either among options for the future relationship.",
+   "evidence": [
+    {
+     "title": "UK-EU Summit package: factsheet and mythbuster",
+     "url": "https://www.gov.uk/government/news/uk-eu-summit-package-factsheet-and-mythbuster",
+     "kind": "official"
+    },
+    {
+     "title": "Hope for Britain (policy paper)",
+     "url": "https://www.gov.uk/government/publications/hope-for-britain",
+     "kind": "official"
+    },
+    {
+     "title": "PM speech at UK-EU Summit, 20 November 2026",
+     "url": "https://www.gov.uk/government/speeches/pm-speech-at-uk-eu-summit-20-november-2026",
+     "kind": "official"
+    }
+   ],
+   "digest": "6ed64e1d024e70440307ccd4d1dd9c48f88ef43e"
+  },
+  {
+   "id": "p_2b939384e93e",
+   "status": "in-progress",
+   "why": "By March 2026 the Department for Education had awarded money to over 600 schools to build or expand nurseries. It said 189 of the first 300 were due to be open in September 2025; we found no later count. A further round covers 2027 to 2030. That is well short of 3,000 so far, but this Parliament has not ended.",
+   "evidence": [
+    {
+     "title": "School-based nursery capital grant: application outcomes",
+     "url": "https://www.gov.uk/government/publications/school-based-nursery-capital-grant-application-outcomes",
+     "kind": "official"
+    },
+    {
+     "title": "Government delivers thousands more school-based nursery places",
+     "url": "https://www.gov.uk/government/news/government-delivers-thousands-more-school-based-nursery-places",
+     "kind": "official"
+    },
+    {
+     "title": "School-based nursery capital grant 2027 to 2030",
+     "url": "https://www.gov.uk/guidance/school-based-nursery-capital-grant-2027-to-2030",
+     "kind": "official"
+    }
+   ],
+   "digest": "3a66a8caa5eb66b9700b68d0b2295805587c1e32"
+  },
+  {
+   "id": "p_15d4e5c2210b",
+   "status": "kept",
+   "why": "The United Kingdom formally recognised the State of Palestine on 21 September 2025. The government said it did so to protect the prospect of a Palestinian state alongside Israel, as part of a wider framework for peace. The promise was to recognise the state; this status does not say whether a peace process has followed.",
+   "evidence": [
+    {
+     "title": "UK formally recognises Palestinian state",
+     "url": "https://www.gov.uk/government/news/uk-formally-recognises-palestinian-state",
+     "kind": "official"
+    },
+    {
+     "title": "PM statement on the recognition of Palestine, 21 September 2025",
+     "url": "https://www.gov.uk/government/speeches/pm-statement-on-the-recognition-of-palestine-21-september-2025",
+     "kind": "official"
+    }
+   ],
+   "digest": "3e62e06bfb0f08797e5aab5b06e3c32573fcc9b7"
+  },
+  {
+   "id": "p_37735ed25162",
+   "status": "kept",
+   "why": "The promise was to introduce the legislation, and it has gone further. The House of Lords (Hereditary Peers) Act 2026 became law on 18 March 2026. The section that ends hereditary peers' membership of the Lords has been in force since 29 April 2026, the end of that session of Parliament.",
+   "evidence": [
+    {
+     "title": "House of Lords (Hereditary Peers) Act 2026: text and dates in force",
+     "url": "https://www.legislation.gov.uk/ukpga/2026/12/data.html",
+     "kind": "official"
+    },
+    {
+     "title": "Hereditary peers Bill passes in House of Lords",
+     "url": "https://www.gov.uk/government/news/hereditary-peers-bill-passes-in-house-of-lords-paving-the-way-for-further-reform",
+     "kind": "official"
+    }
+   ],
+   "digest": "b298623db53a2b6f51b08d4b857d57f69fbecea2"
+  },
+  {
+   "id": "p_1db85caacd8c",
+   "status": "stalled",
+   "why": "Spending is moving away from the target. It fell from 0.50% of gross national income in 2024 to 0.44% in 2025, and the government has decided to cut it to 0.3% by 2027 to pay for defence. The promise has not been withdrawn: an official report of September 2026 repeats it, still without a date.",
+   "evidence": [
+    {
+     "title": "Statistics on International Development: Final UK ODA Spend 2025",
+     "url": "https://assets.publishing.service.gov.uk/media/6ae1bd30e4367e5c8b0467e9/Statistics_on_International_Development_Final_UK_ODA_Spend_2025.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "1cde5739757bd4957a2627f87bf81f8c049596e5"
+  },
+  {
+   "id": "p_cdb742fb6c40",
+   "status": "kept",
+   "why": "The Bill was introduced and became the Football Governance Act 2025. The Independent Football Regulator has existed as a legal body since November 2025 and is at work. Its licensing of clubs has only begun and is due to be done by the end of this season, so its effect on their finances cannot be judged yet.",
+   "evidence": [
+    {
+     "title": "Independent Football Regulator annual report 2025-26",
+     "url": "https://assets.publishing.service.gov.uk/media/6b23e40b963d6bb841d0ca13/IFR_Annual_Report_2025-26_acccessible.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "Football Governance Act 2025",
+     "url": "https://www.legislation.gov.uk/ukpga/2025/21/enacted",
+     "kind": "official"
+    }
+   ],
+   "digest": "d1f7f75a334c21f0a5f789d51f2f40914abe6e26"
+  },
+  {
+   "id": "p_9038cdac1e02",
+   "status": "in-progress",
+   "why": "The Representation of the People Bill would lower the voting age to 16 for all UK elections. In late December 2026 it was still in the House of Lords, so it is not law and the promised right is not in force. In devolved elections in Scotland and Wales, 16- and 17-year-olds can already vote.",
+   "evidence": [
+    {
+     "title": "Representation of the People Bill: votes at 16",
+     "url": "https://www.gov.uk/government/publications/representation-of-the-people-bill-policy-summaries/votes-at-16",
+     "kind": "official"
+    },
+    {
+     "title": "Representation of the People Bill (Parliament)",
+     "url": "https://bills.parliament.uk/bills/4080",
+     "kind": "official"
+    }
+   ],
+   "digest": "a3addd968fda0207d6703edf890bb31b7c73ab6e"
+  }
+ ],
+ "new": [
+  {
+   "title": "Keep about 8,400 troops in Afghanistan to the term’s end",
+   "quote": "the United States will maintain approximately 8,400 troops in Afghanistan into next year, through the end of my administration",
+   "source_made": "https://obamawhitehouse.archives.gov/the-press-office/2016/07/06/statement-president-afghanistan",
+   "topic": "Foreign affairs and defence"
+  },
+  {
+   "title": "Join the Paris Agreement in 2016",
+   "quote": "The United States and China will sign the Paris Agreement on April 22nd and take their respective domestic steps in order to join the Agreement as early as possible this year",
+   "source_made": "https://obamawhitehouse.archives.gov/the-press-office/2016/03/31/us-china-joint-presidential-statement-climate-change",
+   "topic": "Energy and environment",
+   "deadline": "2016-12-31"
+  },
+  {
+   "title": "Cut oil and gas methane 40-45 percent by 2025",
+   "quote": "the leaders commit to reduce methane emissions by 40-45 percent below 2012 levels by 2025 from the oil and gas sector",
+   "source_made": "https://obamawhitehouse.archives.gov/the-press-office/2016/03/10/us-canada-joint-statement-climate-energy-and-arctic-leadership",
+   "topic": "Energy and environment",
+   "deadline": "2025-12-31"
+  },
+  {
+   "title": "$4 billion for computer science in schools",
+   "quote": "$4 billion in funding for states and $100 million directly for school districts in his forthcoming Budget to expand K-12 CS",
+   "source_made": "https://obamawhitehouse.archives.gov/blog/2016/01/30/computer-science-all",
+   "topic": "Education"
+  },
+  {
+   "title": "Shut down the prison at Guantanamo",
+   "quote": "That's why I will keep working to shut down the prison at Guantanamo",
+   "source_made": "https://www.govinfo.gov/content/pkg/DCPD-201600012/html/DCPD-201600012.htm",
+   "topic": "Foreign affairs and defence"
+  },
+  {
+   "title": "Two free years of community college",
+   "quote": "Providing 2 years of community college at no cost for every responsible student is one of the best ways to do that, and I'm going to keep fighting to get that started this year",
+   "source_made": "https://www.govinfo.gov/content/pkg/DCPD-201600012/html/DCPD-201600012.htm",
+   "topic": "Education"
+  },
+  {
+   "title": "Change how federal oil and coal are managed",
+   "quote": "I'm going to push to change the way we manage our oil and coal resources so that they better reflect the costs they impose on taxpayers and our planet",
+   "source_made": "https://www.govinfo.gov/content/pkg/DCPD-201600012/html/DCPD-201600012.htm",
+   "topic": "Energy and environment"
+  },
+  {
+   "title": "Start a cancer “moonshot” with $195 million",
+   "quote": "The Moonshot initiative will begin immediately with $195 million in new cancer activities at the National Institutes of Health (NIH) in Fiscal Year 2016",
+   "source_made": "https://obamawhitehouse.archives.gov/the-press-office/2016/02/01/fact-sheet-investing-national-cancer-moonshot",
+   "topic": "Health"
+  }
+ ],
+ "considered": []
+}
