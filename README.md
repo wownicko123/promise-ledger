@@ -23,7 +23,7 @@ files so browsers fetch the new ones.
 
 | Page | What it shows |
 | --- | --- |
-| **Ledger** (`index.html`) | Promises government by government; how ratings moved; promises set against the official figures; fact-checked claims over time, by fact-checker and by topic; who gets checked most; a map; a searchable table of every record. A player draws every dated chart through time. |
+| **Ledger** (`index.html`) | Promises government by government and over time, each coloured by how it turned out; promises set against the official figures; fact-checked claims over time, by fact-checker and by topic; who gets checked most; a map; a searchable table of every record. A player draws every dated chart through time. |
 | **Places** (`places.html`) | The United States by state and county, the United Kingdom by nation, region and constituency: who represents each place and what is on their record. |
 | **People** (`people.html`) | A directory of more than 22,000 office-holders since 2016 and a profile for each: roles, fact-checked claims, promises, an AI summary, public reaction. |
 | **Interviews** (`interviews.html`) | An interview checked statement by statement against published fact-checks and official figures, and a tool that matches any pasted transcript against the stored fact-checks in your browser. |
@@ -160,11 +160,12 @@ python tests/make_preview.py             # an invented data set for trying the p
 - A name is linked to a person only when the roster leaves no doubt who is meant, so some records are not attached to a profile. A House member who shares a full name with a legislator in another state is not linked by name alone; a sitting senator is.
 - A fact-check of a state legislator is stored only once it has been tied to them by hand in `claim_links.yml`, because so many share names with other people. Some state-level fact-checks are therefore missing.
 - The linker cannot see a candidate or commentator who is not in the roster and shares a full name with someone who is. If one turns up on the wrong page, give the name no id in `aliases.yml` and it is never linked again.
+- The ledger's own assessments began on 24 December 2026. For the months before that, the time player shows each promise with the status it was first given: how it turned out, not how it stood then.
 - AI assessments are written by a model from the evidence linked on each record. They are labelled, they can be wrong, and nobody has reviewed one unless it says so.
 - A promise the AI pass finds in a document is published only after code has fetched that document and found the quote in it word for word. If the document cannot be read on a run, the promise waits.
 - Only interviews whose transcript is under an open licence (official government transcripts, for example) are checked, because the transcript has to be kept in this public repository to be checked.
 - Official figures are revised, and definitions differ (CPI is not CPIH; England is not the UK; a fiscal year is not a calendar year). The caveats are shown with each series.
-- Only some promises can be set against a number. The register has 27 promises with a stated target; 10 are joined to an official series so far, and the rest wait for a series that can be downloaded automatically.
+- Only some promises can be set against a number: 10 are joined to an official series so far. The rest are judged from documents, or wait for a series that can be downloaded automatically.
 - County office-holders and UK councillors are not covered: no open, maintained data set exists. County pages show who represents the county in Congress and the state legislature.
 - Tone of social media posts is reaction, drawn from small and unrepresentative samples. It plays no part in any rating.
 - Coverage starts on 1 January 2016 and depends on what each source has published.
