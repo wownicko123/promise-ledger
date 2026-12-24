@@ -70,12 +70,13 @@ sources ──► scheduled fetchers ──► ledger/ ──► AI pass ──�
 
 | Job | When | What it does |
 | --- | --- | --- |
-| `.github/workflows/refresh.yml` | Daily, 03:17 UTC | Fetches fact-checks, statistics and reaction; updates the promise register; prepares work for the AI pass; rebuilds and publishes. |
+| `.github/workflows/prepare.yml` | Daily, 01:47 UTC, and when a document or interview is added to its list | Reads the official documents and transcripts on the lists, finds sentences that may be commitments, splits transcripts into numbered statements with candidate evidence. Judges nothing. |
+| `.github/workflows/refresh.yml` | Daily, 03:17 UTC | Fetches fact-checks, statistics, corrections and reaction; updates the promise register; queues work for the AI pass; rebuilds and publishes. |
 | `.github/workflows/rosters.yml` | Mondays, 04:41 UTC | Rebuilds who holds which office and the places they represent. |
 | Scheduled Claude session | Daily, after the refresh | Reads the work files, checks interview statements and promises against evidence, writes summaries. Follows `AGENT.md`. Commits only its findings, to `ledger/ai/inbox/`. |
 | `.github/workflows/publish.yml` | When the ledger changes | Checks every finding the AI pass left in its inbox (`pipeline/ai_apply.py`), refuses any that breaks a rule, then rebuilds and publishes. |
 
-All three workflows can also be started by hand from the Actions tab.
+All four workflows can also be started by hand from the Actions tab.
 
 Each source is fetched on its own. If one fails, the others carry on, the failed one keeps the data it had, and the
 table at the foot of the Ledger page says which source failed and when it last worked (from `docs/data/status.json`, copied into `meta.json`). The run in the Actions tab also turns red.

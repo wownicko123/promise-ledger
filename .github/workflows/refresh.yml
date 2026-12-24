@@ -9,7 +9,15 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["pipeline/**", "transcripts/**", ".github/workflows/refresh.yml"]
+    paths:
+      - "pipeline/**"
+      - "!pipeline/**/*.md"
+      - "!pipeline/documents.py"              # these have a run of their own: prepare.yml
+      - "!pipeline/reading.py"
+      - "!pipeline/interviews.py"
+      - "!pipeline/config/documents.yml"
+      - "!pipeline/config/interviews.yml"
+      - ".github/workflows/refresh.yml"
 
 permissions:
   contents: write
@@ -74,10 +82,6 @@ jobs:
         id: embed
         continue-on-error: true
         run: python pipeline/embed.py --minutes 12   # a long first fill is spread over several days
-      - name: Prepare queued interviews
-        id: interviews
-        continue-on-error: true
-        run: python pipeline/interviews.py
       - name: Public reaction (totals only)
         id: reaction
         continue-on-error: true
@@ -120,7 +124,6 @@ jobs:
           [ "${{ steps.corrections.outcome }}" = "failure" ] && failed="$failed corrections"
           [ "${{ steps.ai_apply.outcome }}" = "failure" ] && failed="$failed ai-inbox"
           [ "${{ steps.embed.outcome }}" = "failure" ] && failed="$failed search-index"
-          [ "${{ steps.interviews.outcome }}" = "failure" ] && failed="$failed interviews"
           [ "${{ steps.reaction.outcome }}" = "failure" ] && failed="$failed reaction"
           [ "${{ steps.ai_queue.outcome }}" = "failure" ] && failed="$failed ai-queue"
           if [ -n "$failed" ]; then

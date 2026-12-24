@@ -21,7 +21,7 @@ jobs:
     # Commits made by the workflows themselves do not start this one.
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45          # every cited page and every quoted document is opened, politely, one after another
     steps:
       - uses: actions/checkout@v5
         with:
