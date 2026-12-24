@@ -4,7 +4,7 @@
 {
 const { $, esc, fmt, pct, day, short, link, STATUS, RATING, ST, RT, CAT, OTHER, SEQ, LAY, AX, chip, share, party, dot, refline, load, tableView } = PL;
 
-PL.chrome('index', [['#promises', 'Promises'], ['#journeys', 'Over time'], ['#numbers', 'Numbers'], ['#claims', 'Claims'], ['#speakers', 'Speakers'], ['#map', 'Map'], ['#search', 'Search'], ['#method', 'Method']]);
+PL.chrome('index', [['#promises', 'Promises'], ['#journeys', 'Time'], ['#numbers', 'Numbers'], ['#claims', 'Claims'], ['#speakers', 'Speakers'], ['#map', 'Map'], ['#search', 'Search'], ['#method', 'Method']]);
 
 const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const mi = s => { s = String(s || ''); const y = +s.slice(0, 4), m = +s.slice(5, 7); return y > 0 && m >= 1 && m <= 12 ? y * 12 + m - 1 : NaN; };   // "2024-03-09" -> month number
