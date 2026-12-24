@@ -46,7 +46,7 @@ class Opened(NamedTuple):
 class Links:
     """Opens each address once per run. With `online=False`, or once the network has shown itself to be down, opens none."""
 
-    def __init__(self, http=None, online: bool = True, minutes: float = 12):
+    def __init__(self, http=None, online: bool = True, minutes: float = 25):
         self.http, self.online = http, online
         self.minutes = minutes                            # for the whole run: what is left after that is stored as unread
         self.seen: dict[str, Opened] = {}

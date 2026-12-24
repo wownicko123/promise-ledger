@@ -52,6 +52,8 @@ us:
   - senate.gov
   - house.gov
   - supremecourt.gov
+  - content.govdelivery.com         # bulletins and speeches of state and local governments, sent out through their mailing service
+  - leg.state.nv.us                 # Nevada Legislature, which does not use a .gov address
 
 # Whole endings that are allowed whatever comes before them. ".gov" is run by the US government
 # and is only given to US government bodies, so every host under it is official.
