@@ -1,6 +1,7 @@
 """The shared reader: a page, a PDF or fixed-width text becomes the document's own words, in order, and nothing else.
 Every name, figure and quotation here is invented."""
 import datetime as dt
+import json
 from pathlib import Path
 
 import pytest
@@ -147,6 +148,40 @@ def test_a_letter_the_file_does_not_explain_never_becomes_a_space():
     assert [h["quote"] for h in hits] == ["We will hire 300 invented teachers by 2027."]
 
 
+def test_a_space_the_file_does_not_explain_is_still_a_space():
+    """One font of Labour's 2024 manifesto keeps its space under number 7. Half of its commitments were not seen because of that."""
+    import documents
+    said = ["We will introduce legislation to remove the right of invented peers to sit in the invented house and in the committees of the state.",
+            "It is a matter for all of us and for the people we serve, and it will be done with care by our invented ministers.",
+            "We will hire 300 invented teachers by 2027 and we will train them in the towns of the invented valley.",
+            "The invented bene\x1cts of\x07the\x07plan will be felt in\x07the o\x1cces and the \x1celds of our invented state."]
+    lines = [t if n == 3 else t.replace(" ", "\x07") for n, t in enumerate(said)]
+    pages = [[*(x for t in lines for x in (t, "")), *[FILL.strip()] * 4]]
+    doc = reading.from_pages(reading.pdf_pages(tiny_pdf.make(pages)))
+    assert all(doc.quote_problem(t) == "" for t in said[:3]) and "\x07" not in doc.raw
+    assert "bene\ufffdts of the plan" in doc.text and "o\ufffdces and the \ufffdelds" in doc.text       # a joined "fi" in the same file stays a letter gone wrong
+    who, _ = documents.maker({"title": "x", "country": "US", "level": "state", "area": "TX", "office": "Governor of Texas", "made_by": "Pat Example", "date": "2026-01-13"}, {})
+    assert {h["quote"] for h in documents.commitments(doc, who, documents.Voice(who, {}))[0]} == {said[0], said[2]}
+
+
+@pytest.mark.parametrize("text, spaces", [
+    ("remove#the#right#of#peers. It#is#a#matter#for#all#of#us, and#it#will#be#done#with#care", {"#"}),
+    ("the bene#ts of the o#ce, in#ation and pro#ts for a#ordable #elds, " * 20, set()),                          # a joined "fi" or "fl"
+    ("the na#onal educa#on ac#on plan, and an elec#on on it, " * 20, set()),                                     # ... or "ti"
+    ("we don#t think that it#s right, and we#re sure they#ll say that isn#t so, " * 20, set()),                  # an apostrophe
+    ("a state#of#the#art and year#on#year plan, one#to#one and long#term, well#being and low#income, " * 20, set()),        # a hyphen
+    ("of#the plan", set()),                                                                                      # too little to go by
+], ids=["space", "fi", "ti", "apostrophe", "hyphen", "too-little"])
+def test_what_counts_as_a_files_own_space(text, spaces):
+    for sign in "\x07\x1c\ufffd":
+        assert reading.own_spaces(text.replace("#", sign)) == {sign for _ in spaces}
+
+
+def test_signs_that_stand_alone_begin_a_list_item():
+    doc = reading.from_pages(["We will:\n\ufffd cut the invented fee by 5% this year,\n\ufffd hire 300 invented teachers by 2027,\n\uf138 build 9 invented clinics.\n" + FILL * 2])
+    assert [b.text for b in doc.blocks if b.kind == "li"] == ["cut the invented fee by 5% this year,", "hire 300 invented teachers by 2027,", "build 9 invented clinics."]
+
+
 def test_a_footnote_mark_that_stands_apart_is_a_doubt():
     doc = reading.from_pages([f"We will cut the invented fee by 5% this session 1 , and we will do it here. 2 We will hire 300 invented teachers. We will act under Section 12, too. {FILL}"])
     assert "session 1 ," not in doc.text and "here. 2 We" not in doc.text and doc.text.count(reading.DOUBT) == 2 and "Section 12, too" in doc.text
@@ -261,6 +296,15 @@ def test_what_cannot_be_read_says_why(place, site, why, status):
     assert not list(place.rglob("*.txt"))
 
 
+def test_a_stored_pdf_from_before_a_change_to_the_reader_is_read_again(place):
+    site = Site(tiny_pdf.make([[FILL.strip()] * 8]), "application/pdf")
+    assert [reading.Reader(site).read({"url": URL}).source for _ in range(2)] == ["fetched", "cache"]
+    about = next(place.rglob("*.json"))
+    kept = json.loads(about.read_text(encoding="utf-8"))
+    about.write_text(json.dumps({**kept, "pdf_text": kept["pdf_text"] - 1}), encoding="utf-8")
+    assert reading.Reader(site).read({"url": URL}).source == "fetched" and len(site.asked) == 2
+
+
 def test_a_closed_reader_uses_only_what_is_already_here(place):
     site = Site(PAGE.encode())
     reading.Reader(site).read({"url": URL})
@@ -282,7 +326,7 @@ def test_bytes_are_read_as_utf8_whatever_the_header_says_and_else_as_sent():
 
 
 @pytest.mark.parametrize("quote, found", [
-    ("Labour will create a new Border Security Command", True),                  # the PDF gives "Securit y"
+    ("Labour will create a new Border Security Command", True),                  # some PDFs give "Securit y"
     ("full fibre and gigabit-capable broadband to every home", True),            # ... and "gigabit- capable"
     ("we will create a new Border Security Command", False),                     # other words
     ("a new Border Security Command with 100 officers", False),

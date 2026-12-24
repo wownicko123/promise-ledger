@@ -38,6 +38,7 @@ DOUBT = "\u2061"             # category Cf: dropped by quote_norm(), by Apply's 
 FRESH_DAYS = 7               # a cached document older than this is fetched again: a quote is checked against the document as now
 MIN_WORDS = 50               # fewer words than this is an error page or a scan, not a document
 MAX_BYTES = 80_000_000
+PDF_TEXT = 2                 # goes up when pdf_pages() changes what it gives, so that a PDF's stored text from before is not used
 FRAGMENT_WORDS, QUOTE_SPAN = 5, 1500       # a quote with an ellipsis: words per fragment, and how far apart its ends may be
 
 
@@ -284,6 +285,7 @@ _LONE_MARK = re.compile(r"(?<=[a-z)”’\"%])\s\d{1,3}\s(?=[.,;:])|(?<=[a-z)”
 # A character the file does not explain, most often a joined "fi" or "fl". It is no space, though Python takes some of these for one:
 # "within \x1cve years" must never become "within ve years". A sentence with U+FFFD in it is not offered.
 _CONTROL = re.compile(r"[\x00-\x08\x0e-\x1f\x7f-\x84\x86-\x9f]")
+_UNKNOWN = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x84\x86-\x9f\ufffd]")       # in a PDF even a form feed is a letter gone wrong
 _SOFT = "\u00ad"                # a soft hyphen: at the end of a line it says that a word was broken there
 
 
@@ -318,7 +320,8 @@ def unmark(line: str) -> str:
 
 # ---------------------------------------------------------------- broken lines -> paragraphs
 
-_BULLET = re.compile(r"^\s*(?:[•●▪◦‣∙·■□➢➤✓✔*]|\uf0b7|\uf0a7|o(?=\s+[A-Z]))\s*(?=\S)")
+# The last two: a sign from a font of symbols, and one the file does not explain, standing alone where a list item begins.
+_BULLET = re.compile(r"^\s*(?:[•●▪◦‣∙·■□➢➤✓✔*]|\uf0b7|\uf0a7|o(?=\s+[A-Z])|[\ue000-\uf8ff](?=\s)|\ufffd(?=\s))\s*(?=\S)")
 _DASH_BULLET = re.compile(r"^\s*[-–—]\s+(?=[A-Z0-9£$“\"])")
 _NUMBERED = re.compile(r"^\s*(?:\(?(?:\d{1,2}|[a-z]|[ivx]{1,5})[.)]|\d{1,2}(?:\.\d{1,2}){1,3}\.?)\s+(?=[A-Z“\"£$])(?!(?:Thousand|Million|Billion|Trillion|Per)\b)")
 _ENDS = re.compile(r"[.!?:;…][\"”’')\]»]*$")
@@ -472,15 +475,41 @@ _BARE_NUMBER = re.compile(r"^\W*(\d{1,4})\W*$")
 _LEADERS = re.compile(r"\.{4,}|(?:\s\.){4,}|…{2,}")
 
 
+# The commonest short words of English. A character that stands between two of them again and again is a space.
+_SHORT_WORDS = frozenset("a an and are as at be by for from has have in is it of on or our that the their they this to was we will with".split())
+
+
+def own_spaces(text: str) -> set[str]:
+    """The characters that a PDF uses for a space without saying so.
+
+    Some fonts keep their space under a number that the file does not explain. A whole paragraph is then one long "word"
+    ("remove\ufffdthe\ufffdright\ufffdof"): none of its sentences is offered as a commitment and no quote from it is found. A joined "fi" or
+    a lost apostrophe never stands between two common short words, and a hyphen only between the same few ("state-of-the-art").
+    """
+    found = set()
+    for c in set(_UNKNOWN.findall(text)):
+        sides, pairs = 0, Counter()
+        for run in re.split(r"[ \t\r\n\xa0]+", text):       # not split(), which takes some of these characters for a space without asking
+            words = [w.strip(".,;:!?()[]\"'“”‘’").casefold() for w in run.split(c)]
+            for a, b in zip(words, words[1:]):
+                sides += bool(a and b)
+                if a in _SHORT_WORDS and b in _SHORT_WORDS:
+                    pairs[a, b] += 1
+        if len(pairs) >= 5 and pairs.total() >= sides * 0.03:
+            found.add(c)
+    return found
+
+
 def pdf_pages(data: bytes, seconds: int = 120) -> list[str]:
     """The text of each page. Stops after `seconds`, so one odd file cannot hold up a run."""
     from pypdf import PdfReader
     started, out = time.time(), []
     for page in PdfReader(io.BytesIO(data)).pages:
-        out.append(re.sub(r"[\x0b\x0c]", "\ufffd", _CONTROL.sub("\ufffd", page.extract_text() or "")))      # here even a form feed is a letter gone wrong
+        out.append(page.extract_text() or "")
         if time.time() - started > seconds:
             break
-    return out
+    space = own_spaces("\n".join(out))
+    return [_UNKNOWN.sub(lambda m: " " if m[0] in space else "\ufffd", p) for p in out]
 
 
 def from_pages(pages: list[str]) -> Doc:
@@ -807,12 +836,15 @@ class Reader:
         if self.keep:
             base.parent.mkdir(parents=True, exist_ok=True)
             base.with_suffix(".txt").write_text(stored, encoding="utf-8")
-            base.with_suffix(".json").write_text(json.dumps({"url": url, "kind": kind, "status": status, "fetched": common.today()}), encoding="utf-8")
+            about = {"url": url, "kind": kind, "status": status, "fetched": common.today(), **({"pdf_text": PDF_TEXT} if kind == "pdf" else {})}
+            base.with_suffix(".json").write_text(json.dumps(about), encoding="utf-8")
         return Reading(doc, "", status, "fetched")
 
     def _cached(self, base: Path, url: str) -> Reading | None:
         about = common.read_json(base.with_suffix(".json"))
         if not isinstance(about, dict) or about.get("url") != url or not base.with_suffix(".txt").is_file():
+            return None
+        if about.get("kind") == "pdf" and about.get("pdf_text") != PDF_TEXT:
             return None
         try:
             age = (dt.date.fromisoformat(common.today()) - dt.date.fromisoformat(str(about.get("fetched")))).days
