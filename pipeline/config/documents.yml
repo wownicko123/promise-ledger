@@ -251,7 +251,7 @@
 
 # ---- Theresa May
 
-- url: https://s3.eu-west-2.amazonaws.com/conservative-party-manifestos/Forward+Together+-+Our+Plan+for+a+Stronger+Britain+and+a+More+Prosperous....pdf
+- url: https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2017/localpdf/Conservatives.pdf
   country: UK
   gov: uk-may
   title: Conservative and Unionist Party manifesto 2017
@@ -288,7 +288,7 @@
 
 # ---- Boris Johnson
 
-- url: https://assets-global.website-files.com/5da42e2cae7ebd3f8bde353c/5dda924905da587992a064ba_Conservative%202019%20Manifesto.pdf
+- url: https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf
   country: UK
   gov: uk-johnson
   title: Conservative and Unionist Party manifesto 2019
@@ -457,11 +457,11 @@
 
 # ================================================================ US states
 # The sitting governor's latest State of the State address, or a budget or inaugural address where that is what there
-# was. Mississippi, Montana, Nevada, North Carolina, Oregon and Texas are 2025 addresses. Illinois is missing: no
+# was. Michigan, Mississippi, Montana, Nevada, North Carolina, North Dakota, Oregon, Texas and Utah are 2025 addresses. Illinois is missing: no
 # official full text was found. Several pages were seen only as links when this list was made on 24 December
 # 2026, so the run report's date check and character count are what show that each is the full address.
 
-- url: https://governor.alabama.gov/newsroom/2026/01/governor-iveys-2026-state-of-the-state-address/
+- url: https://governor.alabama.gov/assets/2026/01/2026-State-of-the-State-Address.pdf
   country: US
   level: state
   area: AL
@@ -471,7 +471,7 @@
   party: R
   date: "2026-01-13"
   licence: open
-  format: html
+  format: pdf
 
 - url: https://www.akleg.gov/pdf/34/J/Supp/ZSupp11%20State%20of%20the%20State.pdf
   country: US
@@ -606,12 +606,12 @@
   licence: open
   format: pdf
 
-- url: https://image.subscription.in.gov/lib/fe2911747364047b721777/m/1/4a5c5448-7f1f-4ef0-85f9-6940f9bf5f97.pdf
+- url: https://secure.in.gov/gov/files/Freedom-and-Opportunity-Agenda-2_0-7.pdf
   country: US
   level: state
   area: IN
   office: Governor of Indiana
-  title: Freedom and Opportunity Agenda, issued with the State of the State address, 14 January 2026
+  title: Freedom and Opportunity Agenda 2026, issued with the State of the State address, 14 January 2026
   made_by: Mike Braun
   party: R
   date: "2026-01-14"
@@ -667,17 +667,18 @@
   licence: open
   format: html
 
-- url: https://www.maine.gov/governor/mills/sites/maine.gov.governor.mills/files/files/Governor%20Mills%20State%20of%20the%20State%20Address%20as%20Prepared%20for%20Delivery%202026.pdf
+- url: https://lldc.mainelegislature.org/Open/LegRec/132/House/LegRec_2026-01-27_HD_pH1514-1536.pdf
   country: US
   level: state
   area: ME
   office: Governor of Maine
-  title: State of the State address, 27 January 2026
+  title: Legislative record containing the State of the State address, 27 January 2026
   made_by: Janet Mills
   party: D
   date: "2026-01-27"
   licence: open
   format: pdf
+  journal: true
 
 - url: https://governor.maryland.gov/news/press-releases/governor-moore-delivers-2026-state-state-address
   country: US
@@ -703,17 +704,18 @@
   licence: open
   format: pdf
 
-- url: https://www.michigan.gov/whitmer/news/press-releases/2026/02/25/whitmer-2026-state-of-the-state-address-as-prepared-for-delivery
+- url: https://legislature.mi.gov/documents/2025-2026/journal/House/pdf/2025-HJ-02-26-021.pdf
   country: US
   level: state
   area: MI
   office: Governor of Michigan
-  title: State of the State address, 25 February 2026
+  title: Legislative journal containing the State of the State address, 26 February 2025
   made_by: Gretchen Whitmer
   party: D
-  date: "2026-02-25"
+  date: "2025-02-26"
   licence: open
-  format: html
+  format: pdf
+  journal: true
 
 - url: https://mn.gov/governor/newsroom/press-releases/?id=1055-744843
   country: US
@@ -739,7 +741,7 @@
   licence: open
   format: html
 
-- url: https://governor.mo.gov/press-releases/archive/foundation-growth-governor-kehoe-delivers-2026-state-state-address
+- url: https://content.govdelivery.com/attachments/MOGOV/2026/01/13/file_attachments/3520534/EMBARGOED%202026%20State%20of%20the%20State%20Address.pdf
   country: US
   level: state
   area: MO
@@ -749,7 +751,7 @@
   party: R
   date: "2026-01-13"
   licence: open
-  format: html
+  format: pdf
 
 - url: https://news.mt.gov/Governors-Office/Governor_Gianforte_Outlines_Vision_To_Secure_Montanas_Future
   country: US
@@ -847,15 +849,15 @@
   licence: open
   format: html
 
-- url: https://www.governor.nd.gov/sites/www/files/documents/2026%20State%20of%20the%20State%20transcript.pdf
+- url: https://www.governor.nd.gov/sites/www/files/documents/2025%20State%20of%20the%20State%20Address%20-for%20website.pdf
   country: US
   level: state
   area: ND
   office: Governor of North Dakota
-  title: State of the State address, 21 January 2026
+  title: State of the State address, 7 January 2025
   made_by: Kelly Armstrong
   party: R
-  date: "2026-01-21"
+  date: "2025-01-07"
   licence: open
   format: pdf
 
@@ -932,17 +934,18 @@
   licence: open
   format: html
 
-- url: https://news.sd.gov/news?id=news_kb_article_view&sys_id=c8c96d2f471a76d0701588ff336d43cf
+- url: https://mylrc.sdlegislature.gov/api/Documents/291827.pdf
   country: US
   level: state
   area: SD
   office: Governor of South Dakota
-  title: State of the State address, 13 January 2026
+  title: Legislative journal containing the State of the State address, 13 January 2026
   made_by: Larry Rhoden
   party: R
   date: "2026-01-13"
   licence: open
-  format: html
+  format: pdf
+  journal: true
 
 - url: https://www.tn.gov/governor/sots/2026-state-of-the-state-address
   country: US
@@ -968,17 +971,17 @@
   licence: open
   format: html
 
-- url: https://governor.utah.gov/press/gov-cox-calls-for-a-return-to-americas-founding-principles-in-2026-state-of-the-state/
+- url: https://governor.utah.gov/wp-content/uploads/SJC-State-of-the-State-Address-Jan.-23-2025.pdf
   country: US
   level: state
   area: UT
   office: Governor of Utah
-  title: State of the State address, 22 January 2026
+  title: State of the State address, 23 January 2025
   made_by: Spencer Cox
   party: R
-  date: "2026-01-22"
+  date: "2025-01-23"
   licence: open
-  format: html
+  format: pdf
 
 - url: https://governor.vermont.gov/press-release/governor-phil-scott-delivers-2026-state-state-address
   country: US
