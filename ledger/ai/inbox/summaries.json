@@ -1,0 +1,155 @@
+{
+ "model": "Claude session (Claude Sonnet 5.6)",
+ "items": [
+  {
+   "kind": "person",
+   "id": "us:cab-robert-f-kennedy-jr",
+   "digest": "1f5e31bf102c525cff91cee452fdb9bc9a5a1d1d",
+   "text": "The ledger holds 63 fact-checks of statements by Robert F. Kennedy Jr., from FactCheck.org (59) and The Washington Post Fact Checker (4), the most recent from 2026. On the common scale, 26 were rated false, 24 \"Misleading or missing context\" and 12 \"Unsupported or disputed\"; 1 had no rating given. Subjects include vaccines and autism. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:H001075",
+   "digest": "cdd56ccf59d4b9bdc20d8846249b154d8197f174",
+   "text": "The ledger holds 35 fact-checks of statements by Kamala D. Harris, from FactCheck.org (23), The Washington Post Fact Checker (8) and BBC (4), from 2019 to 2024. On the common scale, 1 was rated mixed, 2 mostly false, 9 false, 13 \"Misleading or missing context\" and 5 \"Unsupported or disputed\"; 5 had no rating given. Subjects include Donald Trump's record and plans, and jobs. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:S000033",
+   "digest": "0538c321db48ce5b45c9d0d1119dcffe2b8e9e6d",
+   "text": "The ledger holds 31 fact-checks of statements by Bernard Sanders, from The Washington Post Fact Checker (17), FactCheck.org (13) and BBC (1), from 2019 to 2025. On the common scale, 1 was rated mixed, 4 mostly false, 4 false, 15 \"Misleading or missing context\" and 3 \"Unsupported or disputed\"; 4 had no rating given. Subjects include health care and Social Security. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:P000587",
+   "digest": "4adfb6bc57c55261c42425fba4e3e1f18971fa37",
+   "text": "The ledger holds 30 fact-checks of statements by Mike Pence, from The Washington Post Fact Checker (14), FactCheck.org (11) and BBC (5), from 2019 to 2023. On the common scale, 2 were rated mostly false, 11 false, 12 \"Misleading or missing context\" and 1 \"Unsupported or disputed\"; 4 had no rating given. Subjects include the coronavirus pandemic and immigration. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:M001165",
+   "digest": "9db4264d329eb53d8b258f72e6c610996ef1d779",
+   "text": "The ledger holds 23 fact-checks of statements by Kevin McCarthy, from The Washington Post Fact Checker (13) and FactCheck.org (10), from 2021 to 2024. On the common scale, 1 was rated mixed, 5 mostly false, 8 false, 5 \"Misleading or missing context\" and 1 \"Unsupported or disputed\"; 3 had no rating given. Subjects include federal spending and the Biden administration. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:V000137",
+   "digest": "d7d7e912981d150bbdb7ab579e071c2d67facbd2",
+   "text": "The ledger holds 20 fact-checks of statements by J.D. Vance, from FactCheck.org (12) and The Washington Post Fact Checker (8), from 2022 to 2025. On the common scale, 12 were rated false and 7 \"Misleading or missing context\"; 1 had no rating given. Subjects include Kamala Harris's record and positions, and immigration. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:J000293",
+   "digest": "c632bfb6c16e8acbf792151e0d6710746bf87cab",
+   "text": "The ledger holds 15 fact-checks of statements by Ron Johnson, from The Washington Post Fact Checker (8) and FactCheck.org (7), from 2019 to 2023. On the common scale, 4 were rated mostly false, 3 false, 4 \"Misleading or missing context\" and 2 \"Unsupported or disputed\"; 2 had no rating given. Subjects include the coronavirus, its treatment and vaccines. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:C001108",
+   "digest": "299dc4e3c5e10f25de1ac30fce8fd7910a34bf0b",
+   "text": "The ledger holds 14 fact-checks of statements by James Comer, from The Washington Post Fact Checker (11) and FactCheck.org (3), from 2021 to 2024. On the common scale, 1 was rated mixed, 2 mostly false, 4 false, 1 \"Misleading or missing context\" and 4 \"Unsupported or disputed\"; 2 had no rating given. Subjects include the Biden family's business dealings. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:W000817",
+   "digest": "0d921154b63afec22974f9fa8f88a5d0e6c04ea1",
+   "text": "The ledger holds 14 fact-checks of statements by Elizabeth Warren, from The Washington Post Fact Checker (9) and FactCheck.org (5), from 2019 to 2021. On the common scale, 3 were rated mixed, 1 mostly false, 4 false and 3 \"Misleading or missing context\"; 3 had no rating given. Subjects include campaign funding and gun legislation. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:C001098",
+   "digest": "a5afcdb294089a2887a424d7e21d2fdaf49d1648",
+   "text": "The ledger holds 12 fact-checks of statements by Ted Cruz, from The Washington Post Fact Checker (6), FactCheck.org (5) and BBC (1), from 2020 to 2023. On the common scale, 2 were rated mixed, 2 mostly false, 2 false, 3 \"Misleading or missing context\" and 3 \"Unsupported or disputed\". Subjects include gun laws and policing. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:P000603",
+   "digest": "2084e825d86696e7e3abeb940a812eab020e8c34",
+   "text": "The ledger holds 11 fact-checks of statements by Rand Paul, from FactCheck.org (8) and The Washington Post Fact Checker (3), from 2019 to 2022. On the common scale, 1 was rated mixed, 3 false, 4 \"Misleading or missing context\" and 2 \"Unsupported or disputed\"; 1 had no rating given. Subjects include the coronavirus, immunity and vaccines. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:J000289",
+   "digest": "226b3c067bd85f778ba8837b5f79078b2aade07e",
+   "text": "The ledger holds 10 fact-checks of statements by Jim Jordan, from FactCheck.org (6) and The Washington Post Fact Checker (4), from 2019 to 2024. On the common scale, 4 were rated false, 3 \"Misleading or missing context\" and 1 \"Unsupported or disputed\"; 2 had no rating given. Subjects include military aid to Ukraine and the Biden administration. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:S001217",
+   "digest": "0c0e22eef5fe5d77b13be1067d36067892cc5fb7",
+   "text": "The ledger holds 10 fact-checks of statements by Rick Scott, from FactCheck.org (8) and The Washington Post Fact Checker (2), from 2021 to 2025. On the common scale, 5 were rated false and 5 \"Misleading or missing context\". Subjects include Social Security, Medicare and taxes. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:G000596",
+   "digest": "6093f30c6225fca0c77f8e0f0dc13cc6bd51a893",
+   "text": "The ledger holds 9 fact-checks of statements by Marjorie Taylor Greene, from FactCheck.org (6), The Washington Post Fact Checker (2) and BBC (1), from 2021 to 2024. On the common scale, 5 were rated false, 1 \"Misleading or missing context\" and 1 \"Unsupported or disputed\"; 2 had no rating given. Subjects include Covid-19 and vaccines. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:S000148",
+   "digest": "0b1b1436bad888b94e20f59ff2dedfa3b312a31f",
+   "text": "The ledger holds 8 fact-checks of statements by Charles E. Schumer, from FactCheck.org (4), The Washington Post Fact Checker (3) and BBC (1), from 2019 to 2024. On the common scale, 1 was rated mostly false, 3 false and 2 \"Misleading or missing context\"; 2 had no rating given. Subjects include voting laws and pandemic legislation. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:S001196",
+   "digest": "d8c22db3ba5c9a495c5d13f298dabe5fa80e0f9d",
+   "text": "The ledger holds 8 fact-checks of statements by Elise M. Stefanik, from FactCheck.org (5) and The Washington Post Fact Checker (3), from 2021 to 2024. On the common scale, 1 was rated mixed, 3 false, 2 \"Misleading or missing context\" and 2 \"Unsupported or disputed\". Subjects include Capitol security before 6 January 2021 and the southern border. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:B001288",
+   "digest": "310ad0cb9431cce178eecf46fa0f33126f5297a0",
+   "text": "The ledger holds 7 fact-checks of statements by Cory A. Booker, from The Washington Post Fact Checker (5) and FactCheck.org (2), all from 2019. On the common scale, 3 were rated false, 1 \"Misleading or missing context\" and 1 \"Unsupported or disputed\"; 2 had no rating given. Subjects include criminal justice and voting. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:G000578",
+   "digest": "b1e574805681b42105a30182a0a7196097866834",
+   "text": "The ledger holds 7 fact-checks of statements by Matt Gaetz, from The Washington Post Fact Checker (4), FactCheck.org (2) and BBC (1), from 2019 to 2024. On the common scale, 2 were rated false, 3 \"Misleading or missing context\" and 1 \"Unsupported or disputed\"; 1 had no rating given. Subjects include Joe Biden's foreign policy record and the Capitol riot. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:J000299",
+   "digest": "2e1dd17c1894362c205c6e4a3009c42342c42c68",
+   "text": "The ledger holds 7 fact-checks of statements by Mike Johnson, from FactCheck.org (5) and The Washington Post Fact Checker (2), from 2023 to 2025. On the common scale, 1 was rated mostly false, 1 false and 4 \"Misleading or missing context\"; 1 had no rating given. Subjects include federal programmes such as SNAP and Medicaid, and the Biden family's finances. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:R000595",
+   "digest": "7a25a457bb416ba32261ef92823ba7a221573104",
+   "text": "The ledger holds 7 fact-checks of statements by Marco Rubio, from The Washington Post Fact Checker (5) and FactCheck.org (2), from 2022 to 2024. On the common scale, 2 were rated false, 3 \"Misleading or missing context\" and 2 \"Unsupported or disputed\". Subjects include elections and voting. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:S001184",
+   "digest": "234e6253bc372a17af35663370a57829aefe94ca",
+   "text": "The ledger holds 7 fact-checks of statements by Tim Scott, from The Washington Post Fact Checker (4) and FactCheck.org (3), from 2021 to 2024. On the common scale, 1 was rated mixed, 4 false and 2 \"Misleading or missing context\". Subjects include jobs and the economy. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:C001095",
+   "digest": "cd80acd36f1af76decd1653f9cb8b35d5c19f905",
+   "text": "The ledger holds 5 fact-checks of statements by Tom Cotton, from The Washington Post Fact Checker (3) and FactCheck.org (2), from 2020 to 2024. On the common scale, 2 were rated mixed, 1 false and 2 \"Misleading or missing context\". Subjects include immigration and the border. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:G000359",
+   "digest": "d6b4efa12d68e0b34d8da92ce61fc6cf28a81c8c",
+   "text": "The ledger holds 5 fact-checks of statements by Lindsey Graham, from FactCheck.org (4) and The Washington Post Fact Checker (1), from 2019 to 2023. On the common scale, 1 was rated false and 3 \"Misleading or missing context\"; 1 had no rating given. Subjects include abortion legislation and Democrats' positions. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:J000294",
+   "digest": "6276f9bbc3279884a9ad2f40bc21937953aa05b8",
+   "text": "The ledger holds 5 fact-checks of statements by Hakeem S. Jeffries, from FactCheck.org (3) and The Washington Post Fact Checker (2), from 2020 to 2026. On the common scale, 2 were rated mostly false and 2 \"Misleading or missing context\"; 1 had no rating given. Subjects include tax cuts and, most recently, SNAP benefits. Fact-checkers choose what to check."
+  },
+  {
+   "kind": "person",
+   "id": "us:M001169",
+   "digest": "921348574b242dd7ddc217d8ab729cd8e70ede7b",
+   "text": "The ledger holds 5 fact-checks of statements by Christopher Murphy, from FactCheck.org (3) and The Washington Post Fact Checker (2), from 2020 to 2022. On the common scale, 2 were rated mostly false, 1 false and 1 \"Misleading or missing context\"; 1 had no rating given. Subjects include gun laws and pandemic programmes. Fact-checkers choose what to check."
+  }
+ ]
+}

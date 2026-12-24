@@ -1,0 +1,1725 @@
+{
+ "model": "Claude session (Claude Opus 5.6)",
+ "items": [],
+ "new": [
+  {
+   "candidate": "d_1df4a8eedaf2",
+   "title": "Introduce a fiscal package in the last year in office",
+   "topic": "Tax and spending",
+   "quote": "So, in my last year, I’m going to once again make a concerted effort by introducing what I believe is a fiscal package that will not only work, but will solve this issue for many years to come.",
+   "source_made": "https://www.akleg.gov/pdf/34/J/Supp/ZSupp11%20State%20of%20the%20State.pdf"
+  },
+  {
+   "candidate": "d_9f50e7091f94",
+   "title": "Introduce a state and municipal housing supply partnership",
+   "topic": "Housing",
+   "quote": "We’ll also be introducing an initiative creating a partnership between the State, the Alaska Housing Finance Corporation, and willing municipalities aimed at increasing the housing supply in their communities.",
+   "source_made": "https://www.akleg.gov/pdf/34/J/Supp/ZSupp11%20State%20of%20the%20State.pdf"
+  },
+  {
+   "candidate": "d_cfe5fc1edd2e",
+   "title": "Add $7.3 billion to state reserves",
+   "topic": "Tax and spending",
+   "quote": "As a result of this windfall, mindful of the erratic nature of our state revenue and our long-term structural challenges, we’re rebuilding our reserves, adding $7.3 billion.",
+   "source_made": "https://www.gov.ca.gov/2026/01/08/governor-newsom-delivers-final-state-of-the-state-address-honoring-californias-past-and-reaffirming-a-brighter-future-for-all/"
+  },
+  {
+   "candidate": "d_1bae1f9d3378",
+   "title": "Redirect over $1 billion a year to housing and treatment",
+   "topic": "Health",
+   "deadline": "2026-07-01",
+   "deadline_note": "on July 1 of this year",
+   "quote": "And on July 1 of this year, we will implement the second phase of Proposition 1 by redirecting over $1 billion in annual mental health funding to housing and treatment for people living on the streets, providing counties what they’ve been asking for: the predictable funding for housing and substance abuse treatment.",
+   "source_made": "https://www.gov.ca.gov/2026/01/08/governor-newsom-delivers-final-state-of-the-state-address-honoring-californias-past-and-reaffirming-a-brighter-future-for-all/"
+  },
+  {
+   "candidate": "d_01fe6cbeeb0f",
+   "title": "Bring total school safety funding to over $511 million",
+   "topic": "Education",
+   "deadline": "2026-12-31",
+   "deadline_note": "in this year’s budget",
+   "quote": "We will again fulfill that commitment in this year’s budget, bringing the total amount we have allocated to school safety during my time in office to over 511 million dollars!",
+   "source_made": "https://gov.georgia.gov/press-releases/2026-01-15/governor-kemps-2026-state-state-address"
+  },
+  {
+   "candidate": "d_08cb80835986",
+   "title": "Deliver at least another 10,000 new homes",
+   "topic": "Housing",
+   "quote": "We will deliver at least another 10,000 new homes this way.",
+   "source_made": "https://governor.hawaii.gov/wp-content/uploads/2026/01/COMMS-TEAM-VERSION-01-26-26-STATE-OF-THE-STATE-2026-.docx.pdf"
+  },
+  {
+   "candidate": "d_45c893f82f2c",
+   "title": "Raise over $100 million a year for climate and conservation",
+   "topic": "Energy and environment",
+   "quote": "By increasing the TAT by just 0.75% starting this year, we will generate over $100 million annually for investments in climate action, conservation, and resilience.",
+   "source_made": "https://governor.hawaii.gov/wp-content/uploads/2026/01/COMMS-TEAM-VERSION-01-26-26-STATE-OF-THE-STATE-2026-.docx.pdf"
+  },
+  {
+   "candidate": "d_5a2c40058548",
+   "title": "Expand HELP to hundreds more healthcare providers",
+   "topic": "Health",
+   "quote": "In 2026 — and in the coming years — we will continue to improve healthcare access and affordability by expanding the HELP initiative to hundreds more providers across the state.",
+   "source_made": "https://governor.hawaii.gov/wp-content/uploads/2026/01/COMMS-TEAM-VERSION-01-26-26-STATE-OF-THE-STATE-2026-.docx.pdf"
+  },
+  {
+   "candidate": "d_f3f28e690342",
+   "title": "No deficit spending and no new debt",
+   "topic": "Tax and spending",
+   "quote": "We won’t deficit spend, and we won’t add new debt like Congress does.",
+   "source_made": "https://gov.idaho.gov/wp-content/uploads/2026/01/2026-sots.pdf"
+  },
+  {
+   "candidate": "d_19049c7a2a19",
+   "title": "Commit another $1 million to graduate medical education",
+   "topic": "Health",
+   "quote": "Also, through my ENDURING IDAHO plan, we will build on the progress we’ve already made to address our physician shortage, committing another $1 million to support graduate medical education.",
+   "source_made": "https://gov.idaho.gov/wp-content/uploads/2026/01/2026-sots.pdf"
+  },
+  {
+   "candidate": "d_e13b7c51ecca",
+   "title": "Invest over $50 million in cancer prevention and care",
+   "topic": "Health",
+   "deadline": "2026-12-31",
+   "deadline_note": "this year",
+   "quote": "Just this year, more than $50 million will be invested specifically in cancer prevention, screening, and treatment.",
+   "source_made": "https://governor.iowa.gov/press-release/2026-01-13/gov-reynolds-delivers-2026-condition-state"
+  },
+  {
+   "candidate": "d_b6959e741190",
+   "title": "Open satellite cancer clinics in outlying communities",
+   "topic": "Health",
+   "quote": "Then, we’ll complete this hub-and-spoke model by opening satellite clinics in outlying communities, where patients can get routine cancer care even closer to home.",
+   "source_made": "https://governor.iowa.gov/press-release/2026-01-13/gov-reynolds-delivers-2026-condition-state"
+  },
+  {
+   "candidate": "d_e47e2998fe7c",
+   "title": "Break ground on the I-10 Calcasieu River Bridge",
+   "topic": "Other",
+   "deadline": "2026-04-30",
+   "deadline_note": "next month",
+   "quote": "Next month, we will break ground on one of the largest transportation projects in Louisiana history- the I-10 Calcasieu River Bridge, bringing long overdue relief to the people of Southwest Louisiana.",
+   "source_made": "https://gov.louisiana.gov/news/governor-jeff-landry-opens-third-regular-session"
+  },
+  {
+   "candidate": "d_8c5fe7d94585",
+   "title": "Increase local food bank funding in the budget",
+   "topic": "Welfare and pensions",
+   "deadline": "2026-12-31",
+   "deadline_note": "this year",
+   "quote": "This year, my budget will increase funding for local food banks – and we are making sure that people in the SNAP program get the benefits they need.",
+   "source_made": "https://www.mass.gov/doc/governor-healey-state-of-the-commonwealth-2026/download"
+  },
+  {
+   "candidate": "d_20388ad2902d",
+   "title": "Cut electricity bills 25% and gas 10% in February and March",
+   "topic": "Energy and environment",
+   "deadline": "2026-03-31",
+   "deadline_note": "in February and March",
+   "quote": "Tonight, I am announcing that in February and March, we will cut your electric bills by 25 percent and your gas bills by 10 percent.",
+   "source_made": "https://www.mass.gov/doc/governor-healey-state-of-the-commonwealth-2026/download"
+  },
+  {
+   "candidate": "d_5851dbff77df",
+   "title": "Ban the reporting of medical debt to credit agencies",
+   "topic": "Health",
+   "quote": "Next, we’re going to ban medical debt from being reported to credit agencies.",
+   "source_made": "https://www.mass.gov/doc/governor-healey-state-of-the-commonwealth-2026/download"
+  },
+  {
+   "candidate": "d_783df9222c30",
+   "title": "Launch an Unleashing Energy Task Force",
+   "topic": "Energy and environment",
+   "quote": "That’s why tonight I’m announcing that we will launch an Unleashing Energy Task Force in the coming weeks.",
+   "source_made": "https://news.mt.gov/Governors-Office/Governor_Gianforte_Outlines_Vision_To_Secure_Montanas_Future"
+  },
+  {
+   "candidate": "d_590a660419f9",
+   "title": "Invest $7 million in raising Highway Patrol pay",
+   "topic": "Crime and justice",
+   "quote": "We’re investing $7 million to increase pay for the men and women of the Montana Highway Patrol, and we’re ensuring they have the tools to get the job done.",
+   "source_made": "https://news.mt.gov/Governors-Office/Governor_Gianforte_Outlines_Vision_To_Secure_Montanas_Future"
+  },
+  {
+   "candidate": "d_94cf5f70044e",
+   "title": "Aim to fix 500 bridges over the next five years",
+   "topic": "Other",
+   "deadline": "2030-01-13",
+   "deadline_note": "over the next five years",
+   "quote": "Our budget allocates an additional $10 million a year toward bridge repairs, with the goal of fixing 500 bridges over the next five years.",
+   "source_made": "https://news.mt.gov/Governors-Office/Governor_Gianforte_Outlines_Vision_To_Secure_Montanas_Future"
+  },
+  {
+   "candidate": "d_8f0b555a1730",
+   "title": "Make transfers for additional property tax relief",
+   "topic": "Tax and spending",
+   "deadline": "2026-12-31",
+   "deadline_note": "later this year",
+   "quote": "Later this year, we will make transfers for additional property tax relief — and even after that we will still have over 1.3 billion dollars in unobligated reserves.",
+   "source_made": "https://governor.nebraska.gov/gov-pillens-state-state-address-0"
+  },
+  {
+   "candidate": "d_b758d30c44e9",
+   "title": "Extend pay rises to all charter school teachers",
+   "topic": "Education",
+   "quote": "I’m also announcing that I will be extending pay raises to all charter school teachers.",
+   "source_made": "https://www.leg.state.nv.us/Division/Research/Documents/SOTS_2025.pdf"
+  },
+  {
+   "candidate": "d_758e68ce158b",
+   "title": "Require digital prior authorisation in health plans by 2028",
+   "topic": "Health",
+   "deadline": "2028-12-31",
+   "deadline_note": "by 2028",
+   "quote": "By 2028, all health insurance plans in Nevada will be required to adopt standardized and digitized prior authorization plans, thus reducing delays for patients and providers.",
+   "source_made": "https://www.leg.state.nv.us/Division/Research/Documents/SOTS_2025.pdf"
+  },
+  {
+   "candidate": "d_b3d2ebc16abe",
+   "title": "Spend over $7 billion to fully fund the state pension system",
+   "topic": "Welfare and pensions",
+   "deadline": "2026-12-31",
+   "deadline_note": "this year",
+   "quote": "This year, we’ll spend over 7 billion dollars to fully fund our state pension system.",
+   "source_made": "https://www.nj.gov/governor/news/remarks/20260310a_budget.shtml"
+  },
+  {
+   "candidate": "d_6d40927117c0",
+   "title": "Open the new Portal Bridge between Newark and Penn Station",
+   "topic": "Other",
+   "quote": "And shortly, we’ll be opening the brand new Portal Bridge, on the line from Newark to Penn Station – replacing a century-old swing bridge, finally ending the signal failures and delays.",
+   "source_made": "https://www.nj.gov/governor/news/remarks/20260310a_budget.shtml"
+  },
+  {
+   "candidate": "d_ce1a823ad119",
+   "title": "Childcare capped at $15 a week for tens of thousands more",
+   "topic": "Education",
+   "quote": "And we’ll build on the proven success of our State Child Care Assistance Program and our voucher system so tens of thousands more families can access high-quality care for no more than $15 per week.",
+   "source_made": "https://www.governor.ny.gov/news/remarks-prepared-governor-hochul-delivers-2026-state-state-address"
+  },
+  {
+   "candidate": "d_2173be67e8e8",
+   "title": "Put platform barriers at 85 more subway stations",
+   "topic": "Crime and justice",
+   "quote": "On our subways, we’ll maintain enhanced police patrols, install platform barriers at 85 additional stations and expand our elite mental health units that get people in crisis off the train and into care.",
+   "source_made": "https://www.governor.ny.gov/news/remarks-prepared-governor-hochul-delivers-2026-state-state-address"
+  },
+  {
+   "candidate": "d_00c706c66adb",
+   "title": "Invest an additional $250 million in affordable housing",
+   "topic": "Housing",
+   "deadline": "2026-12-31",
+   "deadline_note": "this year",
+   "quote": "This year we'll invest an additional $250 million for affordable housing and $100 million to scale innovative, manufactured housing that lowers costs and speeds construction.",
+   "source_made": "https://www.governor.ny.gov/news/remarks-prepared-governor-hochul-delivers-2026-state-state-address"
+  },
+  {
+   "candidate": "d_ff6ff858ea72",
+   "title": "Require disclosure on all AI-generated images and videos",
+   "topic": "Other",
+   "deadline": "2026-12-31",
+   "deadline_note": "this year",
+   "quote": "So this year we’ll require disclosures on all AI-generated images and videos so New Yorkers know what’s real and what’s not.",
+   "source_made": "https://www.governor.ny.gov/news/remarks-prepared-governor-hochul-delivers-2026-state-state-address"
+  },
+  {
+   "candidate": "d_8ed7fdf1d83f",
+   "title": "Deploy instructional teams in the lowest performing schools",
+   "topic": "Education",
+   "quote": "And so, we will deploy these Instructional Implementation Teams into our lowest performing schools.",
+   "source_made": "https://content.govdelivery.com/attachments/OHIOGOVERNOR/2026/03/10/file_attachments/3579165/Final%20As%20Prepared%20Governor%20Mike%20DeWine%202026%20State%20of%20the%20State%20Address.pdf"
+  },
+  {
+   "candidate": "d_92f4013a93ec",
+   "title": "Launch a $20 million homeownership programme",
+   "topic": "Housing",
+   "deadline": "2026-01-31",
+   "deadline_note": "later this month",
+   "quote": "And later this month, I’ll be launching a separate $20-million homeownership program aimed at supporting the production of hundreds of low-cost homes across our state.",
+   "source_made": "https://governor.ri.gov/press-releases/governor-daniel-j-mckees-2026-state-state-address"
+  },
+  {
+   "candidate": "d_cc36d7502739",
+   "title": "Invest nearly $20 million to help people keep Medicaid",
+   "topic": "Health",
+   "quote": "We will also invest nearly $20 million to ensure the state complies with new federal rules and helps Medicaid recipients stay insured.",
+   "source_made": "https://governor.ri.gov/press-releases/governor-daniel-j-mckees-2026-state-state-address"
+  },
+  {
+   "candidate": "d_56544657c264",
+   "title": "Place 100 state troopers permanently in Shelby County",
+   "topic": "Crime and justice",
+   "quote": "To that end, this year’s budget includes $80 million in grants to accelerate the momentum in Memphis, and we will increase the full-time Tennessee Highway Patrol presence by permanently placing 100 troopers in Shelby County.",
+   "source_made": "https://www.tn.gov/governor/sots/2026-state-of-the-state-address"
+  },
+  {
+   "candidate": "d_c12a99fbcf0c",
+   "title": "Make the largest investment in water in Texas history",
+   "topic": "Energy and environment",
+   "quote": "We will make the largest investment in water in the history of Texas.",
+   "source_made": "https://gov.texas.gov/news/post/governor-abbott-delivers-2025-state-of-the-state-address"
+  },
+  {
+   "candidate": "d_6164df1bd4e8",
+   "title": "Sign no budget, school or tax bill deviating from Act 73",
+   "topic": "Education",
+   "quote": "So, I want to be clear, I will not sign a budget or an education bill or tax bill that deviates from Act 73 or fails to fix what’s broken.",
+   "source_made": "https://governor.vermont.gov/press-release/governor-phil-scott-delivers-2026-state-state-address"
+  },
+  {
+   "candidate": "d_cca35dbf35c4",
+   "title": "Guarantee the same funding for students with similar needs",
+   "topic": "Education",
+   "quote": "And with a foundation formula, we’ll guarantee students with similar needs get the same funding no matter where they live.",
+   "source_made": "https://governor.vermont.gov/press-release/governor-phil-scott-delivers-2026-state-state-address"
+  },
+  {
+   "candidate": "d_9fc576ffaff3",
+   "title": "Reach 2,000 pardons as governor",
+   "topic": "Crime and justice",
+   "deadline": "2026-02-28",
+   "deadline_note": "this month",
+   "quote": "This month, I’ll hit 2,000 pardons as governor, and we’re not done yet.",
+   "source_made": "https://content.govdelivery.com/accounts/WIGOV/bulletins/40a439e"
+  },
+  {
+   "candidate": "d_2cfaf3a4de1e",
+   "title": "Sign an order to join the WHO Global Response Network",
+   "topic": "Health",
+   "quote": "It’s why, in the coming weeks, I’ll sign an executive order to have Wisconsin join the World Health Organization’s Global Response Network.",
+   "source_made": "https://content.govdelivery.com/accounts/WIGOV/bulletins/40a439e"
+  },
+  {
+   "candidate": "d_ed666f822637",
+   "title": "Call a special session on banning partisan gerrymandering",
+   "topic": "Elections and democracy",
+   "quote": "So, tonight, I’m announcing that I’ll be calling a special session of the Legislature this spring to take up a constitutional amendment to ban partisan gerrymandering once and for all in Wisconsin.",
+   "source_made": "https://content.govdelivery.com/accounts/WIGOV/bulletins/40a439e"
+  },
+  {
+   "candidate": "d_ebcb6a986c01",
+   "title": "110,000 affordable homes by 2032",
+   "topic": "Housing",
+   "deadline": "2032-12-31",
+   "deadline_note": "by 2032",
+   "quote": "We will deliver 110,000 affordable homes by 2032 – of which at least 70% will be available for social rent and 10% will be in our rural and island communities.",
+   "source_made": "https://www.gov.scot/binaries/content/documents/govscot/publications/strategy-plan/2026/09/programme-government-2026-2031/documents/programme-government-2026-2031/programme-government-2026-2031/govscot%3Adocument/programme-government-2026-2031.pdf"
+  },
+  {
+   "candidate": "d_581b84cf2c3d",
+   "title": "Fund at least 150,000 apprenticeships",
+   "topic": "Jobs and pay",
+   "quote": "We will expand apprenticeships, funding at least 150,000, grow the opportunities provided by Graduate Apprenticeships, and develop a new Apprenticeship Accelerator Grant focused on supporting businesses, particularly SMEs.",
+   "source_made": "https://www.gov.scot/binaries/content/documents/govscot/publications/strategy-plan/2026/09/programme-government-2026-2031/documents/programme-government-2026-2031/programme-government-2026-2031/govscot%3Adocument/programme-government-2026-2031.pdf"
+  },
+  {
+   "candidate": "d_328af595b2c6",
+   "title": "Childcare 52 weeks a year from 9 months to end of primary",
+   "topic": "Education",
+   "quote": "By the end of this Parliament, we will transform the childcare offer for families, providing support 52 weeks a year for children from 9 months old to the end of primary school.",
+   "source_made": "https://www.gov.scot/binaries/content/documents/govscot/publications/strategy-plan/2026/09/programme-government-2026-2031/documents/programme-government-2026-2031/programme-government-2026-2031/govscot%3Adocument/programme-government-2026-2031.pdf"
+  },
+  {
+   "candidate": "d_b146c15c3350",
+   "title": "Set up a deposit return scheme for drinks containers",
+   "topic": "Energy and environment",
+   "quote": "We will establish a Deposit Return Scheme for drinks containers, alongside systems in England, Wales, and Northern Ireland, and deliver more consistent and higher quality local services through a new statutory code of practice for household waste recycling.",
+   "source_made": "https://www.gov.scot/binaries/content/documents/govscot/publications/strategy-plan/2026/09/programme-government-2026-2031/documents/programme-government-2026-2031/programme-government-2026-2031/govscot%3Adocument/programme-government-2026-2031.pdf"
+  },
+  {
+   "candidate": "d_a9ced1680813",
+   "title": "Set up a ScotWind Wealth Fund by the end of the Parliament",
+   "topic": "Energy and environment",
+   "quote": "We will also establish a ScotWind Wealth Fund by the end of this Parliament, ensuring investment that brings a fair return to the public purse and that all of Scotland receives the benefits our renewable energy resources can offer.",
+   "source_made": "https://www.gov.scot/binaries/content/documents/govscot/publications/strategy-plan/2026/09/programme-government-2026-2031/documents/programme-government-2026-2031/programme-government-2026-2031/govscot%3Adocument/programme-government-2026-2031.pdf"
+  },
+  {
+   "candidate": "d_2458b22321dd",
+   "title": "Replace 14 territorial health boards with two",
+   "topic": "Health",
+   "quote": "We will simplify the NHS by replacing the current 14 territorial Health Boards with two Strategic Health Boards and build on planned reforms to further reduce the number of special Health Boards.",
+   "source_made": "https://www.gov.scot/binaries/content/documents/govscot/publications/strategy-plan/2026/09/programme-government-2026-2031/documents/programme-government-2026-2031/programme-government-2026-2031/govscot%3Adocument/programme-government-2026-2031.pdf"
+  },
+  {
+   "candidate": "d_15d1e36165cb",
+   "title": "No one waiting over 26 weeks for treatment by end of 2031",
+   "topic": "Health",
+   "deadline": "2031-12-31",
+   "deadline_note": "by the end of 2031",
+   "quote": "Across this Parliament, we will build on that and ensure that, by the end of 2031, no one waits more than 26 weeks for treatment.",
+   "source_made": "https://www.gov.scot/binaries/content/documents/govscot/publications/strategy-plan/2026/09/programme-government-2026-2031/documents/programme-government-2026-2031/programme-government-2026-2031/govscot%3Adocument/programme-government-2026-2031.pdf"
+  },
+  {
+   "candidate": "d_2f62a5b3f851",
+   "title": "Set up a sexual offences court and victims’ commissioner",
+   "topic": "Crime and justice",
+   "quote": "Over this Parliament, we will implement and build upon that, changing culture, process and practice to ensure victims are heard, supported, protected, and treated with compassion, including through the appointment of Scotland’s first Victims and Witnesses Commissioner, as well as the establishment of a trauma-informed sexual offences court.",
+   "source_made": "https://www.gov.scot/binaries/content/documents/govscot/publications/strategy-plan/2026/09/programme-government-2026-2031/documents/programme-government-2026-2031/programme-government-2026-2031/govscot%3Adocument/programme-government-2026-2031.pdf"
+  },
+  {
+   "candidate": "d_d4cbcedaaa25",
+   "title": "£3.5 million a year for the Disability Equality Plan",
+   "topic": "Welfare and pensions",
+   "quote": "And we will invest £3.5m each year in our Disability Equality Plan.",
+   "source_made": "https://www.gov.scot/binaries/content/documents/govscot/publications/strategy-plan/2026/09/programme-government-2026-2031/documents/programme-government-2026-2031/programme-government-2026-2031/govscot%3Adocument/programme-government-2026-2031.pdf"
+  },
+  {
+   "candidate": "d_f8a9e20064cc",
+   "title": "Bring forward a buildings heating and heat networks Bill",
+   "topic": "Energy and environment",
+   "quote": "Legislation will also be brought forward to reduce emissions via the Buildings (Heating and Energy Performance) and Heat Networks (Scotland) Bill.",
+   "source_made": "https://www.gov.scot/binaries/content/documents/govscot/publications/strategy-plan/2026/09/programme-government-2026-2031/documents/programme-government-2026-2031/programme-government-2026-2031/govscot%3Adocument/programme-government-2026-2031.pdf"
+  },
+  {
+   "candidate": "d_a17890c34fa3",
+   "title": "Introduce a measure of Welsh economic value in procurement",
+   "topic": "Economy",
+   "quote": "We will introduce a new measure of Welsh economic value from public procurement to maximise the economic and social benefits that public spending delivers for Wales.",
+   "source_made": "https://www.gov.wales/sites/default/files/publications/2026-09/programme-for-government-2026-to-2030.pdf"
+  },
+  {
+   "candidate": "d_2ec87e9daef4",
+   "title": "Extend the free school meals offer to secondary schools",
+   "topic": "Education",
+   "quote": "We will build on our record of delivering universal free school meals in primary schools by extending the offer to secondary schools.",
+   "source_made": "https://www.gov.wales/sites/default/files/publications/2026-09/programme-for-government-2026-to-2030.pdf"
+  },
+  {
+   "candidate": "d_55f4f9b3b9eb",
+   "title": "Set targets for nature recovery by 2050",
+   "topic": "Energy and environment",
+   "quote": "As part of the plan, we will set ambitious targets to achieve substantive nature recovery by 2050.",
+   "source_made": "https://www.gov.wales/sites/default/files/publications/2026-09/programme-for-government-2026-to-2030.pdf"
+  },
+  {
+   "candidate": "d_2b29e7984865",
+   "title": "Support a 40% rise in renewable electricity capacity",
+   "topic": "Energy and environment",
+   "deadline": "2027-12-31",
+   "deadline_note": "Target for 2027: by the end of this mandate",
+   "quote": "Our Target for 2027: By the end of this mandate, we will have supported industry to increase renewable electricity capacity by 40% and considered an Employment Rights Bill for introduction in the Assembly.",
+   "source_made": "https://www.northernireland.gov.uk/sites/default/files/2025-03/pfg-2024-27-plain-text-version.PDF"
+  },
+  {
+   "candidate": "d_70f6bab04d27",
+   "title": "Set up a Skills Fund for sectors struggling to recruit",
+   "topic": "Jobs and pay",
+   "quote": "We will set up a new Skills Fund to assist sectors struggling to recruit into vital roles.",
+   "source_made": "https://www.northernireland.gov.uk/sites/default/files/2025-03/pfg-2024-27-plain-text-version.PDF"
+  },
+  {
+   "candidate": "d_086e373425c5",
+   "title": "15% childcare subsidy for parents of 13,500 children",
+   "topic": "Education",
+   "quote": "Make sure that the parents of 13,500 eligible children will have benefited from a 15% childcare subsidy.",
+   "source_made": "https://www.northernireland.gov.uk/sites/default/files/2025-03/pfg-2024-27-plain-text-version.PDF"
+  },
+  {
+   "candidate": "d_008594c54c01",
+   "title": "£76 million for cancer and time-critical waiting lists",
+   "topic": "Health",
+   "quote": "Have invested £76m to limit further deterioration of cancer and time critical waiting lists. This will allow over 250,000 assessments, diagnostics and treatments appointments for patients with suspected cancer or with life, limb or sight threatening conditions.",
+   "source_made": "https://www.northernireland.gov.uk/sites/default/files/2025-03/pfg-2024-27-plain-text-version.PDF"
+  },
+  {
+   "candidate": "d_c316f98fda58",
+   "title": "Engage at least 100,000 on violence against women and girls",
+   "topic": "Crime and justice",
+   "deadline": "2027-12-31",
+   "deadline_note": "Target for 2027: by the end of this mandate",
+   "quote": "Our Target for 2027: By the end of this mandate, a minimum of 100,000 programme participants will have been engaged, there will have been three awareness raising campaigns, and our society will have significantly increased understanding and awareness of issues and will know how to take action to prevent violence against women and girls.",
+   "source_made": "https://www.northernireland.gov.uk/sites/default/files/2025-03/pfg-2024-27-plain-text-version.PDF"
+  },
+  {
+   "candidate": "d_69bb993690b7",
+   "title": "Agree a special educational needs reform and delivery plan",
+   "topic": "Education",
+   "quote": "Establish an Executive agreed SEN Reform Agenda and Delivery Plan which sets out the actions required to transform the education system for children and young people with special educational needs.",
+   "source_made": "https://www.northernireland.gov.uk/sites/default/files/2025-03/pfg-2024-27-plain-text-version.PDF"
+  },
+  {
+   "candidate": "d_384f77db79cf",
+   "title": "Start work on at least 5,850 new build social homes",
+   "topic": "Housing",
+   "deadline": "2027-12-31",
+   "deadline_note": "Target for 2027: by the end of this mandate",
+   "quote": "Our Target for 2027: By the end of this mandate, we will have started work on at least 5,850 new build social homes.",
+   "source_made": "https://www.northernireland.gov.uk/sites/default/files/2025-03/pfg-2024-27-plain-text-version.PDF"
+  },
+  {
+   "candidate": "d_6f353528f5cd",
+   "title": "Launch a new Fuel Poverty Strategy by 2025",
+   "topic": "Welfare and pensions",
+   "deadline": "2025-12-31",
+   "deadline_note": "by 2025",
+   "quote": "By 2025, we will launch a new Fuel Poverty Strategy to support those struggling with the cost of living.",
+   "source_made": "https://www.northernireland.gov.uk/sites/default/files/2025-03/pfg-2024-27-plain-text-version.PDF"
+  },
+  {
+   "candidate": "d_63a95e941ee8",
+   "title": "Deliver the Lough Neagh Report and Action Plan",
+   "topic": "Energy and environment",
+   "deadline": "2027-12-31",
+   "deadline_note": "Target for 2027",
+   "quote": "Our Target for 2027: We will deliver the actions in the Lough Neagh Report and Action Plan, including education, regulation, enforcement, incentivisation, all underpinned by science as per targets set out in the Report and Action Plan.",
+   "source_made": "https://www.northernireland.gov.uk/sites/default/files/2025-03/pfg-2024-27-plain-text-version.PDF"
+  },
+  {
+   "candidate": "d_2dd971ed9708",
+   "title": "Bring forward an Anti-Poverty Strategy",
+   "topic": "Welfare and pensions",
+   "quote": "The Executive will bring forward an Anti-Poverty Strategy.",
+   "source_made": "https://www.northernireland.gov.uk/sites/default/files/2025-03/pfg-2024-27-plain-text-version.PDF"
+  },
+  {
+   "candidate": "d_5f9070ca78db",
+   "title": "Deliver another 1,200 interim housing units",
+   "topic": "Housing",
+   "quote": "So in 2026 and in the coming years, we are committed to delivering another 1,200 interim housing units to help keep families stable while permanent rebuilding continues.",
+   "source_made": "https://governor.hawaii.gov/wp-content/uploads/2026/01/COMMS-TEAM-VERSION-01-26-26-STATE-OF-THE-STATE-2026-.docx.pdf"
+  },
+  {
+   "candidate": "d_3d52d54c7a42",
+   "title": "Reduce state programme and tax charges on energy bills",
+   "topic": "Energy and environment",
+   "quote": "We’ll reform and reduce the 25 percent of your energy bill that comes from state programs and taxes.",
+   "source_made": "https://governor.ri.gov/press-releases/governor-daniel-j-mckees-2026-state-state-address"
+  },
+  {
+   "candidate": "d_ca37956d09a9",
+   "title": "Hold a referendum on membership of the European Union",
+   "topic": "Elections and democracy",
+   "quote": "My government will hold a referendum on membership of the European Union.",
+   "source_made": "https://www.gov.uk/government/speeches/queens-speech-2016"
+  },
+  {
+   "candidate": "d_5bd2961efbc4",
+   "title": "Spend 2% of national income on defence",
+   "topic": "Foreign affairs and defence",
+   "quote": "My ministers will invest in Britain’s armed forces, honouring the military covenant and meeting the NATO commitment to spend 2% of national income on defence.",
+   "source_made": "https://www.gov.uk/government/speeches/queens-speech-2016"
+  },
+  {
+   "candidate": "d_471ea27c13a8",
+   "title": "Measures to create a right to high speed broadband",
+   "topic": "Economy",
+   "quote": "Measures will be brought forward to create the right for every household to access high speed broadband.",
+   "source_made": "https://www.gov.uk/government/speeches/queens-speech-2016"
+  },
+  {
+   "candidate": "d_a9bb303a2a3e",
+   "title": "Bring forward proposals for a British Bill of Rights",
+   "topic": "Crime and justice",
+   "quote": "Proposals will be brought forward for a British Bill of Rights.",
+   "source_made": "https://www.gov.uk/government/speeches/queens-speech-2016"
+  },
+  {
+   "candidate": "d_a26aa685fc5b",
+   "title": "Introduce a law so overseas visitors pay for treatment",
+   "topic": "Health",
+   "quote": "Legislation will be introduced to ensure that overseas visitors pay for the health treatment they receive at public expense.",
+   "source_made": "https://www.gov.uk/government/speeches/queens-speech-2016"
+  },
+  {
+   "candidate": "d_36fceded0caa",
+   "title": "Introduce a law for a soft drinks industry levy",
+   "topic": "Health",
+   "quote": "Legislation will be introduced to establish a soft drinks industry levy to help tackle childhood obesity.",
+   "source_made": "https://www.gov.uk/government/speeches/queens-speech-2016"
+  },
+  {
+   "candidate": "d_d8d407736432",
+   "title": "Every school in England an academy or converting by 2020",
+   "topic": "Education",
+   "deadline": "2020-12-31",
+   "deadline_note": "by 2020",
+   "quote": "I am today providing extra funding so that by 2020 every primary and secondary school in England will be, or be in the process of becoming, an academy.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-2016-george-osbornes-speech"
+  },
+  {
+   "candidate": "d_d7d441420ca2",
+   "title": "Raise the tax-free personal allowance to £11,500",
+   "topic": "Tax and spending",
+   "deadline": "2017-04-30",
+   "deadline_note": "from April next year",
+   "quote": "From April next year, I am raising the tax-free personal allowance to £11,500.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-2016-george-osbornes-speech"
+  },
+  {
+   "candidate": "d_3768f0ee38b2",
+   "title": "Abolish Class 2 National Insurance from 2018",
+   "topic": "Tax and spending",
+   "deadline": "2018-12-31",
+   "deadline_note": "from 2018",
+   "quote": "To help the self-employed I’m going to fulfil the manifesto commitment we made, and from 2018 abolish Class 2 National Insurance Contributions altogether.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-2016-george-osbornes-speech"
+  },
+  {
+   "candidate": "d_34d3f5a4e57e",
+   "title": "Halve the tolls on the Severn Crossings from 2018",
+   "topic": "Other",
+   "deadline": "2018-12-31",
+   "deadline_note": "from 2018",
+   "quote": "I’ve listened to the case made by Welsh colleagues and I can announce today that from 2018 we are going to halve the price of the tolls on the Severn Crossings.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-2016-george-osbornes-speech"
+  },
+  {
+   "candidate": "d_348418cb7608",
+   "title": "Maternal mental health care for 30,000 more women a year",
+   "topic": "Health",
+   "deadline": "2020-12-31",
+   "deadline_note": "by 2020",
+   "quote": "I can announce today a £290 million investment by 2020, which will mean that at least 30,000 more women each year will have access to evidence-based, specialist mental health care during or after pregnancy.",
+   "source_made": "https://www.gov.uk/government/speeches/prime-ministers-speech-on-life-chances"
+  },
+  {
+   "candidate": "d_37ed4a9869bf",
+   "title": "Create 6 reform prisons",
+   "topic": "Crime and justice",
+   "deadline": "2016-12-31",
+   "deadline_note": "this year",
+   "quote": "I can announce today that we will create 6 such reform prisons this year, run by some of the most innovative governors from across the prison estate.",
+   "source_made": "https://www.gov.uk/government/speeches/prison-reform-prime-ministers-speech"
+  },
+  {
+   "candidate": "d_7d2db889e036",
+   "title": "Invest £1.4 billion to deliver 40,000 more affordable homes",
+   "topic": "Housing",
+   "quote": "And, to provide affordable housing that supports a wide range of need, we will invest a further £1.4 billion to deliver 40,000 additional affordable homes.",
+   "source_made": "https://www.gov.uk/government/speeches/autumn-statement-2016-philip-hammonds-speech"
+  },
+  {
+   "candidate": "d_be0fa7aa7e1e",
+   "title": "Ban fees to tenants as soon as possible",
+   "topic": "Housing",
+   "quote": "So I can announce today that we will ban fees to tenants as soon as possible.",
+   "source_made": "https://www.gov.uk/government/speeches/autumn-statement-2016-philip-hammonds-speech"
+  },
+  {
+   "candidate": "d_5db006847592",
+   "title": "Tax allowance to £12,500, higher rate threshold to £50,000",
+   "topic": "Tax and spending",
+   "quote": "And I can confirm today that, despite the challenging fiscal forecasts, we will deliver on our commitment to raising the allowance to £12,500, and the higher rate threshold to £50,000, by the end of this Parliament.",
+   "source_made": "https://www.gov.uk/government/speeches/autumn-statement-2016-philip-hammonds-speech"
+  },
+  {
+   "candidate": "d_7444341cd614",
+   "title": "£10 billion more a year for the NHS by the end of 2020-21",
+   "topic": "Health",
+   "deadline": "2021-03-31",
+   "deadline_note": "by the end of 2020-21",
+   "quote": "The government, Mr Speaker, has pledged to invest in our NHS and we are delivering on that promise: backing the NHS’ Five Year Forward View plan for the future with £10 billion of additional funding a year by the end of 2020-21.",
+   "source_made": "https://www.gov.uk/government/speeches/autumn-statement-2016-philip-hammonds-speech"
+  },
+  {
+   "candidate": "d_8fe6c23b985f",
+   "title": "Raise the National Living Wage from £7.20 to £7.50",
+   "topic": "Jobs and pay",
+   "deadline": "2017-04-30",
+   "deadline_note": "in April next year",
+   "quote": "Today I can announce the National Living Wage will increase from £7.20 to £7.50 in April next year.",
+   "source_made": "https://www.gov.uk/government/speeches/autumn-statement-2016-philip-hammonds-speech"
+  },
+  {
+   "candidate": "d_fe35fd6bb8a0",
+   "title": "Begin the roll-out of tax-free childcare in early 2017",
+   "topic": "Education",
+   "deadline": "2017-04-30",
+   "deadline_note": "in early 2017",
+   "quote": "In early 2017, we will begin the roll out of tax-free childcare across Britain, providing a saving of up to £2,000 per child.",
+   "source_made": "https://www.gov.uk/government/speeches/autumn-statement-2016-philip-hammonds-speech"
+  },
+  {
+   "candidate": "d_9ff559283800",
+   "title": "Introduce a bill to repeal the European Communities Act",
+   "topic": "Foreign affairs and defence",
+   "quote": "A bill will be introduced to repeal the European Communities Act and provide certainty for individuals and businesses.",
+   "source_made": "https://www.gov.uk/government/speeches/queens-speech-2017"
+  },
+  {
+   "candidate": "d_3b96d6b12e86",
+   "title": "Introduce a bill for the next phase of high-speed rail",
+   "topic": "Other",
+   "quote": "A new bill will also be brought forward to deliver the next phase of high-speed rail.",
+   "source_made": "https://www.gov.uk/government/speeches/queens-speech-2017"
+  },
+  {
+   "candidate": "d_8c81cb36a42d",
+   "title": "Introduce legislation to protect domestic abuse victims",
+   "topic": "Crime and justice",
+   "quote": "Legislation will be brought forward to protect the victims of domestic violence and abuse.",
+   "source_made": "https://www.gov.uk/government/speeches/queens-speech-2017"
+  },
+  {
+   "candidate": "d_a642d2f6415f",
+   "title": "Reform mental health legislation",
+   "topic": "Health",
+   "quote": "My government will reform mental health legislation and ensure that mental health is prioritised in the National Health Service in England.",
+   "source_made": "https://www.gov.uk/government/speeches/queens-speech-2017"
+  },
+  {
+   "candidate": "d_2caba49e0112",
+   "title": "Introduce laws on courts and motor insurance premiums",
+   "topic": "Crime and justice",
+   "quote": "Legislation will also be introduced to modernise the courts system and to help reduce motor insurance premiums.",
+   "source_made": "https://www.gov.uk/government/speeches/queens-speech-2017"
+  },
+  {
+   "candidate": "d_26b75f41bb7d",
+   "title": "Spend at least 2% of national income on defence",
+   "topic": "Foreign affairs and defence",
+   "quote": "My ministers will continue to invest in our gallant Armed Forces, meeting the NATO commitment to spend at least two per cent of national income on defence, and delivering on the Armed Forces Covenant across the United Kingdom.",
+   "source_made": "https://www.gov.uk/government/speeches/queens-speech-2017"
+  },
+  {
+   "candidate": "d_b491c58bbe75",
+   "title": "New fast-track visa for doctors, nurses and health staff",
+   "topic": "Immigration and borders",
+   "quote": "Steps will be taken to grow and support the National Health Service’s workforce and a new visa will ensure qualified doctors, nurses and health professionals have fast-track entry to the United Kingdom.",
+   "source_made": "https://www.gov.uk/government/speeches/queens-speech-december-2019"
+  },
+  {
+   "candidate": "d_a177804f8db8",
+   "title": "Increase funding per pupil in every school",
+   "topic": "Education",
+   "quote": "To ensure every child has access to a high-quality education my Ministers will increase levels of funding per pupil in every school.",
+   "source_made": "https://www.gov.uk/government/speeches/queens-speech-december-2019"
+  },
+  {
+   "candidate": "d_80c87608797d",
+   "title": "Measures on flexible working and leave for unpaid carers",
+   "topic": "Jobs and pay",
+   "quote": "Measures will be brought forward to encourage flexible working, to introduce the entitlement to leave for unpaid carers and to help people save for later life.",
+   "source_made": "https://www.gov.uk/government/speeches/queens-speech-december-2019"
+  },
+  {
+   "candidate": "d_57037adba4ff",
+   "title": "Set up a Royal Commission on criminal justice",
+   "topic": "Crime and justice",
+   "quote": "My ministers will establish a Royal Commission to review and improve the efficiency and effectiveness of the criminal justice process.",
+   "source_made": "https://www.gov.uk/government/speeches/queens-speech-december-2019"
+  },
+  {
+   "candidate": "d_2117b0e5a833",
+   "title": "Armed Forces Covenant in law and at least 2% on defence",
+   "topic": "Foreign affairs and defence",
+   "quote": "My Government will honour the Armed Forces Covenant, which will be further incorporated into law, and the NATO commitment to spend at least two per cent of national income on defence.",
+   "source_made": "https://www.gov.uk/government/speeches/queens-speech-december-2019"
+  },
+  {
+   "candidate": "d_ae42b05c39f5",
+   "title": "Raise the National Insurance threshold to £9,500",
+   "topic": "Tax and spending",
+   "quote": "I am increasing, in just four weeks’ time, the National Insurance threshold from £8,632 to £9,500.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-speech-2020"
+  },
+  {
+   "candidate": "d_89fc1807696e",
+   "title": "Abolish the tampon tax",
+   "topic": "Tax and spending",
+   "quote": "I can also confirm, now we’ve left the EU, that I will abolish the tampon tax.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-speech-2020"
+  },
+  {
+   "candidate": "d_37b6c6fc3418",
+   "title": "£5bn emergency fund for the NHS and public services",
+   "topic": "Health",
+   "quote": "To support the NHS and other public services, I am also setting aside a £5bn emergency response fund - and will go further if necessary.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-speech-2020"
+  },
+  {
+   "candidate": "d_4fc69038f938",
+   "title": "£500m for charging hubs within 30 miles of every driver",
+   "topic": "Energy and environment",
+   "quote": "And we’re investing £500m to support the rollout of new rapid charging hubs, so that drivers are never more than 30 miles away from being able to charge up their car.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-speech-2020"
+  },
+  {
+   "candidate": "d_c858730c1865",
+   "title": "Double flood defence investment to £5.2bn over six years",
+   "topic": "Energy and environment",
+   "deadline": "2026-03-31",
+   "deadline_note": "over the next six years",
+   "quote": "And to protect people and over 300,000 properties, I’m doubling our investment in flood defences over the next six years to £5.2bn.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-speech-2020"
+  },
+  {
+   "candidate": "d_c691240fc4d5",
+   "title": "Two or more carbon capture and storage clusters by 2030",
+   "topic": "Energy and environment",
+   "deadline": "2030-12-31",
+   "deadline_note": "by 2030",
+   "quote": "I can announce today that we will invest at least £800m to establish two or more new Carbon Capture and Storage clusters by 2030.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-speech-2020"
+  },
+  {
+   "candidate": "d_edc2517d0a0c",
+   "title": "Create a £1 billion Building Safety Fund",
+   "topic": "Housing",
+   "quote": "So, today, I am creating a new Building Safety Fund worth £1 billion.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-speech-2020"
+  },
+  {
+   "candidate": "d_c3b724724487",
+   "title": "Act within the week on energy bills and energy supply",
+   "topic": "Energy and environment",
+   "quote": "I will take action this week to deal with energy bills and to secure our future energy supply.",
+   "source_made": "https://www.gov.uk/government/speeches/prime-minister-liz-trusss-statement-6-september-2022"
+  },
+  {
+   "candidate": "d_577644e7a4ee",
+   "title": "Cut everyone's energy bills by an expected £1,400",
+   "topic": "Energy and environment",
+   "quote": "So taken together, Mr Speaker, we are cutting everyone’s energy bills by an expected £1,400 this year.",
+   "source_made": "https://www.gov.uk/government/speeches/the-growth-plan-2022-speech"
+  },
+  {
+   "candidate": "d_0f19f63a7873",
+   "title": "Publish a Medium-Term Fiscal Plan",
+   "topic": "Tax and spending",
+   "quote": "In due course, we will publish a Medium-Term Fiscal Plan, setting out our responsible fiscal approach more fully.",
+   "source_made": "https://www.gov.uk/government/speeches/the-growth-plan-2022-speech"
+  },
+  {
+   "candidate": "d_8a8f660e6de9",
+   "title": "Introduce a bill on planning rules and EU-derived laws",
+   "topic": "Economy",
+   "quote": "We can announce that in the coming months, we will bring forward a new Bill to unpick the complex patchwork of planning restrictions and EU-derived laws that constrain our growth.",
+   "source_made": "https://www.gov.uk/government/speeches/the-growth-plan-2022-speech"
+  },
+  {
+   "candidate": "d_28009d5f969c",
+   "title": "Ask 120,000 more on Universal Credit to seek more work",
+   "topic": "Welfare and pensions",
+   "quote": "And we’ll ask around 120,000 more people on Universal Credit to take active steps to seek more and better paid work, or face having their benefits reduced.",
+   "source_made": "https://www.gov.uk/government/speeches/the-growth-plan-2022-speech"
+  },
+  {
+   "candidate": "d_62cd5698c6e0",
+   "title": "Legislate to make unions put pay offers to a member vote",
+   "topic": "Jobs and pay",
+   "quote": "We will legislate to require unions to put pay offers to a member vote, to ensure strikes can only be called once negotiations have genuinely broken down.",
+   "source_made": "https://www.gov.uk/government/speeches/the-growth-plan-2022-speech"
+  },
+  {
+   "candidate": "d_e8f5b98d6866",
+   "title": "Up to £500 million for science and tech scale-up funds",
+   "topic": "Economy",
+   "quote": "And, we will provide up to £500 million to support new innovative funds and attract billions of additional pounds into UK science and technology scale-ups.",
+   "source_made": "https://www.gov.uk/government/speeches/the-growth-plan-2022-speech"
+  },
+  {
+   "candidate": "d_bce443a61532",
+   "title": "Cancel the planned increase in Corporation Tax",
+   "topic": "Tax and spending",
+   "quote": "So I can therefore confirm that next year’s planned increase in Corporation Tax will be cancelled.",
+   "source_made": "https://www.gov.uk/government/speeches/the-growth-plan-2022-speech"
+  },
+  {
+   "candidate": "d_f496b288770d",
+   "title": "EU regulations to expire automatically by December 2023",
+   "topic": "Economy",
+   "deadline": "2023-12-31",
+   "deadline_note": "by December 2023",
+   "quote": "Firstly, we will automatically sunset EU regulations by December 2023, requiring departments to review, replace or repeal retained EU law.",
+   "source_made": "https://www.gov.uk/government/speeches/the-growth-plan-2022-speech"
+  },
+  {
+   "candidate": "d_908c47cb55a1",
+   "title": "First-time buyer relief on homes worth up to £625,000",
+   "topic": "Housing",
+   "quote": "And we’re going to increase the value of the property on which first time buyers can claim relief, from £500,000 to £625,000.",
+   "source_made": "https://www.gov.uk/government/speeches/the-growth-plan-2022-speech"
+  },
+  {
+   "candidate": "d_776f52576688",
+   "title": "Single higher rate of income tax of 40% from April 2023",
+   "topic": "Tax and spending",
+   "deadline": "2023-04-30",
+   "deadline_note": "from April 2023",
+   "quote": "From April 2023, we will have a single higher rate of income tax of 40 per cent.",
+   "source_made": "https://www.gov.uk/government/speeches/the-growth-plan-2022-speech"
+  },
+  {
+   "candidate": "d_4545e6faef98",
+   "title": "Cut the basic rate of income tax to 19p in April 2023",
+   "topic": "Tax and spending",
+   "deadline": "2023-04-30",
+   "deadline_note": "in April 2023",
+   "quote": "I can announce today that we will cut the basic rate of income tax to 19p in April 2023 – one year early.",
+   "source_made": "https://www.gov.uk/government/speeches/the-growth-plan-2022-speech"
+  },
+  {
+   "candidate": "d_b975e018bb24",
+   "title": "Cut the dividend allowance to £1,000, then £500",
+   "topic": "Tax and spending",
+   "deadline": "2024-04-30",
+   "deadline_note": "to £500 from April 2024",
+   "quote": "The dividend allowance will be cut from £2,000 to £1,000 next year and then to £500 from April 2024.",
+   "source_made": "https://www.gov.uk/government/speeches/the-autumn-statement-2022-speech"
+  },
+  {
+   "candidate": "d_0182a32eda7e",
+   "title": "Keep the defence budget at 2% of GDP or more",
+   "topic": "Foreign affairs and defence",
+   "quote": "I have asked for that vital work to be completed ahead of the next budget and today confirm we will continue to maintain the defence budget at least 2% of GDP to be consistent with our NATO commitment.",
+   "source_made": "https://www.gov.uk/government/speeches/the-autumn-statement-2022-speech"
+  },
+  {
+   "candidate": "d_eeff1f3409e2",
+   "title": "An extra £2.3 billion a year for schools",
+   "topic": "Education",
+   "quote": "I can announce today that next year and the year after, we will invest an extra £2.3 billion per year in our schools.",
+   "source_made": "https://www.gov.uk/government/speeches/the-autumn-statement-2022-speech"
+  },
+  {
+   "candidate": "d_4cae0d5adb64",
+   "title": "An extra £3.3 billion for the NHS in each of two years",
+   "topic": "Health",
+   "quote": "So because of difficult decisions taken elsewhere today I will increase the NHS budget, in each of the next two years, by an extra £3.3 billion.",
+   "source_made": "https://www.gov.uk/government/speeches/the-autumn-statement-2022-speech"
+  },
+  {
+   "candidate": "d_1f36f4ea5fb6",
+   "title": "Deliver the core Northern Powerhouse Rail",
+   "topic": "Other",
+   "quote": "So today I confirm that because of this decision, alongside Sizewell C, we will deliver the core Northern Powerhouse Rail.",
+   "source_made": "https://www.gov.uk/government/speeches/the-autumn-statement-2022-speech"
+  },
+  {
+   "candidate": "d_6ba40b3de036",
+   "title": "Energy Price Guarantee for 12 more months at £3,000",
+   "topic": "Energy and environment",
+   "quote": "From April, we will continue the Energy Price Guarantee for a further 12 months at a higher level of £3000 per year for the average household.",
+   "source_made": "https://www.gov.uk/government/speeches/the-autumn-statement-2022-speech"
+  },
+  {
+   "candidate": "d_744c8be44bce",
+   "title": "Cost of living payments of £900, £300 and £150",
+   "topic": "Welfare and pensions",
+   "quote": "At the same time, for the most vulnerable we will introduce additional cost of living payments next year, of £900 to households on means-tested benefits; £300 to pensioner households; and £150 for individuals on disability benefit.",
+   "source_made": "https://www.gov.uk/government/speeches/the-autumn-statement-2022-speech"
+  },
+  {
+   "candidate": "d_46db57d7dc7c",
+   "title": "Introduce the Advanced British Standard",
+   "topic": "Education",
+   "quote": "Steps will be taken to ensure young people have the knowledge and skills to succeed, through the introduction of the Advanced British Standard that will bring technical and academic routes into a single qualification.",
+   "source_made": "https://www.gov.uk/government/speeches/the-kings-speech-2023"
+  },
+  {
+   "candidate": "d_b2bacdc34910",
+   "title": "Introduce legislation to create a smokefree generation",
+   "topic": "Health",
+   "quote": "My Government will introduce legislation to create a smokefree generation by restricting the sale of tobacco so that children currently aged fourteen or younger can never be sold cigarettes, and restricting the sale and marketing of e-cigarettes to children.",
+   "source_made": "https://www.gov.uk/government/speeches/the-kings-speech-2023"
+  },
+  {
+   "candidate": "d_cb6463307cf9",
+   "title": "Introduce a bill to help leaseholders buy their freehold",
+   "topic": "Housing",
+   "quote": "My Ministers will bring forward a bill to reform the housing market by making it cheaper and easier for leaseholders to purchase their freehold and tackling the exploitation of millions of homeowners through punitive service charges.",
+   "source_made": "https://www.gov.uk/government/speeches/the-kings-speech-2023"
+  },
+  {
+   "candidate": "d_d0d622b14bc6",
+   "title": "Bill for tougher sentences for the most serious offenders",
+   "topic": "Crime and justice",
+   "quote": "A bill will be brought forward to ensure tougher sentences for the most serious offenders and increase the confidence of victims.",
+   "source_made": "https://www.gov.uk/government/speeches/the-kings-speech-2023"
+  },
+  {
+   "candidate": "d_a7454f49cbf1",
+   "title": "Use the Illegal Migration Act to stop Channel crossings",
+   "topic": "Immigration and borders",
+   "quote": "My Government will deliver on the Illegal Migration Act passed earlier this year and on international agreements, to stop dangerous and illegal Channel crossings and ensure it is the government, not criminal gangs, who decides who comes to this country.",
+   "source_made": "https://www.gov.uk/government/speeches/the-kings-speech-2023"
+  },
+  {
+   "candidate": "d_b06c68cd4227",
+   "title": "Defence review in the first year and path to 2.5% of GDP",
+   "topic": "Foreign affairs and defence",
+   "deadline": "2025-07-05",
+   "deadline_note": "within our first year in government",
+   "quote": "To ensure the UK is fully prepared to deal with these interconnected threats, Labour will conduct a Strategic Defence Review within our first year in government, and we will set out the path to spending 2.5 per cent of GDP on defence.",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "candidate": "d_35ff64721b74",
+   "title": "New returns and enforcement unit with 1,000 extra staff",
+   "topic": "Immigration and borders",
+   "quote": "Labour will set up a new returns and enforcement unit, with an additional 1,000 staff, to fast-track removals to safe countries for people who do not have the right to stay here.",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "candidate": "d_f8e00fd5cbfc",
+   "title": "No increase in National Insurance, Income Tax rates or VAT",
+   "topic": "Tax and spending",
+   "quote": "Labour will not increase taxes on working people, which is why we will not increase National Insurance, the basic, higher, or additional rates of Income Tax, or VAT.",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "candidate": "d_016191e02b45",
+   "title": "Fix one million more potholes in England each year",
+   "topic": "Other",
+   "quote": "We will fix an additional one million potholes across England in each year of the next parliament, funded by deferring the A27 bypass, which is poor value for money.",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "candidate": "d_434f4061ef57",
+   "title": "Introduce New Deal for Working People law within 100 days",
+   "topic": "Jobs and pay",
+   "deadline": "2024-10-13",
+   "deadline_note": "within 100 days",
+   "quote": "Labour will stop the chaos and turn the page to create a partnership between business and trade unions, by implementing ‘Labour’s Plan to Make Work Pay: Delivering a New Deal for Working People’ in full – introducing legislation within 100 days.",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "candidate": "d_16a4588e33e5",
+   "title": "Double onshore wind, triple solar, quadruple offshore wind",
+   "topic": "Energy and environment",
+   "deadline": "2030-12-31",
+   "deadline_note": "by 2030",
+   "quote": "To deliver our clean power mission, Labour will work with the private sector to double onshore wind, triple solar power, and quadruple offshore wind by 2030.",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "candidate": "d_32e8e0706cde",
+   "title": "An extra £6.6 billion to upgrade five million homes",
+   "topic": "Energy and environment",
+   "quote": "Labour will invest an extra £6.6 billion over the next parliament, doubling the existing planned government investment, to upgrade five million homes to cut bills for families.",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "candidate": "d_0471f38414fe",
+   "title": "Laws for Great British Railways and public train operators",
+   "topic": "Other",
+   "quote": "My Ministers will bring forward legislation to improve the railways by reforming rail franchising, establishing Great British Railways and bringing train operators into public ownership [Passenger Railway Services (Public Ownership) Bill, Rail Reform Bill].",
+   "source_made": "https://www.gov.uk/government/speeches/the-kings-speech-2024"
+  },
+  {
+   "candidate": "d_3e580016934b",
+   "title": "Plans to halve violence against women and girls",
+   "topic": "Crime and justice",
+   "quote": "My Government will bring forward plans to halve violence against women and girls.",
+   "source_made": "https://www.gov.uk/government/speeches/the-kings-speech-2024"
+  },
+  {
+   "candidate": "d_d24eef3668b5",
+   "title": "VAT on private school fees to fund 6,500 new teachers",
+   "topic": "Education",
+   "quote": "Measures will be brought forward to remove the exemption from Value Added Tax for private school fees, which will enable the funding of six and a half thousand new teachers.",
+   "source_made": "https://www.gov.uk/government/speeches/the-kings-speech-2024"
+  },
+  {
+   "candidate": "d_ba9d943b4243",
+   "title": "Introduce a law to end no fault evictions",
+   "topic": "Housing",
+   "quote": "Legislation will be introduced to give greater rights and protections to people renting their homes, including ending no fault evictions and reforming grounds for possession 9 [Renters’ Rights Bill].",
+   "source_made": "https://www.gov.uk/government/speeches/the-kings-speech-2024"
+  },
+  {
+   "candidate": "d_c6537e6ea939",
+   "title": "Introduce a bill to raise the cigarette age and limit vapes",
+   "topic": "Health",
+   "quote": "A Bill will be introduced to progressively increase the age at which people can buy cigarettes and impose limits on the sale and marketing of vapes [Tobacco and Vapes Bill].",
+   "source_made": "https://www.gov.uk/government/speeches/the-kings-speech-2024"
+  },
+  {
+   "candidate": "d_3c3788b2baa8",
+   "title": "Bring forward a 10-year plan for Britain",
+   "topic": "Other",
+   "deadline": "2026-12-31",
+   "deadline_note": "later this year",
+   "quote": "Later this year, I will bring forward a new plan for Britain, a 10-year plan, laying out a path from where we are now to where I believe we all want Britain to be, wherever we’re coming from, whatever party we support.",
+   "source_made": "https://www.gov.uk/government/speeches/andy-burnhams-first-speech-as-prime-minister-20-july-2026"
+  },
+  {
+   "candidate": "d_dd114d7d6f3e",
+   "title": "Build more council homes",
+   "topic": "Housing",
+   "quote": "And we will build more council homes.",
+   "source_made": "https://www.gov.uk/government/speeches/andy-burnhams-first-speech-as-prime-minister-20-july-2026"
+  },
+  {
+   "candidate": "d_cceb2461bc9e",
+   "title": "Introduce a Cost Control Framework for energy bills",
+   "topic": "Energy and environment",
+   "quote": "We will introduce a new Cost Control Framework to drive down all aspects of energy bills and I will scrap the upcoming Gas Shipper’s Obligation – a levy to fund hydrogen projects – and instead back those projects directly from government.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-2026-speech"
+  },
+  {
+   "candidate": "d_c4ded5439255",
+   "title": "Suspend tariffs on over 100 supermarket products",
+   "topic": "Economy",
+   "quote": "To help with the weekly shop, I am suspending tariffs on over 100 supermarket products to keep prices down.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-2026-speech"
+  },
+  {
+   "candidate": "d_66c7ea4e01c9",
+   "title": "No Income Tax for pensioners on a full State Pension or less",
+   "topic": "Welfare and pensions",
+   "quote": "For Pensioners, I am delivering the new Pension Tax Allowance – so that pensioners with income up to the value of the full new State Pension will not pay Income Tax in this Parliament.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-2026-speech"
+  },
+  {
+   "candidate": "d_28efc868608a",
+   "title": "Raise the National Minimum and Living Wages by 3.9%",
+   "topic": "Jobs and pay",
+   "quote": "And for 2.3 million of our lowest paid workers, I am increasing both the National Minimum Wage and the National Living Wage by 3.9%.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-2026-speech"
+  },
+  {
+   "candidate": "d_852caed091d9",
+   "title": "Paid parental leave for self-employed fathers and partners",
+   "topic": "Jobs and pay",
+   "quote": "And as a mark of respect for their role, I will make self-employed fathers and partners eligible for paid parental leave for the first time.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-2026-speech"
+  },
+  {
+   "candidate": "d_faf1a809d35d",
+   "title": "Raise tax on property and savings income by two points",
+   "topic": "Tax and spending",
+   "deadline": "2027-04-30",
+   "deadline_note": "from April 2027",
+   "quote": "And I am increasing the rates of tax on income from property and savings by a further two percentage points from April 2027, with no change to tax on income from dividends and no change to tax on income from employment.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-2026-speech"
+  },
+  {
+   "candidate": "d_1c9584f1f254",
+   "title": "Adjust the Triple Lock from 2030",
+   "topic": "Welfare and pensions",
+   "deadline": "2030-12-31",
+   "deadline_note": "from 2030",
+   "quote": "The Prime Minister has already announced that from 2030 we will adjust the Triple Lock, so that the State Pension rises every year and keeps pace with earnings and inflation.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-2026-speech"
+  },
+  {
+   "candidate": "d_463f9688a8c4",
+   "title": "Set out how defence will reach 3.5% of GDP by 2035",
+   "topic": "Foreign affairs and defence",
+   "deadline": "2027-12-31",
+   "deadline_note": "at the Spending Review next year",
+   "quote": "At the Spending Review next year, I confirm that I will set out the details of how we will meet our NATO commitment to spend 3.5% of GDP on defence by 2035, with a target date for 3% in 2030.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-2026-speech"
+  },
+  {
+   "candidate": "d_7f7355febc13",
+   "title": "Your First Home equity loans backed by £4.7bn",
+   "topic": "Housing",
+   "quote": "Your First Home – an equity loan scheme, which I’m funding today with £4.7bn of government-backed lending.",
+   "source_made": "https://www.gov.uk/government/speeches/budget-2026-speech"
+  },
+  {
+   "candidate": "d_c792acbe3016",
+   "title": "Renegotiate NAFTA, or end it until a new deal is signed",
+   "topic": "Economy",
+   "quote": "We will entirely renegotiate NAFTA into a deal that will either be good for us or will be terminated until a brand new and productive deal can be signed.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/remarks-the-economic-club-new-york-the-waldorf-astoria-new-york-city"
+  },
+  {
+   "candidate": "d_75a719d6b4c0",
+   "title": "Bring back trillions held overseas by firms, taxed at 10%",
+   "topic": "Tax and spending",
+   "quote": "On top of that, we will bring back trillions in business wealth parked overseas and tax it at a 10% rate.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/remarks-the-economic-club-new-york-the-waldorf-astoria-new-york-city"
+  },
+  {
+   "candidate": "d_7d7ee55a13d1",
+   "title": "Let US manufacturers fully expense new plants and equipment",
+   "topic": "Tax and spending",
+   "quote": "We will also allow U.S.-based manufacturers to fully expense the cost of new plants and equipment.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/remarks-the-economic-club-new-york-the-waldorf-astoria-new-york-city"
+  },
+  {
+   "candidate": "d_d59f575829d6",
+   "title": "Repeal and replace Obamacare",
+   "topic": "Health",
+   "quote": "I am going to lower you taxes; I am going to get rid of massive amounts of unnecessary regulations, on business and in your life; I'm going to unleash American energy; I'm going to repeal and replace Obamacare; I'm going to appoint Justices to the Supreme Court who will follow the Constitution; I'm going rebuild our depleted military and take care of our vets; I'm going to save your 2nd amendment",
+   "source_made": "https://www.presidency.ucsb.edu/documents/remarks-the-economic-club-new-york-the-waldorf-astoria-new-york-city"
+  },
+  {
+   "candidate": "d_5d2c2f9ab062",
+   "title": "Ask Congress for a $1 trillion infrastructure investment",
+   "topic": "Other",
+   "quote": "To launch our national rebuilding, I will be asking Congress to approve legislation that produces a $1 trillion investment in infrastructure of the United States—financed through both public and private capital—creating millions of new jobs.",
+   "source_made": "https://www.govinfo.gov/content/pkg/DCPD-201700150/html/DCPD-201700150.htm"
+  },
+  {
+   "candidate": "d_a02b906b5dad",
+   "title": "Stop drugs entering the US and expand addiction treatment",
+   "topic": "Crime and justice",
+   "quote": "We will stop the drugs from pouring into our country and poisoning our youth, and we will expand treatment for those who have become so badly addicted.",
+   "source_made": "https://www.govinfo.gov/content/pkg/DCPD-201700150/html/DCPD-201700150.htm"
+  },
+  {
+   "candidate": "d_4f7a32a66fe0",
+   "title": "Eradicate the US AIDS epidemic by the end of the decade",
+   "topic": "Health",
+   "deadline": "2029-12-31",
+   "deadline_note": "by the end of this decade",
+   "quote": "And because Congress was so good as to fund my request, new cures for childhood cancer, and we will eradicate the AIDS epidemic in America by the end of this decade.",
+   "source_made": "https://www.govinfo.gov/content/pkg/DCPD-202000058/html/DCPD-202000058.htm"
+  },
+  {
+   "candidate": "d_ad4ee57df850",
+   "title": "No funding or subsidy for healthcare that covers abortion",
+   "topic": "Health",
+   "quote": "We will not fund or subsidize healthcare that includes abortion coverage.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2016-republican-party-platform"
+  },
+  {
+   "candidate": "d_7839c26d9e80",
+   "title": "Take food stamps (SNAP) out of the Agriculture Department",
+   "topic": "Welfare and pensions",
+   "quote": "We will restore those provisions and, to correct a mistake made when the Food Stamp program was first created in 1964, separate the administration of SNAP from the Department of Agriculture.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2016-republican-party-platform"
+  },
+  {
+   "candidate": "d_bd92bb32b7d9",
+   "title": "Have Congress set national air quality standards",
+   "topic": "Energy and environment",
+   "quote": "We will restore to Congress the authority to set the National Ambient Air Quality Standards and modernize the permitting process under the National Environmental Policy Act so it can no longer invite frivolous lawsuits, thwart sorely needed projects, kill jobs, and strangle growth.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2016-republican-party-platform"
+  },
+  {
+   "candidate": "d_20119830b6a5",
+   "title": "End lending mandates on Fannie Mae, Freddie Mac and banks",
+   "topic": "Housing",
+   "quote": "We will end the government mandates that required Fannie Mae, Freddie Mac, and federally-insured banks to satisfy lending quotas to specific groups.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2016-republican-party-platform"
+  },
+  {
+   "candidate": "d_cdc8cb63626b",
+   "title": "No tax rises for anyone earning under $400,000 a year",
+   "topic": "Tax and spending",
+   "quote": "I will not raise taxes on anyone making under $400,000 a year.",
+   "source_made": "https://bidenwhitehouse.archives.gov/briefing-room/speeches-remarks/2023/02/07/remarks-of-president-joe-biden-state-of-the-union-address-as-prepared-for-delivery"
+  },
+  {
+   "candidate": "d_a461dea12130",
+   "title": "No cuts to Social Security or Medicare benefits",
+   "topic": "Welfare and pensions",
+   "quote": "I won’t cut a single Social Security or Medicare benefit.",
+   "source_made": "https://bidenwhitehouse.archives.gov/briefing-room/speeches-remarks/2023/02/07/remarks-of-president-joe-biden-state-of-the-union-address-as-prepared-for-delivery"
+  },
+  {
+   "candidate": "d_15d8ceac64b3",
+   "title": "Extend the Medicare Trust Fund by at least two decades",
+   "topic": "Health",
+   "quote": "In fact, I will extend the Medicare Trust Fund by at least two decades.",
+   "source_made": "https://bidenwhitehouse.archives.gov/briefing-room/speeches-remarks/2023/02/07/remarks-of-president-joe-biden-state-of-the-union-address-as-prepared-for-delivery"
+  },
+  {
+   "candidate": "d_fd2f17ed9c79",
+   "title": "Cap Affordable Care Act premiums at 8.5% of income",
+   "topic": "Health",
+   "quote": "We will make it easier for working families to afford high-quality insurance in the Affordable Care Act marketplaces by ensuring that no one pays more than 8.5 percent of their income in premiums and eliminating the cap on subsidies.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2020-democratic-party-platform"
+  },
+  {
+   "candidate": "d_2c58928609eb",
+   "title": "Repeal the Hyde Amendment; put reproductive rights in law",
+   "topic": "Health",
+   "quote": "We will repeal the Hyde Amendment, and protect and codify the right to reproductive freedom.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2020-democratic-party-platform"
+  },
+  {
+   "candidate": "d_438593f1817e",
+   "title": "Tuition-free public college for families under $125,000",
+   "topic": "Education",
+   "quote": "That is why we will make public colleges and universities tuition-free for students whose families earn less than $125,000—roughly 80 percent of the American people.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2020-democratic-party-platform"
+  },
+  {
+   "candidate": "d_341f65a7ccc8",
+   "title": "Restore US-Palestinian diplomatic ties and aid",
+   "topic": "Foreign affairs and defence",
+   "quote": "Democrats will restore U.S.-Palestinian diplomatic ties and critical assistance to the Palestinian people in the West Bank and Gaza, consistent with U.S. law.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2020-democratic-party-platform"
+  },
+  {
+   "candidate": "d_100f5d899029",
+   "title": "Tax credit of up to $15,000 for first-time home buyers",
+   "topic": "Housing",
+   "quote": "We will create a new tax credit of up to $15,000 to help first-time homebuyers, and will make the tax credit refundable and advanceable, so buyers can get assistance at the time of purchase, instead of having to wait until they file their taxes.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2020-democratic-party-platform"
+  },
+  {
+   "candidate": "d_1210049f5466",
+   "title": "Restore the full power of the Voting Rights Act",
+   "topic": "Elections and democracy",
+   "quote": "We will restore the full power of the Voting Rights Act and stamp out voter suppression in all its forms.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2020-democratic-party-platform"
+  },
+  {
+   "candidate": "d_f54d9fc4b895",
+   "title": "Build 500,000 electric vehicle charging stations",
+   "topic": "Energy and environment",
+   "quote": "We'll build a national network of 500,000 electric vehicle charging stations; begin to replace the poisonous lead pipes so every child, every American has clean water to drink at home and at school.",
+   "source_made": "https://www.govinfo.gov/content/pkg/DCPD-202200127/html/DCPD-202200127.htm"
+  },
+  {
+   "candidate": "d_3ba091cfca12",
+   "title": "Start fixing over 65,000 miles of highway and 1,500 bridges",
+   "topic": "Other",
+   "deadline": "2022-12-31",
+   "deadline_note": "this year",
+   "quote": "And tonight I'm announcing that, this year, we will start fixing over 65,000 miles of highway and 1,500 bridges in disrepair.",
+   "source_made": "https://www.govinfo.gov/content/pkg/DCPD-202200127/html/DCPD-202200127.htm"
+  },
+  {
+   "candidate": "d_1e3722d45a0d",
+   "title": "Cut credit card late fees from $32 to $8",
+   "topic": "Economy",
+   "quote": "My administration just announced we’re cutting credit card late fees from $32 to just $8.",
+   "source_made": "https://bidenwhitehouse.archives.gov/briefing-room/speeches-remarks/2024/03/07/remarks-of-president-joe-biden-state-of-the-union-address-as-prepared-for-delivery-2"
+  },
+  {
+   "candidate": "d_798ec499eb82",
+   "title": "Make Tax Cuts and Jobs Act provisions permanent",
+   "topic": "Tax and spending",
+   "quote": "Republicans will make permanent the provisions of the Trump Tax Cuts and Jobs Act that doubled the standard deduction, expanded the Child Tax Credit, and spurred Economic Growth for all Americans.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+  },
+  {
+   "candidate": "d_950e768c9d96",
+   "title": "End taxes on tips for restaurant and hospitality workers",
+   "topic": "Tax and spending",
+   "quote": "We will eliminate Taxes on Tips for millions of Restaurant and Hospitality Workers, and pursue additional Tax Cuts.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+  },
+  {
+   "candidate": "d_8b6ff7ad0b31",
+   "title": "Complete the border wall",
+   "topic": "Immigration and borders",
+   "quote": "We will complete the Border Wall, shift massive portions of Federal Law Enforcement to Immigration Enforcement, and use advanced technology to monitor and secure the Border.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+  },
+  {
+   "candidate": "d_bfdc69428333",
+   "title": "Bring back the travel ban",
+   "topic": "Immigration and borders",
+   "quote": "We will bring back the Travel Ban, and use Title 42 to end the child trafficking crisis by returning all trafficked children to their families in their Home Countries immediately.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+  },
+  {
+   "candidate": "d_4bb62bceabf5",
+   "title": "Offer a path to US citizenship for $5 million",
+   "topic": "Immigration and borders",
+   "quote": "For $5 million, we will allow the most successful, job-creating people from all over the world to buy a path to U.S. citizenship.",
+   "source_made": "https://www.govinfo.gov/content/pkg/DCPD-202500325/pdf/DCPD-202500325.pdf"
+  },
+  {
+   "candidate": "d_23f1e6ef90ea",
+   "title": "Close the US Department of Education",
+   "topic": "Education",
+   "quote": "We are going to close the Department of Education in Washington, D.C. and send it back to the States, where it belongs, and let the States run our educational system as it should be run.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+  },
+  {
+   "candidate": "d_233de8b7eadb",
+   "title": "Revoke China's most favoured nation trade status",
+   "topic": "Economy",
+   "quote": "Republicans will revoke China's Most Favored Nation status, phase out imports of essential goods, and stop China from buying American Real Estate and Industries.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+  },
+  {
+   "candidate": "d_a27b398b50cd",
+   "title": "Invest in an Iron Dome missile shield and higher troop pay",
+   "topic": "Foreign affairs and defence",
+   "quote": "We will invest in cutting-edge research and advanced technologies, including an Iron Dome Missile Defense Shield, support our Troops with higher pay, and get woke Leftwing Democrats fired as soon as possible.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+  },
+  {
+   "candidate": "d_3f644c809f86",
+   "title": "Give workers access to a federal-style retirement plan",
+   "topic": "Welfare and pensions",
+   "deadline": "2027-12-31",
+   "deadline_note": "next year",
+   "quote": "To remedy this gross disparity, I'm announcing that next year, my administration will give these often-forgotten American workers—great people; the people that built our country—access to the same type of retirement plan offered to every Federal worker.",
+   "source_made": "https://www.govinfo.gov/content/pkg/DCPD-202600136/pdf/DCPD-202600136.pdf"
+  },
+  {
+   "candidate": "d_f3fa5f9d592f",
+   "title": "Create a shipbuilding office and offer tax incentives",
+   "topic": "Economy",
+   "quote": "And for that purpose, I am announcing tonight that we will create a new Office of Shipbuilding in the White House and offer special tax incentives to bring this industry home to America, where it belongs.",
+   "source_made": "https://www.govinfo.gov/content/pkg/DCPD-202500325/pdf/DCPD-202500325.pdf"
+  },
+  {
+   "candidate": "d_10db99af6f64",
+   "title": "Restore reforms to expand veterans' healthcare choices",
+   "topic": "Health",
+   "quote": "We will restore Trump Administration reforms to expand Veterans' Healthcare Choices, protect Whistleblowers, and hold accountable poorly performing employees not giving our Veterans the care they deserve.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+  },
+  {
+   "candidate": "d_bcfd97921e5f",
+   "title": "Repeal President Biden's executive order on AI",
+   "topic": "Economy",
+   "quote": "We will repeal Joe Biden's dangerous Executive Order that hinders AI Innovation, and imposes Radical Leftwing ideas on the development of this technology.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+  }
+ ],
+ "considered": [
+  "d_f7f5a7cb22cb",
+  "d_7b3fb281157b",
+  "d_6a3909fe089d",
+  "d_6b44056cc789",
+  "d_01b3fa72015d",
+  "d_6212c15c4d86",
+  "d_71b6771b643a",
+  "d_0fd9da906e06",
+  "d_7b54305072bd",
+  "d_e35e74574cae",
+  "d_3dbc98ba1b30",
+  "d_c422cf097303",
+  "d_9abb6dffe723",
+  "d_3ffba0195ab4",
+  "d_75e30512d8a2",
+  "d_21e0175c6613",
+  "d_ebcc57c76619",
+  "d_0af358d59797",
+  "d_1ecd38f40802",
+  "d_fb4224774a76",
+  "d_d6714ea593ad",
+  "d_f91b28fa88ad",
+  "d_a77bf9326874",
+  "d_9b0f5fdd0285",
+  "d_66c1deae295f",
+  "d_39677200ef08",
+  "d_f3a125dd6e11",
+  "d_cb6dc5cf4c11",
+  "d_df229d8c0952",
+  "d_8c8f994989ae",
+  "d_9c69835d1d9b",
+  "d_7e01e99f9b0f",
+  "d_f0ed26f67a04",
+  "d_fc56f257530f",
+  "d_86dbbcebd74a",
+  "d_ea6f16067ead",
+  "d_c8595367579e",
+  "d_2e2f2c15d22b",
+  "d_c653695c5f20",
+  "d_30289ac24407",
+  "d_0bfad36854e2",
+  "d_8c5096528eca",
+  "d_70aa2edf60ba",
+  "d_524022da3abd",
+  "d_56c6c907a87d",
+  "d_a3a373d32659",
+  "d_9ebee1123bf9",
+  "d_40056c51bb8e",
+  "d_14a9a887933d",
+  "d_6039db93ad1a",
+  "d_32a09cb27141",
+  "d_e2c04e9af363",
+  "d_79712f1c0f85",
+  "d_267626abfc5e",
+  "d_346c87a2ebfd",
+  "d_15dc1d60738e",
+  "d_fcf22696da85",
+  "d_0abb3d124ddb",
+  "d_73649a59ac53",
+  "d_d9017ceef79a",
+  "d_4428ddccd0f5",
+  "d_52c4066e5c28",
+  "d_ca95bb9a275d",
+  "d_8fab1022b8b0",
+  "d_91cbd816fdea",
+  "d_979eb097a2e5",
+  "d_4ea249dcf606",
+  "d_92cba04e24d7",
+  "d_3f594781a8da",
+  "d_1a1634b2c2e7",
+  "d_0d087141fe03",
+  "d_b22424fac64e",
+  "d_d15bcef33f4b",
+  "d_f44d2a8957c3",
+  "d_2090102a403f",
+  "d_c8cba941ffc3",
+  "d_8372727ac13f",
+  "d_eaa077a164a9",
+  "d_3994fadbdd63",
+  "d_67e693a2ff49",
+  "d_f493d826b12f",
+  "d_081ef1562153",
+  "d_cddfa3d68d08",
+  "d_3261820aea15",
+  "d_1f32ca6dfc3d",
+  "d_3583ee88674f",
+  "d_596095e43aa2",
+  "d_6b825e744459",
+  "d_30bac4858369",
+  "d_09d4d12ddfb0",
+  "d_6e571e3e9e38",
+  "d_f8374c07ba94",
+  "d_53e24c8a3528",
+  "d_fc056982c7dd",
+  "d_a43091966c11",
+  "d_3f25fe6f170b",
+  "d_2c45a9e50869",
+  "d_b2e2d73657b6",
+  "d_83d1b79d349e",
+  "d_42e898c7af96",
+  "d_642617270a1f",
+  "d_ff1295cd3422",
+  "d_c3853b05673b",
+  "d_e5d6e2fe591f",
+  "d_66b9c9c5cf18",
+  "d_8d7b29724ce8",
+  "d_4352a244c877",
+  "d_400a79c2befb",
+  "d_73d513834af9",
+  "d_cafef84c31d9",
+  "d_5c922d3fa5de",
+  "d_8423a54cc5aa",
+  "d_5f56a57d8989",
+  "d_42d24d317a3a",
+  "d_109129bb2cf5",
+  "d_5894b7f26217",
+  "d_3c4a41bbe82b",
+  "d_9bf1b4b29844",
+  "d_5bafab39fede",
+  "d_fcd53e0ebda4",
+  "d_7dea85f05a44",
+  "d_c5faedaadfee",
+  "d_cfce00889ea0",
+  "d_a3f83d28238f",
+  "d_96b7ef288efd",
+  "d_17ec99764467",
+  "d_0f19f74af292",
+  "d_ea61d6af92c4",
+  "d_d6dcb3e64e75",
+  "d_a6790ac1b452",
+  "d_c520b1318ff2",
+  "d_bdef87e87aed",
+  "d_cfc12cb0efe2",
+  "d_64bf804227b8",
+  "d_58719693d63c",
+  "d_a76f353bdb23",
+  "d_0ac6ceed7636",
+  "d_1ed273fe25e8",
+  "d_552f961ed958",
+  "d_a8ea5831ce2f",
+  "d_0e465a6e3991",
+  "d_3e817648d8ec",
+  "d_a165449a1dd9",
+  "d_262129894a59",
+  "d_23518aa09f1c",
+  "d_eccd15a5d616",
+  "d_06ccef8eb988",
+  "d_ce73fef34737",
+  "d_6c3e49706bfe",
+  "d_c5fe4b9323cb",
+  "d_19269be4bad1",
+  "d_a405e2d6f7e2",
+  "d_b81af7b4bd1d",
+  "d_945348c52a5f",
+  "d_5703a2d8c000",
+  "d_a7d04ba8f9e8",
+  "d_59da92521fbe",
+  "d_079a9bbfbb86",
+  "d_4a6ba9ad49d7",
+  "d_f3e5838b96e4",
+  "d_7ba83da7c5f3",
+  "d_b8fb950e156e",
+  "d_155c23746d8c",
+  "d_de447ba7688b",
+  "d_fe41122fd7fe",
+  "d_143b1f95f33a",
+  "d_d537fbccd771",
+  "d_3ea1c65c60c8",
+  "d_887a7b1345cd",
+  "d_2975094575a9",
+  "d_d0d7660d1c4d",
+  "d_8628e7674240",
+  "d_3a18ce83e9dd",
+  "d_e8f59e444c41",
+  "d_6282a6dc5052",
+  "d_05cbed5e2c55",
+  "d_1ae430b62d9b",
+  "d_0b74b251fed2",
+  "d_0a924ae2ba7e",
+  "d_400d5641677c",
+  "d_418312f9bab6",
+  "d_33a65add5051",
+  "d_b1669b98a0f1",
+  "d_70fb57162616",
+  "d_5289a9fb9826",
+  "d_b54ab25aba04",
+  "d_6ff6596ad22b",
+  "d_9442bb7e5423",
+  "d_468412e8c1f9",
+  "d_f1071cd7103d",
+  "d_085e9974d304",
+  "d_5bb8a34ea207",
+  "d_6682176ce07a",
+  "d_217b6d43f5fc",
+  "d_0a53361a0457",
+  "d_e72584f75b86",
+  "d_8792dcdf2e32",
+  "d_2601e95e9709",
+  "d_8504f55e0775",
+  "d_22591b854abd",
+  "d_e7c627215f6b",
+  "d_817457479b63",
+  "d_7f0e91a2cd08",
+  "d_b51bd1e27182",
+  "d_cc4f01aa8b75",
+  "d_97cd93ca592d",
+  "d_d2105d735294",
+  "d_27b846ef9c8a",
+  "d_21a329f9bd1e",
+  "d_962f9ee9f5b4",
+  "d_a067a6bd4a7d",
+  "d_55d65f9e37fe",
+  "d_1b4a1ea0e344",
+  "d_1eb8dcc2e47a",
+  "d_74ee85c2591d",
+  "d_e4fd85b8f5d7",
+  "d_9bffe5f157b0",
+  "d_dc22cbc46d41",
+  "d_5ae843074835",
+  "d_138ae70d300c",
+  "d_7b51821732cc",
+  "d_829080fc2183",
+  "d_84701e6c1e2a",
+  "d_4a64bfa04cfc",
+  "d_bc84814b59e7",
+  "d_eb9c11af0155",
+  "d_247288a6564e",
+  "d_97521ed3653e",
+  "d_fba1ed948ca3",
+  "d_ac63a8b31f6d",
+  "d_5edeb58d91be",
+  "d_1edcf0a15a03",
+  "d_6cfb8bde59bf",
+  "d_6c55ef3f95b9",
+  "d_786536abdf13",
+  "d_e1c9dadc4565",
+  "d_67a7bd90930a",
+  "d_f6e8be7738e6",
+  "d_34bb3839e4dd",
+  "d_96ea428ec9fd",
+  "d_73667ea68b53",
+  "d_e671171685ff",
+  "d_44577fb1a66e",
+  "d_157a819cb99c",
+  "d_e168fee62649",
+  "d_e2466e9dc66d",
+  "d_b8630369c73b",
+  "d_b76529d13c4f",
+  "d_aaee2b7e8859",
+  "d_8529888f50b0",
+  "d_412a904563fb",
+  "d_1b7b52b696dc",
+  "d_4824208fc717",
+  "d_4669930ba67e",
+  "d_7b291e442fe2",
+  "d_fe486300bbdd",
+  "d_881fd93c51bd",
+  "d_a9bd36272e0d",
+  "d_f119e2391a57",
+  "d_66c77f0c79ae",
+  "d_89afb29df0ca",
+  "d_b530b752cccf",
+  "d_d4ad01c5927f",
+  "d_ebbf607fd75c",
+  "d_f20579132dd9",
+  "d_88e1434b3f7b",
+  "d_5a7b1c8c08eb",
+  "d_11be748df3ea",
+  "d_acdb2110f6bd",
+  "d_05c8242be8fc",
+  "d_4117093fc286",
+  "d_1d75f02d0628",
+  "d_13e98fba4816",
+  "d_87f4432d704c",
+  "d_3aa2ee82e1df",
+  "d_166ffb1a268c",
+  "d_8b852107bdb0",
+  "d_f2887b4d5e1d",
+  "d_7089030a43ca",
+  "d_99c531e9e024",
+  "d_57e1abf86dfe",
+  "d_224e1122fe16",
+  "d_257510af5793",
+  "d_6979a7282dc4",
+  "d_b8d744c6c264",
+  "d_16526fab9526",
+  "d_90d33bfd62f7",
+  "d_a09abd8b9f5e",
+  "d_6f43c479728a",
+  "d_721b5f5ed263",
+  "d_611ca41f23be",
+  "d_be762248133a",
+  "d_321d16301f98",
+  "d_8e26d0db2525",
+  "d_bd6515cadf8a",
+  "d_60015a71dc02",
+  "d_5f2c5da46e11",
+  "d_d53efb6d77aa",
+  "d_c0c043bbb76c",
+  "d_f8f6fe9e90c0",
+  "d_4317df7cb90a",
+  "d_816735d4ecc5",
+  "d_095949c9fa4d",
+  "d_c5a42d718964",
+  "d_2408ae9970c8",
+  "d_8de16f81e66e",
+  "d_51df08f6b2d7",
+  "d_b688af1886b7",
+  "d_40f5634f5c0c",
+  "d_cc4265334552",
+  "d_813bef1b9f68",
+  "d_98577042cd6b",
+  "d_541ec74a84c5",
+  "d_2c756a554a2c",
+  "d_b8526497390d",
+  "d_65070b2f0e33",
+  "d_c43925f6b17b",
+  "d_a8c1ea31b313",
+  "d_720404c8e9e3",
+  "d_17a94c0c7168",
+  "d_9aeca7f927cc",
+  "d_90573ba2bab4",
+  "d_63e4f8a66528",
+  "d_7491b01852e2",
+  "d_2fb48ba6ae30",
+  "d_aab6e2bb12c4",
+  "d_60b6ef587af3",
+  "d_fd8a2066b3d7",
+  "d_9e3a0db671bb",
+  "d_d401b1bd5b5d",
+  "d_371117f3fd09",
+  "d_8f0279e4e4eb",
+  "d_0810a6bc6821",
+  "d_66cf8e706222",
+  "d_6f527e14e36a",
+  "d_6ec2e07d5bda",
+  "d_a9f98c6796d2",
+  "d_439eafe1aad9",
+  "d_cf5df4bb2006",
+  "d_d8efda373446",
+  "d_5d992c956692",
+  "d_9328a079eb3b",
+  "d_5ba848cc07a3",
+  "d_81563def6765",
+  "d_ac6047c8b254",
+  "d_def385dc2718",
+  "d_ab952fc07093",
+  "d_bd7a99542019",
+  "d_7efeb1aaa727",
+  "d_cf286b9978bf",
+  "d_b0fdbeacd7fc",
+  "d_15109e4b843d",
+  "d_d65978f2cb6f",
+  "d_3e8ab04f53b9",
+  "d_987f96b8e2e6",
+  "d_f221952f95e6",
+  "d_4ec9774f8252",
+  "d_610b40514818"
+ ]
+}
