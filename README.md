@@ -49,9 +49,10 @@ feed) nor their promise trackers are stored: the site links to them instead. If 
 `pipeline/config/checkers.yml` says how to switch its records on. FRED's terms forbid storing its data, so US figures
 come from the agencies that publish them.
 
-**Whose fact-checks are kept.** Only those of people in the roster of office-holders, and of the parties, governments
-and listed public figures in `pipeline/config/claimants.yml`. Fact-checks of viral posts, social media accounts and
-private people are left out before they reach the ledger (`pipeline/scope.py`).
+**Whose fact-checks are kept.** Only those of people the linker can tie to an office-holder in the roster, and of the
+parties, governments and listed public figures in `pipeline/config/claimants.yml`. Fact-checks of viral posts, social
+media accounts and private people are left out before they reach the ledger (`pipeline/scope.py`), and so are people who
+only share a name with a state legislator or with a politician in the other country.
 
 ## How it keeps itself up to date
 
@@ -105,7 +106,7 @@ The contract is in `pipeline/AI.md` and the agent's instructions are in `AGENT.m
   somewhere private to keep their transcripts.
 - **Add a promise by hand.** Add it to `pipeline/config/promises.yml` with the exact quote and a link to where it was made.
 - **Add a document for the AI pass to read.** Add it to `pipeline/config/documents.yml`.
-- **Fix a wrong link between a name and a person.** Add the name to `pipeline/config/aliases.yml` with the right id, or with no id to stop it being linked at all.
+- **Fix a wrong link between a name and a person.** Add the name to `pipeline/config/aliases.yml` with the right id, or with no id to stop it being linked at all. For one single record, use `claim_links.yml`.
 - **Keep fact-checks of a public figure who is not an office-holder** (a candidate, a cabinet member): add the name to `pipeline/config/claimants.yml`.
 - **Map a fact-checker's label** that shows as "No rating given": add it to `pipeline/config/labels.yml`.
 - **Mark an AI finding as reviewed**: edit the record in `ledger/` and commit; the history stays in git.
@@ -138,7 +139,8 @@ python tests/make_preview.py             # an invented data set for trying the p
 
 - Fact-checkers and trackers choose what to look at. Counts reflect attention as well as conduct, and people cannot be ranked by them.
 - Different fact-checkers use different scales. They are mapped to a common five-step scale in `pipeline/config/labels.yml`; a label that does not fit is shown as "No rating given" with the fact-checker's own wording.
-- A name is linked to a person only when the roster leaves no doubt who is meant, so some records are not attached to a profile. Where a member of Congress shares a full name with a legislator in another state (a handful of senators do), neither is linked by name alone until `aliases.yml` says who is meant.
+- A name is linked to a person only when the roster leaves no doubt who is meant, so some records are not attached to a profile. A House member who shares a full name with a legislator in another state is not linked by name alone; a sitting senator is.
+- A fact-check of a state legislator is stored only once it has been tied to them by hand in `claim_links.yml`, because so many share names with other people. Some state-level fact-checks are therefore missing.
 - The linker cannot see a candidate or commentator who is not in the roster and shares a full name with someone who is. If one turns up on the wrong page, give the name no id in `aliases.yml` and it is never linked again.
 - AI assessments are written by a model from the evidence linked on each record. They are labelled, they can be wrong, and nobody has reviewed one unless it says so.
 - A promise the AI pass finds in a document is published only after code has fetched that document and found the quote in it word for word. If the document cannot be read on a run, the promise waits.

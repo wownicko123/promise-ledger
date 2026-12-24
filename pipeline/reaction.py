@@ -41,6 +41,7 @@ import random
 import re
 import secrets
 import sys
+import time
 import urllib.parse
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -115,8 +116,8 @@ DEFAULTS = {
     "tracked": {"max_names": 200, "interview_days": 30, "extra": [], "phrases": {}, "deny": [], "common_words": [],
                 "allow": [], "articles": {}},
     "sources": {
-        "bluesky": {"enabled": True, "windows_per_day": 4, "limit": 100, "delay_seconds": 1.0, "max_requests": 800,
-                    "sample_per_name_day": 200, "signed_in_pages": 3},
+        "bluesky": {"enabled": True, "windows_per_day": 4, "limit": 100, "delay_seconds": 0.4, "max_requests": 800,
+                    "max_minutes": 14, "sample_per_name_day": 200, "signed_in_pages": 3},
         "youtube": {"enabled": True, "pages_per_video": 5, "max_videos": 50, "daily_for_days": 14, "weekly_until_days": 56,
                     "max_requests": 250, "delay_seconds": 0.2, "retention_months": 36},
         "wikipedia": {"enabled": True, "window_days": 30, "max_requests": 200, "delay_seconds": 0.5},
@@ -175,6 +176,7 @@ def load_config(path: Path) -> dict:
     b["max_requests"] = _num(b["max_requests"], 800, 0, CEILING["bluesky_requests"])
     b["sample_per_name_day"] = _num(b["sample_per_name_day"], 200, 1, CEILING["bluesky_sample"])
     b["signed_in_pages"] = _num(b["signed_in_pages"], 3, 1, CEILING["bluesky_pages"])
+    b["max_minutes"] = _num(b["max_minutes"], 14, 1, 30)
 
     y = c["sources"]["youtube"]
     y["pages_per_video"] = _num(y["pages_per_video"], 5, 1, CEILING["youtube_pages"])
@@ -980,6 +982,11 @@ def _bluesky_page(data, day: str, person: Tracked, seen_text: set, seen_author: 
     return texts
 
 
+def starting_at(day: str, names: int) -> int:
+    """Which name to begin with. A different one each day, so that when the time runs out it is never the same people who are left as gaps."""
+    return dt.date.fromisoformat(day).toordinal() * 37 % names if names else 0
+
+
 def fetch_bluesky(info: dict, cfg: dict, tracked: list[Tracked], days: list[str], store: Store, tally: Tally, env) -> str:
     """Read each tracked name's posts for each day, label them and keep the counts. Returns '' or why the source failed."""
     c = cfg["sources"]["bluesky"]
@@ -999,7 +1006,9 @@ def fetch_bluesky(info: dict, cfg: dict, tracked: list[Tracked], days: list[str]
             host, headers, info["signed_in"] = signed_host, signed_headers, "yes"
     windows = c["windows_per_day"]
     salt = secrets.token_bytes(16)                                # a new secret each run, so author fingerprints mean nothing afterwards
-    todo = [(day, p) for day in days for p in tracked]
+    turn = starting_at(days[0], len(tracked)) if days else 0
+    todo = [(day, p) for day in days for p in tracked[turn:] + tracked[:turn]]
+    started = time.monotonic()
     stop, failed_in_a_row, used_before = "", 0, 0
 
     def read(day: str, p: Tracked, spare: int):
@@ -1041,6 +1050,10 @@ def fetch_bluesky(info: dict, cfg: dict, tracked: list[Tracked], days: list[str]
             continue
         if api.left < windows:
             stop = f"request budget of {c['max_requests']} used up"
+            info["gaps"] += 1
+            continue
+        if time.monotonic() - started > c["max_minutes"] * 60:
+            stop = f"time allowance of {c['max_minutes']} minutes used up"      # what was read is kept; the rest is a gap
             info["gaps"] += 1
             continue
         spare = windows * (len(todo) - i - 1) + windows           # requests the names still to come will need

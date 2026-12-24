@@ -385,7 +385,7 @@ def merge(records: list, via: str, root: Path, complete: bool, feed_keys=frozens
     """
     outside = 0
     if scope is not None:
-        kept = [r for r in records if scope.keep(r.get("speaker", ""))]
+        kept = [r for r in records if scope.keep(r)]
         outside, records = len(records) - len(kept), kept
     existing = ledger_store.load_claims(root)
     by_key: dict = {}

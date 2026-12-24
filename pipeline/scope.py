@@ -5,12 +5,17 @@ governments. Fact-checkers also check viral posts, social media accounts and pri
 site that filed those under names would be building a record about people who never asked to be
 public. So a fact-check is kept only when its claimant is
 
-  1. someone in the roster of office-holders (whether or not the linker could tell which of two
-     namesakes was meant), or
-  2. a name listed in `config/claimants.yml`: parties, governments and offices, plus public
-     figures outside the roster that the owner has added by hand.
+  1. a name listed in `config/claimants.yml`: parties, governments and offices, plus public
+     figures outside the roster that the owner has added by hand;
+  2. someone the linker ties to a person in the roster of office-holders (link.py); or
+  3. the name of someone in national office in the country the fact-checker covers, when the linker
+     cannot tell which of two namesakes is meant (both are politicians).
 
-Anything else is left out before it reaches the ledger: not stored, not published, not counted.
+A name shared only with a state legislator, a mayor or a politician in the other country is NOT enough: that is
+how a parent in an election advert, or a doctor in a viral video, would end up here under their own name. When
+such a record really is the politician's, tie it to them by hand in `config/claim_links.yml` and it is kept.
+
+Anything else is left out before it reaches the ledger: not stored, not published, not counted by name.
 """
 from __future__ import annotations
 
@@ -22,6 +27,7 @@ import yaml
 
 import common
 from common import CONFIG, LEDGER, name_key
+from link import Linker
 
 
 def _plain(name: str) -> str:
@@ -33,31 +39,46 @@ def _plain(name: str) -> str:
 
 
 class Scope:
-    def __init__(self, people: list[dict], listed: list[str]):
-        self.people: set[str] = set()
-        for p in people:
-            for n in [p.get("name", "")] + list(p.get("aliases", []) or []):
-                k = name_key(n)
-                if len(k.split()) >= 2:              # a single word is never a person's whole name
-                    self.people.add(k)
-        self.listed = {_plain(n) for n in listed if isinstance(n, str) and _plain(n)}
-        self.listed_people = {name_key(n) for n in listed if isinstance(n, str) and len(name_key(n).split()) >= 2}
+    def __init__(self, people: list[dict], listed: list[str], linker: Linker | None = None):
+        self.linker = linker or Linker(people)
+        self.names: dict[str, str] = {}                       # comparison form -> the name as the list gives it
+        for n in listed:
+            if isinstance(n, str) and n.strip():
+                self.names[_plain(n)] = n.strip()
+                self.names.setdefault(_plain(re.sub(r"\([^)]*\)", " ", n)), n.strip())
+        self.listed_people = {name_key(n): n.strip() for n in listed if isinstance(n, str) and len(name_key(n).split()) >= 2}
 
     @classmethod
     def load(cls, root: Path = LEDGER, config: Path | None = None) -> "Scope":
         people: list[dict] = []
         for f in sorted((Path(root) / "people").glob("*.jsonl")):
             people += common.read_jsonl(f)
-        f = Path(config) if config else CONFIG / "claimants.yml"
-        data = (yaml.safe_load(f.read_text(encoding="utf-8")) or {}) if f.exists() else {}
-        listed = [n for group in (data.values() if isinstance(data, dict) else []) for n in (group or [])]
-        return cls(people, listed)
+        return cls(people, listed_claimants(config))
 
-    def keep(self, speaker: str) -> bool:
-        """True when a fact-check of this claimant belongs in the ledger."""
+    def listed_as(self, speaker: str) -> str:
+        """The list's own spelling of a listed party, government or public figure, or "" when it is not listed."""
+        if not isinstance(speaker, str) or not speaker.strip():
+            return ""
+        bare = re.sub(r"\([^)]*\)", " ", speaker)            # "Democratic Unionist Party (DUP)"
+        return self.names.get(_plain(speaker)) or self.names.get(_plain(bare)) or self.listed_people.get(name_key(speaker)) or ""
+
+    def keep(self, rec: dict) -> bool:
+        """True when this fact-check record belongs in the ledger."""
+        speaker = rec.get("speaker") if isinstance(rec, dict) else None
         if not isinstance(speaker, str) or not speaker.strip():
             return False
-        if _plain(speaker) in self.listed:
+        if self.listed_as(speaker):
             return True
-        k = name_key(speaker)
-        return len(k.split()) >= 2 and (k in self.people or k in self.listed_people)
+        if rec.get("id") in self.linker.claim_links:
+            return self.linker.claim_links[rec["id"]] is not None
+        if self.linker.match_claim(rec):
+            return True
+        also, _ = self.linker.reach.get(rec.get("checker"), ((), ""))
+        return self.linker.national_namesake(speaker, rec.get("country", ""), also)
+
+
+def listed_claimants(config: Path | None = None) -> list[str]:
+    """Every name in config/claimants.yml, whatever group it is under."""
+    f = Path(config) if config else CONFIG / "claimants.yml"
+    data = (yaml.safe_load(f.read_text(encoding="utf-8")) or {}) if f.exists() else {}
+    return [n for group in (data.values() if isinstance(data, dict) else []) for n in (group or [])]

@@ -66,8 +66,9 @@ sources:
     enabled: true
     windows_per_day: 4    # four 6-hour windows per name per day (a search without a login returns one page only)
     limit: 100            # posts per call, the most the search allows
-    delay_seconds: 1.0    # one request a second
+    delay_seconds: 0.4    # between requests; the public search allows several a second
     max_requests: 800     # per run: 200 names x 4 windows
+    max_minutes: 14       # then stop and keep what was read: names not reached are gaps, and each day starts at a different name
     sample_per_name_day: 200   # after duplicates are removed, a random 200 posts per name per day are labelled
     signed_in_pages: 3    # with BLUESKY_HANDLE and BLUESKY_APP_PASSWORD set: pages read per window, while requests remain
 

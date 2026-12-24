@@ -218,9 +218,10 @@ class World:
             http.s = FakeSession(self.net, http.s.headers)
             return http
         if monkeypatch is None:
-            R.make_http, common.time.sleep = fake_http, lambda s: None
+            R.make_http, common.time.sleep, R.starting_at = fake_http, (lambda s: None), (lambda day, names: 0)
         else:
             monkeypatch.setattr(R, "make_http", fake_http)
+            monkeypatch.setattr(R, "starting_at", lambda day, names: 0)       # a fixed order, so the tests can say who comes first
             monkeypatch.setattr(common.time, "sleep", lambda s: None)
 
     def config(self, cfg: dict):
@@ -903,3 +904,31 @@ if __name__ == "__main__":
         dry_run(Path(rest[0]) if rest else Path(tempfile.mkdtemp(prefix="reaction-dry-run-")))
     else:
         sys.exit(pytest.main([__file__, "-q"]))
+
+
+def test_when_the_time_runs_out_what_was_read_is_kept_and_the_rest_is_a_gap(w, monkeypatch):
+    for name in ("Testa Alderwick", "Testa Corriedale", "Testo Bramhall"):
+        w.net.set_posts(name, DAY, {0: mix(DAY, 0, 12, 12, 12)})
+    w.set("sources.bluesky.max_minutes", 1)
+    looks = iter([0, 0, 61] + [200] * 50)                         # the start, the look before the first name, the look before the second
+    real = common.time.monotonic
+    monkeypatch.setattr(R, "time", type("Clock", (), {"monotonic": staticmethod(lambda: next(looks)), "sleep": staticmethod(lambda s: None)}))
+    w.run(max_names=3)
+    s = w.status["reaction: Bluesky"]
+    assert s["ok"] is False and "time allowance of 1 minutes used up" in s["error"] and s["name_days_stored"] == 1 and s["gaps"] == 2
+    assert w.status["reaction: totals file"]["ok"] and len(w.out["people"]) == 1       # the file is still written, with the one that was read
+    assert common.time.monotonic is real
+
+
+def test_each_day_starts_at_a_different_name(w, monkeypatch):
+    monkeypatch.undo()                                            # the shared set-up pins the order; this test is about the order
+    days = [f"2026-12-{d:02d}" for d in range(1, 15)]
+    assert len({R.starting_at(d, 145) for d in days}) == 14 and all(0 <= R.starting_at(d, 145) < 145 for d in days)
+    assert R.starting_at("2026-12-01", 0) == 0
+
+
+def test_the_first_name_of_the_day_is_the_one_read_first(w, monkeypatch):
+    monkeypatch.setattr(R, "starting_at", lambda day, names: 1)
+    w.run(max_names=3)
+    asked = [c.query["q"] for c in w.net.hits("api.bsky.app")]
+    assert "Corriedale" in asked[0] and "Bramhall" in asked[4] and "Alderwick" in asked[8]

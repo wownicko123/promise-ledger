@@ -21,7 +21,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 70
     env:
       PL_CONTACT: ${{ secrets.PL_CONTACT }}
       HF_HOME: ${{ github.workspace }}/.cache/huggingface
@@ -76,7 +76,7 @@ jobs:
       - name: Public reaction (totals only)
         id: reaction
         continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 25          # the step has its own clock (max_minutes in reaction.yml); this only catches a hang
         run: python pipeline/reaction.py
         env:
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}

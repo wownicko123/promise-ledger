@@ -15,13 +15,24 @@ Rules, in order:
   3. One candidate in the record's own country at national level: linked, unless someone else in
      that country's roster shares the name and sits in a different state or nation (then nobody
      can tell from the name alone who is meant), or the record names a state that is not theirs.
+     A US senator in office on the day is linked all the same when the namesakes are only state
+     legislators or mayors: every fact-checker on the list covers national politics.
      A national candidate in the other country is linked only if they held executive office
-     (President, Vice President, Prime Minister), because fact-checkers do check foreign leaders.
+     (President, Vice President, Prime Minister), because fact-checkers do check foreign leaders,
+     or if the fact-checker is listed as covering that country too (`also_covers` in checkers.yml:
+     the BBC writes about Congress; no US fact-checker is assumed to mean a UK backbencher).
   4. A state, devolved or local candidate is linked only when the record names the same state or
      nation, since thousands of legislators share names with other people. The one exception is a
      state governor whose name nobody else in the roster shares: governors are checked nationally,
      usually with no state named.
-  5. Two or more candidates that these rules cannot separate: not linked.
+  5. Among several, someone in national office or a governor on the very day is preferred to people
+     whose time in office only came close: in 2021 "Ron DeSantis" is the governor, not the former
+     congressman the roster lists separately.
+  6. Two or more candidates that these rules cannot separate: not linked.
+
+For a fact-check, match_claim() applies two more things first: `config/claim_links.yml`, where a single
+record is tied to a person (or to nobody) by hand after reading it, and the fact-checker's own patch
+(`area` in checkers.yml: FactCheckNI means the Assembly member, The Ferret the MSP).
 
 What these rules cannot see: a candidate, commentator or private person who is not in the roster
 and shares a full name with someone who is. Rule 1's switch-off is the remedy once one is noticed.
@@ -33,6 +44,8 @@ from collections import defaultdict
 import yaml
 
 from common import CONFIG, gen_suffix, name_key
+
+NATIONAL_SENATE = "US Senate"
 
 EXECUTIVE_BODIES = {"President", "Vice President"}
 EXECUTIVE_TITLES = {"Prime Minister"}
@@ -66,8 +79,27 @@ def _full(name: str) -> tuple[str, str]:
     return name_key(name), gen_suffix(name)
 
 
+def _covers(role: dict, on: str) -> bool:
+    """True if a dated role includes the day. An open start or end counts as open."""
+    return (role.get("start") or "0000") <= on <= (role.get("end") or "9999")
+
+
+def _serving(p: dict, on: str, body: str = "") -> bool:
+    """True if the person held a role (in this body, when one is named) on the very day."""
+    if len(on or "") < 10 or not on[:4].isdigit():
+        return False
+    return any(_covers(r, on) and (not body or r.get("body") == body) for r in p.get("roles", []))
+
+
+def _read(name: str) -> dict:
+    f = CONFIG / name
+    data = (yaml.safe_load(f.read_text(encoding="utf-8")) or {}) if f.exists() else {}
+    return data
+
+
 class Linker:
-    def __init__(self, people: list[dict], aliases: dict[str, str] | None = None):
+    def __init__(self, people: list[dict], aliases: dict[str, str] | None = None,
+                 claim_links: dict | None = None, checkers: list | None = None):
         self.by_id = {p["id"]: p for p in people}
         self.index: dict[str, list[dict]] = defaultdict(list)
         self.suffixes: dict[tuple[str, str], set[str]] = defaultdict(set)     # (key, person id) -> suffixes the roster gives that form
@@ -90,11 +122,40 @@ class Linker:
         self.aliases = {_full(k): v for k, v in (aliases or {}).items() if v in self.by_id}
         self.never = {_full(k) for k, v in (aliases or {}).items() if v is None or v == ""}
         self.ambiguous: dict[str, int] = defaultdict(int)
+        # records tied to a person, or to nobody, by hand: {"c_…": "us:…"} or {"c_…": None}
+        links = _read("claim_links.yml") if claim_links is None else claim_links
+        self.claim_links = {str(k): v for k, v in (links if isinstance(links, dict) else {}).items() if v is None or v in self.by_id}
+        # what each fact-checker covers besides its own country's national politics
+        listed = _read("checkers.yml") if checkers is None else checkers
+        listed = listed.get("checkers") if isinstance(listed, dict) else listed
+        self.reach = {c.get("name"): (tuple(c.get("also_covers") or ()), c.get("area") or "") for c in listed or [] if isinstance(c, dict)}
+
+    def match_claim(self, rec: dict) -> str | None:
+        """Who made a fact-checked claim, or None. Used by the build and by scope.py, so both always agree."""
+        if rec.get("id") in self.claim_links:
+            return self.claim_links[rec["id"]]
+        also, patch = self.reach.get(rec.get("checker"), ((), ""))
+        on = rec.get("said_on") or rec.get("reviewed_on") or ""
+        speaker, country, area = rec.get("speaker", ""), rec.get("country", ""), rec.get("area", "") or ""
+        found = self.match(speaker, country, area, on, also)
+        if found or area or not patch:
+            return found
+        # the checker's own patch only ever finds devolved or state politicians: it never overrules a national namesake
+        near = self.match(speaker, country, patch, on)
+        return near if near and self.by_id[near].get("level") != "national" else None
+
+    def national_namesake(self, speaker: str, country: str, also: tuple = ()) -> bool:
+        """True when the name is that of someone in national office in this country, even if it is not clear who is meant."""
+        k, gen = _full(speaker)
+        if len(k.split()) < 2 or (k, gen) in self.never:
+            return False
+        return any(p.get("level") == "national" and p.get("country") in (country, *also)
+                   and (gen in self.generation[p["id"]] if gen else True) for p in self.index.get(k, []))
 
     def _unclear(self, k: str) -> None:
         self.ambiguous[k] += 1
 
-    def match(self, speaker: str, country: str = "", area: str = "", on: str = "") -> str | None:
+    def match(self, speaker: str, country: str = "", area: str = "", on: str = "", also: tuple = ()) -> str | None:
         k, gen = _full(speaker)
         if not k or (k, gen) in self.never:
             return None
@@ -118,9 +179,14 @@ class Linker:
         active = [p for p in cands if _active(p, on)]
         if active:                                # namesakes from another era are set aside by the date
             cands = active
+        serving = [p for p in cands if _serving(p, on)]
+        if len(serving) == 1 and serving[0].get("country") == country \
+                and (serving[0].get("level") == "national" or _serving(serving[0], on, "Governor")):
+            cands = serving                       # the one in national office, or the governor, on the very day
 
         nat_home = [p for p in cands if p.get("level") == "national" and p.get("country") == country]
-        nat_away = [p for p in cands if p.get("level") == "national" and p.get("country") != country and _is_executive(p)]
+        nat_away = [p for p in cands if p.get("level") == "national" and p.get("country") != country
+                    and (_is_executive(p) or p.get("country") in also)]
         local = [p for p in cands if p.get("level") != "national" and area and p.get("area") == area
                  and (not country or p.get("country") == country)]
 
@@ -137,7 +203,7 @@ class Linker:
                 self._unclear(k)
                 return None
             # someone else in this country's roster has the same name and sits somewhere else: the name alone cannot say who
-            if not _is_executive(nat) and any(
+            if not _is_executive(nat) and not _serving(nat, on, NATIONAL_SENATE) and any(
                     o["id"] != nat["id"] and o.get("country") == country and (o.get("area") or "") != (nat.get("area") or "")
                     and not (area and o.get("area") != area) for o in cands):
                 self._unclear(k)

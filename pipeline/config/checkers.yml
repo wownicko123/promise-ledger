@@ -12,6 +12,10 @@
 #                subdomain; upper or lower case makes no difference. Never list a bare suffix like "co.uk".
 #   country      US or UK: which country's politics this fact-checker mainly covers.
 #   note         why it is here and what is known about its ratings.
+#   also_covers  optional. Other countries whose national politicians this fact-checker regularly checks
+#                (the BBC checks members of Congress). Without it, a name that only matches a politician
+#                in the other country is not linked, because it is usually somebody else.
+#   area         optional. The state or nation whose own politicians it covers (FactCheckNI: Northern Ireland).
 #   uk_sections  optional. Folder names in the review's address that mark it as UK coverage for a
 #                fact-checker that is otherwise filed under the US. Whole folder names only:
 #                /world/uk/story matches "uk"; /article/uk-factcheck-story does not.
@@ -89,16 +93,19 @@ checkers:
   - name: BBC
     sites: [bbc.co.uk, bbc.com]
     country: UK
+    also_covers: [US]
     note: BBC Verify, earlier Reality Check. No fixed scale.
 
   - name: The Ferret Fact Service
     sites: [theferret.scot]
     country: UK
+    area: Scotland
     note: Scotland. Scale True, Mostly True, Half True, Mostly False, False, FFS!, Unsupported.
 
   - name: FactCheckNI
     sites: [factcheckni.org]
     country: UK
+    area: Northern Ireland
     note: >-
       Northern Ireland. Scale Accurate, Accurate with considerations, Inaccurate with considerations,
       Inaccurate, Unsubstantiated, Mixture, It's complicated.

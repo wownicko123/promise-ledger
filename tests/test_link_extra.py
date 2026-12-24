@@ -165,3 +165,14 @@ def test_an_unchanged_record_is_restamped_about_monthly_and_a_changed_one_at_onc
     day["now"] = dt.date(2026, 6, 1) + dt.timedelta(days=ledger_store.STAMP_DAYS + 14)
     ledger_store.upsert_claims([claim(0, "True")] + [claim(n) for n in range(1, 40)], "one", root=tmp_path)
     assert all(r["last_seen"] == day["now"].isoformat() for r in ledger_store.load_claims(tmp_path).values())   # by then every record has been re-stamped
+
+
+def test_a_sitting_senator_is_linked_although_a_state_legislator_elsewhere_shares_the_name():
+    senator = person("us:S8", "Tam Invented", "US Senate", area="SC", roles=[{"body": "US Senate", "start": "2013-01-02", "end": ""}])
+    mayor = person("usst:pa1", "Tam Invented", "Mayor", level="local", area="PA", roles=[{"body": "Mayor", "start": "2014-01-01", "end": ""}])
+    lk = Linker([senator, mayor], aliases={}, claim_links={}, checkers=[])
+    assert lk.match("Tam Invented", "US", on="2023-05-22") == "us:S8"
+    assert lk.match("Tam Invented", "US", "PA", on="2023-05-22") is None                       # the record names the mayor's state
+    assert lk.match("Tam Invented", "US", on="2011-05-22") is None                             # before the Senate: the name alone cannot say who
+    member = dict(senator, id="us:H8", body="US House", roles=[{"body": "US House", "start": "2013-01-02", "end": ""}])
+    assert Linker([member, mayor], aliases={}, claim_links={}, checkers=[]).match("Tam Invented", "US", on="2023-05-22") is None   # not for the House

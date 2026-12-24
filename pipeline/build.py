@@ -370,7 +370,9 @@ class Build:
             reviewed = src.get("reviewed_on", "") or ""
             pid = src.get("person_id")
             if pid not in self.by_id:      # the ledger leaves this empty; a hand-set id is kept only if it is real
-                pid = self.linker.match(src.get("speaker", ""), country, own_area or src.get("area", ""), said or reviewed)
+                pid = self.linker.match_claim({**src, "area": own_area or src.get("area", "")})
+            if pid:                        # a claim belongs to the country of the politician who made it, whoever checked it
+                country = self.by_id[pid].get("country") or country
             filed = reviewed or said or src.get("first_seen", "") or ""
             if not re.match(r"^\d{4}", filed):
                 undated += 1               # nothing says when: it cannot be filed under a year
@@ -378,6 +380,7 @@ class Build:
             year = int(filed[:4])
             rec = {k: src.get(k, "") for k in CLAIM_FIELDS}
             rec["person_id"] = pid
+            rec["country"] = country
             rec["area"] = own_area or src.get("area", "") or ""
             rec["checker_site"] = src.get("checker_site") or site_of(src.get("url", ""))
             rec["topics"] = list(src.get("topics") or []) or self.topics.match(src.get("text", ""), src.get("title", ""))
