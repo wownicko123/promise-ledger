@@ -43,6 +43,7 @@ import re
 import secrets
 import sys
 import time
+import unicodedata
 import urllib.parse
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -82,6 +83,7 @@ BSKY_OPT_OUT = "!no-unauthenticated"      # the label on accounts that hide thei
 YT_URL = "https://youtube.googleapis.com/youtube/v3/commentThreads"
 WIKI_URL = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/"
             "{article}/daily/{start}/{end}")
+WIKIDATA_URL = "https://www.wikidata.org/w/api.php"        # the English article's title for a person whose record has a Wikidata id and no title
 
 # ---------------------------------------------------------------- the tone model
 
@@ -216,6 +218,7 @@ class Tracked(NamedTuple):
     why: str           # office, extra, interview or most-linked
     article: str       # English Wikipedia article title, or "" when none is recorded
     own: str           # the person's own Bluesky handle or account id if the record gives one, else ""
+    wikidata: str = ""  # Wikidata id from the record, used only to look up a missing article title
 
 
 def load_people(ledger: Path) -> dict[str, dict]:
@@ -230,7 +233,8 @@ def load_people(ledger: Path) -> dict[str, dict]:
             if isinstance(r, dict) and isinstance(r.get("id"), str) and PERSON_ID.match(r["id"]) and isinstance(r.get("name"), str) and r["name"].strip():
                 people[r["id"]] = {"id": r["id"], "name": r["name"].strip(), "country": r.get("country", ""), "body": r.get("body", ""),
                                    "current": r.get("current") is True, "ids": r.get("ids") if isinstance(r.get("ids"), dict) else {},
-                                   "roles": r.get("roles") if isinstance(r.get("roles"), list) else []}
+                                   "roles": r.get("roles") if isinstance(r.get("roles"), list) else [],
+                                   "aliases": [a for a in r.get("aliases") or [] if isinstance(a, str) and a.strip()]}
     return people
 
 
@@ -274,9 +278,34 @@ def _title(value) -> str:
     return s if s and len(s) <= 200 and not re.search(r"[\n\r@]|://", s) else ""
 
 
+_INITIAL = re.compile(r"^[A-Z]\.$")
+_SUFFIX = re.compile(r",?\s+(?:Jr|Sr|II|III|IV)\.?$")
+_PEER = {"Lord", "Lady", "Baroness", "Baron", "Viscount", "Viscountess", "Earl", "Countess"}
+
+
+def _folded(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFKD", s.lower()) if c.isalpha())
+
+
+def common_name(person: dict, cfg: dict) -> str:
+    """The name people write. A roster gives "Charles E. Schumer"; posts say "Chuck Schumer", and so does the title of the
+    person's Wikipedia article, which by that site's own rule is the name most used. The title is taken only if its last word is in the
+    roster's name; a title that keeps an initial ("Robert F. Kennedy Jr.") is left whole. Without one, middle initials and "Jr." go."""
+    name = " ".join(person["name"].split())
+    title = " ".join(re.sub(r"\s*\([^)]*\)", "", article_for(person, cfg)).split())
+    if title and " " in title and _folded(_SUFFIX.sub("", title).split()[-1]) in _folded(name):
+        return title if any(_INITIAL.match(w) for w in title.split()[1:]) else _SUFFIX.sub("", title)
+    if name.split()[0] in _PEER:                                  # "Lord Mandelson": posts say "Peter Mandelson", which the record lists as an alias
+        plain = next((a for a in person.get("aliases") or [] if len(a.split()) > 1 and a.split()[0] not in _PEER), "")
+        name = " ".join(plain.split()) or name
+    first, *rest = _SUFFIX.sub("", name).split()
+    kept = [w for w in rest if not _INITIAL.match(w)]
+    return " ".join([first, *kept]) if kept else name
+
+
 def phrase_for(person: dict, cfg: dict) -> str:
-    """The search phrase for a person: the name on their record, or the phrase the config gives for their id."""
-    s = cfg["tracked"]["phrases"].get(person["id"]) or person["name"]
+    """The search phrase for a person: the phrase the config gives for their id, or else the name people write."""
+    s = cfg["tracked"]["phrases"].get(person["id"]) or common_name(person, cfg)
     return re.sub(r'["@:/\\\s]+', " ", s).strip()[:80].strip()      # no quotes, and nothing that could turn it into a handle or a link
 
 
@@ -300,7 +329,8 @@ def unsuitable(person: dict, phrase: str, cfg: dict) -> str:
 
 def as_tracked(person: dict, why: str, cfg: dict) -> Tracked:
     own = str(person["ids"].get("bluesky") or "").strip().lower().lstrip("@")
-    return Tracked(person["id"], person["name"], phrase_for(person, cfg), why, article_for(person, cfg), own)
+    item = str(person["ids"].get("wikidata") or "").strip()
+    return Tracked(person["id"], person["name"], phrase_for(person, cfg), why, article_for(person, cfg), own, item if re.fullmatch(r"Q[1-9]\d{0,11}", item) else "")
 
 
 def choose_tracked(cfg: dict, people: dict[str, dict], interviews: list[dict], config_dir: Path, data_dir: Path,
@@ -758,6 +788,15 @@ class Store:
         if dropped:
             s.notes.append(f"{dropped} stored entr(ies) were not in the documented shape and were left out")
         return s
+
+    def drop_other_phrases(self, people: dict[str, dict], cfg: dict) -> None:
+        """Totals found with a phrase that is no longer the person's are about other posts: that series starts again."""
+        gone = [k for k, q in self.query.items() if k[0] == "people" and k[1] in people and q != f'"{phrase_for(people[k[1]], cfg)}"']
+        for k in gone:
+            for part in (self.tone, self.volume, self.query):
+                part.pop(k, None)
+        if gone:
+            self.notes.append(f"{len(gone)} series started again because the search phrase changed")
 
     # ---- changes made by a fetch
 
@@ -1331,18 +1370,42 @@ def fetch_youtube(info: dict, cfg: dict, interviews: list[dict], today: dt.date,
 
 # ================================================================ source: Wikipedia pageviews
 
+def wikidata_titles(api: Api, items: list[str], n: Counter) -> dict[str, str]:
+    """The English Wikipedia title for each Wikidata id, as Wikidata links them. An id with no English article is simply missing."""
+    out: dict[str, str] = {}
+    for i in range(0, len(items), 50):                            # the most ids one call may name
+        got = api.get(WIKIDATA_URL, params={"action": "wbgetentities", "ids": "|".join(items[i:i + 50]), "props": "sitelinks", "sitefilter": "enwiki", "format": "json"})
+        found = got.data.get("entities") if isinstance(got.data, dict) else None
+        if got.error or not isinstance(found, dict):
+            n["wikidata_calls_failed"] += 1
+            break
+        for item, e in found.items():
+            link = ((e.get("sitelinks") or {}).get("enwiki") or {}) if isinstance(e, dict) and isinstance(e.get("sitelinks"), dict) else {}
+            if item in items and _title(link.get("title")):
+                out[item] = _title(link["title"])
+    return out
+
+
 def fetch_wikipedia(info: dict, cfg: dict, tracked: list[Tracked], today: dt.date, store: Store) -> str:
     """Daily views of each tracked person's English Wikipedia article. One call per person; titles are never guessed."""
     c = cfg["sources"]["wikipedia"]
     n = Counter()
+    api = Api(make_http(c["delay_seconds"], c["max_requests"]))
+    asked = [p for p in tracked if not p.article and p.wikidata]
+    titles = wikidata_titles(api, [p.wikidata for p in asked], n) if asked else {}
+    for p in asked:                                               # Wikidata not answering today: the title used last time still holds
+        if p.wikidata not in titles and n["wikidata_calls_failed"] and p.id in store.views:
+            titles[p.wikidata] = store.views[p.id]["article"]
+    tracked = [p if p.article else p._replace(article=titles.get(p.wikidata, "")) for p in tracked]
     with_title = [p for p in tracked if p.article]
     info.update({"names": len(tracked), "no_article_title_on_record": len(tracked) - len(with_title), "asked": 0, "with_data": 0,
                  "not_found": 0, "days_received": 0, "requests": 0, "stopped": "", "http": {}, "counts": {},
                  "contact_in_user_agent": bool(os.environ.get("PL_CONTACT", "").strip()),
                  "note": "response shape follows Wikimedia's documentation; A5 could not confirm it with a live call"})
+    info["titles_from_wikidata"] = sum(1 for p in asked if titles.get(p.wikidata))
     if not with_title:
+        info.update({"requests": api.http.count, "http": dict(api.seen), "counts": dict(sorted(n.items()))})
         return ""
-    api = Api(make_http(c["delay_seconds"], c["max_requests"]))
     start = (today - dt.timedelta(days=c["window_days"])).strftime("%Y%m%d")
     end = (today - dt.timedelta(days=1)).strftime("%Y%m%d")
     stop, failed_in_a_row = "", 0
@@ -1435,6 +1498,7 @@ def run(ledger: Path, days: int = 1, max_names: int | None = None, today: dt.dat
         return report
 
     people = load_people(ledger)
+    store.drop_other_phrases(people, cfg)
     interviews = load_interviews(ledger)
     tracked, who = choose_tracked(cfg, people, interviews, config.parent, Path(data_dir) if data_dir else DOCS_DATA, today, max_names)
     print(f"reaction: tracking {len(tracked)} people: " + ", ".join(p.name for p in tracked[:12]) + (" …" if len(tracked) > 12 else ""), flush=True)

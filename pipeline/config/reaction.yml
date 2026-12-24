@@ -34,10 +34,13 @@ tracked:
   #  - "uk:10766"
   #  - "Alma S. Adams"
 
-  # The search phrase is the name on the person's record, in quotes. Where posts write the name another way,
-  # give the phrase to search for instead (id: phrase). Use a form the record itself lists as an alias.
+  # The search phrase, in quotes, is the name people write: the title of the person's Wikipedia article without
+  # its "(politician)" or "Jr." ("Chuck Schumer", not "Charles E. Schumer"), a peer's own name, or else the name on the record
+  # without middle initials. Where posts write it another way still, give the phrase here (id: phrase),
+  # in a form the record itself lists as an alias. When a phrase changes, that person's totals start again.
   phrases:
     "us:V000137": "JD Vance"     # the record's name is "J.D. Vance"; its own alias and Wikipedia title are "JD Vance"
+    "uk:24773": "Matt Hancock"   # the record's name is "Matthew Hancock"
 
   # Never searched for, whatever the lists above say. Use this for a name that other people share,
   # because a phrase search would collect posts about all of them. Give a person id or the exact record name.
@@ -54,10 +57,11 @@ tracked:
                  day, price, cash, banks, bond, north, south, east, west, best, good, wise, sharp, swift, strong, love, moon, snow]
   allow: []
 
-  # English Wikipedia article titles for people whose record has none (ids.wikipedia), for the pageviews measure.
-  # A title is never guessed: with no title here and none on the record, that person has no pageviews series.
+  # English Wikipedia article titles for people whose record has neither a title (ids.wikipedia) nor a Wikidata id that leads to one.
+  # A title is never guessed: with none of the three, that person has no pageviews series.
   articles:
-    "uk:10766": "Andy Burnham"      # the UK roster carries no Wikipedia titles, so the Prime Minister's is given here
+    "uk:10766": "Andy Burnham"
+    "us:cab-robert-f-kennedy-jr": "Robert F. Kennedy Jr."      # also makes this the search phrase: "Robert Kennedy" is his father
 
 # ---------------------------------------------------------------- sources
 
@@ -89,7 +93,7 @@ sources:
   wikipedia:              # pageviews of the person's English Wikipedia article: a measure of attention, not of tone
     enabled: true
     window_days: 30       # each run asks for the last 30 days in one call and replaces those days
-    max_requests: 200     # one call per tracked person per run
+    max_requests: 200     # one call per tracked person per run, and one to Wikidata for the titles the records lack
     delay_seconds: 0.5    # one request at a time
 
 # Not built, on purpose (see A5): X, Reddit, Threads, Facebook, Instagram, TikTok, Google Trends. Mastodon stays off.

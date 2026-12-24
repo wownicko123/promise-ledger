@@ -52,7 +52,7 @@ from common import clean, iso_date, read_json, read_jsonl, write_json  # noqa: E
 REGISTER = "Promise ledger register"     # the same name as register.TRACKER
 MIN_PERSON, MIN_PLACE, MIN_GOVERNMENT = 5, 10, 5
 MAX_CLAIMS, MAX_PROMISES = 40, 20        # the newest records passed in full; the counts cover all of them
-DEFAULT_LIMITS = {"interviews": 3, "summaries": 60, "promises": 15, "new_promises": 60, "candidates": 600}
+DEFAULT_LIMITS = {"interviews": 3, "summaries": 60, "promises": 20, "new_promises": 15, "candidates": 300}
 UK_NATIONS = ["England", "Scotland", "Wales", "Northern Ireland"]
 SECTION = {"person": "people", "place": "places", "government": "governments"}
 REASSESS_DAYS = 60                       # config/ai.yml: reassess_after_days

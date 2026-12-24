@@ -148,6 +148,30 @@ left office with the promise unmet is `broken` only once the promise's deadline 
 or another government did the thing or undid it, say so in `why`.
 `why` is at most 60 words and states evidence. Echo the item's `digest` unchanged.
 
+**Close cases** are settled the same way for every party, place and country. All assessments since 24 December 2026 follow these rules:
+
+- *Two promises in one sentence.* Judge the one the `title` names. If the title names both, `kept` needs both; one of two is `partly-kept`.
+  Where the quote also promises a result ("…so that…"), say whether the result came.
+- *Done late.* `partly-kept` if the same party's government did it within about a year after the deadline; `broken` if later than that, or if
+  another party's government did it. `why` says when it was done and by whom.
+- *Later reversed by another government.* The status is about the deadline; `why` adds the reversal. *Done, then undone or lost within the same term:* `partly-kept`.
+- *No date, and it could never have been finished within the term* (a railway, a ten-year programme). `broken` if that government dropped it,
+  otherwise `not-rated`, and `why` says where it stood at the end of the term.
+- *"Ask Congress for", "bring forward a Bill", "publish", "consult".* The step itself is the test. `why` says what became of it, so that nobody reads "kept" as more than it is.
+- *"We will not …".* Tested over the whole term: `in-progress` while it runs with no breach. One clear breach is `broken`; a disputed one is `partly-kept` or `not-rated`, with the dispute in `why`.
+- *Decided in time, in force later.* If the promise was to pass a law, set up a fund or body, set a target or publish something, that act is the test, and `why` says when it
+  takes effect. If it was a ban, a right, a payment or a service, people must have it: decided before the deadline and in force only after it is `partly-kept`; while the term runs it is `in-progress`.
+- *Money.* An announcement, allocation or estimate shows money set aside, not spent: say which it is. `kept` needs it to have been provided.
+- *A budget plan* ("my budget invests $X in Y"). Judged by the enacted budget for the same period: the full sum for the same purpose is `kept`, most of it `partly-kept`, less than half or
+  nothing `broken` once that budget is final (`stalled` while it is open). Compare the same purpose, funds and years, and use `not-rated` if that cannot be done. `why` says who decides the budget.
+- `partly-kept` is for something finished in a weaker form, or late. While the term still runs and work goes on, use `in-progress`.
+
+**Pages that code cannot read.** A number in `why` may rest only on a page code can open (at most 3 MB for a page, 8 MB for a PDF). These sites turned code away in December 2026; cite
+them only beside a page that opens, and put their figures into words ("about half", "before the deadline"): congress.gov, federalregister.gov, gao.gov, cbo.gov, bls.gov, dol.gov, state.gov, ssa.gov, ofcom.org.uk,
+bills.parliament.uk, hansard.parliament.uk, publications.parliament.uk, committees.parliament.uk, commonslibrary.parliament.uk, questions-statements.parliament.uk, electoralcommission.org.uk,
+england.nhs.uk, and the main sites of Colorado, Kansas, Maine, Michigan and Tennessee. These opened: gov.uk, legislation.gov.uk, ons.gov.uk, nao.org.uk, obr.uk, instituteforgovernment.org.uk, gov.scot, gov.wales,
+govinfo.gov, whitehouse.gov and its archives, presidency.ucsb.edu, cms.gov, irs.gov, bea.gov, eia.gov, epa.gov, federalreserve.gov, house.gov and senate.gov sites, and most states' legislatures and governors.
+
 **Add** promises from `ledger/ai/work/documents.json`, up to `limits.new_promises`, taking governments, states and nations in turn.
 Code has read the documents in `pipeline/config/documents.yml` and lists the sentences that may be commitments (`candidates`), word for word.
 Choose one only if it is a whole sentence, clearly the maker's own promise, and names an action or outcome that can later be tested.

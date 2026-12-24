@@ -19,8 +19,8 @@ The dry run (`--check`) applies exactly the same checks as Apply, prints one lin
 `ledger/ai/work/index.json`
 
 ```json
-{"generated": "…", "limits": {"interviews": 3, "summaries": 60, "promises": 15, "new_promises": 60, "candidates": 600},
- "interviews": ["iv_…"], "summaries": 42, "promises": 15, "candidates": 600,
+{"generated": "…", "limits": {"interviews": 3, "summaries": 60, "promises": 20, "new_promises": 15, "candidates": 300},
+ "interviews": ["iv_…"], "summaries": 42, "promises": 20, "candidates": 300,
  "waiting": {"interviews": 1, "summaries": 42, "promises": 15}}
 ```
 

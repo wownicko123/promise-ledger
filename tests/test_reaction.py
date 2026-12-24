@@ -89,6 +89,7 @@ class Net:
         self.posts: dict = {}        # (query, since) -> list of pages, each a list of posts
         self.comments: dict = {}     # video id -> list of pages, each a list of comment threads
         self.views: dict = {}        # article title -> [(timestamp, views)]
+        self.titles: dict = {}       # Wikidata id -> English article title
         self.always_cursor = True    # the real search hands back a cursor even to callers who may not use it
         self.script: dict = {}       # host -> function(call) giving (status, body) or None to carry on as normal
 
@@ -119,6 +120,9 @@ class Net:
                 status, data = self._youtube(call)
             elif call.host == "wikimedia.org":
                 status, data = self._wikimedia(call)
+            elif call.host == "www.wikidata.org":
+                status, data = 200, {"entities": {q: {"type": "item", "id": q, "sitelinks": {"enwiki": {"site": "enwiki", "title": self.titles[q], "badges": []}} if q in self.titles else {}}
+                                                  for q in call.query["ids"].split("|")}, "success": 1}
             else:
                 raise AssertionError(f"a test made a request to a host that is not a fixture: {call.host}{call.path}")
         r = requests.Response()
@@ -311,6 +315,37 @@ def test_tracked_extra_deny_allow_phrase_and_interview_speakers(w):
     assert tracked[0].phrase == "T. Alderwick x"                  # quotes and @ can never reach a query
     assert note["not_matched"] == ["Nobody Atall", "Testa Corriedale"]      # a name two people share is not guessed
     assert note["left_out"] == {"denied in config": 2, "one-word name": 1}
+
+
+def test_the_search_phrase_is_the_name_people_write(w):
+    cfg = R.load_config(w.cfg_dir / "reaction.yml")
+    cfg["tracked"]["phrases"] = {"us:P1": "Test Phrase"}
+
+    def phrase(name, title="", aliases=(), pid="us:X1"):
+        return R.phrase_for({"id": pid, "name": name, "ids": {"wikipedia": title} if title else {}, "aliases": list(aliases)}, cfg)
+    assert phrase("Charles E. Testwick", "Chuck Testwick") == "Chuck Testwick"
+    assert phrase("Mark E. Testwick", "Mark Testwick (Ohio politician)") == "Mark Testwick"
+    assert phrase("Robert P. Testwick, Jr.", "Bob Testwick Jr.") == "Bob Testwick"
+    assert phrase("Robert F. Testwick Jr.", "Robert F. Testwick Jr.") == "Robert F. Testwick Jr."      # the initial tells him from his father
+    assert phrase("Kamala D. Testwick") == "Kamala Testwick" and phrase("J. Testo Bramwell") == "J. Testo Bramwell" and phrase("Joe Testwick, III") == "Joe Testwick"
+    assert phrase("Testa Alderwick", "List of senators from Ohio") == "Testa Alderwick"                 # a title that is not the person's name
+    assert phrase("Lord Testwick of Foy", aliases=["Lord Testwick of Foy and Hartle", "Peter Testwick"]) == "Peter Testwick"
+    assert phrase("Baroness Testwick") == "Baroness Testwick"                                           # no plain name on the record
+    assert phrase("José Testó", "José Testó") == "José Testó" and phrase("Beto O’Testo", "Beto O'Testo") == "Beto O'Testo"
+    assert phrase("Charles E. Testwick", "Chuck Testwick", pid="us:P1") == "Test Phrase"
+
+
+def test_a_changed_phrase_starts_the_series_again(w):
+    w.net.set_posts("Testa Alderwick", DAY, {0: mix(DAY, 0, 12, 14, 16)})
+    w.run(max_names=1)
+    assert w.entry(A)["n"] == 42
+    w.set("tracked.phrases", {A: "President Alderwick"})
+    d2 = "2026-12-24"
+    w.net.set_posts("President Alderwick", d2, {0: mix(d2, 0, 11, 11, 11)})
+    w.run(max_names=1, today=dt.date(2026, 12, 25))
+    e = w.entry(A)
+    assert (e["query"], e["n"], e["from"]) == ('"President Alderwick"', 33, d2)
+    assert w.status["reaction: totals file"]["notes"] == ["1 series started again because the search phrase changed"]
 
 
 def test_config_cannot_lift_a_limit(w):
@@ -667,6 +702,30 @@ def test_wikipedia_pageviews(w, capsys):
     w.net.views["Testa Alderwick"] = [("2026122300", 700), ("2026122400", 800)]
     w.run(max_names=1, today=dt.date(2026, 12, 25))
     assert w.out["attention"][A]["days"] == [["2026-12-22", 500], ["2026-12-23", 700], ["2026-12-24", 800]]
+    nothing_invented(w, capsys)
+
+
+def test_a_missing_article_title_is_looked_up_by_wikidata_id(w, capsys):
+    w.set("sources.bluesky.enabled", False)
+    rows = [{**p, "ids": {"wikidata": "Q77"}} if p["id"] == C else p for p in PEOPLE if p["country"] == "UK"]
+    common.write_jsonl(w.ledger / "people" / "uk-commons.jsonl", rows)
+    w.net.titles["Q77"] = "Testa Corriedale (British politician)"
+    w.net.views.update({"Testa Alderwick": [("2026122300", 650)], "Testa Corriedale (British politician)": [("2026122300", 90)]})
+    w.run(max_names=2)
+    assert [(c.host, c.query.get("ids")) for c in w.net.calls][0] == ("www.wikidata.org", "Q77")
+    assert w.out["attention"][C] == {"source": "Wikipedia pageviews", "article": "Testa Corriedale (British politician)", "days": [[DAY, 90]]}
+    s = w.status["reaction: Wikipedia pageviews"]
+    assert (s["titles_from_wikidata"], s["no_article_title_on_record"], s["requests"]) == (1, 0, 3)
+    # Wikidata not answering: the title used last time still holds. No English article: no series, and nothing is guessed.
+    w.net.script["www.wikidata.org"] = lambda call: (503, {"error": "invented"})
+    w.net.views["Testa Corriedale (British politician)"] = [("2026122400", 95)]
+    w.run(max_names=2, today=dt.date(2026, 12, 25))
+    assert w.out["attention"][C]["days"] == [[DAY, 90], ["2026-12-24", 95]] and w.status["reaction: Wikipedia pageviews"]["counts"] == {"wikidata_calls_failed": 1}
+    w.net.script.clear()
+    w.net.titles.clear()
+    (w.ledger / "reaction.json").unlink()
+    w.run(max_names=2)
+    assert C not in w.out["attention"] and w.status["reaction: Wikipedia pageviews"]["no_article_title_on_record"] == 1
     nothing_invented(w, capsys)
 
 

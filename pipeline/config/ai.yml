@@ -8,9 +8,9 @@
 limits:
   interviews: 3       # interviews to check per run
   summaries: 60       # person, place and government summaries per run
-  promises: 15        # register promises to assess per run
-  new_promises: 400   # promises the run may propose from the documents in documents.yml. Raised for the first fill on 24 December 2026: 60 afterwards
-  candidates: 2400    # sentences documents.py may offer per run, shared out so that every government, state and nation gets its turn. First fill: 600 afterwards
+  promises: 20        # register promises to assess per run: the new ones, and those due a second look
+  new_promises: 15    # promises the run may propose from the documents in documents.yml. Fewer than are assessed, so that none waits long for a status
+  candidates: 300     # sentences documents.py may offer per run, shared out so that every government, state and nation gets its turn
 
 # How many sentences of one document may be offered at a time. An official document under an open licence gives
 # its next best as earlier ones are dealt with. For a party's own document the number is all it will ever give:
