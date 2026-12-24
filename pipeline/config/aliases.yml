@@ -27,3 +27,9 @@ Vaughan Gething: uk:26184
 Joseph R. Biden Jr.: us:B000444
 Joseph Biden Jr.: us:B000444
 Joe Biden Jr.: us:B000444
+# Robert F. Kennedy Jr. is in the roster (cabinet.yml); his father, a senator until 1968, is not. Without the "Jr." the name
+# alone cannot say which of them is meant, so the bare forms are switched off.
+Robert F. Kennedy:
+Robert Kennedy:
+Robert Francis Kennedy:
+Bobby Kennedy:

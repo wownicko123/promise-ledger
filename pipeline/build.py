@@ -67,7 +67,7 @@ UK_NATIONS = ["England", "Scotland", "Wales", "Northern Ireland"]
 
 # Offices that belong to the whole country. Whoever holds one is not counted in a state's delegation,
 # and what they say is not filed under the state they happen to come from.
-NO_SEAT_BODIES = {"President", "Vice President"}
+NO_SEAT_BODIES = {"President", "Vice President", "US Cabinet"}
 
 # Column and field orders, exactly as pipeline/DATA.md gives them.
 PERSON_COLS = ["id", "name", "country", "level", "body", "party", "area", "district", "current", "claims", "promises", "shard"]
@@ -219,8 +219,8 @@ class Areas:
     def of_person(self, p: dict, on: str = "") -> str:
         """The state or nation a person sat for on a date (or in their latest seat if no role covers the date).
 
-        Presidents and Vice Presidents represent the whole country, so they give no area: otherwise
-        everything a President said would be filed under one state. A role with no area of its own
+        Presidents, Vice Presidents and Cabinet members represent the whole country, so they give no area:
+        otherwise everything a President said would be filed under one state. A role with no area of its own
         (a ministerial office, a seat in the Lords) is passed over in favour of the seat held with it.
         """
         held = [r for r in p.get("roles") or [] if on and (r.get("start") or "0000") <= on <= (r.get("end") or "9999")]

@@ -96,9 +96,10 @@ Who gave the rating is always explicit:
  "rows": [["us:T000000", "…", "US", "national", "US Senate", "R", "TX", "", 1, 12, 0, "us-federal"]]}
 ```
 
-Ids: `us:<bioguide>` (US federal), `usst:<openstates uuid>` (US state), `uk:<parlparse person number>` (UK).
-Shards: `us-federal`, `us-state-<ST>` (two-letter code), `uk-commons`, `uk-lords`, `uk-devolved`.
-`level`: `national`, `state`, `devolved`, `local`. `body` examples: `President`, `Vice President`, `US Senate`, `US House`, `Governor`,
+Ids: `us:<bioguide>` (US federal), `us:cab-<name>` (US Cabinet members who have no other record), `usst:<openstates uuid>` (US state;
+`usst:gov-<name>` for a governor the source lacks), `uk:<parlparse person number>` (UK).
+Shards: `us-federal`, `us-cabinet`, `us-state-<ST>` (two-letter code), `uk-commons`, `uk-lords`, `uk-devolved`.
+`level`: `national`, `state`, `devolved`, `local`. `body` examples: `President`, `Vice President`, `US Cabinet`, `US Senate`, `US House`, `Governor`,
 `Texas Senate`, `Texas House`, `House of Commons`, `House of Lords`, `Scottish Parliament`, `Senedd`, `Northern Ireland Assembly`.
 `area`: US state postal code, or UK nation (`England`, `Scotland`, `Wales`, `Northern Ireland`). `district`: e.g. `TX-21`, a state district label, or a constituency name.
 
@@ -114,6 +115,10 @@ Each shard is `{"shard": "us-federal", "people": [ … ]}` with full records:
 ```
 
 `body`, `party`, `area`, `district` are the latest role's. `roles` lists every role held on or after 1 January 2016, oldest first; `title` is used for offices such as `Prime Minister`.
+`US Cabinet` is the body of everyone who has headed an executive department or held another post with Cabinet rank since 2016. Its `level` is `national`, its `area` and `district` are always empty
+(it is no seat, and it is on no map) and every such role has a `title`: `Secretary of State`, `Acting Secretary of Labor`. No downloaded roster lists these offices, so they are kept by hand in
+`pipeline/config/cabinet.yml`, with the address each date was read on; those addresses are among the person's `links`. A Cabinet member who has also sat in Congress or been a governor or mayor has
+one record, under the id and in the shard they already had, with the Cabinet role added to it. `party` is empty when no source read states one.
 `people/records/<safe-id>.json` exists only for people with at least one linked claim or promise (`safe-id` is the id with `:` replaced by `-`):
 
 ```json

@@ -11,12 +11,13 @@ Rules, in order:
   2. The whole name must match a roster name or one of its recorded alternatives, ignoring case,
      accents and titles. Surnames alone never match. "Jr.", "Sr.", "II" and the like must agree:
      "Donald Trump Jr." is never "Donald Trump". A bare name may match a roster "X Jr." only when
-     nobody in the roster is plain "X".
+     nobody in the roster is plain "X". ("Robert F. Kennedy" is switched off by rule 1: without the
+     "Jr." it could be the father. "RFK Jr." is one word, but the "Jr." makes it safe to match.)
   3. One candidate in the record's own country at national level: linked, unless someone else in
      that country's roster shares the name and sits in a different state or nation (then nobody
      can tell from the name alone who is meant), or the record names a state that is not theirs.
-     A US senator in office on the day is linked all the same when the namesakes are only state
-     legislators or mayors: every fact-checker on the list covers national politics.
+     A US senator or Cabinet member in office on the day is linked all the same when the namesakes are
+     only state legislators or mayors: every fact-checker on the list covers national politics.
      A national candidate in the other country is linked only if they held executive office
      (President, Vice President, Prime Minister), because fact-checkers do check foreign leaders,
      or if the fact-checker is listed as covering that country too (`also_covers` in checkers.yml:
@@ -45,7 +46,7 @@ import yaml
 
 from common import CONFIG, gen_suffix, name_key
 
-NATIONAL_SENATE = "US Senate"
+NATIONAL_OFFICES = ("US Senate", "US Cabinet")       # well enough known that a namesake in a state house does not make the name unclear
 
 EXECUTIVE_BODIES = {"President", "Vice President"}
 EXECUTIVE_TITLES = {"Prime Minister"}
@@ -113,7 +114,8 @@ class Linker:
                 if g:
                     self.generation[p["id"]].add(g)
             for k in keys:
-                if len(k.split()) >= 2:          # never index a single word
+                # never index a single word, unless it carries a suffix ("RFK Jr."): people.py lets only hand-typed ones through
+                if len(k.split()) >= 2 or any(self.suffixes[(k, p["id"])]):
                     self.index[k].append(p)
         if aliases is None:
             f = CONFIG / "aliases.yml"
@@ -161,7 +163,7 @@ class Linker:
             return None
         if (k, gen) in self.aliases:
             return self.aliases[(k, gen)]
-        if len(k.split()) < 2:
+        if len(k.split()) < 2 and not gen:
             return None
         cands = {p["id"]: p for p in self.index.get(k, [])}
         if not cands:
@@ -203,7 +205,7 @@ class Linker:
                 self._unclear(k)
                 return None
             # someone else in this country's roster has the same name and sits somewhere else: the name alone cannot say who
-            if not _is_executive(nat) and not _serving(nat, on, NATIONAL_SENATE) and any(
+            if not _is_executive(nat) and not any(_serving(nat, on, body) for body in NATIONAL_OFFICES) and any(
                     o["id"] != nat["id"] and o.get("country") == country and (o.get("area") or "") != (nat.get("area") or "")
                     and not (area and o.get("area") != area) for o in cands):
                 self._unclear(k)
