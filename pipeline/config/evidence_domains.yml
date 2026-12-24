@@ -26,6 +26,8 @@ uk:
   - northernireland.gov.uk
   - electoralcommission.org.uk
   - nao.org.uk                      # National Audit Office
+  - ofcom.org.uk                    # the communications regulator
+  - mod.uk                          # Ministry of Defence, the Royal Navy, the Army and the RAF
   - ifs.org.uk                      # Institute for Fiscal Studies (reference, not government)
   - instituteforgovernment.org.uk   # Institute for Government (reference, not government)
 
@@ -59,6 +61,11 @@ us:
 # and is only given to US government bodies, so every host under it is official.
 suffixes:
   - .gov
+
+# ---- United States: two reference sources that are not government
+us_reference:
+  - presidency.ucsb.edu             # The American Presidency Project, University of California, Santa Barbara: election results by state, debates, speeches
+  - courtlistener.com               # Copies of federal court filings (Free Law Project). Cite a court's own opinion or order, never one side's brief
 
 # ---- International bodies
 international:

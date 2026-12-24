@@ -112,7 +112,7 @@ One entry for each document in `config/documents.yml`, in that order. `candidate
 
 Only statements the agent judged checkable are listed. `matches` may only name `claim_id`s from that statement's `candidates`.
 `data` names a series from that statement's `series`, the figure the speaker gave and the period they meant; Apply looks up the published value and works out whether they agree.
-`evidence` is for other sources the agent opened itself; each URL must be on an official or fact-checker domain listed in `config/evidence_domains.yml`.
+`evidence` is for other sources the agent opened itself; each URL must be on an official or fact-checker domain listed in `config/evidence_domains.yml`. A few reference sites that are not government are on that list too, each with a note of what it may be cited for: the Institute for Fiscal Studies, the Institute for Government, the American Presidency Project (`presidency.ucsb.edu`) and the public archive of US federal court filings (`courtlistener.com`: a court's own opinion or order only).
 
 `ledger/ai/inbox/summaries.json`
 

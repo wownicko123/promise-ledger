@@ -91,7 +91,7 @@ and say so in your report.
    as the number they said and the period they meant. Do not work out whether it agrees: code does that from the stored series.
    If the speaker's wording does not pin down the measure (for example "inflation" could be CPI or CPIH), say so in `why` and use `mixed` or `no-evidence`.
 3. *The record*. You may search the web for an official source (a statute, a vote, a government publication, a
-   statistical release) and cite it in `evidence`. Only domains in `pipeline/config/evidence_domains.yml` are accepted.
+   statistical release) and cite it in `evidence`. Only domains in `pipeline/config/evidence_domains.yml` are accepted. Two of them are not government: `presidency.ucsb.edu` (election results, debates and speeches) and `courtlistener.com` (copies of federal court filings: cite a court's own opinion or order, never one side's brief).
    Open the page and read it before citing it. Never cite a page you did not open, and never construct a URL.
 
 **Choose the finding.**
