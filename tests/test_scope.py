@@ -114,6 +114,9 @@ def test_merge_never_stores_a_claimant_outside_the_scope(tmp_path):
 def test_the_real_list_parses_and_the_scheduled_run_always_applies_a_scope():
     s = Scope.load()
     assert s.keep(rec("Labour Party", country="UK")) and s.keep(rec("The White House")) and not s.keep(rec("Facebook posts"))
+    # a Cabinet member is kept because the roster has him, not because the list names him; his father's name is not his
+    assert s.keep(rec("Hillary Clinton")) and s.listed_as("Hillary Clinton") and s.listed_as("Robert F. Kennedy Jr.") == ""
+    assert s.keep(rec("Robert F. Kennedy Jr.")) and s.keep(rec("RFK Jr.")) and not s.keep(rec("Robert F. Kennedy"))
     assert fc.parse_args([]).all_claimants is False
 
 

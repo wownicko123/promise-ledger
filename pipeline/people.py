@@ -764,7 +764,10 @@ def listed_roles(row: dict, body: str) -> tuple[list[dict], list[str]]:
         wrong.append("`official` is not a web address")
     party, party_name = us_party(row.get("party"))
     out = []
-    for role in row.get("roles") or []:
+    for role in row["roles"] if isinstance(row.get("roles"), list) else []:
+        if not isinstance(role, dict):
+            wrong.append(f"{role!r} is not a role")
+            continue
         wrong += [f"unknown entry {k!r} in a role" for k in sorted(set(map(str, role)) - ROLE_KEYS[body])]
         start, end = iso_date(role.get("start")), iso_date(role.get("end"))
         if not start or (role.get("end") and not end) or (end and end < start):
@@ -844,6 +847,12 @@ def share_a_name(a: set[tuple[str, str]], b: set[tuple[str, str]]) -> bool:
     return bool({k for k, _ in a} & {k for k, _ in b}) and (not gens_a or not gens_b or bool(gens_a & gens_b))
 
 
+def not_them(row: dict, person: dict) -> str:
+    """What to say when a row's `is:` names someone with a different surname (a mistyped id would put one person's office on another's page), else ""."""
+    surnames = [{name_key(n).split()[-1] for n in names if name_key(n)} for names in ([row["name"]] + (row.get("aliases") or []), [person["name"]] + person["aliases"])]
+    return "" if surnames[0] & surnames[1] else f"{person['id']} is {person['name']} in the roster"
+
+
 def add_roles(person: dict, more: list[dict], aliases: list[str], links: list[dict]) -> None:
     """Put more roles on someone's record, and read its body, party, place and dates again from the seat that is now the latest.
 
@@ -882,9 +891,13 @@ def add_cabinet(rows: list[dict], shards: dict[str, list[dict]], kept: dict[str,
     done = {"people": 0, "roles": 0, "added_to_a_record": 0}
     people = {p["id"]: p for group in (kept, shards) for name, rows_ in group.items() if name.startswith("us-") for p in rows_}
     unchanged = {p["id"] for rows_ in kept.values() for p in rows_}
-    named = [(p, full_names([p["name"]] + p["aliases"])) for p in people.values()]
     national = {p["id"] for p in people.values() if p["level"] == "national"}
+    namesakes: dict[str, list[dict]] = defaultdict(list)
+    for p in people.values():
+        for key in {k for k, _ in full_names([p["name"]] + p["aliases"])}:
+            namesakes[key].append(p)
     own: list[dict] = []
+    listed: set[str] = set()
     for row in rows:
         name = clean(row.get("name"))
         raw, wrong = listed_roles(row, CABINET)
@@ -896,18 +909,27 @@ def add_cabinet(rows: list[dict], shards: dict[str, list[dict]], kept: dict[str,
             continue                                       # not in office yet, or only before the ledger begins
         aliases = [clean(a) for a in row.get("aliases") or []]
         pid = clean(row.get("is"))
+        if pid in people and not_them(row, people[pid]):
+            errors.append(f"cabinet.yml: {name}: {not_them(row, people[pid])}")
+            continue
         if pid and pid not in people:
             notes.append(f"cabinet.yml: {name}: {pid} is not in the roster, so {name} gets a separate record")
             pid = ""
         elif not pid:
             mine = full_names([name] + aliases)
-            alike = [p for p, names in named if share_a_name(mine, names) and p["id"] not in (row.get("not") or [])]
-            same = [p for p in alike if p["id"] in national and not any(overlap_days(r, c) > 31 for r in p["roles"] for c in roles)]
+            alike = [p for p in {p["id"]: p for k, _ in sorted(mine) for p in namesakes[k]}.values()
+                     if share_a_name(mine, full_names([p["name"]] + p["aliases"])) and p["id"] not in (row.get("not") or [])]
+            same = [p for p in alike if p["id"] in national
+                    and not any(overlap_days(r, c) > 31 for r in p["roles"] if r["body"] != CABINET for c in roles)]
             if len(same) == 1:
                 pid = same[0]["id"]
                 notes.append(f"cabinet.yml: {name} is taken to be {pid}, who has the same name; write `is: {pid}`, or `not: [{pid}]` if that is somebody else")
             elif alike:
                 notes.append(f"cabinet.yml: {name} has the same name as {', '.join(p['id'] for p in alike)}; write `is:` or `not:` once you know")
+        if (pid or name_slug(name)) in listed:
+            errors.append(f"cabinet.yml: {name} is on the list twice: put every role on one row")
+            continue
+        listed.add(pid or name_slug(name))
         done["people"] += 1
         done["roles"] += len(roles)
         if pid:
@@ -922,8 +944,9 @@ def add_cabinet(rows: list[dict], shards: dict[str, list[dict]], kept: dict[str,
     return done
 
 
-def add_governors(rows: list[dict], shards: dict[str, list[dict]], today: str, notes: list[str], errors: list[str]) -> dict:
-    """Governors the sources lack. A row stands down as soon as the source lists a governor of that state for the same time."""
+def add_governors(rows: list[dict], shards: dict[str, list[dict]], kept: dict[str, list[dict]], today: str, notes: list[str], errors: list[str]) -> dict:
+    """Governors the sources lack. A row stands down as soon as the source lists a governor of that state for the same time.
+    A state in `kept` is left alone: its source failed this time, and last time's file already has these roles."""
     done = {"people": 0, "not_needed": 0}
     people = {p["id"]: p for name, rows_ in shards.items() if name.startswith("us-state-") for p in rows_}
     held = [(p["name"], dict(r)) for p in people.values() for r in p["roles"] if r["body"] == "Governor"]
@@ -939,19 +962,22 @@ def add_governors(rows: list[dict], shards: dict[str, list[dict]], today: str, n
             if there:
                 done["not_needed"] += 1
                 notes.append(f"governors.yml: {name}, {role['area']} from {role['start']}: the source now lists {there} for that time, so the row is not used and can go")
-            elif f"us-state-{role['area']}" in shards:     # if not, the source failed this time and last time's file is kept
+            elif f"us-state-{role['area']}" not in kept:
                 wanted.append(role)
         roles = settle_roles(wanted, today, lambda a, b: follows_on(a, b, 7), notes, name)
         if not roles:
             continue
         aliases, pid = [clean(a) for a in row.get("aliases") or []], clean(row.get("is"))
+        if pid in people and not_them(row, people[pid]):
+            errors.append(f"governors.yml: {name}: {not_them(row, people[pid])}")
+            continue
         done["people"] += 1
         if pid in people:
             add_roles(people[pid], roles, [name] + aliases, listed_links(row))
             continue
         if pid:
             notes.append(f"governors.yml: {name}: {pid} is not in the roster, so {name} gets a separate record")
-        shards[f"us-state-{latest_seat(roles)['area']}"].append(person_record(
+        shards.setdefault(f"us-state-{latest_seat(roles)['area']}", []).append(person_record(
             pid=f"usst:gov-{name_slug(name)}", name=name, sort=sort_name(name), country="US", roles=roles, aliases=aliases, ids={},
             links=listed_links(row), area_names=STATE_NAME))
     return done
@@ -980,14 +1006,13 @@ def build(sources: Path, out: Path = LEDGER / "people", today: str = "", cabinet
             shards.update(builder(sources, today, notes))
         except Exception as e:  # noqa: BLE001 - one roster failing must not lose the others
             summary["errors"].append(f"{label}: {type(e).__name__}: {e}")
-    try:                                                      # governors first: a governor may be on the Cabinet list too
-        if governors:
-            summary["listed"]["governors"] = add_governors(read_list(governors), shards, today, notes, summary["errors"])
-        if cabinet:
-            kept = {f.stem: read_jsonl(f) for f in sorted(Path(out).glob("us-*.jsonl")) if f.stem not in shards and f.stem != CABINET_SHARD}
-            summary["listed"]["cabinet"] = add_cabinet(read_list(cabinet), shards, kept, today, notes, summary["errors"])
-    except Exception as e:  # noqa: BLE001 - as above
-        summary["errors"].append(f"lists kept by hand: {type(e).__name__}: {e}")
+    kept = {f.stem: read_jsonl(f) for f in sorted(Path(out).glob("us-*.jsonl")) if f.stem not in shards and f.stem != CABINET_SHARD}
+    for path, add in ((governors, add_governors), (cabinet, add_cabinet)):      # governors first: one may be on the Cabinet list too
+        try:
+            if path:
+                summary["listed"][Path(path).stem] = add(read_list(path), shards, kept, today, notes, summary["errors"])
+        except Exception as e:  # noqa: BLE001 - as above
+            summary["errors"].append(f"{Path(path).name}: {type(e).__name__}: {e}")
 
     seen: dict[str, str] = {}
     current: Counter = Counter()

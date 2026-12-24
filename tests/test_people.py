@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 
 import people as P  # noqa: E402
 import schema  # noqa: E402
-from common import name_key, read_jsonl  # noqa: E402
+from common import gen_suffix, name_key, read_jsonl  # noqa: E402
 from link import Linker  # noqa: E402
 from places import STATE_NAME  # noqa: E402
 
@@ -471,6 +471,219 @@ def test_seat_nations_use_the_2025_table_then_the_2010_layout(tmp_path):
     assert P.SeatNations(tmp_path, notes).nation({"area": {"name": "Aberavon"}}) == "" and len(notes) == 1
 
 
+# ---------------------------------------------------------------- the lists kept by hand: the US Cabinet and the missing governors
+
+LIST_SOURCE = "https://example.org/former-secretaries"
+
+
+def on_roster(pid, name, *roles, aliases=()):
+    """A record as the sources give it. Each role is (body, level, party, area, district, start, end)."""
+    raw = [P.raw_role(b, lv, s, e, party=pt, party_name={"D": "Democrat", "R": "Republican"}.get(pt, ""), area=a, district=d) for b, lv, pt, a, d, s, e in roles]
+    return P.person_record(pid=pid, name=name, sort=P.sort_name(name), country="US", roles=settle(raw)[0], aliases=list(aliases), ids={}, links=[],
+                           area_names=STATE_NAME)
+
+
+def secretary(name, *roles, **more):
+    """A row of cabinet.yml. Each role is (title, start, end)."""
+    return {"name": name, "source": LIST_SOURCE, **more,
+            "roles": [{"title": t, "department": "Department of Examples", "start": s, "end": e, "president": "Pat Leaderman"} for t, s, e in roles]}
+
+
+def cabinet(rows, *people, kept=(), today=TODAY):
+    """add_cabinet() on a small roster: (the shard us-cabinet, everyone by id, notes, errors)."""
+    shards, notes, errors = {"us-federal": list(people)}, [], []
+    P.add_cabinet(rows, shards, {"us-state-TX": list(kept)} if kept else {}, today, notes, errors)
+    return shards["us-cabinet"], {p["id"]: p for rows_ in shards.values() for p in rows_}, notes, errors
+
+
+def test_a_cabinet_member_with_no_other_record_gets_one():
+    own, _, notes, errors = cabinet([secretary("Dale R. Invented Jr.", ("Secretary of Examples", "2025-02-13", ""),
+                                               aliases=["DRI Jr.", "Dale Invented Jr."], official="https://www.example.gov/cabinet/")])
+    p, = own
+    assert (notes, errors) == ([], []) and schema.check_person(p) == []
+    assert (p["id"], p["sort"], p["country"], p["level"], p["body"], p["party"], p["party_name"], p["area"], p["area_name"], p["district"]) == (
+        "us:cab-dale-r-invented-jr", "Invented, Dale R.", "US", "national", "US Cabinet", "", "", "", "", "")
+    assert (p["current"], p["start"], p["end"]) == (True, "2025-02-13", "")
+    assert p["roles"] == [{"body": "US Cabinet", "party": "", "area": "", "district": "", "start": "2025-02-13", "end": "", "title": "Secretary of Examples"}]
+    assert p["links"] == [{"label": "example.gov", "url": "https://www.example.gov/cabinet/"}, {"label": "Dates in office (example.org)", "url": LIST_SOURCE}]
+    linker = Linker([p], aliases={})
+    for printed in ("Dale R. Invented Jr.", "Dale R. Invented, Jr.", "Dale. R. Invented Jr.", "Secretary Dale Invented Jr.", "DRI Jr.", "DRI, Jr."):
+        assert linker.match(printed, "US") == p["id"], printed
+    for printed in ("DRI", "Invented Jr.", "Invented", "Dale R. Invented Sr."):                    # one word, or somebody else
+        assert linker.match(printed, "US") is None, printed
+
+
+def test_a_cabinet_role_goes_on_the_record_someone_already_has():
+    senator = on_roster("us:S1", "Ana Testwell", ("US Senate", "national", "R", "FL", "", "2011-01-05", "2025-01-20"))
+    governor = on_roster("usst:g1", "Bo Governo", ("Governor", "state", "D", "RI", "", "2015-01-06", "2021-03-02"))
+    own, by_id, notes, errors = cabinet([secretary("Ana Testwell", ("Secretary of State", "2025-01-21", ""), **{"is": "us:S1"}),
+                                         secretary("Bo Governo", ("Secretary of Commerce", "2021-03-03", "2025-01-20"), **{"is": "usst:g1"})], senator, governor)
+    assert (own, notes, errors) == ([], [], []) and set(by_id) == {"us:S1", "usst:g1"}                    # nobody is listed twice
+    p = by_id["us:S1"]
+    assert schema.check_person(p) == [] and [r["body"] for r in p["roles"]] == ["US Senate", "US Cabinet"]
+    assert (p["level"], p["body"], p["party"], p["party_name"], p["area"], p["area_name"], p["current"], p["start"], p["end"]) == (
+        "national", "US Cabinet", "R", "Republican", "", "", True, "2025-01-21", "")                       # the party of the seat they left
+    assert p["roles"][0]["area"] == "FL" and p["links"][-1]["url"] == LIST_SOURCE
+    g = by_id["usst:g1"]
+    assert (g["level"], g["body"], g["party"], g["area"], g["current"], g["end"]) == ("national", "US Cabinet", "D", "", False, "2025-01-20")
+    linker = Linker(list(by_id.values()), aliases={})
+    assert linker.match("Bo Governo", "US", on="2018-05-01") == linker.match("Bo Governo", "US", on="2023-05-01") == "usst:g1"
+
+
+def test_a_seat_won_after_the_cabinet_is_the_latest_one_again():
+    member = on_roster("us:H1", "Cy Return", ("US House", "national", "R", "MT", "MT-AL", "2015-01-06", "2017-03-01"),
+                       ("US House", "national", "R", "MT", "MT-1", "2023-01-03", "2027-01-03"))
+    _, by_id, _, errors = cabinet([secretary("Cy Return", ("Secretary of the Interior", "2017-03-01", "2019-01-02"), **{"is": "us:H1"})], member)
+    p = by_id["us:H1"]
+    assert errors == [] and [(r["body"], r["title"], r["party"]) for r in p["roles"]] == [("US House", "", "R"), ("US Cabinet", "Secretary of the Interior", "R"), ("US House", "", "R")]
+    assert (p["body"], p["area"], p["area_name"], p["district"], p["current"], p["start"]) == ("US House", "MT", "Montana", "MT-1", True, "2023-01-03")
+
+
+def test_a_party_on_the_list_wins_over_the_party_of_an_old_seat():
+    def member():
+        return on_roster("us:H2", "Tam Switched", ("US House", "national", "D", "HI", "HI-2", "2013-01-03", "2021-01-03"))
+    row = secretary("Tam Switched", ("Director of Examples", "2025-02-12", "2026-06-19"), **{"is": "us:H2"})
+    for more, party in (({}, ("D", "Democrat")), ({"party": "Republican"}, ("R", "Republican"))):
+        p = cabinet([{**row, **more}], member())[1]["us:H2"]
+        assert (p["party"], p["party_name"]) == party and [r["party"] for r in p["roles"]] == ["D", party[0]], more
+    mayor = on_roster("usst:m1", "Kit Mayor", ("Mayor", "local", "", "MA", "Boston", "", "2022-12-31"))
+    p = cabinet([secretary("Kit Mayor", ("Secretary of Labor", "2021-03-23", "2023-03-11"), **{"is": "usst:m1"})], mayor)[1]["usst:m1"]
+    assert (p["body"], p["party"], p["party_name"]) == ("US Cabinet", "", "")                                 # no source states one: none is guessed
+
+
+def test_someone_who_enters_congress_after_the_cabinet_is_not_listed_twice():
+    row = secretary("Robin Q. Newseat", ("Secretary of Examples", "2021-02-03", "2025-01-20"), aliases=["Robin Newseat"])
+    assert [p["id"] for p in cabinet([row])[0]] == ["us:cab-robin-q-newseat"]                              # before: a record of their own
+    elected = on_roster("us:N1", "Robin Newseat", ("US Senate", "national", "D", "MI", "", "2026-01-03", "2032-01-03"))
+    own, by_id, notes, errors = cabinet([row], elected)
+    assert (own, errors) == ([], []) and set(by_id) == {"us:N1"}
+    p = by_id["us:N1"]
+    assert (p["body"], p["area"], p["current"]) == ("US Senate", "MI", True) and [r["body"] for r in p["roles"]] == ["US Cabinet", "US Senate"]
+    assert p["roles"][0]["party"] == ""                                                                    # the Senate seat came later: it says nothing about the party then
+    assert "Robin Q. Newseat" in p["aliases"] and len(notes) == 1 and "is taken to be us:N1" in notes[0]
+
+
+def test_a_namesake_is_not_taken_for_a_cabinet_member():
+    row = secretary("Lee Common Jr.", ("Secretary of Examples", "2021-02-03", "2025-01-20"))
+    served_together = on_roster("us:C1", "Lee Common", ("US House", "national", "R", "TN", "TN-7", "2019-01-03", "2025-07-20"))
+    son = on_roster("us:C2", "Lee Common III", ("US House", "national", "D", "MA", "MA-4", "2026-01-03", "2028-01-03"))
+    legislator = on_roster("usst:c3", "Lee Common", ("Ohio House", "state", "R", "OH", "12", "2017-01-03", "2019-01-03"))
+    for other, said in ((served_together, True), (son, False), (legislator, True)):
+        own, by_id, notes, errors = cabinet([row], other)
+        assert [p["id"] for p in own] == ["us:cab-lee-common-jr"] and errors == [], other["id"]
+        assert len(by_id[other["id"]]["roles"]) == 1 and bool(notes) == said, (other["id"], notes)              # the owner is told of a namesake
+        assert cabinet([{**row, "not": [other["id"]]}], other)[2] == []                                        # and can settle it
+    later = on_roster("us:C4", "Lee Common", ("US House", "national", "R", "TN", "TN-7", "2026-01-03", "2028-01-03"))
+    assert [p["id"] for p in cabinet([{**row, "not": ["us:C4"]}], later)[0]] == ["us:cab-lee-common-jr"]
+
+
+def test_an_id_that_is_wrong_or_gone():
+    senator = on_roster("us:S1", "Ana Testwell", ("US Senate", "national", "R", "FL", "", "2011-01-05", "2025-01-20"))
+    row = secretary("Bo Governo", ("Secretary of Commerce", "2021-03-03", "2025-01-20"))
+    own, by_id, _, errors = cabinet([{**row, "is": "us:S1"}], senator)                                     # a mistyped id must not put his office on her page
+    assert own == [] and len(by_id["us:S1"]["roles"]) == 1 and errors == ["cabinet.yml: Bo Governo: us:S1 is Ana Testwell in the roster"]
+    own, _, notes, errors = cabinet([{**row, "is": "usst:gone"}], senator)
+    assert [p["id"] for p in own] == ["us:cab-bo-governo"] and errors == [] and "usst:gone is not in the roster" in notes[0]
+    assert "twice" in cabinet([row, row])[3][0]
+
+
+def test_a_row_with_a_mistake_is_refused_and_the_others_are_used():
+    good = secretary("Ana Testwell", ("Secretary of State", "2025-01-21", ""))
+    def spoil(**role):
+        return {**good, "roles": [{**good["roles"][0], **role}]}
+    bad = {"no source": {k: v for k, v in good.items() if k != "source"}, "not a web address": {**good, "source": "former secretaries page"},
+           "no name": {**good, "name": ""}, "no roles": {**good, "roles": []}, "a role that is text": {**good, "roles": ["Secretary of State"]},
+           "a typing slip in an entry": {**good, "alias": ["Ana T. Testwell"]}, "a typing slip in a role": spoil(ends="2025-01-20"),
+           "a surname alone": {**good, "aliases": ["Testwell"]}, "aliases as text": {**good, "aliases": "Ana T. Testwell"},
+           "a year is not a day": spoil(start="2025"), "a day that is not one": spoil(end="2025-02-30"), "an end before the start": spoil(end="2024-12-31"),
+           "a forgotten end": spoil(end=None), "no title": spoil(title=""), "no president": spoil(president=""), "no department": spoil(department=None),
+           "official": {**good, "official": "whitehouse.gov"}}
+    for what, row in bad.items():
+        own, _, _, errors = cabinet([row, secretary("Bo Governo", ("Secretary of Commerce", "2021-03-03", "2025-01-20"))])
+        assert [p["name"] for p in own] == ["Bo Governo"] and len(errors) == 1, what
+    assert cabinet([good])[3] == []
+
+
+def test_a_role_before_2016_or_still_to_come_is_left_out():
+    rows = [secretary("Old Hand", ("Secretary of State", "2009-01-21", "2013-02-01")), secretary("Not Yet", ("Secretary of State", "2027-01-20", ""))]
+    own, _, notes, errors = cabinet(rows)
+    assert (own, notes, errors) == ([], [], [])
+
+
+def test_a_source_that_failed_does_not_split_anyone_in_two():
+    """Last week's file is kept when a source fails. The people in it already have their Cabinet roles, so they are left alone."""
+    row = secretary("Bo Governo", ("Secretary of Commerce", "2021-03-03", "2025-01-20"))
+    kept = cabinet([{**row, "is": "usst:g1"}], on_roster("usst:g1", "Bo Governo", ("Governor", "state", "D", "RI", "", "2015-01-06", "2021-03-02")))[1]["usst:g1"]
+    for again in ({**row, "is": "usst:g1"}, row):                                                          # named by id, or recognised by name last week
+        before = json.dumps(kept)
+        own, _, _, errors = cabinet([again], kept=[kept])
+        assert (own, errors) == ([], []) and json.dumps(kept) == before
+
+
+def governors(rows, *people, kept=None):
+    shards, notes, errors = {"us-state-AK": [p for p in people if p["area"] == "AK"], "us-state-HI": [p for p in people if p["area"] == "HI"]}, [], []
+    for state in kept or {}:
+        shards.pop(state)
+    done = P.add_governors(rows, shards, kept or {}, TODAY, notes, errors)
+    return {p["id"]: p for rows_ in shards.values() for p in rows_}, notes, errors, done
+
+
+def governor_row(name, state, start, end, **more):
+    return {"name": name, "source": LIST_SOURCE, "roles": [{"state": state, "start": start, "end": end}], **more}
+
+
+def test_a_governor_the_source_shows_as_gone_carries_on():
+    first_term = on_roster("usst:h1", "Josie Verde", ("Governor", "state", "D", "HI", "", "2022-12-05", "2026-12-07"))
+    by_id, notes, errors, _ = governors([governor_row("Josie Verde", "HI", "2026-12-07", "", party="Democratic", **{"is": "usst:h1"})], first_term)
+    p = by_id["usst:h1"]
+    assert (notes, errors) == ([], []) and schema.check_person(p) == []
+    assert [(r["start"], r["end"]) for r in p["roles"]] == [("2022-12-05", "")] and p["current"] and p["area"] == "HI"          # one unbroken role
+
+
+def test_a_new_governor_and_an_earlier_one():
+    legislator = on_roster("usst:a1", "Jo Sitka", ("Alaska House", "state", "D", "AK", "35", "", "2023-01-17"))
+    last = on_roster("usst:a2", "Max Before", ("Governor", "state", "R", "AK", "", "2018-12-03", "2026-12-07"))
+    rows = [governor_row("Jo Sitka", "AK", "2026-12-07", "", **{"is": "usst:a1"}), governor_row("Bill Earlier", "AK", "2014-12-01", "2018-12-03", party="Independent")]
+    by_id, notes, errors, _ = governors(rows, legislator, last)
+    assert (notes, errors) == ([], []) and set(by_id) == {"usst:a1", "usst:a2", "usst:gov-bill-earlier"}
+    assert [p["name"] for p in by_id.values() if p["current"] and p["body"] == "Governor"] == ["Jo Sitka"]                    # one at a time
+    new, old = by_id["usst:a1"], by_id["usst:gov-bill-earlier"]
+    assert (new["body"], new["level"], new["party"], new["district"], new["start"]) == ("Governor", "state", "D", "", "2026-12-07")
+    assert (old["body"], old["level"], old["party"], old["area_name"], old["end"], old["current"]) == ("Governor", "state", "I", "Alaska", "2018-12-03", False)
+    assert schema.check_person(new) == schema.check_person(old) == []
+
+
+def test_a_governor_row_stands_down_when_the_source_catches_up():
+    row = governor_row("Jo Sitka", "AK", "2026-12-07", "", **{"is": "usst:a1"})
+    member = ("Alaska House", "state", "D", "AK", "35", "", "2023-01-17")
+    same_record = on_roster("usst:a1", "Jo Sitka", member, ("Governor", "state", "D", "AK", "", "2026-12-07", "2030-12-02"))
+    new_record = [on_roster("usst:a1", "Jo Sitka", member), on_roster("usst:new", "Jonathan Sitka", ("Governor", "state", "D", "AK", "", "2026-12-07", ""))]
+    for people in ([same_record], new_record):
+        by_id, notes, errors, done = governors([row], *people)
+        assert errors == [] and done["not_needed"] == 1 and "can go" in notes[0]
+        assert sum(p["current"] and p["body"] == "Governor" for p in by_id.values()) == 1                                # never two in one state
+    assert governors([row], kept={"us-state-AK": [on_roster("usst:a1", "Jo Sitka", member)]})[0] == {}                    # the source failed: last week's file stays
+
+
+def test_governor_rows_are_checked_like_the_others():
+    for bad in (governor_row("Jo Sitka", "Alaska", "2026-12-07", ""), governor_row("Jo Sitka", "AK", "2026-12", ""), {**governor_row("Jo Sitka", "AK", "2026-12-07", ""), "source": ""},
+                {**governor_row("Jo Sitka", "AK", "2026-12-07", ""), "is": "usst:h1"}):
+        by_id, _, errors, _ = governors([bad], on_roster("usst:h1", "Josie Verde", ("Governor", "state", "D", "HI", "", "2022-12-05", "2026-12-07")))
+        assert set(by_id) == {"usst:h1"} and len(errors) == 1, bad
+
+
+def test_small_helpers_of_the_lists():
+    assert (P.name_slug("Julián Castro"), P.name_slug("Robert F. Kennedy Jr.")) == ("julian-castro", "robert-f-kennedy-jr")
+    assert [P.sort_name(n) for n in ("Robert F. Kennedy Jr.", "Lloyd J. Austin III", "Linda Thomas-Greenfield", "Cher")] == [
+        "Kennedy, Robert F.", "Austin, Lloyd J.", "Thomas-Greenfield, Linda", "Cher"]
+    assert P.source_name("https://en.wikipedia.org/wiki/Cabinet_of_Joe_Biden") == "Wikipedia: Cabinet of Joe Biden"
+    assert P.source_name("https://raw.githubusercontent.com/owner/data/master/x.csv") == P.source_name("https://github.com/owner/data") == "GitHub: owner/data"
+    assert P.source_name("https://www.example.gov/a/b") == "example.gov"
+    role = lambda s, e: {"start": s, "end": e}                                                             # noqa: E731
+    assert P.overlap_days(role("2020-01-01", "2020-02-01"), role("2020-01-11", "")) == 21
+    assert P.overlap_days(role("2020-01-01", "2020-02-01"), role("2020-02-01", "")) == P.overlap_days(role("", "2020-02-01"), role("2021-02-01", "")) == 0
+
+
 # ---------------------------------------------------------------- the whole run, on a made-up sources folder
 
 def make_sources(root: Path) -> Path:
@@ -544,7 +757,7 @@ def make_sources(root: Path) -> Path:
 
 def test_build_writes_sorted_valid_shards(tmp_path):
     sources, out = make_sources(tmp_path / "sources"), tmp_path / "people"
-    summary = P.build(sources, out, TODAY)
+    summary = P.build(sources, out, TODAY, cabinet=None, governors=None)
     assert summary["errors"] == []
     assert summary["shards"] == {"us-federal": 3, "us-state-TX": 3, "uk-commons": 1, "uk-lords": 1, "uk-devolved": 1}
     assert sorted(f.name for f in out.iterdir()) == ["uk-commons.jsonl", "uk-devolved.jsonl", "uk-lords.jsonl", "us-federal.jsonl", "us-state-TX.jsonl"]
@@ -564,17 +777,47 @@ def test_build_writes_sorted_valid_shards(tmp_path):
     assert summary["current_by_body"]["President"] == 1
 
 
+def test_build_adds_the_two_lists_kept_by_hand(tmp_path):
+    import shutil
+    import yaml
+    sources, out = make_sources(tmp_path / "sources"), tmp_path / "people"
+    cab, gov = tmp_path / "cabinet.yml", tmp_path / "governors.yml"
+    cab.write_text(yaml.safe_dump([secretary("Ted Cruz", ("Secretary of Examples", "2026-11-02", ""), **{"is": "us:C001098"}),
+                                   secretary("Sam Appointed", ("Secretary of Labor", "2021-03-23", "2023-03-11"))]), encoding="utf-8")
+    gov.write_text(yaml.safe_dump([governor_row("Pat Paston", "TX", "2011-01-18", "2016-01-20")]), encoding="utf-8")
+    summary = P.build(sources, out, TODAY, cabinet=cab, governors=gov)
+    assert summary["errors"] == [] and summary["listed"] == {"governors": {"people": 0, "not_needed": 1}, "cabinet": {"people": 2, "roles": 2, "added_to_a_record": 1}}
+    assert summary["shards"] == {"us-cabinet": 1, "us-federal": 3, "us-state-TX": 3, "uk-commons": 1, "uk-lords": 1, "uk-devolved": 1}
+    assert [p["id"] for p in read_jsonl(out / "us-cabinet.jsonl")] == ["us:cab-sam-appointed"]
+    cruz = next(p for p in read_jsonl(out / "us-federal.jsonl") if p["id"] == "us:C001098")
+    assert (cruz["body"], cruz["area"], cruz["current"]) == ("US Cabinet", "", True)                       # his Senate term is still open in the made-up source
+    for f in out.iterdir():
+        assert all(schema.check_person(p) == [] and set(p) == RECORD_KEYS for p in read_jsonl(f)), f.name
+
+    # one source fails: its file is left as it was, and the two people still have one record each
+    before = (out / "us-federal.jsonl").read_bytes()
+    shutil.rmtree(sources / "congress-legislators")
+    summary = P.build(sources, out, TODAY, cabinet=cab, governors=gov)
+    assert len(summary["errors"]) == 1 and summary["errors"][0].startswith("US federal:")
+    assert (out / "us-federal.jsonl").read_bytes() == before and [p["id"] for p in read_jsonl(out / "us-cabinet.jsonl")] == ["us:cab-sam-appointed"]
+
+    # a list that cannot be read fails the run, and what it held last time is kept
+    cab.write_text("- name: [unclosed", encoding="utf-8")
+    summary = P.build(sources, out, TODAY, cabinet=cab, governors=gov)
+    assert any(e.startswith("cabinet.yml:") for e in summary["errors"]) and [p["id"] for p in read_jsonl(out / "us-cabinet.jsonl")] == ["us:cab-sam-appointed"]
+
+
 def test_one_missing_source_does_not_stop_the_others_and_a_shrunken_shard_is_not_written(tmp_path):
     import shutil
     sources, out = make_sources(tmp_path / "sources"), tmp_path / "people"
     shutil.rmtree(sources / "parlparse")
-    summary = P.build(sources, out, TODAY)
+    summary = P.build(sources, out, TODAY, cabinet=None, governors=None)
     assert len(summary["errors"]) == 1 and summary["errors"][0].startswith("UK:")
     assert (out / "us-federal.jsonl").is_file() and not (out / "uk-commons.jsonl").exists()
 
     filler = [{"id": f"us:X{i:05d}", "sort": "x"} for i in range(40)]
     (out / "us-federal.jsonl").write_text("".join(json.dumps(r) + "\n" for r in filler), encoding="utf-8")
-    summary = P.build(sources, out, TODAY)
+    summary = P.build(sources, out, TODAY, cabinet=None, governors=None)
     assert any("kept the old file" in e for e in summary["errors"])
     assert len(read_jsonl(out / "us-federal.jsonl")) == 40
 
@@ -584,7 +827,7 @@ def test_one_missing_source_does_not_stop_the_others_and_a_shrunken_shard_is_not
 PEOPLE_DIR = ROOT / "ledger" / "people"
 built = pytest.mark.skipif(not (PEOPLE_DIR / "us-federal.jsonl").is_file() or not (PEOPLE_DIR / "uk-commons.jsonl").is_file(),
                            reason="ledger/people has not been built yet")
-SHARD_NAME = re.compile(r"^(us-federal|us-state-[A-Z]{2}|uk-commons|uk-lords|uk-devolved)$")
+SHARD_NAME = re.compile(r"^(us-federal|us-cabinet|us-state-[A-Z]{2}|uk-commons|uk-lords|uk-devolved)$")
 RECORD_KEYS = {"id", "name", "sort", "country", "level", "body", "party", "party_name", "area", "area_name", "district",
                "current", "start", "end", "roles", "ids", "links", "aliases"}
 US_KEYS = {"D", "R", "I", "Oth", ""}
@@ -621,7 +864,7 @@ def held(person, body, start, end, **more):
 @built
 def test_real_shard_names_and_sizes(shards):
     assert all(SHARD_NAME.match(name) for name in shards), [n for n in shards if not SHARD_NAME.match(n)]
-    for name in ("us-federal", "uk-commons", "uk-lords", "uk-devolved", "us-state-TX", "us-state-CA", "us-state-NE", "us-state-DC"):
+    for name in ("us-federal", "us-cabinet", "uk-commons", "uk-lords", "uk-devolved", "us-state-TX", "us-state-CA", "us-state-NE", "us-state-DC"):
         assert shards.get(name), f"{name} is missing or empty"
     assert len([n for n in shards if n.startswith("us-state-")]) >= 50
 
@@ -645,13 +888,14 @@ def test_real_ids_are_unique_across_all_shards(everyone):
 def test_real_shards_are_sorted_and_ids_fit_their_shard(shards):
     for name, rows in shards.items():
         assert rows == sorted(rows, key=lambda p: (p["sort"], p["id"])), name
-        prefix = "us:" if name == "us-federal" else "usst:" if name.startswith("us-state-") else "uk:"
+        prefix = "us:" if name == "us-federal" else "us:cab-" if name == "us-cabinet" else "usst:" if name.startswith("us-state-") else "uk:"
         country = "UK" if name.startswith("uk-") else "US"
         assert all(p["id"].startswith(prefix) and p["country"] == country for p in rows), name
     assert {p["body"] for p in shards["uk-commons"]} == {"House of Commons"}
     assert {p["body"] for p in shards["uk-lords"]} == {"House of Lords"}
     assert {p["body"] for p in shards["uk-devolved"]} == {"Scottish Parliament", "Senedd", "Northern Ireland Assembly"}
-    assert {p["body"] for p in shards["us-federal"]} == {"President", "Vice President", "US Senate", "US House"}
+    assert {p["body"] for p in shards["us-federal"]} == {"President", "Vice President", "US Cabinet", "US Senate", "US House"}
+    assert {p["body"] for p in shards["us-cabinet"]} == {"US Cabinet"}
 
 
 @built
@@ -668,7 +912,7 @@ def test_real_records_agree_with_their_own_roles(everyone):
         keys = [(r["start"] or r["end"] or "9999-12-31", r["end"] or "9999-12-31") for r in p["roles"]]
         assert keys == sorted(keys), p["id"]                                                      # oldest first
         assert p["name"] and p["sort"] and name_key(p["name"]), p["id"]
-        assert all(len(name_key(a).split()) >= 2 and name_key(a) != name_key(p["name"]) for a in p["aliases"]), p["id"]
+        assert all((len(name_key(a).split()) >= 2 or gen_suffix(a)) and name_key(a) != name_key(p["name"]) for a in p["aliases"]), p["id"]
         assert all(l["url"].startswith(("http://", "https://")) and l["label"] for l in p["links"]), p["id"]
 
 
@@ -677,9 +921,10 @@ def test_real_party_keys_levels_and_areas(everyone):
     for p in everyone:
         if p["country"] == "US":
             assert all(r["party"] in US_KEYS for r in p["roles"]), p["id"]
-            assert all(r["area"] in STATE_NAME or (r["area"] == "" and r["body"] in ("President", "Vice President")) for r in p["roles"]), p["id"]
+            assert all(r["area"] in STATE_NAME or (r["area"] == "" and r["body"] in ("President", "Vice President", "US Cabinet")) for r in p["roles"]), p["id"]
+            assert all((r["area"], r["district"]) == ("", "") and r["title"] for r in p["roles"] if r["body"] == "US Cabinet"), p["id"]   # no seat, no place, always an office
             assert p["area_name"] == STATE_NAME.get(p["area"], ""), p["id"]
-            assert p["level"] == ("national" if p["id"].startswith("us:") else "local" if p["body"] == "Mayor" else "state"), p["id"]
+            assert p["level"] == ("national" if p["id"].startswith("us:") or p["body"] == "US Cabinet" else "local" if p["body"] == "Mayor" else "state"), p["id"]
         else:
             assert all(r["party"] in UK_KEYS for r in p["roles"]), p["id"]
             assert all(r["area"] in NATIONS | {""} for r in p["roles"]), p["id"]
@@ -720,6 +965,7 @@ def test_real_state_executives(shards):
             assert all(p["area"] == name[-2:] for p in rows if p["level"] == "state"), name
     all_governors = [p for name, rows in shards.items() if name.startswith("us-state-") for p in rows if p["current"] and p["body"] == "Governor"]
     assert 40 <= len(all_governors) <= 51                                                          # 50 states and Puerto Rico
+    assert {"AK", "HI"} <= {p["area"] for p in all_governors}                                      # config/governors.yml until the source has them
     assert not any(p["body"] == "Governor" for p in shards["us-state-DC"])                         # DC has a mayor
     nebraska = {p["body"] for p in shards["us-state-NE"] if p["level"] == "state" and "Nebraska" in p["body"]}
     assert nebraska == {"Nebraska Legislature"}
@@ -800,3 +1046,83 @@ def test_real_uk_members(by_id, shards):
                for p in shards[name])
     starmer = by_id["uk:25353"]
     assert {"label": "UK Parliament", "url": "https://members.parliament.uk/member/4514"} in starmer["links"]
+
+
+# ---------------------------------------------------------------- config/cabinet.yml and config/governors.yml themselves
+
+DEPARTMENTS = {f"Department of {d}" for d in ("State", "the Treasury", "Defense", "Justice", "the Interior", "Agriculture", "Commerce", "Labor", "Health and Human Services",
+                                              "Housing and Urban Development", "Transportation", "Energy", "Education", "Veterans Affairs", "Homeland Security")}
+
+
+def listed_heads():
+    """Every role in cabinet.yml as (department, start, end, title, name, president); an open end is a far-off day."""
+    return [(r["department"], P.iso_date(r["start"]), P.iso_date(r["end"]) or "9999-12-31", r["title"], row["name"], r["president"])
+            for row in P.read_list(P.CABINET_FILE) for r in row["roles"]]
+
+
+def test_the_real_lists_have_no_mistakes():
+    for path, body in ((P.CABINET_FILE, P.CABINET), (P.GOVERNORS_FILE, "Governor")):
+        rows = P.read_list(path)
+        assert {row.get("name"): wrong for row in rows for wrong in [P.listed_roles(row, body)[1]] if wrong} == {}
+        assert len({row["name"] for row in rows}) == len(rows)
+    order = [P.place_key(P.sort_name(row["name"])) for row in P.read_list(P.CABINET_FILE)]
+    assert order == sorted(order), next((a, b) for a, b in zip(order, order[1:]) if a > b)               # by surname, so a row is easy to find
+
+
+def test_the_real_cabinet_list_is_whole_and_agrees_with_itself():
+    heads = listed_heads()
+    assert DEPARTMENTS <= {h[0] for h in heads}
+    by_department = {d: sorted(h[1:] for h in heads if h[0] == d) for d in {h[0] for h in heads}}
+    for department, rows in by_department.items():
+        for (start, end, title, name, _), (start_2, _, title_2, name_2, _) in zip(rows, rows[1:]):
+            # two people in one post at once is a mistyped date. Mick Mulvaney kept the budget office while Russell Vought ran it for him.
+            assert end <= start_2 or {name, name_2} == {"Mick Mulvaney", "Russell Vought"}, (department, name, end, name_2, start_2)
+            if department in DEPARTMENTS:                      # a longer gap than any there has been means somebody is missing
+                assert P.days_apart(end, start_2) <= 124, (department, name, end, name_2, start_2)
+    for department, start, end, title, name, _ in heads:
+        assert not title.startswith("Acting ") or P.days_apart(start, min(end, TODAY)) >= 90, (name, title)      # shorter spells are left out
+    assert all(start >= "2009-01-20" for _, start, *_ in heads) and all(end >= "2016-01-01" for _, _, end, *_ in heads)
+
+
+@built
+def test_real_cabinet_roles_fall_within_the_president_s_time(by_id):
+    terms = {name: [(r["start"], r["end"] or "9999-12-31") for r in by_id[pid]["roles"] if r["body"] == "President"]
+             for name, pid in (("Barack Obama", "us:O000167"), ("Donald Trump", "us:wdQ22686"), ("Joe Biden", "us:B000444"))}
+    for department, start, end, title, name, president in listed_heads():
+        assert any(a <= start and end <= b for a, b in terms[president]), (name, title, president, start, end)
+
+
+@built
+def test_real_roster_and_lists_agree(by_id, everyone):
+    """Everyone on the lists is in the roster once, with every role, whether under an id the sources gave or one of our own."""
+    named = Counter(name_key(p["name"]) for p in everyone if p["country"] == "US" and any(r["body"] == P.CABINET for r in p["roles"]))
+    assert [n for n, k in named.items() if k > 1] == []
+    for row in P.read_list(P.CABINET_FILE):
+        assert not row.get("is") or row["is"] in by_id, row["name"]
+        person = by_id.get(row.get("is") or f"us:cab-{P.name_slug(row['name'])}")
+        assert person, f"{row['name']} has no record: run people.py again, or write `is:` if they are in the roster under another id"
+        for role in row["roles"]:
+            assert held(person, P.CABINET, P.iso_date(role["start"]), P.iso_date(role["end"]), title=role["title"]), (row["name"], role["title"])
+        assert all(pid in by_id for pid in row.get("not") or []), row["name"]
+    assert len([p for p in everyone if p["body"] == P.CABINET and p["current"]]) >= 15                           # a full Cabinet, give or take a vacancy
+
+
+@built
+def test_real_cabinet_members(by_id, everyone):
+    kennedy = by_id["us:cab-robert-f-kennedy-jr"]
+    assert (kennedy["name"], kennedy["level"], kennedy["body"], kennedy["area"], kennedy["district"]) == ("Robert F. Kennedy Jr.", "national", "US Cabinet", "", "")
+    assert any(r["title"] == "Secretary of Health and Human Services" and r["start"] == "2025-02-13" for r in kennedy["roles"])
+    rubio = by_id["us:R000595"]
+    assert [(r["body"], r["title"]) for r in rubio["roles"]][:2] == [("US Senate", ""), ("US Cabinet", "Secretary of State")] and rubio["party"] == "R"
+    assert held(by_id["usst:60943317-fcc2-4cdf-be4e-54c6335483f6"], "Governor", "2016-12-15", "2024-12-15", area="ND")              # Doug Burgum keeps his years as governor
+    assert held(by_id["us:Z000018"], "US Cabinet", "2017-03-01", "2019-01-02") and by_id["us:Z000018"]["body"] == "US House"        # Ryan Zinke went back to the House
+    linker = Linker(everyone)                                                                                                  # with the real aliases.yml
+    for printed in ("Robert F. Kennedy Jr.", "Robert F. Kennedy, Jr.", "Robert. F. Kennedy Jr.", "Robert Kennedy Jr.", "RFK Jr.", "Secretary Robert F. Kennedy Jr."):
+        assert linker.match(printed, "US", on="2025-06-01") == kennedy["id"], printed
+    for printed in ("Robert F. Kennedy", "Robert Kennedy", "Bobby Kennedy", "RFK", "Kennedy", "Robert F. Kennedy Sr.", "Robert F. Kennedy III"):    # his father, his son, or nobody in particular
+        assert linker.match(printed, "US", on="2025-06-01") is None and not linker.national_namesake(printed, "US"), printed
+    for printed, on, pid in (("Marco Rubio", "2016-02-01", "us:R000595"), ("Marco Rubio", "2025-08-01", "us:R000595"), ("John Kelly", "2018-02-01", "us:cab-john-kelly"),
+                             ("Kristi Noem", "2017-05-01", "us:N000184"), ("Kristi Noem", "2021-05-01", "usst:e76e3662-0567-4615-9142-655989f08ff4"),
+                             ("Kristi Noem", "2025-05-01", "usst:e76e3662-0567-4615-9142-655989f08ff4"), ("Marty Walsh", "2022-05-01", "usst:c5d2b098-b520-48a3-956e-98710ac0baec"),
+                             ("Deb Haaland", "2022-05-01", "us:H001080"), ("Hillary Clinton", "2016-05-01", None)):
+        assert linker.match(printed, "US", on=on) == pid, (printed, on)
