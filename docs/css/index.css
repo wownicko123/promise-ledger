@@ -40,6 +40,12 @@
 .how a{color:var(--ice)}
 /* a round mark is an AI assessment; a square one is a tracker's rating or a promise still waiting */
 .wall button.ai-set{border-radius:50%}
+/* how many promises each state and nation has: a short list that wraps */
+#byplace{display:grid;gap:12px}
+.byplace{display:grid;grid-template-columns:128px minmax(0,1fr);gap:4px 18px;font-size:14px;line-height:1.5}
+.byplace h4{margin:0;font:600 12px/1.75 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--haze)}
+.byplace ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--ice)}
+.byplace b{font-weight:500;font-variant-numeric:tabular-nums;color:var(--haze)}
 #walls .none{font-size:14px;padding:10px 0;border-top:1px solid #171d36;max-width:none}
 
 /* a line of text that opens a record */
@@ -95,6 +101,7 @@ tr[data-open]:hover td{background:rgba(125,146,255,.06)}
   #filters .player output{font-size:16px;min-width:5.6em}
   .sharerow{flex-wrap:wrap;gap:6px}
   .sharerow .share{flex:1 1 100%}
+  .byplace{grid-template-columns:minmax(0,1fr)}
   .wallrow .share span{padding:0 2px;font-size:10.5px;letter-spacing:-.02em}
   .hbars li,.mix li{grid-template-columns:minmax(0,1fr) auto}
   .hbars .track,.mix .share{grid-column:1/-1;order:3}

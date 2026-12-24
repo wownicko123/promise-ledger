@@ -604,7 +604,8 @@ def test_promise_assessment_is_stored_beside_the_promise_never_over_it(box):
     a, why = assess(box, rec, status="broken", why="The invented rate at the deadline was 4.2%, above the 4.0% target.", evidence=[])
     assert why == ""
     assert (a["status"], a["model"], a["run"], a["reviewed"], a["digest"]) == ("broken", MODEL, "2026-12-24", False, digest_of(box, rec))
-    assert a["evidence"] == [{"title": "Invented invented-uk-unemployment", "url": "https://statistics.invented.example/invented-uk-unemployment", "kind": "official"}]
+    assert a["evidence"] == [{"title": "Invented invented-uk-unemployment", "url": "https://statistics.invented.example/invented-uk-unemployment", "kind": "official",
+                              "opened": ""}]                                       # no network in the tests, so no page was read
     stored = ledger_store.load_promises(box.ledger)[rec["id"]]
     assert stored["status"] == "not-rated" and stored["status_label"] == ""      # the promise record itself is untouched
     hist = [h for h in common.read_jsonl(box.ledger / "promise_history.jsonl") if h["kind"] == "ai-assessment"]
@@ -831,6 +832,266 @@ def test_a_document_entry_must_say_who_made_it(box):
     assert "does not give this document a `made_by`" in reasons_of(box)[-1]
 
 
+# ---------------------------------------------------------------- candidates that documents.py offered
+
+SECOND = "https://documents.invented.example/speech-2025"
+TREES = "Invented closing pledge: we will plant one million invented trees in every invented county."
+
+
+def offer(box, *quotes, url=DOC, where="page 7 of the PDF"):
+    """The work file documents.py would have written, and the ids of its candidates."""
+    ids = [common.make_id("d", url, q) for q in quotes]
+    common.write_json(box.ledger / "ai" / "work" / "documents.json", {"documents": [
+        {"url": url, "title": "Invented programme 2024", "candidates": [{"id": i, "quote": q, "where": where} for i, q in zip(ids, quotes)]}]})
+    return ids
+
+
+def put_box(box, **top):
+    common.write_json(box.ledger / "ai" / "inbox" / "promises.json", {"model": MODEL, "items": [], "new": [], **top})
+
+
+def test_a_candidate_brings_its_own_quote_document_and_place(box):
+    quote = "Invented pledge: we will recruit 500 more invented teachers by 2028."
+    (cid,) = offer(box, quote)
+    put_box(box, new=[{"candidate": cid, "title": "Recruit 500 more invented teachers", "topic": "Health", "quote": "something else", "source_made": "https://elsewhere.invented.example/"}])
+    code, line = run(box)
+    assert code == 0 and line["new_promises"] == {"accepted": 1, "rejected": 0}
+    (rec,) = ledger_store.load_promises(box.ledger).values()
+    assert (rec["quote"], rec["source_made"], rec["said_in"]) == (quote, DOC, "Invented programme 2024, page 7 of the PDF")
+    assert rec["made_by"] == "Invented Party" and rec["added_by"]["quote_checked"] is True and rec["topic"] == "Health"
+
+
+def test_a_candidates_quote_is_still_looked_for_in_the_document(box):
+    (cid,) = offer(box, "Invented pledge: we will abolish invented homework.")            # the document has changed since it was offered
+    put_box(box, new=[{"candidate": cid, "title": "Abolish invented homework"}])
+    run(box)
+    assert reasons_of(box) == ["the quote is not in the document"]
+
+
+def test_a_candidate_the_work_file_does_not_hold(box):
+    quote = "Invented pledge: we will recruit 500 more invented teachers by 2028."
+    gone, _ = common.make_id("d", DOC, quote), offer(box, TREES)
+    put_box(box, new=[{"candidate": gone, "title": "One"}, {"candidate": "d_nonsense", "title": "Two"}, {"candidate": ["d"], "title": "Three"}])
+    run(box)
+    first, second, third = reasons_of(box)
+    assert "is not in the current work file" in first and "is not a candidate id" in second and "is not a candidate id" in third
+    # with the words it was made from beside it, it stands on its own
+    put_box(box, new=[{"candidate": gone, "title": "Recruit invented teachers", "quote": quote, "source_made": DOC}])
+    assert run(box)[1]["new_promises"]["accepted"] == 1
+    # an id whose words were changed by hand in the work file is refused
+    path = box.ledger / "ai" / "work" / "documents.json"
+    path.write_text(path.read_text().replace("one million", "nine million"))
+    put_box(box, new=[{"candidate": common.make_id("d", DOC, TREES), "title": "Plant invented trees"}])
+    run(box)
+    assert "are not the ones its id was made from" in reasons_of(box)[-1]
+
+
+def test_considered_ids_are_kept_as_id_and_date_only_and_once(box, capsys):
+    a, b, c = offer(box, TREES, "Invented pledge number 1: we will do invented thing 1.", "Invented pledge number 2: we will do invented thing 2.")
+    put_box(box, considered=[a, b, a, "p_000000000000", 7, c], new=[{"candidate": c, "title": "Do invented thing 2"}])
+    code, line = run(box)
+    assert code == 0 and line["considered"] == {"accepted": 2, "rejected": 2} and line["new_promises"]["accepted"] == 1
+    path = box.ledger / "ai" / "considered.jsonl"
+    assert common.read_jsonl(path) == [{"id": a, "date": "2026-12-24"}, {"id": b, "date": "2026-12-24"}]      # c was proposed, so it is judged as a proposal
+    put_box(box, considered=[a])
+    assert run(box)[1]["considered"] == {"accepted": 0, "rejected": 0} and len(common.read_jsonl(path)) == 2
+    put_box(box, considered="d_0123456789ab")
+    assert run(box)[0] == 0 and "`considered` is not a list" in reasons_of(box)[-1]
+
+
+def test_the_same_words_from_two_documents_of_one_government_are_held_once(box):
+    docs = yaml.safe_load((box.config / "documents.yml").read_text())
+    other = {"url": "https://documents.invented.example/us", "country": "US", "gov": "us-invented", "title": "Invented platform", "made_by": "Invented US Party", "date": "2024-07-08",
+             "text": "invented-programme.txt"}
+    (box.config / "documents.yml").write_text(yaml.safe_dump(docs + [{**docs[0], "url": SECOND, "title": "Invented speech 2025", "date": "2025-01-05"}, other]))
+    put_box(box, new=[new_item(), new_item(source_made=SECOND, title="Recruit invented teachers, again", quote="Invented pledge - we will recruit 500 more invented teachers by 2028"),
+                      new_item(source_made=other["url"])])
+    _, line = run(box)
+    assert line["new_promises"] == {"accepted": 2, "rejected": 1} and "same quote is already in the ledger for this government or place" in reasons_of(box)[-1]
+    assert {p["gov"] for p in ledger_store.load_promises(box.ledger).values()} == {"uk-invented", "us-invented"}      # another government may promise the same
+
+
+def test_a_deadline_is_kept_only_when_the_quote_gives_it(box):
+    put_box(box, new=[new_item(deadline="2028-12-31", deadline_note="end of 2028"),
+                      new_item(title="Plant invented trees", quote=TREES, deadline="2030-12-31", deadline_note="end of 2030"),
+                      new_item(title="Protect the invented health service", quote="we will protect the invented health service", deadline_note="end of the term")])
+    _, line = run(box)
+    assert line["new_promises"] == {"accepted": 3, "rejected": 0}
+    got = {p["title"]: (p["deadline"], p["deadline_note"]) for p in ledger_store.load_promises(box.ledger).values()}
+    assert got == {"Recruit invented teachers": ("2028-12-31", "end of 2028"), "Plant invented trees": ("", ""), "Protect the invented health service": ("", "end of the term")}
+    (row,) = common.read_jsonl(box.ledger / "ai" / "rejected.jsonl")                         # the promise stays, and what was dropped is on the record
+    assert row["kind"] == "new-promise-deadline" and "deadline 2030-12-31 dropped: its year is not in the quote" in row["reason"] and row["item"] == ""
+
+
+def test_the_title_and_the_deadline_note_are_screened_like_everything_else(box):
+    cases = [({"deadline_note": "x" * 81}, "is 81 characters; it must be at most 80"), ({"deadline_note": "when the liars go"}, "banned word"),
+             ({"deadline_note": ["2028"]}, "`deadline_note` is not text"), ({"deadline_note": "by 2031"}, "`deadline_note`: the number “2031” is not in the quote"),
+             ({"title": "Recruit 600 invented teachers"}, "the title: the number “600” is not in the quote"),
+             ({"title": "Recruit teachers by 2031", "deadline": "2031-12-31"}, "the title: the number “2031” is not in the quote")]
+    for change, needle in cases:
+        put_box(box, new=[new_item(**change)])
+        run(box)
+        assert needle in reasons_of(box)[-1], (change, reasons_of(box)[-1])
+    assert ledger_store.load_promises(box.ledger) == {}
+
+
+def test_a_states_promise_belongs_to_its_place_and_to_no_national_government(box):
+    state = {"url": "https://governor.invented.example/address", "country": "US", "level": "state", "area": "TX", "office": "Governor of Texas", "title": "Invented address",
+             "made_by": "Pat Example", "party": "R", "date": "2026-02", "licence": "open", "text": "invented-programme.txt"}
+    (box.config / "documents.yml").write_text(yaml.safe_dump([state, {**state, "url": "https://nowhere.invented.example/", "area": "Texas"}]))
+    put_box(box, new=[new_item(source_made=state["url"]), new_item(source_made="https://nowhere.invented.example/")])
+    run(box)
+    (rec,) = ledger_store.load_promises(box.ledger).values()
+    assert (rec["gov"], rec["level"], rec["area"], rec["country"], rec["party"]) == ("", "state", "TX", "US", "R")
+    assert (rec["government"], rec["made_by"], rec["made_on"]) == ("Governor of Texas, Pat Example", "Pat Example", "2026-02-01")
+    assert rec["date_note"].startswith("only the month is known, February 2026") and schema.check_promise(rec) == []
+    assert "or a `level`, an `area` and an `office`" in reasons_of(box)[-1]
+    import ai_queue
+    (item,) = ai_queue.promise_items(box.ledger, box.config)
+    assert (item["gov"], item["level"], item["area"], item["government"]) == ("", "state", "TX", "Governor of Texas, Pat Example")
+    assert audit(box) == 0
+
+
+def test_limits_can_be_raised_for_one_run(box, monkeypatch):
+    many = [new_item(title=f"Invented pledge {n}", quote=f"Invented pledge number {n}: we will do invented thing {n}.") for n in range(4)]
+    ai = yaml.safe_load((box.config / "ai.yml").read_text())
+    ai["limits"]["new_promises"] = 1
+    (box.config / "ai.yml").write_text(yaml.safe_dump(ai))
+    monkeypatch.setenv("PL_AI_LIMITS", "new_promises=3, promises=400, nonsense, summaries=x")
+    put_promises(box, new=many)
+    assert run(box)[1]["new_promises"] == {"accepted": 3, "rejected": 1}
+
+
+def test_the_dry_run_counts_what_waits_against_the_limit(box, capsys):
+    ai = yaml.safe_load((box.config / "ai.yml").read_text())
+    ai["limits"]["new_promises"] = 2
+    (box.config / "ai.yml").write_text(yaml.safe_dump(ai))
+    no_local_copy(box)
+    put_promises(box, new=[new_item(title=f"Invented pledge {n}", quote=f"Invented pledge number {n}: we will do invented thing {n}.") for n in range(4)])
+    _, line = run(box, check=True, http=Page(fail=OSError("no network")))
+    said = capsys.readouterr().out
+    assert said.count("[pending]") == 2 and said.count("over the limit of 2 new promises in one run") == 2 and line["new_promises"]["rejected"] == 2
+
+
+# ---------------------------------------------------------------- evidence links are opened by code
+
+class Web:
+    """The polite client with invented pages behind it: {address: (status, page) or an error}."""
+
+    def __init__(self, **pages):
+        self.pages, self.asked = {"https://www.legislation.gov.uk/" + k: v for k, v in pages.items()}, []
+
+    def look(self, url):
+        self.asked.append(url)
+        got = self.pages.get(url, (404, b""))
+        if isinstance(got, Exception):
+            raise got
+        status, body, *final = got
+        return common.Look(status, final[0] if final else url, "application/pdf" if body[:5] == b"%PDF-" else "text/html", body, False)
+
+
+def a_page(text):
+    return (200, f"<html><head><title>Invented</title></head><body><main><p>{text}</p><p>{'Invented filler sentence. ' * 80}</p></main></body></html>".encode())
+
+
+def law(page):
+    return [{"title": "Invented statute", "url": "https://www.legislation.gov.uk/" + page, "kind": "official"}]
+
+
+def open_and_assess(box, rec, web, page="act", why="Invented: 6,512 teachers were recruited.", check=False, online=None):
+    before = len(reasons_of(box))
+    put_promises(box, [{"id": rec["id"], "digest": digest_of(box, rec), "status": "kept", "why": why, "evidence": law(page)}])
+    ai_apply.apply(box.ledger, box.config, check, web, online)
+    stored = (common.read_json(box.ledger / "ai" / "promise_assessments.json") or {}).get(rec["id"])
+    return stored, (reasons_of(box)[before:] or [""])[-1]
+
+
+def test_a_number_may_come_from_a_cited_page_that_code_read(box):
+    rec = register_promise(box)
+    web = Web(act=a_page("In all, 6 512 invented teachers were recruited."), other=a_page("Nothing about that."))
+    a, why = open_and_assess(box, rec, web)
+    assert why == "" and a["evidence"] == [{**law("act")[0], "opened": "2026-12-24"}]
+    assert "Invented filler" not in "".join(p.read_text() for p in box.ledger.rglob("*") if p.is_file())      # the page's text is not kept
+    line = common.read_jsonl(box.ledger / "ai" / "runs.jsonl")[-1]
+    assert line["links"] == {"read": 1, "gone": 0, "unread": 0}
+    a, why = open_and_assess(box, rec, web, "other")
+    assert "`why`: the number “6,512” is not in the promise, its target or the stored figures, nor on a cited page that was read" in why
+
+
+def test_a_pdf_is_a_cited_page_too(box):
+    import tiny_pdf
+    rec = register_promise(box)
+    a, why = open_and_assess(box, rec, Web(act=(200, tiny_pdf.make([["Invented release", "Teachers recruited 6,512"]]))))
+    assert why == "" and a["evidence"][0]["opened"] == "2026-12-24"
+
+
+@pytest.mark.parametrize("answer,needle", [((404, b""), "the site answers 404 (page not found)"), ((410, b""), "410"),
+                                            ((200, b"<html><head><title>Page not found</title></head><body><p>Sorry</p></body></html>"), "the page says it was not found"),
+                                            ((200, a_page("x")[1], "https://blog.invented.example/act"), "leads to another site")])
+def test_a_dead_link_or_one_that_leads_away_refuses_the_item(box, answer, needle):
+    rec = register_promise(box)
+    a, why = open_and_assess(box, rec, Web(act=answer), why="Invented: it was passed.")
+    assert a is None and needle in why
+
+
+@pytest.mark.parametrize("answer,said", [((403, b""), "the site answered 403"), ((503, b""), "503"), (common.Blocked("no"), "robots.txt"), (TimeoutError("slow"), "could not be reached")])
+def test_a_page_that_is_shut_to_a_program_is_accepted_but_marked_unread(box, answer, said, capsys):
+    rec = register_promise(box)
+    a, why = open_and_assess(box, rec, Web(act=answer), why="Invented: it was passed.")
+    assert why == "" and a["evidence"][0]["opened"] == "" and said in capsys.readouterr().out
+    # its numbers cannot be checked, so none may come from it
+    a, why = open_and_assess(box, rec, Web(act=answer))
+    assert "the number “6,512”" in why and "not read" in why
+
+
+def test_each_address_is_opened_once_in_a_run_and_only_when_needed(box):
+    one_, two = register_promise(box), register_promise(box, uid="invented-two")
+    web = Web(act=a_page("Passed."))
+    put_promises(box, [{"id": r["id"], "digest": digest_of(box, r), "status": "kept", "why": "Invented: it was passed.", "evidence": law("act#section-1")} for r in (one_, two)]
+                 + [{"id": "p_000000000000", "digest": "x", "status": "kept", "why": "Invented.", "evidence": law("never")}])
+    ai_apply.apply(box.ledger, box.config, False, web)
+    assert web.asked == ["https://www.legislation.gov.uk/act"]
+
+
+def test_the_dry_run_without_a_network_waits_instead_of_refusing(box, capsys):
+    rec = register_promise(box)
+    a, why = open_and_assess(box, rec, None, check=True)                                        # as in a session that cannot reach the web
+    said = capsys.readouterr().out
+    assert a is None and why == "" and f"[pending]  promise {rec['id']}: kept; 1 evidence link could not be opened here and will be checked when published" in said
+    # what is wrong whatever the page says is refused at once
+    put_promises(box, [{"id": rec["id"], "digest": digest_of(box, rec), "status": "kept", "why": "The minister lied.", "evidence": law("act")}])
+    ai_apply.apply(box.ledger, box.config, True, None)
+    assert "[refused]" in capsys.readouterr().out
+    # the interview's findings wait in the same way
+    put_interview(box, [good(why="Invented: 77 homes.", evidence=[{"title": "Invented release", "url": "https://www.ons.gov.uk/invented", "kind": "official"}])], summary="1 statement was checked.")
+    ai_apply.apply(box.ledger, box.config, True, None)
+    said = capsys.readouterr().out
+    assert f"[pending]  interview-statement {IV}#0" in said and "[pending]  interview-summary" in said and "[refused]  interview " not in said
+
+
+def test_offline_makes_no_request_at_all(box, capsys, monkeypatch):
+    rec = register_promise(box)
+    web = Web(act=a_page("6,512"))
+    open_and_assess(box, rec, web, check=True, online=False)
+    assert web.asked == [] and "[pending]" in capsys.readouterr().out
+    monkeypatch.setattr(common, "Http", lambda **_kw: pytest.fail("a request was made"))
+    assert ai_apply.main(["--check", "--offline", "--ledger", str(box.ledger), "--config", str(box.config)]) == 0
+
+
+@pytest.mark.parametrize("rating", ["misleading", "unsupported"])
+def test_a_match_found_misleading_or_unsupported_points_neither_way(box, rating, monkeypatch):
+    monkeypatch.setattr(schema, "RATINGS", [*schema.RATINGS, *([] if rating in schema.RATINGS else [rating])])
+    st = box.work["statements"][0]
+    st["candidates"] = [cand("c_aaaaaaaaaaaa", "true", "True"), cand("c_bbbbbbbbbbbb", "false", "False"), cand("c_dddddddddddd", rating, "Missing context")]
+    common.write_json(box.ledger / "ai" / "work" / "interviews" / f"{IV}.json", box.work)
+    own = [{"title": "Invented release", "url": "https://www.ons.gov.uk/invented", "kind": "official"}]
+    for verdict in ("supported", "contradicted"):
+        rejected(box, good(verdict=verdict, data=[], matches=["c_dddddddddddd"], evidence=own), "evidence points the other way")
+        (box.ledger / "ai" / "rejected.jsonl").unlink()
+    st, reasons = one(box, good(verdict="mixed", data=[], matches=["c_dddddddddddd"]))
+    assert reasons == [] and st["ai"]["verdict"] == "mixed"
+
+
 def test_rejected_log_keeps_the_reason_and_at_most_80_characters(box):
     long_why = "Invented reasoning that goes on. " * 10
     put_interview(box, [good(verdict="guess", why=long_why)])
@@ -948,6 +1209,7 @@ def test_what_apply_wrote_passes_the_strict_recheck_and_a_hand_edit_does_not(box
     hand_edit(lambda iv: ai(iv)["evidence"].append({"title": "x", "url": "https://evil.invented.example\\.www.gov.uk/x", "kind": "official"}),
               "not a plainly formed http(s) link")
     hand_edit(lambda iv: ai(iv).update(why="The speaker lied."), "banned word")
+    hand_edit(lambda iv: ai(iv)["evidence"][-1].update(opened="yesterday"), "opened")
     hand_edit(lambda iv: ai(iv)["evidence"][-1].update(title="Proof he is a liar"), "an evidence title uses the banned word")
     hand_edit(lambda iv: ai(iv).update(verdict="contradicted"), "evidence points the other way")
     hand_edit(lambda iv: ai(iv).update(verdict="certain"), "not on the scale")

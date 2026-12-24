@@ -79,7 +79,7 @@ CLAIM_FIELDS = ["id", "text", "speaker", "person_id", "said_on", "context", "rat
                 "checker_site", "url", "title", "reviewed_on", "country", "area", "topics"]
 PROMISE_FIELDS = ["id", "title", "quote", "made_by", "person_id", "party", "gov", "government", "country", "area",
                   "level", "made_on", "source_made", "status", "status_label", "tracker", "url", "updated_on",
-                  "topic", "first_seen", "rated_by", "tracker_url", "said_in"]
+                  "topic", "first_seen", "rated_by", "tracker_url", "said_in", "deadline", "deadline_note"]
 HISTORY_FIELDS = ["date", "status", "status_label", "title", "url", "kind"]
 PROMISE_AI_FIELDS = ["status", "why", "evidence", "model", "run", "reviewed"]   # the AI block on a promise; `digest` stays in the ledger
 # Bookkeeping the ledger keeps for itself. Any other field a ledger record carries that DATA.md does
@@ -487,6 +487,8 @@ class Build:
         self.promises_of: dict[str, list[str]] = defaultdict(list)   # person id -> promise ids
         self.promise_place: dict[str, tuple] = {}                    # id -> (country, area)
         self.unknown_statuses = Counter()
+        import ai_queue
+        ends = ai_queue.last_days(self.governments_path)
         order = sorted(raw.values(), key=lambda r: (r.get("country", ""), r.get("tracker", ""), r.get("title", ""), r["id"]))
         for src in order:
             pid_ = src["id"]
@@ -501,11 +503,15 @@ class Build:
             rec = {k: src.get(k, "") for k in PROMISE_FIELDS}
             rec["person_id"] = person
             rec["gov"] = src.get("gov") or ""
-            rec["government"] = gov["label"] if gov else ""
+            # a governor's, a devolved government's or a mayor's promise names its office itself: "Governor of Texas, Greg Abbott"
+            rec["government"] = gov["label"] if gov else clean(src.get("government"))
             rec["party"] = src.get("party") or (gov["party"] if gov else "")
             rec["area"] = own_area or src.get("area", "") or ""
             rec["topic"] = src.get("topic") or self.topics.match(src.get("title", ""), src.get("quote", ""), limit=1)[0]
             rec["tracker_url"] = src.get("tracker_url") or ""
+            rec["deadline_note"] = src.get("deadline_note") or ""
+            # "end of the term": once that government has left, its last day is the deadline
+            rec["deadline"] = ai_queue.due(src, ends)[0] if src.get("deadline") or rec["deadline_note"] else ""
             rec.update({k: src[k] for k in sorted(src) if k not in rec and k not in PROMISE_LEDGER_ONLY})
 
             # Who gave the rating is always explicit. A tracker's own label wins: an AI assessment is
@@ -734,6 +740,11 @@ class Build:
 
     def _places_uk(self) -> None:
         ratings, statuses = self._place_totals("UK")
+        promises_in: dict[str, list[str]] = defaultdict(list)
+        for pid in self.promises:                              # keeps the order of promises.json
+            country, area = self.promise_place.get(pid, ("", ""))
+            if country == "UK":
+                promises_in[area].append(pid)
         nations = []
         for name in UK_NATIONS:
             sitting = [p for p in self.people if p.get("country") == "UK" and p.get("current") and p.get("area") == name]
@@ -745,7 +756,8 @@ class Build:
                 "people": {"commons": len(commons), "lords": len(lords), "devolved": len(devolved),
                            "by_party": self._by_party(commons + lords + devolved)},
                 "claims": {"n": sum(ratings[name].values()), "ratings": on_scale(ratings[name], schema.RATINGS)},
-                "promises": {"n": sum(statuses[name].values()), "statuses": on_scale(statuses[name], schema.STATUSES)}})
+                "promises": {"n": sum(statuses[name].values()), "statuses": on_scale(statuses[name], schema.STATUSES)},
+                **({"promise_ids": promises_in[name]} if promises_in.get(name) else {})})
 
         region_n = Counter((c.get("nation", ""), c.get("region", "")) for c in self.seats if c.get("region"))
         nation_rank = {n: i for i, n in enumerate(UK_NATIONS)}

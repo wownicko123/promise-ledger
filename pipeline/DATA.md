@@ -49,6 +49,7 @@ A share "rated false or mostly false" is always `false` plus `mostly-false`, out
   "gov": "us-trump-2", "government": "Trump 2025 to now", "country": "US", "area": "", "level": "national",
   "made_on": "", "source_made": "", "status": "stalled", "status_label": "Stalled", "tracker": "…", "url": "https://…",
   "updated_on": "2026-11-02", "topic": "Economy", "first_seen": "2026-12-24", "rated_by": "tracker", "tracker_url": "",
+  "deadline": "", "deadline_note": "",
   "history": [{"date": "2025-01-27", "status": "in-progress", "status_label": "In the Works", "title": "…", "url": "https://…", "kind": "tracker-update"}],
   "summary": "…"
 }]}
@@ -60,13 +61,21 @@ Who gave the rating is always explicit:
 
 - `rated_by: "tracker"`: `status` and `status_label` are a named tracker's (`tracker`, `url`).
 - `rated_by: "ai"`: the promise comes from the ledger's own register (`tracker` is `Promise ledger register`, `url` is the document the promise was made in) and its `status` is an AI assessment. The record then carries
-  `"ai": {"status": "broken", "why": "…", "evidence": [{"title": "…", "url": "https://…", "kind": "official"}], "model": "…", "run": "2026-12-24", "reviewed": false}`
+  `"ai": {"status": "broken", "why": "…", "evidence": [{"title": "…", "url": "https://…", "kind": "official", "opened": "2026-12-24"}], "model": "…", "run": "2026-12-24", "reviewed": false}`
   and pages must show the `AI-assessed, not reviewed` label, the reason and the evidence links wherever the status is shown in full.
 - `rated_by: "none"`: in the register but not yet assessed; `status` is `not-rated`.
 
 `tracker_url` (optional) is a plain link to an independent tracker's own page about the same promise.
 `said_in` (optional) names the speech or document in words, for example "Conservative and Unionist Party manifesto 2019, page 10".
+`deadline` (optional, a date or `""`) is the day the promise itself falls due. `deadline_note` says in words what that rests on, or what the promise hangs on when it gives no date, for example "end of the term".
+A promise for the end of a term gets the government's last day as its `deadline` once that government has left office. Where `config/governments.yml` says that a government's promises pass to its successor (`carries_over_to`), the term ends with the successor.
+`date_note` (optional) is there when only the month or the year of the document is known. `made_on` is then the first day of it, and the note says so.
 `area` is a US state postal code or a UK nation name when the promise is not national.
+A promise by a governor, a devolved government or a mayor has `level` `state`, `devolved` or `local`, its `area`, `gov: ""`, and the office and name in `government` ("Governor of Texas, Greg Abbott").
+Pages list it under its place and keep it out of the national governments' walls and charts.
+
+`opened` on an evidence item, here and in the interview files, is the day code itself fetched the linked page, or `""` when it could not (closed to robots, blocked or down).
+Items stored before 24 December 2026 have no such field. The text of a cited page is never stored.
 
 ## claims/index.json and claims/<year>.json
 
@@ -165,13 +174,13 @@ County shapes come from `docs/topojson/us-counties-10m.json` (object `counties`,
 
 ```json
 {"nations": [{"name": "Scotland", "people": {"commons": 57, "lords": 0, "devolved": 129, "by_party": {"SNP": 9}},
-              "claims": {"n": 0, "ratings": {}}, "promises": {"n": 0, "statuses": {}}}],
+              "claims": {"n": 0, "ratings": {}}, "promises": {"n": 0, "statuses": {}}, "promise_ids": ["p_…"]}],
  "regions": [{"name": "London", "nation": "England", "constituencies": 75}],
  "constituencies": [{"gss": "E14001063", "name": "…", "nation": "England", "region": "London",
                      "mp": {"id": "uk:12345", "name": "…", "party": "Lab"}, "claims": 0}]}
 ```
 
-`mp` is optional (a seat can be vacant). The hex layout is `docs/topojson/uk-constituencies.hexjson` (keys are GSS codes; each hex has `q`, `r`).
+`promise_ids` is there when promises are tied to the nation, in the order of `promises.json`. `mp` is optional (a seat can be vacant). The hex layout is `docs/topojson/uk-constituencies.hexjson` (keys are GSS codes; each hex has `q`, `r`).
 
 ## pairs.json (promise against the numbers)
 

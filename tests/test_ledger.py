@@ -151,6 +151,17 @@ def test_a_changed_promise_rating_writes_history(tmp_path):
     assert len(ledger_store.load_promise_history(tmp_path)[rows[1]["id"]]) == 1                   # an unchanged promise gains nothing
 
 
+def test_a_deadline_and_its_note_move_together(tmp_path):
+    (row,) = some_promises(1)
+    ledger_store.upsert_promises([dict(row, deadline="", deadline_note="end of the term")], "tracker-one", root=tmp_path)
+    held = lambda: [ledger_store.load_promises(tmp_path)[row["id"]][k] for k in ("deadline", "deadline_note")]      # noqa: E731
+    assert held() == ["", "end of the term"]
+    ledger_store.upsert_promises([dict(row, deadline="2028-12-31", deadline_note="")], "tracker-one", root=tmp_path)
+    assert held() == ["2028-12-31", ""]                                                          # the old note does not outlive the date that replaced it
+    ledger_store.upsert_promises([row], "tracker-one", root=tmp_path)
+    assert held() == ["2028-12-31", ""]                                                          # a fetch that says nothing about it changes nothing
+
+
 def test_tracker_updates_are_stored_once(tmp_path):
     rows = some_promises(1)
     updates = {rows[0]["id"]: [{"date": "2023-05-01", "status_label": "Not Yet Rated", "status": "not-rated", "title": "Announced", "url": "https://tracker.example.org/u/1"},

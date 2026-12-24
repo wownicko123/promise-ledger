@@ -153,6 +153,19 @@ def test_promise_faults_are_named():
     assert "bad date in updated_on" in schema.check_promise({**p, "updated_on": "2024-13-01"})
 
 
+def test_a_promise_may_carry_its_deadline_and_name_a_place():
+    p = good_promise(deadline="2028-12-31", deadline_note="end of 2028 " * 10)
+    assert p["deadline"] == "2028-12-31" and len(p["deadline_note"]) <= 80 and schema.check_promise(p) == []
+    assert good_promise(deadline="by 2028")["deadline"] == ""                 # the builder drops a date that is not real
+    assert "bad date in deadline" in schema.check_promise({**p, "deadline": "2028"})
+    assert schema.check_promise({k: v for k, v in good_promise().items() if not k.startswith("deadline")}) == []      # records from before the field existed
+    state = {**good_promise(area="TX", level="state"), "government": "Governor of Texas, Gil Governo"}
+    assert schema.check_promise(state) == []
+    assert any(e.startswith("level") for e in schema.check_promise({**state, "level": "galactic"}))
+    for lacks in ({"area": ""}, {"level": "national"}):
+        assert any("no state, nation or level is given" in e for e in schema.check_promise({**state, **lacks})), lacks
+
+
 # ---- the roster
 
 def test_roster_record_check():

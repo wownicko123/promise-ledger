@@ -11,8 +11,8 @@ the ledger. Anything that fails is noted in ledger/ai/rejected.jsonl with the re
 
 `--check` is the dry run: the same checks, a line per item saying accepted or refused and why,
 nothing written and nothing deleted. Exit status 0 unless it crashed. A check that needs the
-network (reading a document to confirm a quote) and cannot reach it says "will be checked when
-published" instead of refusing.
+network (reading a document to confirm a quote, opening an evidence link) and cannot reach it says
+"will be checked when published" instead of refusing. `--offline` asks no site for anything.
 
 The rules (each is marked RULE where it is enforced):
 
@@ -30,17 +30,20 @@ The rules (each is marked RULE where it is enforced):
   candidates A matched fact-check or a series must be one the work file offered for that statement.
   links      Every link is http(s), plainly formed, and on a site in config/evidence_domains.yml
              (or a fact-checker in checkers.yml), or is one the work file itself supplied.
+  opened     Every evidence link is opened by code (evidence.py). One that is gone, or that leads to a site
+             off the list, refuses the item. One that will not let a program in is accepted and stored as unread.
   wording    `why` is at most 60 words, a summary at most 90. Nothing the model wrote (reasons,
              summaries, titles, evidence titles, even its own name) may use a word from
              config/ai.yml banned_words: the site never calls anyone dishonest. With no list, nothing runs.
   numbers    A number in a summary must be a count of the records it was written from, a year in
-             them, or a figure written in one of them. A number in a `why` must be in the
-             statement, the matched fact-checks or the code's own comparison.
+             them, or a figure written in one of them. A number in a `why` must be in the statement or
+             promise, the matched fact-checks, the code's own comparison, or a cited page that code read.
   stale      An item must carry the `digest` of the work it was written from. If the records have
              changed since, it is dropped.
   ai block   An AI promise status is stored beside the promise, never over a tracker's rating.
   documents  A proposed promise must come from a document in config/documents.yml, its words must
              be found in that document by this code, and who made it comes from the list, not the model.
+             Its deadline stands only if the quote itself gives it.
 
 Exit status: 0 when the run finished, even if items were rejected (rejection is the check working).
 1 if an inbox file could not be read as what it claims to be (it is moved to
@@ -67,18 +70,23 @@ import yaml  # noqa: E402
 
 import ai_queue  # noqa: E402
 import common  # noqa: E402
+import documents  # noqa: E402
+import evidence as links  # noqa: E402
 import figures  # noqa: E402
 import ledger as ledger_store  # noqa: E402
+import reading  # noqa: E402
 import schema  # noqa: E402
 from common import clean, http_url, iso_date, read_json, read_jsonl, write_json, write_jsonl  # noqa: E402
+from reading import quote_problem  # noqa: E402,F401 - the check itself lives with the reader it depends on
 
 REGISTER = "Promise ledger register"       # the same name as register.TRACKER
 AI_VIA = "ai-pass"                         # promises the AI pass proposed; kept apart from register.py's own ("register")
 SECTION = {"person": "people", "place": "places", "government": "governments"}
 AGENT_EVIDENCE_KINDS = ("fact-check", "official", "earlier-statement")    # "official-data" is only ever made here
 POSITIVE, NEGATIVE = {"true", "mostly-true"}, {"false", "mostly-false"}
+NEITHER = {"mixed", "misleading", "unsupported"}     # findings that say neither "it is so" nor "it is not so"
 TITLE_LIMIT = 60                           # AGENT.md: a proposed promise's title is at most 60 characters
-FRAGMENT_WORDS, QUOTE_SPAN = 5, 1500       # a quote with an ellipsis: words per fragment, and how far apart its ends may be
+NOTE_LIMIT = 80                            # and its deadline_note at most 80
 NOT_YET = "will be checked when published"
 
 
@@ -88,6 +96,10 @@ class Malformed(Exception):
 
 class RulesError(Exception):
     """The rule book could not be loaded. Nothing is checked without it: better no AI text than unscreened text."""
+
+
+class Pending(Exception):
+    """--check only: everything that could be checked here is in order, and the rest needs a site this session cannot reach."""
 
 
 # ---------------------------------------------------------------- the rule book
@@ -143,7 +155,8 @@ class Rules:
         words = ai.get("max_words") or {}
         self.max_why = int(words.get("why", 60))
         self.max_summary = int(words.get("summary", 90))
-        self.limit_new = int((ai.get("limits") or {}).get("new_promises", 20))
+        self.config = config
+        self.limit_new = ai_queue.limits(config)["new_promises"]
 
         dom = _yaml(config / "evidence_domains.yml", {}) or {}
         self.domains: set[str] = set()
@@ -259,7 +272,7 @@ def direction_problem(verdict: str, ratings: list[str], agrees: list[bool], own:
     """
     pos = sum(r in POSITIVE for r in ratings) + agrees.count(True)
     neg = sum(r in NEGATIVE for r in ratings) + agrees.count(False)
-    mid = sum(r == "mixed" for r in ratings)
+    mid = sum(r in NEITHER for r in ratings)          # "misleading" and "unsupported" back neither side: they can only back "mixed"
     rests = "; ".join(filter(None, ["fact-checks rated " + ", ".join(map(str, ratings)) if ratings else "",
                                     "figures that " + ", ".join("agree" if a else "do not agree" for a in agrees) if agrees else ""]))
     if verdict == "no-evidence":
@@ -372,69 +385,21 @@ def number_problem(text: str, allowed: set[float], record_texts: list[str],
     Ordinals are not numbers (figures.number_tokens leaves them out). A quotation of at least three
     words that is word for word in the records is skipped: its figures are the record's, not the model's.
     """
-    records = [" " + " ".join(_words(t)) + " " for t in record_texts if isinstance(t, str) and t]
-
-    def drop_known_quote(m):
-        inner = _words(next(g for g in m.groups() if g))
-        return " " if len(inner) >= 3 and any(f" {' '.join(inner)} " in r for r in records) else m.group(0)
-
-    for tok in figures.number_tokens(_QUOTED.sub(drop_known_quote, text or "")):
+    for tok in figures.number_tokens(_without_known_quotes(text, record_texts)):
         if tok["value"] == 0 or any(figures.same_number(tok["value"], a) for a in allowed):
             continue
         return f"the number “{tok['text']}” is not {what}"
     return ""
 
 
-# ---------------------------------------------------------------- quotes from documents
+def _without_known_quotes(text: str, record_texts: list[str]) -> str:
+    """The text without quotations of three words or more that are word for word in the records."""
+    records = [" " + " ".join(_words(t)) + " " for t in record_texts if isinstance(t, str) and t]
 
-def _quote_norm(s: str) -> str:
-    """Whitespace, quotation marks and dashes made uniform, case folded: the only liberties taken with a quote."""
-    s = unicodedata.normalize("NFKC", s or "")
-    s = "".join(c for c in s if unicodedata.category(c) != "Cf")
-    for chars, to in (("‘’‚‛`´", "'"), ("“”„‟«»", '"'), ("‐‑‒–—−", "-")):
-        for c in chars:
-            s = s.replace(c, to)
-    return " ".join(s.casefold().split())
-
-
-def quote_problem(quote: str, document: str) -> str:
-    """RULE documents. "" if the quote is the document's own words, otherwise why not.
-
-    Without an ellipsis the whole quote must be there in one piece. With ellipses, every fragment
-    must be at least five words, the fragments must come in the document's order, and from the start
-    of the first to the end of the last may be at most 1,500 characters: enough to trim a long
-    sentence, not enough to stitch a promise together from different parts of a manifesto.
-    """
-    doc = _quote_norm(document)
-    parts = [_quote_norm(p) for p in re.split(r"\[\s*(?:…|\.\.\.)\s*\]|…|\.\s?\.\s?\.", quote or "")]
-    parts = [p for p in parts if p]
-    if not parts:
-        return "the quote is empty"
-    if len(parts) == 1:
-        return "" if parts[0] in doc else "the quote is not in the document"
-    short = [p for p in parts if len(p.split()) < FRAGMENT_WORDS]
-    if short:
-        return f"a part of the quote between ellipses is under {FRAGMENT_WORDS} words (“{short[0][:40]}”)"
-    start = doc.find(parts[0])
-    while start != -1:
-        at, ok = start + len(parts[0]), True
-        for p in parts[1:]:
-            nxt = doc.find(p, at)
-            if nxt == -1:
-                ok = False
-                break
-            at = nxt + len(p)
-        if ok and at - start <= QUOTE_SPAN:
-            return ""
-        start = doc.find(parts[0], start + 1)
-    return f"the parts of the quote are not found in the document in this order within {QUOTE_SPAN:,} characters"
-
-
-def pdf_text(data: bytes) -> str:
-    import io
-
-    from pypdf import PdfReader
-    return "\n".join(page.extract_text() or "" for page in PdfReader(io.BytesIO(data)).pages)
+    def drop_known_quote(m):
+        inner = _words(next(g for g in m.groups() if g))
+        return " " if len(inner) >= 3 and any(f" {' '.join(inner)} " in r for r in records) else m.group(0)
+    return _QUOTED.sub(drop_known_quote, text or "")
 
 
 # ---------------------------------------------------------------- one run
@@ -444,8 +409,11 @@ def _is_number(v) -> bool:
 
 
 class Run:
-    def __init__(self, ledger: Path, rules: Rules, check: bool = False, http=None):
-        self.ledger, self.rules, self.check, self.http = Path(ledger), rules, check, http
+    def __init__(self, ledger: Path, rules: Rules, check: bool = False, http=None, online: bool = False):
+        self.ledger, self.rules, self.check = Path(ledger), rules, check
+        self.links = links.Links(http, online)
+        self.reader = reading.Reader(http, keep=not check)
+        self.reader.closed = "" if online else "there is no network on this run"
         self.ai = self.ledger / "ai"
         self.inbox = self.ai / "inbox"
         self.work = self.ai / "work"
@@ -454,17 +422,18 @@ class Run:
         self.done: list[Path] = []            # inbox files dealt with: deleted at the end
         self.malformed: list[tuple[Path, str]] = []
         self.models: set[str] = set()
-        self.counts = {k: {"accepted": 0, "rejected": 0} for k in ("interviews", "summaries", "promises", "new_promises")}
-        self.pending = 0                      # --check only: proposals whose document could not be read here
+        self.counts = {k: {"accepted": 0, "rejected": 0} for k in ("interviews", "summaries", "promises", "new_promises", "considered")}
+        self.pending = 0                      # --check only: items that wait for a site this session cannot reach
+        self.unread = ""                      # which links of the item just checked could not be read, and why (for the log)
         self.published: list[str] = []
         self.out_interviews: dict[str, dict] = {}
         self.out_summaries: dict | None = None
         self.out_assessments: dict | None = None
         self.out_history: list[dict] = []
         self.out_new: list[dict] = []
+        self.out_considered: list[dict] = []
         self._series: dict | None = None
         self._claims: dict | None = None
-        self._docs: dict[str, tuple[str | None, str]] = {}
 
     def series(self) -> dict:
         if self._series is None:
@@ -490,6 +459,57 @@ class Run:
     def accept(self, group: str, kind: str, ident: str, note: str = "") -> None:
         self.counts[group]["accepted"] += 1
         print(f"  [accepted] {kind} {ident}" + (f": {note}" if note else ""), flush=True)
+
+    def wait(self, kind: str, ident: str, what: str) -> None:
+        self.pending += 1
+        print(f"  [pending]  {kind} {ident}: {what}", flush=True)
+
+    def _not_read(self) -> str:
+        return f" (accepted, but not read by code: {self.unread})" if self.unread else ""
+
+    def _open(self, cited: list[dict], mine: set[str]) -> tuple[list[links.Numbers], str]:
+        """RULE opened. Opens every evidence link of one item and stamps it with the day code read it, or "".
+
+        Returns (the numbers on the pages read, "") or ([], why the item is refused). `mine` are the links the
+        model chose itself, as opposed to ones code supplied.
+        """
+        pages, shut, waiting = [], [], 0
+        for e in cited:
+            got = self.links.open(e["url"])
+            if got.state == links.GONE:
+                return [], f"evidence link {e['url'][:120]}: {got.why}"
+            if got.state == links.READ and got.final and got.final != e["url"] and e["url"] in mine:
+                problem = self.rules.link_problem(got.final)
+                if problem:
+                    return [], f"evidence link {e['url'][:120]} leads to another site: {problem}"
+            e["opened"] = self.date if got.state == links.READ else ""
+            if got.numbers:
+                pages.append(got.numbers)
+            if got.state != links.READ:
+                shut.append(f"{_host(e['url'])}: {got.why}")
+                waiting += got.state == links.NO_ANSWER and e["url"] in mine
+        if waiting and self.check:
+            raise Pending(f"{waiting} evidence link{'s' if waiting > 1 else ''} could not be opened here and {NOT_YET}")
+        self.unread = "; ".join(dict.fromkeys(shut))
+        return pages, ""
+
+    def _reason(self, why: str, known: list[links.Numbers], records: list[str], cited: list[dict], mine: set[str], where: str) -> str:
+        """RULE numbers and RULE opened for one `why`: "" or why the item is refused.
+
+        A number that code already knows needs no page. Any other must be on a cited page that code read.
+        """
+        self.unread = ""
+        text = _without_known_quotes(why, records)
+        missing = links.missing_number(text, known)
+        if missing and not cited:
+            return f"`why`: the number “{missing}” is not {where}"
+        pages, problem = self._open(cited, mine)
+        if problem:
+            return problem
+        missing = missing and links.missing_number(text, known + pages)
+        if missing:
+            return f"`why`: the number “{missing}” is not {where}, nor on a cited page that was read" + (f" (not read: {self.unread})" if self.unread else "")
+        return ""
 
     def _load(self, path: Path) -> dict:
         try:
@@ -534,7 +554,7 @@ class Run:
         person = {s.get("name"): s.get("person_id") for s in work.get("speakers") or [] if isinstance(s, dict)}
 
         judged: dict[int, tuple[list, dict]] = {}
-        listed = 0
+        listed = waiting = 0
         for item in box["statements"]:
             i = item.get("i") if isinstance(item, dict) else None
             ident = f"{iid}#{i if isinstance(i, int) else '?'}"
@@ -547,12 +567,17 @@ class Run:
             if i in judged:
                 self.reject("interviews", "interview-statement", ident, "this statement is listed twice")
                 continue
-            result, why = self._statement(item, by_i[i], work, box["model"])
+            try:
+                result, why = self._statement(item, by_i[i], work, box["model"])
+            except Pending as wait:
+                listed, waiting = listed - 1, waiting + 1
+                self.wait("interview-statement", ident, f"{item['verdict']}; {wait}")
+                continue
             if why:
                 self.reject("interviews", "interview-statement", ident, why, item.get("why"))
             else:
                 judged[i] = result
-                self.accept("interviews", "interview-statement", ident, result[1]["verdict"])
+                self.accept("interviews", "interview-statement", ident, result[1]["verdict"] + self._not_read())
 
         if listed and not judged:
             # Publishing the page with every finding missing would hide that the checks failed.
@@ -580,7 +605,10 @@ class Run:
                   "digest": work["digest"], "statements": out}
         if work.get("country"):
             record["country"] = work["country"]
-        record["summary"] = self._interview_summary(box.get("summary"), record, len(statements), iid)
+        if waiting and box.get("summary"):               # its counts can only be checked once every finding has been
+            self.wait("interview-summary", iid, NOT_YET)
+        else:
+            record["summary"] = self._interview_summary(box.get("summary"), record, len(statements), iid)
         self.out_interviews[iid] = record
         self.published.append(iid)
 
@@ -674,17 +702,14 @@ class Run:
             return None, problem
 
         # RULE numbers: every number in the reason is one the code can see
-        allowed = _in_text(st.get("text"), *[m["text"] for m in matches], *[m["rating_label"] for m in matches])
-        allowed |= _year(work.get("date")) | {y for m in matches for y in _year(m["reviewed_on"])}
+        values, dates = [], [work.get("date"), *[m["reviewed_on"] for m in matches]]
         for c, scale in zip(comparisons, scales):
             d = c["data"]
-            mine = {float(d["claimed"]), float(d["published"]), float(d["tolerance"]), round(abs(d["claimed"] - d["published"]), 6)}
-            allowed |= mine | {round(x * scale, 6) for x in mine}      # 198.5 (thousand) may be written 198,500
-            allowed |= _in_text(d["period"].replace("-", " "), str(d.get("stated_period", "")).replace("-", " "), c["title"])
-        problem = number_problem(item["why"], allowed, [st.get("text", "")] + [m["text"] for m in matches],
-                                 "in the statement, the matched fact-checks or the code's comparison")
-        if problem:
-            return None, f"`why`: {problem}"
+            mine = [d["claimed"], d["published"], d["tolerance"], round(abs(d["claimed"] - d["published"]), 6)]
+            values += mine + [round(x * scale, 6) for x in mine]       # 198.5 (thousand) may be written 198,500
+            dates += [d["period"], d.get("stated_period")]
+        known = [links.Numbers("\n".join([st.get("text", ""), *[m["text"] for m in matches], *[m["rating_label"] for m in matches],
+                                          *[c["title"] for c in comparisons]])), links.Known(values, dates)]
 
         evidence = list(comparisons)
         have = {e["url"] for e in evidence}
@@ -694,6 +719,10 @@ class Run:
                 label = m["rating_label"] or m["rating"]
                 evidence.append({"kind": "fact-check", "title": clean(f"{m['checker']}: {label}" if m["checker"] else f"Fact-check: {label}", 200), "url": m["url"]})
         evidence += [e for e in cited if e["url"] not in have]
+        problem = self._reason(item["why"], known, [st.get("text", "")] + [m["text"] for m in matches], evidence, {e["url"] for e in own},
+                               "in the statement, the matched fact-checks or the code's comparison")
+        if problem:
+            return None, problem
         ai = {"verdict": verdict, "confidence": conf, "why": clean(item["why"]), "evidence": evidence,
               "model": model, "run": self.date, "reviewed": False}       # the stamp every accepted item carries
         problems = schema.check_ai_statement({"ai": ai})
@@ -776,14 +805,14 @@ class Run:
 
     def promises(self, path: Path) -> None:
         box = self._load(path)
-        items, new = box.get("items", []), box.get("new", [])
+        items, new, considered = box.get("items", []), box.get("new", []), box.get("considered", [])
         if not isinstance(items, list) or not isinstance(new, list):
             raise Malformed("`items` or `new` is not a list")
         self.models.add(box["model"])
         self.done.append(path)
         print(f"promises: {len(items)} assessment(s), {len(new)} proposed", flush=True)
         # The promise as the ledger holds it now, with its figures looked up afresh: not yesterday's work file.
-        current = {w["id"]: w for w in ai_queue.promise_items(self.ledger)}
+        current = {w["id"]: w for w in ai_queue.promise_items(self.ledger, self.rules.config)}
         stored = read_json(self.ai / "promise_assessments.json")
         stored = stored if isinstance(stored, dict) else {}
         changed, seen = False, set()
@@ -802,7 +831,11 @@ class Run:
             if item.get("digest") != w["digest"]:      # RULE stale
                 self.reject("promises", "promise", pid, "stale: its digest is not the digest of the current record")
                 continue
-            result, why = self._assessment(item, w)
+            try:
+                result, why = self._assessment(item, w)
+            except Pending as wait:
+                self.wait("promise", pid, f"{item['status']}; {wait}")
+                continue
             if why:
                 self.reject("promises", "promise", pid, why, item.get("why"))
                 continue
@@ -814,10 +847,10 @@ class Run:
                 self.out_history.append({"id": pid, "date": self.date, "status": result["status"], "status_label": "AI-assessed",
                                          "title": result["why"][:100], "url": "", "kind": "ai-assessment"})
             changed = True
-            self.accept("promises", "promise", pid, result["status"])
+            self.accept("promises", "promise", pid, result["status"] + self._not_read())
         if changed:
             self.out_assessments = dict(sorted(stored.items()))
-        self._new_promises(new, box["model"])
+        self._new_promises(new, considered, box["model"])
 
     def _assessment(self, item: dict, w: dict) -> tuple[dict | None, str]:
         """Check one promise assessment against the promise as the ledger holds it. ({status, why, evidence}, "") or (None, reason)."""
@@ -850,137 +883,179 @@ class Run:
                           if pair else f"“{status}” with no evidence: it needs an allowed link that is not the promise's own document")
         if status != "not-rated" and not own and not (pair and series.get("latest")):       # RULE support
             return None, f"“{status}” with no evidence: only “not-rated” may stand without an allowed link or a stored comparison"
-        # RULE numbers
-        allowed = _in_text(w.get("quote"), w.get("title")) | _year(w.get("made_on")) | _year(pair.get("deadline"))
+        # RULE numbers and RULE opened
+        scale = figures.series_unit(series.get("units"))["scale"]
+        values, dates = [], [w.get("made_on"), w.get("deadline"), pair.get("deadline")]
         if _is_number(pair.get("target_value")):
-            allowed.add(float(pair["target_value"]))
+            values.append(pair["target_value"])
         for fig in (series.get("at_made"), series.get("at_deadline"), series.get("latest"), outcome.get("figure")):
             if isinstance(fig, list) and len(fig) == 2 and _is_number(fig[1]):
-                allowed |= {float(fig[1])} | _in_text(str(fig[0]).replace("-", " "))
-        problem = number_problem(item["why"], allowed, [w.get("quote", "")], "in the promise, its target or the stored figures")
-        if problem:
-            return None, f"`why`: {problem}"
+                values.append(fig[1])
+                dates.append(fig[0])
+        values += [round(v * scale, 6) for v in values]            # 13,581 (thousand jobs) may be written 13.581 million
+        known = [links.Numbers("\n".join([w.get("quote", ""), w.get("title", "")])), links.Known(values, dates)]
         evidence = ([{"title": clean(series.get("name"), 200) or "Official series", "url": page, "kind": "official"}] if page else [])
         evidence += [e for e in cited if e["url"] != page]
+        problem = self._reason(item["why"], known, [w.get("quote", "")], evidence, {e["url"] for e in own}, "in the promise, its target or the stored figures")
+        if problem:
+            return None, problem
         return {"status": status, "why": clean(item["why"]), "evidence": evidence}, ""
 
-    def _new_promises(self, new: list, model: str) -> None:
+    def _offered(self) -> dict[str, dict]:
+        """The sentences documents.py put in front of the reader: {id: {"quote", "where", "source_made"}}."""
+        listed = (read_json(self.work / "documents.json") or {}).get("documents") or []
+        return {c["id"]: {"quote": c.get("quote", ""), "where": c.get("where", ""), "source_made": d.get("url", "")}
+                for d in listed if isinstance(d, dict) for c in d.get("candidates") or [] if isinstance(c, dict) and c.get("id")}
+
+    def _candidate(self, item: dict, offered: dict[str, dict]) -> tuple[dict, str]:
+        """A proposal that names a candidate, with the candidate's own quote, document and place filled in from the work file."""
+        cid = item["candidate"]
+        if not isinstance(cid, str) or not re.fullmatch(r"d_[0-9a-f]{12}", cid):
+            return item, f"`candidate` {str(cid)[:40]!r} is not a candidate id"
+        found = offered.get(cid)
+        if found is None:
+            given = item.get("source_made"), item.get("quote")
+            if all(isinstance(x, str) for x in given) and common.make_id("d", *given) == cid:
+                return item, ""                       # the work file has moved on, but the item carries the very words the id was made from
+            return item, f"{cid} is not in the current work file (ledger/ai/work/documents.json); it can be proposed again when it is offered again"
+        if common.make_id("d", found["source_made"], found["quote"]) != cid:
+            return item, f"the work file's words for {cid} are not the ones its id was made from"
+        # RULE wording: a document's own heading may hold a word this site does not use of anyone ("What lies ahead"): then the place is left out
+        where = "" if self.rules.banned_in(found["where"]) else found["where"]
+        return {**item, **found, "where": where}, ""
+
+    def _new_promises(self, new: list, considered, model: str) -> None:
         """RULE documents: promises proposed from the listed documents, for the ledger's own register."""
         R = self.rules
-        existing = ledger_store.load_promises(self.ledger)
-        quotes = {_quote_norm(p.get("quote", "")) for p in existing.values()} - {""}
-        ids = set(existing)
+        held, offered = documents.Held(self.ledger), self._offered()
+        ids = set(ledger_store.load_promises(self.ledger))
+        named: set[str] = set()
+        taken = 0                                      # accepted, or waiting for a document this session cannot reach
         for item in new:
             if not isinstance(item, dict):
                 self.reject("new_promises", "new-promise", "?", "the item is not an object")
                 continue
             title = clean(item.get("title") if isinstance(item.get("title"), str) else "")
-            name = title[:60] or "?"
-            why, sha = self._new_problem(item, title, quotes)
-            if not why and self.counts["new_promises"]["accepted"] >= R.limit_new:
+            name, why, doc = title[:60] or str(item.get("candidate") or "?")[:60], "", None
+            if "candidate" in item:
+                named.add(str(item["candidate"]))
+                item, why = self._candidate(item, offered)
+            who, sha = {}, ""
+            if not why:
+                who, doc, why = self._new_problem(item, title, held)
+            if why in ("", NOT_YET) and taken >= R.limit_new:
                 why = f"over the limit of {R.limit_new} new promises in one run"
             if why == NOT_YET:
-                self.pending += 1
-                print(f"  [pending]  new-promise {name}: the document could not be read here; the quote {NOT_YET}", flush=True)
+                taken += 1
+                self.wait("new-promise", name, f"the document could not be read here; the quote {NOT_YET}")
                 continue
             if why:
                 self.reject("new_promises", "new-promise", name, why, item.get("quote"))
                 continue
-            # Who made the promise, for which government and country: from the hand-kept list, never from the model.
-            doc = R.documents[item["source_made"]]
-            gov_key = doc["gov"] if isinstance(doc.get("gov"), str) else (doc.get("gov") or [""])[0]
-            gov = R.governments[gov_key]
+            sha = hashlib.sha1(doc.normed.encode("utf-8")).hexdigest()
             where = clean(item.get("where") if isinstance(item.get("where"), str) else "", 60)
             topic = item.get("topic") if isinstance(item.get("topic"), str) and item.get("topic") in R.topics else ""
-            rec = schema.promise(title=title, made_by=doc["made_by"], status_label="", tracker=REGISTER, url=item["source_made"],
-                                 quote=item["quote"], made_on=iso_date(doc.get("date")) or "", country=doc["country"],
-                                 party=str(doc.get("party") or gov.get("party") or ""), gov=gov_key, topic=topic, via=AI_VIA,
-                                 source_made=item["source_made"], uid=_slug(title),
-                                 said_in=", ".join(x for x in (clean(doc.get("title")), where) if x))
+            deadline, note, dropped = self._deadline(item, who)
+            # Who made the promise, for which government or place, and when: from the hand-kept list, never from the model.
+            rec = schema.promise(title=title, made_by=who["made_by"], status_label="", tracker=REGISTER, url=item["source_made"],
+                                 quote=item["quote"], made_on=who["made_on"], country=who["country"], party=who["party"], gov=who["gov"],
+                                 level=who["level"], area=who["area"], topic=topic, via=AI_VIA, source_made=item["source_made"], uid=_slug(title),
+                                 said_in=", ".join(x for x in (who["title"], where) if x), deadline=deadline, deadline_note=note)
+            if who["government"]:
+                rec["government"] = who["government"]
+            if who["date_note"]:
+                rec["date_note"] = who["date_note"]
             problems = schema.check_promise(rec)
             if rec["id"] in ids:
                 problems.append("a promise with this title from this document is already in the register")
+            if R.banned_in(rec["said_in"]):
+                problems.append("the document's title in config/documents.yml uses a banned word")
             if problems:
                 self.reject("new_promises", "new-promise", name, "; ".join(problems), item.get("quote"))
                 continue
             # Kept: the quote, a fingerprint of the document it was found in, and the day it was checked. Never the document.
             rec["added_by"] = {"model": model, "run": self.date, "reviewed": False, "quote_checked": True,
                                "document_sha1": sha, "checked_on": self.date}
+            taken += 1
             ids.add(rec["id"])
-            quotes.add(_quote_norm(rec["quote"]))
+            held.add(rec)
             self.out_new.append(rec)
-            self.accept("new_promises", "new-promise", name)
+            if dropped:
+                self.rejected.append({"run": self.date, "kind": "new-promise-deadline", "id": name[:80], "reason": dropped, "item": ""})
+            self.accept("new_promises", "new-promise", name, dropped)
+        self._considered(considered, named, held)
 
-    def document_text(self, doc: dict) -> tuple[str | None, str]:
-        """The words of a listed document: (text, "") or (None, why it could not be read). Read once per run.
+    def _considered(self, considered, named: set[str], held: documents.Held) -> None:
+        """The ids the reader looked at and passed over: kept as id and date only, so that they are not offered again."""
+        if not isinstance(considered, list):
+            return self.reject("considered", "considered", "?", "`considered` is not a list of candidate ids")
+        fresh = []
+        for cid in considered:
+            if not isinstance(cid, str) or not re.fullmatch(r"d_[0-9a-f]{12}", cid):
+                self.reject("considered", "considered", cid if isinstance(cid, str) else "?", "this is not a candidate id")
+            elif cid not in named and cid not in held.considered:      # one that was proposed too is judged as a proposal
+                held.considered.add(cid)
+                fresh.append({"id": cid, "date": self.date})
+        if fresh:
+            self.out_considered += fresh
+            self.counts["considered"]["accepted"] += len(fresh)
+            print(f"  [accepted] considered: {len(fresh)} candidate(s) passed over, not to be offered again", flush=True)
 
-        A `text:` path (tests, a local copy) is used when it is there. Otherwise the document is
-        fetched from its own address with the polite client (robots.txt and the user agent apply)
-        and turned into text. The text is cached under pipeline/cache/, which git ignores: a
-        manifesto is never committed to the repository.
-        """
-        url = str(doc.get("url"))
-        if url not in self._docs:
-            self._docs[url] = self._read_document(doc, url)
-        return self._docs[url]
+    def _deadline(self, item: dict, who: dict) -> tuple[str, str, str]:
+        """RULE documents: (deadline, deadline_note, what was dropped and why). A deadline the quote does not give is dropped; the promise stays."""
+        note = clean(item.get("deadline_note") if isinstance(item.get("deadline_note"), str) else "")
+        given, quote = item.get("deadline"), clean(item["quote"])
+        if given in (None, ""):
+            return "", note, ""
+        office = (self.rules.governments.get(who["gov"]) or {}).get("start")
+        problem = documents.deadline_problem(given if isinstance(given, str) else "", quote, who["made_on"], iso_date(office))
+        if not problem:
+            return iso_date(given), note, ""
+        if links.missing_number(note, [links.Numbers(quote), links.Known(dates=[who["made_on"]])]):
+            note = ""                                  # "end of 2030" must not outlive the deadline it explained
+        return "", note, f"deadline {str(given)[:20]} dropped: {problem}"
 
-    def _read_document(self, doc: dict, url: str) -> tuple[str | None, str]:
-        rel = doc.get("text")
-        if isinstance(rel, str) and rel.strip():
-            path = (common.ROOT / rel).resolve()
-            if path.is_relative_to(common.ROOT.resolve()) and path.is_file():
-                return path.read_text(encoding="utf-8", errors="replace"), ""
-        cache = common.ROOT / "pipeline" / "cache" / "documents" / (hashlib.sha1(url.encode("utf-8")).hexdigest() + ".txt")
-        if cache.is_file():
-            return cache.read_text(encoding="utf-8"), ""
-        if not safe_url(url) or not url.startswith("https://"):
-            return None, "its address is not a plain https address"
-        try:
-            http = self.http or common.Http()
-            r = http.get(url)
-            body = r.content
-            if body[:5] == b"%PDF-" or "pdf" in (r.headers.get("Content-Type") or "").lower():
-                text = pdf_text(body)
-            else:
-                import interviews
-                text = interviews.html_to_text(r.text)
-        except Exception as e:  # noqa: BLE001 - whatever went wrong, the quote was not confirmed
-            return None, type(e).__name__
-        if len(text.split()) < 50:
-            return None, "no readable text was found in it"
-        if not self.check:
-            cache.parent.mkdir(parents=True, exist_ok=True)
-            cache.write_text(text, encoding="utf-8")
-        return text, ""
-
-    def _new_problem(self, item: dict, title: str, quotes: set[str]) -> tuple[str, str]:
-        """("", fingerprint of the document) if the proposal can be accepted, else (why not, "")."""
+    def _new_problem(self, item: dict, title: str, held: documents.Held) -> tuple[dict, reading.Doc | None, str]:
+        """(who made it, the document, "") if the proposal can be accepted, else ({}, None, why not)."""
         R = self.rules
+
+        def no(why):
+            return {}, None, why
         doc = R.documents.get(item.get("source_made")) if isinstance(item.get("source_made"), str) else None
         if doc is None:
-            return f"source_made {str(item.get('source_made'))[:80]!r} is not the address of a document in config/documents.yml", ""
+            return no(f"source_made {str(item.get('source_made'))[:80]!r} is not the address of a document in config/documents.yml")
         if not safe_url(item["source_made"]):
-            return "the document's address is not a plainly formed http(s) link", ""
-        gov_key = doc["gov"] if isinstance(doc.get("gov"), str) else (doc.get("gov") or [""])[0]
-        gov = R.governments.get(gov_key) if isinstance(gov_key, str) else None
-        if gov is None or doc.get("country") not in schema.COUNTRIES or gov.get("country") != doc.get("country") or not clean(doc.get("made_by")):
-            return "config/documents.yml does not give this document a `made_by`, a country and a government of that country", ""
+            return no("the document's address is not a plainly formed http(s) link")
+        who, problem = documents.maker(doc, R.governments)
+        if problem:
+            return no(problem)
         quote = clean(item.get("quote") if isinstance(item.get("quote"), str) else "")
-        if not 12 <= len(quote) <= 400:
-            return f"the quote is {len(quote)} characters; it must be 12 to 400", ""
-        if _quote_norm(quote) in quotes:
-            return "a promise with the same quote is already in the ledger", ""
+        if not documents.MIN_QUOTE <= len(quote) <= documents.MAX_QUOTE:
+            return no(f"the quote is {len(quote)} characters; it must be {documents.MIN_QUOTE} to {documents.MAX_QUOTE}")
+        if held.same(documents.owner(who), quote):
+            return no("a promise with the same quote is already in the ledger for this government or place")
         if not title or len(title) > TITLE_LIMIT:
-            return f"the title is {len(title)} characters; it must be 1 to {TITLE_LIMIT}", ""
-        w = R.banned_in(title, item.get("where") if isinstance(item.get("where"), str) else "")     # RULE wording
+            return no(f"the title is {len(title)} characters; it must be 1 to {TITLE_LIMIT}")
+        for field in ("where", "deadline_note"):
+            if item.get(field) not in (None, "") and not isinstance(item[field], str):
+                return no(f"`{field}` is not text")
+        note = clean(item.get("deadline_note") or "")
+        if len(note) > NOTE_LIMIT:
+            return no(f"`deadline_note` is {len(note)} characters; it must be at most {NOTE_LIMIT}")
+        w = R.banned_in(title, item.get("where") or "", note)                                    # RULE wording
         if w:
-            return f"the title or `where` uses the banned word “{w}”", ""
-        text, why = self.document_text(doc)
-        if text is None:
+            return no(f"the title, `where` or `deadline_note` uses the banned word “{w}”")
+        deadline, note, _dropped = self._deadline(item, who)
+        for what, said in (("the title", title), ("`deadline_note`", note)):                      # RULE numbers
+            number = links.missing_number(said, [links.Numbers(quote), links.Known(dates=[deadline, who["made_on"]])])
+            if number:
+                return no(f"{what}: the number “{number}” is not in the quote" + (" or the deadline" if deadline else ""))
+        got = self.reader.read(doc)
+        if got.doc is None:
             # RULE documents: no quote goes in on the model's word alone. Refused now, it can be proposed again.
-            return (NOT_YET if self.check else f"document could not be read on this run ({why})"), ""
-        problem = quote_problem(quote, text)
-        return (problem, "") if problem else ("", hashlib.sha1(_quote_norm(text).encode("utf-8")).hexdigest())
+            return no(NOT_YET if self.check else f"document could not be read on this run ({got.why})")
+        problem = got.doc.quote_problem(quote)
+        return no(problem) if problem else (who, got.doc, "")
 
     # ------------------------------------------------------------ doing it
 
@@ -991,7 +1066,7 @@ class Run:
             if not path.is_file():
                 continue
             marks = (len(self.done), len(self.out_new), len(self.out_history), len(self.published), len(self.rejected),
-                     json.dumps(self.counts))
+                     json.dumps(self.counts), len(self.out_considered))
             try:
                 fn(path)
             except Exception as e:  # noqa: BLE001 - one odd value in one file must never stop the others, today or tomorrow
@@ -1002,6 +1077,7 @@ class Run:
                     self.out_interviews.pop(iid, None)
                 del self.published[marks[3]:]
                 self.counts = json.loads(marks[5])
+                del self.out_considered[marks[6]:]
                 if fn == self.summaries:
                     self.out_summaries = None
                 if fn == self.promises:
@@ -1015,8 +1091,8 @@ class Run:
         c = self.counts
         return {"run": self.date, "at": common.now_iso(), "models": sorted(self.models),
                 "interviews": {"published": sorted(self.published), **c["interviews"]},
-                "summaries": c["summaries"], "promises": c["promises"], "new_promises": c["new_promises"],
-                "malformed": [str(p.relative_to(self.inbox)) for p, _ in self.malformed]}
+                "summaries": c["summaries"], "promises": c["promises"], "new_promises": c["new_promises"], "considered": c["considered"],
+                "links": self.links.counts(), "malformed": [str(p.relative_to(self.inbox)) for p, _ in self.malformed]}
 
     def write(self) -> None:
         for iid, rec in self.out_interviews.items():
@@ -1027,6 +1103,9 @@ class Run:
             write_json(self.ai / "promise_assessments.json", self.out_assessments)
         if self.out_new:
             ledger_store.upsert_promises(self.out_new, via=AI_VIA, root=self.ledger, complete=False)
+        if self.out_considered:
+            path = self.ai / "considered.jsonl"
+            write_jsonl(path, read_jsonl(path) + self.out_considered)
         if self.out_history:
             # after upsert_promises, which rewrites the same file; kept in ledger.py's order (id, date, kind)
             hist = read_jsonl(self.ledger / "promise_history.jsonl")
@@ -1075,6 +1154,8 @@ def audit_ledger(ledger: Path, rules: Rules) -> tuple[int, list[tuple[str, str]]
             w = rules.banned_in(e.get("title"))
             if w:
                 found.append((where, f"an evidence title uses the banned word “{w}”"))
+            if e.get("opened", "") != "" and iso_date(e["opened"]) != e["opened"]:
+                found.append((where, f"evidence `opened` {str(e['opened'])[:20]!r} is not the day code opened the link"))
 
     def model_problem(e: dict) -> str:
         return "the model name uses a banned word" if rules.banned_in(e.get("model")) else ""
@@ -1138,7 +1219,7 @@ def audit_ledger(ledger: Path, rules: Rules) -> tuple[int, list[tuple[str, str]]
         if p.get("via") == AI_VIA:                     # promises the AI pass proposed: the title and the place are its words
             n += 1
             added = p.get("added_by") if isinstance(p.get("added_by"), dict) else {}
-            w = rules.banned_in(p.get("title"), p.get("said_in"), added.get("model"))
+            w = rules.banned_in(p.get("title"), p.get("said_in"), p.get("deadline_note"), added.get("model"))
             if w:
                 found.append((f"promises.jsonl {p.get('id')}", f"uses the banned word “{w}”"))
             if added.get("quote_checked") is not True:
@@ -1146,14 +1227,18 @@ def audit_ledger(ledger: Path, rules: Rules) -> tuple[int, list[tuple[str, str]]
     return n, found
 
 
-def apply(ledger: Path = common.LEDGER, config: Path = common.CONFIG, check: bool = False, http=None) -> tuple[int, dict]:
-    """Run the whole step. Returns (exit status, the line written to runs.jsonl)."""
+def apply(ledger: Path = common.LEDGER, config: Path = common.CONFIG, check: bool = False, http=None, online: bool | None = None) -> tuple[int, dict]:
+    """Run the whole step. Returns (exit status, the line written to runs.jsonl).
+
+    `online` says whether sites may be asked for anything. From the command line they may, unless --offline is given.
+    Called from code (the tests), only when an `http` client is handed in.
+    """
     try:
         rules = Rules(Path(config))
     except RulesError as e:
         print(f"STOPPED: {e}", flush=True)
         return 1, {}
-    run = Run(Path(ledger), rules, check, http)
+    run = Run(Path(ledger), rules, check, http, http is not None if online is None else online)
     run.collect()
     line = run.summary_line()
     if not run.done and not run.malformed:
@@ -1165,9 +1250,12 @@ def apply(ledger: Path = common.LEDGER, config: Path = common.CONFIG, check: boo
     print(("Would accept" if check else "Accepted") +
           f": {c['interviews']['accepted']} interview finding(s) in {len(run.published)} interview(s), "
           f"{c['summaries']['accepted']} summar(ies), {c['promises']['accepted']} promise assessment(s), "
-          f"{c['new_promises']['accepted']} new promise(s). Refused: {sum(v['rejected'] for v in c.values())}."
-          + (f" {run.pending} proposed promise(s) {NOT_YET}." if run.pending else "")
+          f"{c['new_promises']['accepted']} new promise(s), {c['considered']['accepted']} candidate(s) passed over. Refused: {sum(v['rejected'] for v in c.values())}."
+          + (f" {run.pending} item(s) {NOT_YET}." if run.pending else "")
           + (" Nothing was written (--check)." if check else " Reasons are in ledger/ai/rejected.jsonl."), flush=True)
+    n = run.links.counts()
+    if sum(n.values()) and run.links.seen:
+        print(f"Evidence links opened: {n['read']} read, {n['unread']} not read, {n['gone']} gone.", flush=True)
     if run.malformed:
         print(f"{len(run.malformed)} inbox file(s) were malformed" + ("" if check else " and were moved to ledger/ai/inbox/malformed/") + ".", flush=True)
     return (1 if run.malformed and not check else 0), line
@@ -1178,8 +1266,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--ledger", default=str(common.LEDGER))
     ap.add_argument("--config", default=str(common.CONFIG), help="folder holding ai.yml, evidence_domains.yml and the rest")
     ap.add_argument("--check", action="store_true", help="dry run: validate and print what would happen; write and delete nothing")
+    ap.add_argument("--offline", action="store_true", help="ask no site for anything: links are stored as unread and documents count as unreadable")
     args = ap.parse_args(argv)
-    return apply(Path(args.ledger), Path(args.config), args.check)[0]
+    return apply(Path(args.ledger), Path(args.config), args.check, online=not args.offline)[0]
 
 
 if __name__ == "__main__":

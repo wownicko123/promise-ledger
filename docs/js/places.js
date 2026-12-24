@@ -252,7 +252,7 @@ async function stateView(t) {
     }
     ST = { code, ok: true, name: d.state.name || code, d, people: rowsToPeople(d.people), counties: Array.isArray(d.counties) ? d.counties : [], shapes: null };
     stateShell(true); fillState();
-    PL.load('promises.json').then(p => { if (ST.code === code) fillPromises(p); });
+    PL.load('promises.json').then(p => { if (ST.code === code) fillPromises('sprlist', ST.name, ST.d.promises, p); });
     topo().then(tp => { if (ST.code !== code) return; ST.shapes = tp ? countyShapes(tp, String(d.state.fips || '')) : false; if (S.state === code) { crumbs(); drawCounties(); countyPanel(); document.title = (countyName() ? countyName() + ', ' : '') + ST.name + ' · Places · Promise ledger'; } });
   }
   if (!ST.ok) return;
@@ -317,14 +317,15 @@ function fillState() {
   noPlot('pCounty', 'Loading the county outlines…'); $('cokey').innerHTML = ''; say('comsg', '');
 }
 
-function fillPromises(all) {
-  const ids = ST.d.promises || []; if (!ids.length) return;
-  if (!all || !Array.isArray(all.promises)) return PL.empty('sprlist', `${plural(ids.length, 'promise')} ${ids.length === 1 ? 'is' : 'are'} tied to ${ST.name}, but the promise file (promises.json) could not be loaded.`);
+/* The promises of a state or a nation: `ids` are the ones its place file lists, in order. */
+function fillPromises(box, name, ids, all) {
+  if (!ids || !ids.length) return;
+  if (!all || !Array.isArray(all.promises)) return PL.empty(box, `${plural(ids.length, 'promise')} ${ids.length === 1 ? 'is' : 'are'} tied to ${name}, but the promise file (promises.json) could not be loaded.`);
   const by = new Map(all.promises.map(p => [p.id, p])), list = ids.map(i => by.get(i)).filter(Boolean), lost = ids.length - list.length;
-  if (!list.length) return PL.empty('sprlist', `${plural(ids.length, 'promise')} ${ids.length === 1 ? 'is' : 'are'} tied to ${ST.name}, but none could be found in promises.json.`);
-  $('sprlist').innerHTML = PL.share('status', PL.STATUS.map(m => ({ k: m.k, n: list.filter(p => (PL.ST[p.status] ? p.status : 'not-rated') === m.k).length }))) + PL.legend('status', PL.STATUS.filter(m => list.some(p => (PL.ST[p.status] ? p.status : 'not-rated') === m.k)).map(m => m.k)) +
-    '<div id="sprtable"></div>' + (lost ? `<p class="src">${plural(lost, 'promise')} listed for ${esc(ST.name)} could not be found in promises.json and ${lost === 1 ? 'is' : 'are'} not shown.</p>` : '');
-  longTable($('sprtable'), ['Promise', 'Made by', 'Status, and who gave it', 'Source', 'Updated'], list.map((p, i) => `<tr><td><button class="open" type="button" data-open data-i="${i}">${esc(PL.short(p.title, 160))}</button></td><td>${esc(p.made_by || '')}</td><td>${PL.statusCell(p)}</td><td>${PL.statusSource(p)}</td><td class="d">${day(p.updated_on)}</td></tr>`),
+  if (!list.length) return PL.empty(box, `${plural(ids.length, 'promise')} ${ids.length === 1 ? 'is' : 'are'} tied to ${name}, but none could be found in promises.json.`);
+  $(box).innerHTML = PL.share('status', PL.STATUS.map(m => ({ k: m.k, n: list.filter(p => (PL.ST[p.status] ? p.status : 'not-rated') === m.k).length }))) + PL.legend('status', PL.STATUS.filter(m => list.some(p => (PL.ST[p.status] ? p.status : 'not-rated') === m.k)).map(m => m.k)) +
+    `<div id="${box}-t"></div>` + (lost ? `<p class="src">${plural(lost, 'promise')} listed for ${esc(name)} could not be found in promises.json and ${lost === 1 ? 'is' : 'are'} not shown.</p>` : '');
+  longTable($(box + '-t'), ['Promise', 'Made by', 'Status, and who gave it', 'Source', 'Updated'], list.map((p, i) => `<tr><td><button class="open" type="button" data-open data-i="${i}">${esc(PL.short(p.title, 160))}</button></td><td>${esc(p.made_by || '')}</td><td>${PL.statusCell(p)}</td><td>${PL.statusSource(p)}</td><td class="d">${day(p.updated_on)}</td></tr>`),
     i => list[i] && PL.drawer(PL.promiseHtml(list[i])));
 }
 
@@ -636,6 +637,9 @@ function nationPanel() {
   $('nrate').innerHTML = mixes(n.claims, n.promises, n.name);
   $('nmakeup').innerHTML = `<div class="sub"><h3>House of Commons <small>${plural(seats.filter(s => s.mp).length, 'sitting MP')} matched to ${plural(seats.length, 'seat')}</small></h3>${partyBar(tally(seats.filter(s => s.mp), s => pkey(s.mp.party))) || '<p class="src">No sitting MPs are matched to seats here yet.</p>'}</div>` +
     bodies.map(b => `<div class="sub"><h3>${esc(b)} <small>${plural(now.filter(p => p.body === b).length, 'member')} in office on record</small></h3>${partyBar(tally(now.filter(p => p.body === b), p => pkey(p.party))) || '<p class="src">Nobody now in office is on record.</p>'}</div>`).join('');
+  $('nprtitle').textContent = `Promises tied to ${n.name}`;
+  $('nprlist').innerHTML = (n.promise_ids || []).length ? '<p class="src">Loading the promises…</p>' : `<div class="empty">No recorded promises are tied to ${esc(n.name)} yet.</div>`;
+  PL.load('promises.json').then(p => { if (S.nation === n.name) fillPromises('nprlist', n.name, n.promise_ids, p); });
   $('nmtitle').textContent = bodies.length ? `Members of the ${bodies.join(' and the ')}` : 'Devolved members';
   const flat = dv.map(p => ({ ...p, claims: cnt(p.claims), promises: cnt(p.promises) }));
   if (!V.devo) PL.empty('nmembers', 'The roster of devolved members (people/uk-devolved.json) could not be loaded.');

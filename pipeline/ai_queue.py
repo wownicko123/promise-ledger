@@ -14,7 +14,8 @@ What goes in:
   * a person with at least 5 linked records, a US state or UK nation with at least 10 linked
     claims, a government with at least 5 promises: enough to say something, not so few that a
     summary would only restate one record;
-  * a promise in the ledger's own register that has no assessment, or whose facts moved.
+  * a promise in the ledger's own register that has no assessment, whose facts moved, or whose deadline has
+    passed since; and one found in progress, stalled or not ratable more than `reassess_after_days` ago.
 Each item carries a `digest` of the records it was built from. It is queued only when that differs
 from the digest stored with the last accepted summary or assessment, so unchanged records cost nothing,
 and ai_apply.py drops any answer whose digest is no longer current.
@@ -30,8 +31,11 @@ Needs only requirements.txt (no numpy).
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import hashlib
 import json
+import os
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -43,22 +47,44 @@ import yaml  # noqa: E402
 import common  # noqa: E402
 import figures  # noqa: E402
 import schema  # noqa: E402
-from common import iso_date, read_json, read_jsonl, write_json  # noqa: E402
+from common import clean, iso_date, read_json, read_jsonl, write_json  # noqa: E402
 
 REGISTER = "Promise ledger register"     # the same name as register.TRACKER
 MIN_PERSON, MIN_PLACE, MIN_GOVERNMENT = 5, 10, 5
 MAX_CLAIMS, MAX_PROMISES = 40, 20        # the newest records passed in full; the counts cover all of them
-DEFAULT_LIMITS = {"interviews": 3, "summaries": 60, "promises": 15, "new_promises": 20}
+DEFAULT_LIMITS = {"interviews": 3, "summaries": 60, "promises": 15, "new_promises": 60, "candidates": 600}
 UK_NATIONS = ["England", "Scotland", "Wales", "Northern Ireland"]
 SECTION = {"person": "people", "place": "places", "government": "governments"}
+REASSESS_DAYS = 60                       # config/ai.yml: reassess_after_days
+UNSETTLED = ("in-progress", "stalled", "not-rated")     # statuses that time alone can change
+TERM = "end of the term"                 # what the register writes when a promise gives no date of its own
+NEAR_DAYS = 10                           # a daily or weekly series: how long before a deadline its last figure may be
+
+
+def _settings(config: Path) -> dict:
+    try:
+        data = yaml.safe_load((Path(config) / "ai.yml").read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError):
+        data = None
+    return data if isinstance(data, dict) else {}
+
+
+def raised_limits() -> tuple[dict, list[str]]:
+    """The environment variable PL_AI_LIMITS, for one run: "new_promises=500,promises=400" -> ({...}, what was not understood)."""
+    out, odd = {}, []
+    for part in re.split(r"[,;\s]+", os.environ.get("PL_AI_LIMITS", "").strip()):
+        m = re.fullmatch(r"(\w+)=(\d{1,6})", part)
+        if m and m[1] in DEFAULT_LIMITS:
+            out[m[1]] = int(m[2])
+        elif part:
+            odd.append(part)
+    return out, odd
 
 
 def limits(config: Path = common.CONFIG) -> dict:
-    try:
-        given = (yaml.safe_load((Path(config) / "ai.yml").read_text(encoding="utf-8")) or {}).get("limits") or {}
-    except (OSError, yaml.YAMLError):
-        given = {}
-    return {k: int(given.get(k, v)) for k, v in DEFAULT_LIMITS.items()}
+    """How much one run may be handed: config/ai.yml, or PL_AI_LIMITS where that is higher. It can only raise a limit."""
+    given, raised = _settings(config).get("limits") or {}, raised_limits()[0]
+    return {k: max(int(given.get(k, v)), raised.get(k, 0)) for k, v in DEFAULT_LIMITS.items()}
 
 
 def sha(obj) -> str:
@@ -218,31 +244,96 @@ def summary_items(data, minimum: bool = True) -> tuple[list[dict], list[str]]:
 
 # ---------------------------------------------------------------- promises
 
-def pair_outcome(pair: dict, series: dict, today: str) -> dict:
+def last_days(governments: Path = common.CONFIG) -> dict[str, str]:
+    """The last day in office of every government that has left: {government key: date}. Takes governments.yml or its folder.
+
+    A government whose promises pass to its successor (`carries_over_to` in config/governments.yml: Labour's
+    2024 pledges did not lapse when the Prime Minister changed) has not come to its end until that one has.
+    """
+    path = Path(governments)
+    try:
+        raw = yaml.safe_load((path / "governments.yml" if path.is_dir() else path).read_text(encoding="utf-8")) or []
+    except (OSError, yaml.YAMLError):
+        return {}
+    raw = raw.get("governments") if isinstance(raw, dict) else raw
+    govs = {str(g["key"]): g for g in raw or [] if isinstance(g, dict) and g.get("key")}
+    out = {}
+    for key, last in govs.items():
+        seen = {key}
+        while last.get("carries_over_to") in govs and last["carries_over_to"] not in seen:
+            seen.add(last["carries_over_to"])
+            last = govs[last["carries_over_to"]]
+        if iso_date(last.get("end")):
+            out[key] = iso_date(last["end"])
+    return out
+
+
+def due(rec: dict, ends: dict[str, str]) -> tuple[str, str]:
+    """When a promise (or a pair) falls due: (date, what that rests on).
+
+    Its own deadline, with nothing more to say. With none, and nothing else said ("by the end of the Parliament"),
+    the last day of the government that made it, once that has come: (that day, TERM). ("", "") when neither is known.
+    """
+    day = iso_date(rec.get("deadline"))
+    if day:
+        return day, ""
+    if clean(rec.get("deadline_note")).casefold() in ("", TERM) and ends.get(rec.get("gov") or ""):
+        return ends[rec["gov"]], TERM
+    return "", ""
+
+
+def figure_at(series: dict, day: str, basis: str = "") -> tuple[list | None, str]:
+    """The stored figure a deadline is judged on, and a note when it is not that day's own.
+
+    Monthly, quarterly and yearly series: the period the deadline falls in, or the latest one while that is not
+    published. At the end of a term, the last whole period inside it: a Prime Minister who left on 5 July is not
+    judged on July to September. Daily and weekly series often have no figure for the very day (20 January 2025
+    was a public holiday): the last one before it stands in if it is at most ten days older.
+    """
+    if figures._frequency(series) in ("daily", "weekly"):
+        found = figures.containing(series, day) or figures.published_before(series, day)
+        bounds = figures.period_bounds(found[0]) if found else None
+        if not bounds or (dt.date.fromisoformat(day) - bounds[1]).days > NEAR_DAYS:
+            return None, f"no figure for {day} or the {NEAR_DAYS} days before it"
+        return found, "" if bounds[0] <= dt.date.fromisoformat(day) <= bounds[1] else f"no figure for {day}: the last one before it, for {found[0]}, is used"
+    if basis == TERM:
+        found = figures.published_before(series, day)
+        return found, f"the last whole period before {day} is {found[0]}" if found else f"no figure before {day}"
+    return figures.containing(series, day) or figures.latest(series), ""
+
+
+def pair_outcome(pair: dict, series: dict, today: str, ends: dict[str, str] | None = None) -> dict:
     """What the stored figures say about a promise that named a number. All of it is arithmetic done here.
 
     target       the number promised. "Lower than when we came in" (target_from: baseline) is the
                  series' own figure for the baseline date, as build.py reads it.
-    figure       once the deadline has passed: the figure for the period the deadline falls in, or
-                 the latest one if that period is not published. None before the deadline.
+    figure       once the deadline has passed: the figure it is judged on (figure_at). None before the deadline.
     met          True or False once there is a figure and a target to hold it against, else None.
+    figure_note  only when the figure is not the deadline's own: which day or period it is for.
+    deadline,    only when the promise gave no date and the government has left: its last day,
+    deadline_basis  and "end of the term".
     """
     start = iso_date(pair.get("baseline_date"))
     target = pair.get("target_value")
     if pair.get("target_from") == "baseline" and target is None and start:
         base = figures.containing(series, start) or figures.published_before(series, start)
         target = base[1] if base else None
-    deadline = iso_date(pair.get("deadline"))
+    deadline, basis = due(pair, ends or {})
     passed = bool(deadline) and deadline <= today
-    figure = (figures.containing(series, deadline) or figures.latest(series)) if passed else None
+    figure, note = figure_at(series, deadline, basis) if passed else (None, "")
     met = None
     usable = isinstance(target, (int, float)) and not isinstance(target, bool) and not pair.get("transform")
     if figure and usable and pair.get("target_direction") in ("at_or_below", "at_or_above"):
         met = figure[1] <= target if pair["target_direction"] == "at_or_below" else figure[1] >= target
-    return {"target": target, "deadline_passed": passed, "figure": figure, "met": met}
+    out = {"target": target, "deadline_passed": passed, "figure": figure, "met": met}
+    if note:
+        out["figure_note"] = note
+    if basis:
+        out.update({"deadline": deadline, "deadline_basis": basis})
+    return out
 
 
-def promise_items(ledger: Path) -> list[dict]:
+def promise_items(ledger: Path, config: Path = common.CONFIG) -> list[dict]:
     """Every promise in the ledger's own register, shaped as AI.md's work item, with its digest.
 
     ai_apply.py calls this too, so an assessment is checked against the promise and the figures
@@ -251,7 +342,7 @@ def promise_items(ledger: Path) -> list[dict]:
     ledger = Path(ledger)
     series = figures.load_series(ledger)
     pairs = {p.get("id"): p for p in (read_json(ledger / "pairs.json") or {}).get("pairs") or [] if isinstance(p, dict)}
-    today = common.today()
+    today, ends = common.today(), last_days(config)
     items = []
     for p in read_jsonl(ledger / "promises.jsonl"):
         if p.get("tracker") != REGISTER:
@@ -259,6 +350,8 @@ def promise_items(ledger: Path) -> list[dict]:
         item = {"id": p["id"], "title": p.get("title", ""), "quote": p.get("quote", ""), "made_by": p.get("made_by", ""),
                 "made_on": p.get("made_on", ""), "said_in": p.get("said_in", ""), "gov": p.get("gov", ""),
                 "source_made": p.get("source_made") or p.get("url", "")}
+        if p.get("level") not in (None, "", "national"):       # a governor's, a devolved government's or a mayor's
+            item.update({"level": p["level"], "area": p.get("area", ""), "government": p.get("government", "")})
         facts = None
         pair = pairs.get(p["id"])
         s = series.get(pair.get("series_key")) if pair else None
@@ -266,20 +359,31 @@ def promise_items(ledger: Path) -> list[dict]:
             # "at made": the figure for the period the promise (or its stated baseline) falls in, else the last before it.
             start = iso_date(pair.get("baseline_date")) or iso_date(p.get("made_on"))
             at_made = (figures.containing(s, start) or figures.published_before(s, start)) if start else None
-            outcome = pair_outcome(pair, s, today)
+            pair = {"gov": p.get("gov", ""), **pair}
+            outcome = pair_outcome(pair, s, today, ends)
             item["pair"] = {"target_value": outcome["target"], "target_unit": pair.get("target_unit", ""),
-                            "target_direction": pair.get("target_direction", ""), "deadline": pair.get("deadline", ""),
+                            "target_direction": pair.get("target_direction", ""), "deadline": outcome.get("deadline") or pair.get("deadline", ""),
                             "series": {"key": s["key"], "name": s.get("name", ""), "units": s.get("units", ""), "page_url": s.get("page_url", ""),
                                        "at_made": at_made, "at_deadline": outcome["figure"], "latest": figures.latest(s)},
-                            "outcome": {k: outcome[k] for k in ("deadline_passed", "figure", "met")}}
+                            "outcome": {k: outcome[k] for k in ("deadline_passed", "figure", "met", "figure_note", "deadline_basis") if k in outcome}}
             # Once the deadline has passed its figure settles the matter: later figures do not reopen
             # the assessment. Before it, each new figure does.
             facts = [at_made, outcome["figure"], None if outcome["deadline_passed"] else figures.latest(s),
                      outcome["target"], pair.get("target_direction", ""), pair.get("deadline", "")]
+        day, basis = due(p, ends) if not iso_date((pair or {}).get("deadline")) else (iso_date(pair["deadline"]), "")
+        passed = bool(day) and day <= today
+        item.update({"deadline": day, "deadline_note": basis or p.get("deadline_note") or "", "deadline_passed": passed})
         item["tracker_url"] = p.get("tracker_url", "")
-        item["digest"] = sha([item["quote"], facts, item["tracker_url"]])
+        # The passing of a deadline changes the question ("is it on course?" becomes "did it happen?"), so it changes the digest.
+        item["digest"] = sha([item["quote"], facts, item["tracker_url"], *(["deadline passed", day] if passed else [])])
         items.append(item)
     return items
+
+
+def is_old(assessment: dict, today: str, days: int) -> bool:
+    """An assessment that time alone may have overtaken: still open, and made more than `days` days ago. It stays published meanwhile."""
+    run = iso_date(assessment.get("run"))
+    return bool(run) and assessment.get("status") in UNSETTLED and (dt.date.fromisoformat(today) - dt.date.fromisoformat(run)).days > days
 
 
 # ---------------------------------------------------------------- interviews
@@ -350,8 +454,10 @@ def refresh_index(ledger: Path, config: Path = common.CONFIG, counts: dict | Non
         counts = {"summaries": len((read_json(work / "summaries.json") or {}).get("items") or []),
                   "promises": len((read_json(work / "promises.json") or {}).get("items") or []),
                   "waiting": {k: v for k, v in (old.get("waiting") or {}).items() if k != "interviews"}}
+    listed = (read_json(work / "documents.json") or {}).get("documents") or []       # documents.py wrote these: what `new` may choose from
     index = {"generated": common.now_iso(), "limits": lim, "interviews": [p["id"] for p in pending[:lim["interviews"]]],
              "summaries": counts["summaries"], "promises": counts["promises"],
+             "candidates": sum(len(d.get("candidates") or []) for d in listed if isinstance(d, dict)),
              "waiting": {"interviews": len(pending), **{k: counts["waiting"].get(k, 0) for k in ("summaries", "promises")}}}
     old = read_json(work / "index.json") or {}
     if {**old, "generated": ""} != {**index, "generated": ""}:      # a run that changes nothing leaves the file alone
@@ -380,9 +486,16 @@ def run(ledger: Path = common.LEDGER, data: Path = common.DOCS_DATA, config: Pat
     listed = due[:lim["summaries"]]
     _write_if_changed(work / "summaries.json", {"items": listed})
 
-    # ---- promises: register promises with no assessment of their current facts
+    # ---- promises: register promises with no assessment of their current facts, and open ones assessed long ago
     assessed = read_json(ledger / "ai" / "promise_assessments.json") or {}
-    waiting = [it for it in promise_items(ledger) if (assessed.get(it["id"]) or {}).get("digest") != it["digest"]]
+    days = int(_settings(config).get("reassess_after_days", REASSESS_DAYS))
+    waiting = []
+    for it in promise_items(ledger, config):
+        old = assessed.get(it["id"]) or {}
+        if old.get("digest") != it["digest"] or is_old(old, today, days):
+            if old:
+                it["last_assessed"] = {"status": old.get("status", ""), "run": old.get("run", "")}
+            waiting.append(it)
     psince = _waiting(state.get("promises") or {}, [it["id"] for it in waiting], today)
     waiting.sort(key=lambda it: it["id"])
     waiting.sort(key=lambda it: it["made_on"] or "", reverse=True)                        # most recently made first...
@@ -398,6 +511,7 @@ def run(ledger: Path = common.LEDGER, data: Path = common.DOCS_DATA, config: Pat
         write_json(work / "waiting.json", kept, pretty=True)
     index = refresh_index(ledger, config, {"summaries": len(listed), "promises": len(plisted),
                                            "waiting": {"summaries": len(due), "promises": len(waiting)}})
+    notes += [f"PL_AI_LIMITS: {part!r} was not understood and changes nothing" for part in raised_limits()[1]]
     for n in notes:
         print(f"[note] {n}", flush=True)
     return {"summaries_queued": len(listed), "summaries_waiting": len(due), "promises_queued": len(plisted),

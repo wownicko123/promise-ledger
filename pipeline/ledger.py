@@ -35,7 +35,7 @@ MIN_KEEP_SHARE = 0.5
 # Fields a later fetch may update. Everything else is fixed when the record is first written.
 CLAIM_MUTABLE = ("rating", "rating_label", "title", "reviewed_on", "said_on", "speaker", "topics", "area", "context", "text")
 PROMISE_MUTABLE = ("status", "status_label", "title", "quote", "updated_on", "made_on", "topic", "gov",
-                   "party", "made_by", "source_made", "area", "level", "tracker_url", "said_in")
+                   "party", "made_by", "source_made", "area", "level", "government", "tracker_url", "said_in", "deadline", "deadline_note")
 
 
 # An unchanged record is re-stamped as "still listed" only this often, spread over a fortnight by its id.
@@ -173,12 +173,14 @@ def upsert_promises(new: list[dict], via: str, updates: dict[str, list[dict]] | 
                 changed += 1
             was = dict(old)
             for k in PROMISE_MUTABLE:
-                if k in ("status", "status_label"):
-                    continue                  # the pair moves together, below
+                if k in ("status", "status_label", "deadline", "deadline_note"):
+                    continue                  # each pair moves together, below
                 if r.get(k) not in (None, "", []):
                     old[k] = r[k]
             if r.get("status_label"):
                 old["status_label"], old["status"] = r["status_label"], r["status"]
+            if r.get("deadline") or r.get("deadline_note"):     # "end of the term" must not outlive the date that replaces it
+                old["deadline"], old["deadline_note"] = r.get("deadline") or "", r.get("deadline_note") or ""
             _stamp(old, r, old != was)
         for u in (updates or {}).get(r["id"], []):
             if u.get("date"):

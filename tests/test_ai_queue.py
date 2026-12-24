@@ -103,7 +103,7 @@ def test_who_gets_a_summary_and_what_the_item_holds(site):
     # Wales: its page counts 11 claims but only 3 can be found, so it is not summarised from a part
     assert any(n.startswith("UK-Wales") for n in info["notes"])
     index = common.read_json(site.ledger / "ai" / "work" / "index.json")
-    assert index["summaries"] == 5 and index["limits"] == {"interviews": 3, "summaries": 60, "promises": 15, "new_promises": 20}
+    assert index["summaries"] == 5 and index["limits"] == {"interviews": 3, "summaries": 60, "promises": 15, "new_promises": 60, "candidates": 600}
     assert index["interviews"] == [] and index["promises"] == 0 and index["waiting"]["summaries"] == 5
 
 
@@ -287,6 +287,120 @@ def test_pair_outcome_is_worked_out_in_code():
         "target": 4.6, "deadline_passed": True, "figure": ["2026-10", 4.2], "met": True}
     for cannot in ({"target_direction": "roughly"}, {"target_value": None}, {"deadline": "end of term"}, {"transform": "change since baseline"}):
         assert ai_queue.pair_outcome({**pair, **cannot}, series, "2026-12-24")["met"] is None
+
+
+# ---------------------------------------------------------------- deadlines, and time alone
+
+def governments(site, **over):
+    """An invented government that left on 5 July 2024; `over` changes it."""
+    (site.config / "governments.yml").write_text(yaml.safe_dump([
+        {"key": "uk-invented", "country": "UK", "label": "Invented 2022 to 2024", "leader": "Invented Leader", "party": "Con", "start": "2022-10-25", "end": "2024-07-05", **over},
+        {"key": "uk-next", "country": "UK", "label": "Invented 2024 to now", "leader": "Another Leader", "party": "Con", "start": "2024-07-05", "end": ""}]))
+
+
+def test_a_daily_figure_missing_on_the_day_is_the_last_one_within_ten_days_before():
+    series = {"key": "s", "frequency": "daily", "points": [["2025-01-16", 36.1], ["2025-01-17", 36.2], ["2025-01-21", 36.3], ["2026-12-22", 38.9]]}
+    pair = {"target_value": 20, "target_direction": "at_or_below", "deadline": "2025-01-20"}                 # a public holiday
+    assert ai_queue.pair_outcome(pair, series, "2026-12-24") == {
+        "target": 20, "deadline_passed": True, "figure": ["2025-01-17", 36.2], "met": False,
+        "figure_note": "no figure for 2025-01-20: the last one before it, for 2025-01-17, is used"}
+    assert "figure_note" not in ai_queue.pair_outcome({**pair, "deadline": "2025-01-17"}, series, "2026-12-24")
+    late = ai_queue.pair_outcome({**pair, "deadline": "2025-02-20"}, series, "2026-12-24")                   # the nearest is thirty days older
+    assert (late["figure"], late["met"]) == (None, None) and "or the 10 days before it" in late["figure_note"]
+    weekly = {"key": "w", "frequency": "weekly", "points": [["2025-01-13", 3.1], ["2026-12-21", 2.9]]}
+    assert ai_queue.pair_outcome(pair, weekly, "2026-12-24")["figure"] == ["2025-01-13", 3.1]
+    # monthly, quarterly and yearly series keep their rule: the latest figure while the deadline's own is not out
+    monthly = {"key": "m", "frequency": "monthly", "points": [["2024-10", 4.6], ["2024-11", 4.4]]}
+    assert ai_queue.pair_outcome(pair, monthly, "2026-12-24")["figure"] == ["2024-11", 4.4]
+
+
+def test_a_promise_with_no_date_falls_due_when_its_government_leaves(site):
+    governments(site)
+    p = register(site, "term", "2023-01-04", deadline_note="end of the term")
+    dated = register(site, "dated", "2023-01-04", deadline="2023-12-31")
+    vague = register(site, "vague", "2023-01-04", deadline_note="once the law is passed")                    # its own words say when
+    common.write_json(site.ledger / "series" / "gdp.json", {"key": "gdp", "country": "UK", "name": "Invented growth", "units": "%", "frequency": "quarterly",
+                                                             "page_url": "https://statistics.invented.example/gdp", "points": [["2022-Q4", 0.1], ["2024-Q1", 0.7], ["2024-Q2", 0.5], ["2024-Q3", 0.0]]})
+    common.write_json(site.ledger / "pairs.json", {"pairs": [{"id": p["id"], "target_value": 0.1, "target_direction": "at_or_above", "deadline": "", "deadline_note": "end of the term",
+                                                              "baseline_date": "2022-12-31", "series_key": "gdp"}]})
+    got = {w["id"]: w for w in ai_queue.promise_items(site.ledger, site.config)}
+    w = got[p["id"]]
+    # judged on the last whole quarter inside the term, not on the quarter in which another government took over
+    assert w["pair"]["outcome"] == {"deadline_passed": True, "figure": ["2024-Q2", 0.5], "met": True, "deadline_basis": "end of the term",
+                                    "figure_note": "the last whole period before 2024-07-05 is 2024-Q2"}
+    assert (w["pair"]["deadline"], w["deadline"], w["deadline_note"], w["deadline_passed"]) == ("2024-07-05", "2024-07-05", "end of the term", True)
+    assert (got[dated["id"]]["deadline"], got[dated["id"]]["deadline_passed"]) == ("2023-12-31", True)
+    assert (got[vague["id"]]["deadline"], got[vague["id"]]["deadline_note"], got[vague["id"]]["deadline_passed"]) == ("", "once the law is passed", False)
+    # still in office, or its promises passed to a successor who is: no end yet
+    for change in ({"end": ""}, {"carries_over_to": "uk-next"}):
+        governments(site, **change)
+        w = next(w for w in ai_queue.promise_items(site.ledger, site.config) if w["id"] == p["id"])
+        assert (w["deadline"], w["deadline_passed"]) == ("", False) and w["pair"]["outcome"]["met"] is None, change
+
+
+def test_a_government_whose_promises_carry_over_ends_with_its_successor(site):
+    path = site.config / "governments.yml"
+    path.write_text(yaml.safe_dump([{"key": "a", "end": "2024-01-01", "carries_over_to": "b"}, {"key": "b", "end": "2025-01-01", "carries_over_to": "a"}, {"key": "c", "end": "2023-05-05"}]))
+    assert ai_queue.last_days(site.config) == {"a": "2025-01-01", "b": "2024-01-01", "c": "2023-05-05"}      # and a circle written by mistake does not hang
+    path.write_text("not: [valid")
+    assert ai_queue.last_days(site.config) == {}
+
+
+def assess(site, rec, status, run_on):
+    item = next(w for w in ai_queue.promise_items(site.ledger, site.config) if w["id"] == rec["id"])
+    stored = common.read_json(site.ledger / "ai" / "promise_assessments.json") or {}
+    stored[rec["id"]] = {"status": status, "why": "Invented.", "evidence": [], "model": "invented-model", "run": run_on, "reviewed": False, "digest": item["digest"]}
+    common.write_json(site.ledger / "ai" / "promise_assessments.json", stored)
+
+
+def test_a_promise_is_asked_for_again_when_its_deadline_passes(site, monkeypatch):
+    governments(site, end="")
+    p = register(site, "due", "2025-01-01", deadline="2026-12-31")                                           # no figures at all
+    assess(site, p, "kept", "2026-12-24")
+    run(site)
+    assert work_promises(site) == []
+    monkeypatch.setattr(common, "today", lambda: "2026-12-31")
+    run(site)
+    (w,) = work_promises(site)
+    assert w["deadline_passed"] is True and w["last_assessed"] == {"status": "kept", "run": "2026-12-24"}
+    assess(site, p, "kept", "2026-12-31")
+    monkeypatch.setattr(common, "today", lambda: "2027-12-31")                                               # settled: age alone does not reopen it
+    run(site)
+    assert work_promises(site) == []
+
+
+def test_an_open_assessment_is_asked_for_again_after_sixty_days_but_stays_good(site, monkeypatch):
+    governments(site, end="")
+    recs = {status: register(site, status, "2025-01-01") for status in ("in-progress", "stalled", "not-rated", "kept", "partly-kept", "broken")}
+    for status, rec in recs.items():
+        assess(site, rec, status, "2026-10-25")                                                 # sixty days before 24 December
+    run(site)
+    assert work_promises(site) == []
+    monkeypatch.setattr(common, "today", lambda: "2026-12-25")
+    run(site)
+    assert {w["id"] for w in work_promises(site)} == {recs[k]["id"] for k in ("in-progress", "stalled", "not-rated")}
+    stored = common.read_json(site.ledger / "ai" / "promise_assessments.json")
+    assert all(w["digest"] == stored[w["id"]]["digest"] for w in work_promises(site))                         # not stale: the build goes on publishing it
+    ai = yaml.safe_load((site.config / "ai.yml").read_text())
+    (site.config / "ai.yml").write_text(yaml.safe_dump({**ai, "reassess_after_days": 90}))
+    run(site)
+    assert work_promises(site) == []
+
+
+def test_limits_come_from_the_file_and_can_be_raised_for_one_run(site, monkeypatch, capsys):
+    assert ai_queue.limits(site.config) == {"interviews": 3, "summaries": 60, "promises": 15, "new_promises": 60, "candidates": 600}
+    monkeypatch.setenv("PL_AI_LIMITS", "promises=400, new_promises=500; summaries=5 bogus candidates=lots")
+    assert ai_queue.limits(site.config) == {"interviews": 3, "summaries": 60, "promises": 400, "new_promises": 500, "candidates": 600}     # never lowered
+    notes = run(site)["notes"]
+    assert sum("was not understood and changes nothing" in n for n in notes) == 2
+    assert common.read_json(site.ledger / "ai" / "work" / "index.json")["limits"]["promises"] == 400
+
+
+def test_the_index_counts_the_candidates_documents_py_wrote(site):
+    common.write_json(site.ledger / "ai" / "work" / "documents.json", {"documents": [{"url": "https://a.invented.example/", "candidates": [{"id": "d_1"}, {"id": "d_2"}]},
+                                                                                       {"url": "https://b.invented.example/", "candidates": [{"id": "d_3"}]}]})
+    run(site)
+    assert common.read_json(site.ledger / "ai" / "work" / "index.json")["candidates"] == 3
 
 
 def test_interview_is_queued_again_when_a_matched_fact_check_changes_its_rating(site):

@@ -17,6 +17,7 @@ import unicodedata
 import urllib.parse
 import urllib.robotparser
 from pathlib import Path
+from typing import NamedTuple
 
 import requests
 
@@ -258,6 +259,15 @@ class Blocked(Exception):
     """The site's robots.txt does not allow this path. The fetcher stops; it does not work around it."""
 
 
+class Look(NamedTuple):
+    """What one look at a page brought back (Http.look)."""
+    status: int       # the HTTP status of the last page reached
+    url: str          # its address, after any redirects
+    type: str         # its Content-Type, as sent
+    body: bytes       # at most the limit that was asked for
+    cut: bool         # True when there was more than that, so `body` is only the start
+
+
 class Http:
     """A small client that behaves: it identifies itself, obeys robots.txt and waits between requests."""
 
@@ -306,11 +316,7 @@ class Http:
         for attempt in range(tries):
             if self.count >= self.budget:
                 raise RuntimeError(f"request budget of {self.budget} used up")
-            wait = max(self.min_delay, self._delay.get(u.netloc, 0)) - (time.time() - self._last.get(u.netloc, 0))
-            if wait > 0:
-                time.sleep(wait)
-            self._last[u.netloc] = time.time()
-            self.count += 1
+            self._turn(u.netloc)
             try:
                 r = self.s.get(full, headers=headers, timeout=self.timeout)
             except requests.RequestException as e:
@@ -325,6 +331,51 @@ class Http:
             r.raise_for_status()
             return r
         raise last_err or RuntimeError(f"failed to fetch {full}")
+
+    def _turn(self, host: str) -> None:
+        """Wait until this host may be asked again, and count the request."""
+        wait = max(self.min_delay, self._delay.get(host, 0)) - (time.time() - self._last.get(host, 0))
+        if wait > 0:
+            time.sleep(wait)
+        self._last[host] = time.time()
+        self.count += 1
+
+    def look(self, url: str, *, max_bytes: int = 3_000_000, max_pdf: int = 8_000_000, timeout: int = 25,
+             seconds: int = 60, hops: int = 5) -> Look:
+        """One look at a page somebody cites: a single GET, no second try, whatever status comes back.
+
+        robots.txt is asked again at every redirect to another site. Reading stops at `max_bytes`
+        (`max_pdf` for a PDF) or after `seconds`, so one huge or slow page cannot hold up a run.
+        Raises Blocked when robots.txt says no, and requests' own errors when nobody answers.
+        """
+        started = time.time()
+        for _hop in range(hops + 1):
+            u = urllib.parse.urlsplit(url)
+            if not self.allowed(url):
+                raise Blocked(f"robots.txt disallows {u.netloc}{u.path}")
+            if self.count >= self.budget:
+                raise RuntimeError(f"request budget of {self.budget} used up")
+            self._turn(u.netloc)
+            r = self.s.get(url, timeout=timeout, stream=True, allow_redirects=False)
+            try:
+                if r.status_code in (301, 302, 303, 307, 308) and r.headers.get("Location"):
+                    onward = http_url(urllib.parse.urljoin(url, r.headers["Location"].strip()))
+                    if not onward:
+                        return Look(r.status_code, url, "", b"", False)      # it points nowhere a browser would go
+                    url = onward
+                    continue
+                kind = r.headers.get("Content-Type") or ""
+                body, limit = bytearray(), max_pdf if "pdf" in kind.lower() else max_bytes
+                for part in r.iter_content(65536):
+                    if not body and part[:5] == b"%PDF-":
+                        limit = max_pdf                                     # a PDF sent under another name
+                    body += part
+                    if len(body) > limit or time.time() - started > seconds:
+                        return Look(r.status_code, url, kind, bytes(body[:limit]), True)
+                return Look(r.status_code, url, kind, bytes(body), False)
+            finally:
+                r.close()
+        raise requests.TooManyRedirects(f"more than {hops} redirects from {urllib.parse.urlsplit(url).netloc}")
 
     def json(self, url: str, **kw):
         return self.get(url, **kw).json()

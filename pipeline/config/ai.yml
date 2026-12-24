@@ -1,13 +1,27 @@
-# Settings for the AI pass. Read by pipeline/ai_queue.py, pipeline/interviews.py and pipeline/ai_apply.py.
+# Settings for the AI pass. Read by pipeline/ai_queue.py, pipeline/interviews.py, pipeline/documents.py and pipeline/ai_apply.py.
 # See pipeline/AI.md for who does what.
 
 # How much one scheduled run may be handed. Whatever is left over waits; the queue lists
 # whatever has waited longest first, so nothing is starved.
+# To raise a limit for one run without editing this file, set the environment variable PL_AI_LIMITS,
+# for example PL_AI_LIMITS="new_promises=500,promises=400,candidates=3000". It can raise a limit, not lower one.
 limits:
   interviews: 3       # interviews to check per run
   summaries: 60       # person, place and government summaries per run
   promises: 15        # register promises to assess per run
-  new_promises: 20    # promises the run may propose from the documents in documents.yml
+  new_promises: 60    # promises the run may propose from the documents in documents.yml
+  candidates: 600     # sentences documents.py may offer per run, shared out so that every government, state and nation gets its turn
+
+# How many sentences of one document may be offered at a time. An official document under an open licence gives
+# its next best as earlier ones are dealt with. For a party's own document the number is all it will ever give:
+# a manifesto is only ever quoted briefly here.
+candidates_per_document:
+  open: 60
+  party: 30
+
+# A promise found in progress, stalled or not ratable is put to the AI pass again after this many days,
+# because time alone may have changed the answer. Its published assessment stands until then.
+reassess_after_days: 60
 
 # A stored fact-check is offered as a candidate for a statement only at or above this similarity
 # (0 to 1, cosine). 0.72 is a starting value for Xenova/bge-small-en-v1.5: it has not yet been
