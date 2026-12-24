@@ -784,7 +784,9 @@ def run(ledger: Path = common.LEDGER, config: Path = common.CONFIG, http=None, m
             continue
         row["party"] = who["party"]
         key = owner(who)
-        got = reader.read(entry, fetch=time.time() - began < minutes * 60)
+        if time.time() - began > minutes * 60:
+            reader.closed = "not reached in the time this run was given"
+        got = reader.read(entry)
         voice = Voice(who, governments)
         why, found, total = got.why, [], 0
         if got.doc:

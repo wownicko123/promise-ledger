@@ -604,7 +604,8 @@ def test_promise_assessment_is_stored_beside_the_promise_never_over_it(box):
     a, why = assess(box, rec, status="broken", why="The invented rate at the deadline was 4.2%, above the 4.0% target.", evidence=[])
     assert why == ""
     assert (a["status"], a["model"], a["run"], a["reviewed"], a["digest"]) == ("broken", MODEL, "2026-12-24", False, digest_of(box, rec))
-    assert a["evidence"] == [{"title": "Invented invented-uk-unemployment", "url": "https://statistics.invented.example/invented-uk-unemployment", "kind": "official"}]
+    assert a["evidence"] == [{"title": "Invented invented-uk-unemployment", "url": "https://statistics.invented.example/invented-uk-unemployment", "kind": "official",
+                              "opened": ""}]                                       # no network in the tests, so no page was read
     stored = ledger_store.load_promises(box.ledger)[rec["id"]]
     assert stored["status"] == "not-rated" and stored["status_label"] == ""      # the promise record itself is untouched
     hist = [h for h in common.read_jsonl(box.ledger / "promise_history.jsonl") if h["kind"] == "ai-assessment"]

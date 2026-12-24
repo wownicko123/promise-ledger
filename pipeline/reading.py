@@ -674,21 +674,21 @@ class Reader:
 
     def __init__(self, http=None, keep: bool = True, fresh_days: int = FRESH_DAYS):
         self.http, self.keep, self.fresh_days = http, keep, fresh_days
+        self.closed = ""      # set to a reason (no network, no time left) to use only copies that are already here
         self._read: dict[str, Reading] = {}
 
-    def read(self, entry: dict, fetch: bool = True) -> Reading:
-        """`fetch=False`: only a copy that is already here. For a run that has used up its time."""
+    def read(self, entry: dict) -> Reading:
         url = str(entry.get("url"))
         if url not in self._read:
             try:
-                self._read[url] = self._get(entry, url, fetch)
+                self._read[url] = self._get(entry, url)
             except Unreadable as e:
                 self._read[url] = Reading(None, e.why, e.status)
             except Exception as e:  # noqa: BLE001 - whatever went wrong, the document was not read
                 self._read[url] = Reading(None, f"it could not be read ({type(e).__name__})")
         return self._read[url]
 
-    def _get(self, entry: dict, url: str, fetch: bool) -> Reading:
+    def _get(self, entry: dict, url: str) -> Reading:
         rel = entry.get("text")
         if isinstance(rel, str) and rel.strip():
             path = (common.ROOT / rel).resolve()
@@ -698,8 +698,8 @@ class Reader:
         kept = self._cached(base, url)
         if kept:
             return kept
-        if not fetch:
-            raise Unreadable("not reached in the time this run was given")
+        if self.closed:
+            raise Unreadable(self.closed)
         ask = address(url)
         if not http_url(ask) or not ask.startswith("https://") or urllib.parse.urlsplit(ask).username:
             raise Unreadable("its address is not a plain https address")
