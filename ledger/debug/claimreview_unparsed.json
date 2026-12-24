@@ -1,0 +1,374 @@
+{
+ "about": "Records the fact-check pipeline could not read, shortened, with what each channel saw. Written by pipeline/factchecks.py for debugging. Nothing on the site reads this file.",
+ "datacommons-feed": {
+  "ran": "2026-12-24T07:04:24Z",
+  "seen": {
+   "records": 12210,
+   "warning": "",
+   "source": {
+    "url": "https://storage.googleapis.com/datacommons-feeds/factcheck/latest/data.json",
+    "bytes": 209557589,
+    "last_modified": "Thu, 24 Dec 2026 07:00:34 GMT"
+   },
+   "read_seconds": 17.1,
+   "entries": 94716,
+   "reviews": 107609,
+   "skipped": {
+    "site is not in checkers.yml": 88786,
+    "not a ClaimReview (other @type, no claimReviewed)": 6544,
+    "same review and claim seen again in the feed": 51,
+    "feed entry has no item (null)": 15,
+    "dated before 2016": 9,
+    "no claim text": 8,
+    "no usable date (neither the review nor the claim has one)": 1
+   },
+   "by_checker": {
+    "PolitiFact": 8115,
+    "FactCheck.org": 2467,
+    "The Washington Post Fact Checker": 867,
+    "BBC": 557,
+    "USA Today": 109,
+    "FactCheckNI": 91,
+    "Reuters Fact Check": 2,
+    "CNN": 1,
+    "Full Fact": 1
+   },
+   "ratings": {
+    "false": 6585,
+    "mixed": 540,
+    "mostly-false": 798,
+    "mostly-true": 387,
+    "true": 291,
+    "unrated": 3609
+   },
+   "unmapped_labels": {
+    "Misleading": 458,
+    "Four Pinocchios": 250,
+    "Distorts the Facts": 168,
+    "No Evidence": 131,
+    "Not the Whole Story": 104,
+    "Unsupported": 103,
+    "Three Pinocchios": 99,
+    "Two Pinocchios": 70,
+    "Needs context": 65,
+    "Spins the Facts": 53,
+    "Exaggerates": 49,
+    "Falso": 49,
+    "Lacks context": 34,
+    "Missing context": 31,
+    "Out of Context": 28,
+    "No evidence": 26,
+    "Wrong": 25,
+    "Not the whole story": 21,
+    "Exaggerated": 19,
+    "Engañoso": 17,
+    "Lacks Context": 17,
+    "Disputed": 16,
+    "Full Flop": 16,
+    "This is accurate": 15,
+    "Partly false": 13,
+    "Cherry Picks": 11,
+    "Missing Context": 11,
+    "Needs more context": 11,
+    "False and Misleading": 10,
+    "Distorts the facts": 9,
+    "Half Flip": 9,
+    "In dispute": 9,
+    "No hay evidencia": 8,
+    "Distorsiona los hechos": 7,
+    "Largely correct": 7,
+    "This is correct.": 7,
+    "Partly False": 6,
+    "Cherry-picked number": 5,
+    "Needs Context": 5,
+    "No hay pruebas": 5
+   },
+   "unlisted_sites": {
+    "factly.in": 12560,
+    "dpa-factchecking.com": 5534,
+    "boatos.org": 4268,
+    "youturn.in": 4038,
+    "lupa.uol.com.br": 3369,
+    "verafiles.org": 3163,
+    "en.youturn.in": 3118,
+    "factnameh.com": 3038,
+    "factcrescendo.com": 3025,
+    "srilanka.factcrescendo.com": 2936,
+    "pesacheck.org": 2883,
+    "logicallyfacts.com": 2828
+   },
+   "oddities": {
+    "review has no datePublished; the feed entry has dateCreated (not used)": 10826,
+    "no reviewRating": 626,
+    "rating given only as a number: no label kept": 541,
+    "reviewRating has no label": 147,
+    "repeated in the feed with a different rating: later copy kept": 5,
+    "claim date not understood: left empty": 1,
+    "review has no url of its own; the feed entry has one (not used)": 1
+   },
+   "unparsed_samples": 7,
+   "top_keys": {
+    "@context": "text 'http://schema.org'",
+    "@type": "text 'DataFeed'",
+    "dataFeedElement": "list of 94716",
+    "dateModified": "text '2026-12-24T07:00:18.242886032+00:00'",
+    "name": "text ''"
+   },
+   "element_keys": {
+    "@type": 94716,
+    "item": 94716,
+    "url": 94716,
+    "dateCreated": 86131,
+    "dateModified": 8585
+   },
+   "item_shapes": {
+    "list of 1": 86201,
+    "list of 2": 7131,
+    "list of 4 or more": 889,
+    "list of 3": 480,
+    "null": 15
+   },
+   "review_types": {
+    "ClaimReview": 101065,
+    "MediaReview": 6544
+   },
+   "key_paths": {
+    "@context:text": 107609,
+    "@type:text": 107609,
+    "author.@type:text": 107608,
+    "author.url:text": 107608,
+    "url:text": 107608,
+    "sdPublisher.@type:text": 107589,
+    "sdPublisher.name:text": 107589,
+    "sdPublisher.url:text": 107589,
+    "author.name:text": 105848,
+    "itemReviewed.@type:text": 102318,
+    "reviewRating.@type:text": 100439,
+    "claimReviewed:text": 100345,
+    "reviewRating.alternateName:text": 100283,
+    "datePublished:text": 96711,
+    "itemReviewed.author.@type:text": 89874,
+    "itemReviewed.author.name:text": 89274,
+    "itemReviewed.datePublished:text": 78530,
+    "itemReviewed.appearance[].@type:text": 57218,
+    "itemReviewed.appearance[].url:text": 57201,
+    "reviewRating.image:text": 26453,
+    "reviewRating.ratingValue:text": 25825,
+    "reviewRating.worstRating:text": 25269,
+    "reviewRating.bestRating:text": 25256,
+    "reviewRating.ratingExplanation:text": 23022,
+    "itemReviewed.author.jobTitle:text": 17496,
+    "author.image:text": 16019,
+    "itemReviewed.firstAppearance.@type:text": 15828,
+    "itemReviewed.firstAppearance.url:text": 15828,
+    "itemReviewed.author.image:text": 12454,
+    "itemReviewed.name:text": 9993,
+    "mediaAuthenticityCategory[]:text": 6415,
+    "itemReviewed.contentUrl:text": 4527,
+    "originalMediaContextDescription:text": 3260,
+    "originalMediaLink:text": 3196,
+    "itemReviewed.endTime:text": 652,
+    "itemReviewed.startTime:text": 645,
+    "itemReviewed.embeddedTextCaption:empty text": 393,
+    "itemReviewed.author.sameAs:text": 15,
+    "itemReviewed.author.jobTitle:empty text": 1,
+    "itemReviewed.author.name:empty text": 1
+   },
+   "trimmed": false
+  },
+  "samples": [
+   {
+    "why": "not a ClaimReview (other @type, no claimReviewed)",
+    "record": {
+     "@context": "http://schema.org",
+     "@type": "MediaReview",
+     "author": {
+      "@type": "Organization",
+      "name": "المشاهد نت",
+      "url": "https://almushahid.net/"
+     },
+     "datePublished": "2026-12-23",
+     "itemReviewed": {
+      "@type": "VideoObject",
+      "contentUrl": "https://x.com/Musta_Faa2/status/2135343570798428646/video/1",
+      "endTime": "00:00:21",
+      "startTime": "00:00:00"
+     },
+     "mediaAuthenticityCategory": [
+      "DecontextualizedContent"
+     ],
+     "originalMediaContextDescription": "حسب الناشر الأصلي للفيديو بتاريخ 25 نوفمبر 2026، حساب أحمد عقلان، على انستغرام فهو يقول إنها مشاهد لجبال المقاطرة الشاهقة في لحج",
+     "originalMediaLink": "https://www.instagram.com/reels/DgKy2FYI2EI/",
+     "sdPublisher": {
+      "@type": "Organization",
+      "name": "Google Fact Check Tools",
+      "url": "https://g.co/factchecktools"
+     },
+     "url": "https://almushahid.net/147801/"
+    }
+   },
+   {
+    "why": "not a ClaimReview (other @type, no claimReviewed)",
+    "record": {
+     "@context": "http://schema.org",
+     "@type": "MediaReview",
+     "author": {
+      "@type": "Organization",
+      "name": "Fact Crescendo Sri Lanka",
+      "url": "https://srilanka.factcrescendo.com/"
+     },
+     "datePublished": "2026-12-15",
+     "itemReviewed": {
+      "@type": "VideoObject",
+      "contentUrl": "https://www.facebook.com/reel/2624370704714478"
+     },
+     "mediaAuthenticityCategory": [
+      "DecontextualizedContent"
+     ],
+     "originalMediaContextDescription": "இது 2024ஆம் ஆண்டு இந்தியாவில் எடுக்கப்பட்ட காணொளி; கம்பஹா இதய மாற்று சத்திரசிகிச்சையைக் காட்டவில்லை.",
+     "sdPublisher": {
+      "@type": "Organization",
+      "name": "Google Fact Check Tools",
+      "url": "https://g.co/factchecktools"
+     },
+     "url": "https://srilanka.factcrescendo.com/tamil/gampaha-heart-transplant-doctors-running-video-india-2024-false/"
+    }
+   },
+   {
+    "why": "not a ClaimReview (other @type, no claimReviewed)",
+    "record": {
+     "@context": "http://schema.org",
+     "@type": "MediaReview",
+     "author": {
+      "@type": "Organization",
+      "name": "Fact Crescendo Sri Lanka",
+      "url": "https://srilanka.factcrescendo.com/"
+     },
+     "datePublished": "2026-12-22",
+     "itemReviewed": {
+      "@type": "VideoObject",
+      "contentUrl": "https://www.facebook.com/reel/3275144376019457"
+     },
+     "mediaAuthenticityCategory": [
+      "TransformedContent"
+     ],
+     "originalMediaContextDescription": "இந்தக் காட்சிகள் AI தொழில்நுட்பம் மூலம் உருவாக்கப்பட்டவை.",
+     "sdPublisher": {
+      "@type": "Organization",
+      "name": "Google Fact Check Tools",
+      "url": "https://g.co/factchecktools"
+     },
+     "url": "https://srilanka.factcrescendo.com/tamil/is-this-a-video-of-the-funeral-of-punch-the-baby-monkey/"
+    }
+   },
+   {
+    "why": "no claim text",
+    "record": {
+     "@context": "http://schema.org",
+     "@type": "ClaimReview",
+     "author": {
+      "@type": "Organization",
+      "name": "PolitiFact",
+      "url": "https://www.politifact.com/"
+     },
+     "datePublished": "2025-07-10",
+     "sdPublisher": {
+      "@type": "Organization",
+      "name": "Google Fact Check Tools",
+      "url": "https://g.co/factchecktools"
+     },
+     "url": "https://www.politifact.com/article/2025/jul/10/incinerators-alligator-alcatraz-florida/"
+    }
+   },
+   {
+    "why": "no claim text",
+    "record": {
+     "@context": "http://schema.org",
+     "@type": "ClaimReview",
+     "author": {
+      "@type": "Organization",
+      "name": "FactCheck.org",
+      "url": "https://www.factcheck.org/"
+     },
+     "datePublished": "2025-02-27",
+     "reviewRating": {
+      "@type": "Rating",
+      "alternateName": "Altered"
+     },
+     "sdPublisher": {
+      "@type": "Organization",
+      "name": "Google Fact Check Tools",
+      "url": "https://g.co/factchecktools"
+     },
+     "url": "https://www.factcheck.org/2025/02/posts-share-bogus-audio-of-donald-trump-jr-supporting-arms-for-russia-not-ukraine/"
+    }
+   },
+   {
+    "why": "no claim text",
+    "record": {
+     "@context": "http://schema.org",
+     "@type": "ClaimReview",
+     "author": {
+      "@type": "Organization",
+      "name": "PolitiFact",
+      "url": "https://www.politifact.com/"
+     },
+     "datePublished": "2025-01-07",
+     "itemReviewed": {
+      "@type": "Claim",
+      "author": {
+       "@type": "Person",
+       "name": "Donald Trump"
+      },
+      "datePublished": "2025-01-07"
+     },
+     "reviewRating": {
+      "@type": "Rating",
+      "alternateName": "False"
+     },
+     "sdPublisher": {
+      "@type": "Organization",
+      "name": "Google Fact Check Tools",
+      "url": "https://g.co/factchecktools"
+     },
+     "url": "https://www.politifact.com/factchecks/2025/jan/07/donald-trump/congress-certified-trumps-2024-win-the-next-day-he/"
+    }
+   },
+   {
+    "why": "no usable date (neither the review nor the claim has one)",
+    "record": {
+     "@context": "http://schema.org",
+     "@type": "ClaimReview",
+     "author": {
+      "@type": "Organization",
+      "image": "https://d10r9aj6omusou.cloudfront.net/factstream-logo-image-d669a00c-15d4-409e-811c-e82135db8000.png",
+      "name": "FactCheck.org",
+      "url": "https://www.factcheck.org/"
+     },
+     "claimReviewed": "Is the Biden administration selling crude oil from the Strategic Petroleum Reserve to other countries?",
+     "itemReviewed": {
+      "@type": "Claim",
+      "author": {
+       "@type": "Person",
+       "image": "https://www.factstream.co/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBc3JmIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--32ded03dad8c3129679aed93…",
+       "jobTitle": "FactCheck.org readers",
+       "name": "Ask FactCheck"
+      },
+      "datePublished": "12022-07-08"
+     },
+     "reviewRating": {
+      "@type": "Rating",
+      "alternateName": "We Explain the Process",
+      "ratingExplanation": "The oil is sold to eligible companies that make the highest offers. Some that purchased oil have then exported a portion to buyers overseas."
+     },
+     "sdPublisher": {
+      "@type": "Organization",
+      "name": "Google Fact Check Tools API",
+      "url": "https://g.co/factchecktools"
+     },
+     "url": "https://www.factcheck.org/2022/07/u-s-selling-oil-from-the-strategic-petroleum-reserve-to-the-highest-bidding-companies/"
+    }
+   }
+  ]
+ }
+}

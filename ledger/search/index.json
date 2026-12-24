@@ -1,0 +1,1 @@
+{"model":"Xenova/bge-small-en-v1.5","revision":"main","pooling":"cls","dim":384,"quant":"int8","years":[{"year":2026,"n":91},{"year":2025,"n":192},{"year":2024,"n":702},{"year":2023,"n":455},{"year":2022,"n":417},{"year":2021,"n":613},{"year":2020,"n":1345},{"year":2019,"n":586},{"year":2018,"n":7},{"year":2017,"n":2},{"year":2016,"n":7}]}
