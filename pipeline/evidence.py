@@ -6,7 +6,7 @@ ai_apply.py uses this for every evidence link the AI pass leaves:
     8 MB of a PDF. A page that is gone (404, 410, no such host, or a page that says "page not found") refuses the
     finding. A page that will not let a program in (401, 403, 429, robots.txt), that fails or that times out is
     accepted but marked unread: a reader may well be able to open it.
-  * number_problem looks for every number of a reason in what is known (the statement or promise, the stored
+  * missing_number looks for every number of a reason in what is known (the statement or promise, the stored
     figures) and then on the cited pages that were read. It is forgiving about form and strict about value:
     208,820 = 208 820 = 208820; "4 per cent" = "4%"; "£130,691 million" = "130,691" under "£ million";
     "1.5 million" = "1,500,000"; "17 December 2026" = "2026-12-17". A minus sign counts: "-0.3%" is matched by

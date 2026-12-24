@@ -930,6 +930,7 @@ class Run:
         held, offered = documents.Held(self.ledger), self._offered()
         ids = set(ledger_store.load_promises(self.ledger))
         named: set[str] = set()
+        taken = 0                                      # accepted, or waiting for a document this session cannot reach
         for item in new:
             if not isinstance(item, dict):
                 self.reject("new_promises", "new-promise", "?", "the item is not an object")
@@ -942,9 +943,10 @@ class Run:
             who, sha = {}, ""
             if not why:
                 who, doc, why = self._new_problem(item, title, held)
-            if not why and self.counts["new_promises"]["accepted"] >= R.limit_new:
+            if why in ("", NOT_YET) and taken >= R.limit_new:
                 why = f"over the limit of {R.limit_new} new promises in one run"
             if why == NOT_YET:
+                taken += 1
                 self.wait("new-promise", name, f"the document could not be read here; the quote {NOT_YET}")
                 continue
             if why:
@@ -974,6 +976,7 @@ class Run:
             # Kept: the quote, a fingerprint of the document it was found in, and the day it was checked. Never the document.
             rec["added_by"] = {"model": model, "run": self.date, "reviewed": False, "quote_checked": True,
                                "document_sha1": sha, "checked_on": self.date}
+            taken += 1
             ids.add(rec["id"])
             held.add(rec)
             self.out_new.append(rec)
@@ -1001,12 +1004,16 @@ class Run:
     def _deadline(self, item: dict, who: dict) -> tuple[str, str, str]:
         """RULE documents: (deadline, deadline_note, what was dropped and why). A deadline the quote does not give is dropped; the promise stays."""
         note = clean(item.get("deadline_note") if isinstance(item.get("deadline_note"), str) else "")
-        given = item.get("deadline")
+        given, quote = item.get("deadline"), clean(item["quote"])
         if given in (None, ""):
             return "", note, ""
         office = (self.rules.governments.get(who["gov"]) or {}).get("start")
-        problem = documents.deadline_problem(given if isinstance(given, str) else "", item["quote"], who["made_on"], iso_date(office))
-        return ("", note, f"deadline {str(given)[:20]} dropped: {problem}") if problem else (iso_date(given), note, "")
+        problem = documents.deadline_problem(given if isinstance(given, str) else "", quote, who["made_on"], iso_date(office))
+        if not problem:
+            return iso_date(given), note, ""
+        if links.missing_number(note, [links.Numbers(quote), links.Known(dates=[who["made_on"]])]):
+            note = ""                                  # "end of 2030" must not outlive the deadline it explained
+        return "", note, f"deadline {str(given)[:20]} dropped: {problem}"
 
     def _new_problem(self, item: dict, title: str, held: documents.Held) -> tuple[dict, reading.Doc | None, str]:
         """(who made it, the document, "") if the proposal can be accepted, else ({}, None, why not)."""
@@ -1038,9 +1045,11 @@ class Run:
         w = R.banned_in(title, item.get("where") or "", note)                                    # RULE wording
         if w:
             return no(f"the title, `where` or `deadline_note` uses the banned word “{w}”")
-        number = note and links.missing_number(note, [links.Numbers(quote), links.Known(dates=[item.get("deadline"), who["made_on"]])])
-        if number:                                                                                # RULE numbers
-            return no(f"`deadline_note`: the number “{number}” is not in the quote or the deadline")
+        deadline, note, _dropped = self._deadline(item, who)
+        for what, said in (("the title", title), ("`deadline_note`", note)):                      # RULE numbers
+            number = links.missing_number(said, [links.Numbers(quote), links.Known(dates=[deadline, who["made_on"]])])
+            if number:
+                return no(f"{what}: the number “{number}” is not in the quote" + (" or the deadline" if deadline else ""))
         got = self.reader.read(doc)
         if got.doc is None:
             # RULE documents: no quote goes in on the model's word alone. Refused now, it can be proposed again.
