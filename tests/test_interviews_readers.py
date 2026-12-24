@@ -200,6 +200,14 @@ def test_whose_label_it_is(label, who):
     assert interviews.resolve(label, [PERSON], {"The Prime Minister": PERSON}) == who
 
 
+def test_a_title_with_the_surname_is_the_politician_when_the_entry_says_so():
+    """As in a joint news conference: "President Placeholder. …", "Prime Minister Example. …"."""
+    raw = write(session(8), "compilation", "p")[0].replace("The President. ", "President Placeholder. ")
+    assert parse(raw, "html", labels=LABELS["compilation"], address=ADDRESS["compilation"])[0] == []
+    statements, checked = parse(raw, "html", labels={"President Placeholder": PERSON}, address=ADDRESS["compilation"])
+    assert checked.refused == "" and " ".join(texts(statements)) == words_of(session(8), "answers")
+
+
 def test_a_bare_surname_is_nobodys_when_two_people_share_it():
     raw = "\n".join(f"Laura Example: ASKED {k}?\nPlaceholder: Invented answer {k}." for k in range(6))
     assert len(parse(raw, "text")[0]) == 6

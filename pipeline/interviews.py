@@ -584,8 +584,9 @@ def find_compilation(line: Line, cur: dict | None, own) -> Found | None:
         return Found(END)
     hit = stop_label(line.text, own)
     if hit:
-        # "Invented Name. He said …" opens a sentence about him: only the label the entry gives is his
-        by_name = own(hit[0]) and name_key(own(hit[0])).split()[-1:] == name_key(hit[0]).split()[-1:]
+        # The bare name ("Invented Name. He said …") opens a sentence about him. His label has his office or a title in it.
+        bare = name_key(hit[0]).split()
+        by_name = own(hit[0]) and bare[-1:] == name_key(own(hit[0])).split()[-1:] and len(bare) == len(hit[0].split())
         return Found(WHO, NOBODY if by_name else hit[0], hit[1])
     hit = colon_label(line.text)                       # a colon typed for the full stop
     if hit:
