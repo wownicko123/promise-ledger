@@ -253,12 +253,24 @@ def test_one_very_long_sentence_is_cut_around_the_change():
     assert a.startswith("…") and a.endswith("…") and "  " not in a
 
 
+def test_the_change_is_found_in_a_long_sentence_that_follows_extra_context():
+    stem = "The programme covers " + " and ".join(f"clause {n} of the example" for n in range(60)) + "."
+    a, b = co.excerpts("I thank my hon. Friend. " + stem, stem.replace("clause 40", "clause fourteen"), [])
+    assert "clause 40" in a and "clause fourteen" in b and max(len(a), len(b)) <= 400
+
+
 def test_a_sentence_added_or_taken_out_is_shown_with_its_neighbour():
     base = "We met the target. The cost was agreed."
     a, b = co.excerpts(base, base + " It was agreed in 2019, not 2018.", [])
     assert a == base and b == base + " It was agreed in 2019, not 2018."
     a, b = co.excerpts(base + " It was the first in Europe.", base, [])
     assert "first in Europe" in a and b == base
+
+
+def test_a_sentence_added_at_the_end_of_the_corrected_words_is_kept_and_extra_context_in_the_original_is_not():
+    said = "I thank my hon. Friend. Spending fell by 3%. I commend the plan to the House."
+    a, b = co.excerpts(said, "Spending fell by 2%. That figure is for England only.", [])
+    assert (a, b) == ("…Spending fell by 3%. …", "Spending fell by 2%. That figure is for England only.")
 
 
 @pytest.mark.parametrize("said, corrected, want", [
@@ -463,6 +475,23 @@ def test_nothing_is_stored_when_most_corrections_cannot_be_read(ledger):
     info = go(ledger, Api(rows), "--max-days", "0")
     assert info["ok"] is False and "48 of 48 corrections could not be read" in info["error"]          # each sample also opens a second one
     assert not (ledger / "corrections").exists() and len(read_json(ledger / "debug" / "corrections_unread.json")["samples"]) == 20
+
+
+def test_a_daily_run_that_meets_a_few_unreadable_ones_says_so_at_once(ledger):
+    rows = [dict(r, ContributionTextFull=r["ContributionTextFull"].replace("Letter of correction from", "Amended version supplied by").replace("The correct response should have been:", "Now reads"))
+            for n in (4, 7, 9) for r in old_section(f"2026-12-{n:02d}")]
+    info = go(ledger, Api(rows + new_sections("2026-12-10")), "--max-days", "0")
+    assert info["ok"] is False and "6 of 8 corrections in the days read could not be read" in info["error"] and info["records"] == 2
+
+
+def test_the_introduction_is_known_with_or_without_its_colon():
+    for text in ("The correct response should have been:", "The correct answer should have been", "The correct information should be as follows:",
+                 "My response should have read:", "The correct figures are:"):
+        q = co.Para(text, []); co.classify(q)
+        assert q.kind == "intro" and not q.rest, text
+    for text in ("The correct response should have been given by the Department.", "We should be clear about the cost.", "The figure should be higher"):
+        q = co.Para(text, []); co.classify(q)
+        assert q.kind == "words", text
 
 
 def test_texts_with_nothing_in_common_are_kept_only_under_the_members_own_id():

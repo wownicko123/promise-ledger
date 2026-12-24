@@ -149,7 +149,7 @@ _LETTER = re.compile(r"^(?:(?:further |joint )?letters? of correction|(?:further
 _ERROR = re.compile(r"^(?:\w+ ){0,4}errors?\b.{0,120}?\b(?:has|have|was|were|is|are|occurred|identified|made)\b", re.I)
 _GIVEN = re.compile(r"^the (?:\w+ )?(?:answer|response|reply|statement|information|extract)\b.{0,60}\b(?:was|is|read)\b(?: as follows)?\s*:$", re.I)
 # "The correct response should have been:" on a line of its own, or with the corrected words after the colon
-_INTRO = re.compile(r"^(?:.{0,200}\bshould (?:now )?(?:have )?(?:been|be|read|said|say|stated|state)\b.{0,60}|(?:the|my) (?:\w+ )?correct(?:ed)?\b.{0,160}):$", re.I)
+_INTRO = re.compile(r"^the correct(?:ed)? [\w ]{1,60} should (?:have )?(?:been|be|read)$|^(?:.{0,200}\bshould (?:now )?(?:have )?(?:been|be|read|said|say|stated|state)\b.{0,60}|(?:the|my) (?:\w+ )?correct(?:ed)?\b.{0,160}):$", re.I)
 _INLINE = re.compile(r"^(?:the|my) (?:\w+ )?correct(?:ed)? \w+\b[^:.]{0,80}\b(?:should (?:have )?(?:been|be|read)|is|are|was|were)\b[^:.]{0,30}:\s+(?P<rest>\S.*)$", re.I)
 _HEAD_TAG = re.compile(r"(?:Correction|Hdg)$")
 _SKIP_TAG = re.compile(r"(?:ColumnNumber|fDate)$")
@@ -374,8 +374,8 @@ def around(text: str, start: int, limit: int, left: int) -> str:
 
 
 def first_change(said: str, corrected: str) -> tuple[int, int]:
-    """Where the two texts first differ, as a place in each."""
-    a, b = words(said), words(corrected)
+    """Where the two texts first differ, as a place in each. The "…" of a cut is not a difference."""
+    a, b = ([w for w in words(text) if w[0] != "…"] for text in (said, corrected))
     for op, i1, _i2, j1, _j2 in difflib.SequenceMatcher(None, [w[0] for w in a], [w[0] for w in b], autojunk=False).get_opcodes():
         if op != "equal":
             return a[i1][1] if i1 < len(a) else len(said), b[j1][1] if j1 < len(b) else len(corrected)
@@ -386,13 +386,13 @@ def excerpts(said: str, corrected: str, bold: list, limit: int = TEXT) -> tuple[
     """The part of each text around the words that changed, side by side, neither longer than `limit`.
 
     Hansard prints the changed words in bold, so that is where to look first; without bold, the first
-    sentence that differs. Sentences on either side are added while they fit in both. Sentences printed
-    only once, before or after the rest, are context and not a change, so they are left out.
+    sentence that differs. Sentences on either side are added while they fit in both. Hansard often reprints
+    more of the original than of the correction: what stands before or after the part they share is left out.
     """
     rows = aligned(said, corrected)
     marked = [n for n, (_s, c, _ch) in enumerate(rows) if c and any(x < c[1] and y > c[0] for x, y in bold)]
-    both = [n for n, r in enumerate(rows) if r[0] and r[1]]
-    first, last = (both[0], both[-1]) if both else (0, len(rows) - 1)
+    new = [n for n, r in enumerate(rows) if r[1]]
+    first, last = (new[0], new[-1]) if new else (0, len(rows) - 1)
     changed = [n for n in range(first, last + 1) if rows[n][2]] or [n for n, r in enumerate(rows) if r[2]]
     focus = next((n for n in marked if rows[n][2]), changed[0] if changed else None)
     if focus is None:
@@ -412,8 +412,8 @@ def excerpts(said: str, corrected: str, bold: list, limit: int = TEXT) -> tuple[
 
     lo = hi = focus
     # a sentence that is only in one text needs a neighbour, or the other side would be blank
-    while (not cut(said, 0, lo, hi) or not cut(corrected, 1, lo, hi)) and (lo > first or hi < last):
-        lo, hi = (lo - 1, hi) if lo > first else (lo, hi + 1)
+    while not (cut(said, 0, lo, hi) and cut(corrected, 1, lo, hi)) and (lo > 0 or hi < len(rows) - 1):
+        lo, hi = (lo - 1, hi) if lo > first or hi == len(rows) - 1 else (lo, hi + 1)
     if fits(lo, hi):
         grew = True
         while grew:
@@ -904,6 +904,8 @@ def run(args, http=None) -> dict:
             "stopped": stopped, "failed_ranges": errors, **tally.info()}
     last = max((r["date"] for r in load(root).values()), default="")
     doubt = [f"no result for any day from {a} to {b}: too long to be right, so those days will be asked for again" for a, b in quiet]
+    if n_unread > n_found and n_unread >= 5:
+        doubt.append(f"{n_unread} of {n_unread + n_found} corrections in the days read could not be read: the way they are printed may have changed")
     if last and span(last, today) > QUIET_DAYS:
         doubt.append(f"no correction printed since {last} has been found, which is unusual: the source may have changed")
     # What was read is kept, but the status table on the site shows the doubt instead of "Working".
