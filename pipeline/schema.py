@@ -216,6 +216,31 @@ def check_promise(r: dict) -> list[str]:
     return e
 
 
+def check_correction(r: dict) -> list[str]:
+    """A correction printed by the House of Commons (corrections.py). Both texts and the official page are always there."""
+    e = []
+    if not re.match(r"^cor_[0-9a-f]{12}$", r.get("id", "")):
+        e.append("bad id")
+    if not http_url(r.get("url")):
+        e.append("no source url")
+    if not r.get("member_name"):
+        e.append("no member named")
+    if r.get("member_id") is not None and not (type(r["member_id"]) is int and r["member_id"] > 0):
+        e.append(f"member_id {r['member_id']!r}")
+    for f in ("said", "corrected"):
+        if not r.get(f) or not isinstance(r[f], str):
+            e.append(f"no text in {f}")
+        elif len(r[f]) > LIMITS["text"]:
+            e.append(f"{f} is too long")
+    if r.get("said") and r.get("said") == r.get("corrected"):
+        e.append("the original and the corrected words are the same")
+    if not _date_ok(r.get("date", ""), allow_empty=False) or r.get("date", "") < f"{FIRST_YEAR}-01-01":
+        e.append("bad date")
+    if not _date_ok(r.get("said_on", "")) or r.get("said_on", "") > r.get("date", ""):
+        e.append("bad date in said_on")
+    return e
+
+
 def check_person(r: dict) -> list[str]:
     e = []
     if not re.match(r"^(us|usst|uk):[A-Za-z0-9._-]+$", r.get("id", "")):

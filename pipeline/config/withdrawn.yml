@@ -1,6 +1,6 @@
 # Records taken off the site by hand. The ledger never deletes anything, so this list is how a wrong record is
-# withdrawn: the build leaves out every id listed here (a promise's `p_…` id or a fact-check's `c_…` id), and the
-# reason stays on the record in this file and in git.
+# withdrawn: the build leaves out every id listed here (a promise's `p_…` id, a fact-check's `c_…` id or a
+# correction's `cor_…` id), and the reason stays on the record in this file and in git.
 #
 #   p_0123456789ab: Entered twice; the other record has the right source link.
 #

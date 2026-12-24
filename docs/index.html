@@ -126,6 +126,21 @@
   <p class="note">Fact-checkers choose what to check, so a claimant's mix of ratings is not a sample of everything they say, and people who are checked more are not shown to be less accurate. The lists cannot be used to rank anyone.</p>
 </section>
 
+<section class="panel" id="corrections">
+  <h2>Corrections to the official record</h2>
+  <p>Members correct the record when something they said in the House was inaccurate. Correcting it is what the rules ask for. This is not a rating. Hansard, the official report, prints the words as first said and the words as corrected. The list is the House of Commons’ own, so it covers nobody outside it: other legislatures, such as the Scottish Parliament, publish corrections separately, and those are not read here.</p>
+  <p class="note" id="corrscope" hidden></p>
+  <div class="plot" id="pCorr" style="height:300px"></div>
+  <p class="msg" id="k-pCorr" hidden></p>
+  <p class="note">Until 2024 this part of Hansard was for ministers’ corrections; any MP’s can be printed there now. The counts follow who held office, how much was said and what the rules were at the time, so they cannot be used to compare people or parties.</p>
+  <div class="sub" id="corrnew" hidden>
+    <h3>The ten printed most recently</h3>
+    <p>The words that changed are in bold. Press a subject to read more of what was said. The filters above do not change this list.</p>
+    <div id="corrlist"></div>
+  </div>
+  <p class="src">Source: <a href="https://hansard.parliament.uk/" target="_blank" rel="noopener">Hansard</a>, the official report of the House of Commons. Contains Parliamentary information licensed under the <a href="https://www.parliament.uk/Site-Information/Copyright" target="_blank" rel="noopener">Open Parliament Licence v3.0</a>.</p>
+</section>
+
 <section class="panel" id="map">
   <h2>Across the map</h2>
   <p>Press a state or a nation to open its page, with its people, counties and constituencies.</p>
@@ -184,6 +199,7 @@
 <script src="plotly.min.js"></script>
 <script src="js/common.js?v=20261224-2"></script>
 <script src="js/background.js?v=20261224-2"></script>
+<script src="js/corrections.js?v=20261224-2"></script>
 <script src="js/app.js?v=20261224-2"></script>
 </body>
 </html>

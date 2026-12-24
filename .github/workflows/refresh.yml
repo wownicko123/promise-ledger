@@ -57,6 +57,11 @@ jobs:
           BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
           BEA_API_KEY: ${{ secrets.BEA_API_KEY }}
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+      - name: Corrections to the record (House of Commons, from Parliament's Hansard service)
+        id: corrections
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python pipeline/corrections.py --max-days 4100 --budget 400   # reads back to 2016 once, then only the last three weeks
       - name: Promise register and promise-against-the-numbers pairs
         run: python pipeline/register.py
       - name: Take in anything the AI pass left in its inbox
@@ -112,6 +117,7 @@ jobs:
           failed=""
           [ "${{ steps.factchecks.outcome }}" = "failure" ] && failed="$failed fact-checks"
           [ "${{ steps.series.outcome }}" = "failure" ] && failed="$failed official-statistics"
+          [ "${{ steps.corrections.outcome }}" = "failure" ] && failed="$failed corrections"
           [ "${{ steps.ai_apply.outcome }}" = "failure" ] && failed="$failed ai-inbox"
           [ "${{ steps.embed.outcome }}" = "failure" ] && failed="$failed search-index"
           [ "${{ steps.interviews.outcome }}" = "failure" ] && failed="$failed interviews"

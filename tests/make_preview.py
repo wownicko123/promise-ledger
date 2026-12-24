@@ -801,6 +801,32 @@ def make_summaries(rng: random.Random, most_checked: list[dict], said_by: Counte
     write_jsonl(LEDGER / "ai" / "record_summaries.jsonl", rows)
 
 
+def make_corrections(roster: Roster) -> list[dict]:
+    """A few invented corrections to the record by invented MPs, in the shape pipeline/corrections.py stores.
+
+    Its own random numbers, so that adding it left every other invented record as it was.
+    """
+    rng = random.Random(SEED + 1)
+    changes = [("fell by 0.6%", "fell by 0.4%"), ("in 2019", "in 2020"), ("£45 million", "£54 million"), ("every invented region", "every invented region but one"),
+               ("12 new sites", "two new sites"), ("has been signed", "is due to be signed")]
+    speakers, rows = rng.sample(roster.mps, 24), []
+    for n in range(1, 97):
+        who, day, (was, now) = speakers[int(24 * rng.random() ** 2)], day_between(rng, "2016-01-05", shift(DAY, -3)), rng.choice(changes)
+        lead = f"Invented statement {n:03d} (test data) to an invented House. " + "It repeats an invented point so that the text runs on for a while. " * rng.choice([0, 1, 3])
+        tail = " An invented sentence follows." if n % 3 else ""
+        cid = common.make_id("cor", "invented", str(n))
+        rows.append({"id": cid, "date": day, "said_on": shift(day, -rng.randint(1, 20)) if n % 9 else "", "member_name": who["name"], "member_id": None,
+                     "person_id": who["id"] if n % 8 else None, "office": "Invented Minister (test data)" if n % 2 else "",
+                     "department": "Invented department (test data)" if n % 5 else "", "said": f"{lead}The invented figure {was} this year.{tail}",
+                     "corrected": f"{lead}The invented figure {now} this year.{tail}", "subject": f"Invented subject {n:03d} (test data)" if n % 7 else "",
+                     "url": f"https://hansard.{HOST}/corrections/{cid}", "retrieved": DAY})
+    for year in sorted({r["date"][:4] for r in rows}):
+        write_jsonl(LEDGER / "corrections" / f"{year}.jsonl", sorted((r for r in rows if r["date"][:4] == year), key=lambda r: (r["date"], r["id"])))
+    write_json(LEDGER / "corrections" / "state.json", {"about": "Invented (test data).", "done": [["2016-06-01", shift(DAY, -21)]],
+                                                       "latest": [shift(DAY, -20), DAY], "unread": {"2021-03-02": 2}}, pretty=True)
+    return rows
+
+
 def make_search(rng: random.Random, claims: list[dict], n: int = 500, dim: int = 384) -> None:
     """A small matcher index, split by year as the real one is. The model named is the one the page loads,
     but these vectors are random directions: enough to exercise the page, meaningless as a search."""
@@ -833,7 +859,8 @@ def make_status() -> None:
 
 # ---------------------------------------------------------------- the safety checks
 
-def refuse_if_anything_looks_real(roster: Roster, governments: list[dict], promises: list[dict], claims: list[dict], interviews: list[dict]) -> None:
+def refuse_if_anything_looks_real(roster: Roster, governments: list[dict], promises: list[dict], claims: list[dict], interviews: list[dict],
+                                  corrections: list[dict] = ()) -> None:
     """Stop before the build if any invented record could be read as being about a real person."""
     marked = lambda s: "invented" in s.lower() or "(test data)" in s.lower()   # noqa: E731
     problems = []
@@ -845,6 +872,7 @@ def refuse_if_anything_looks_real(roster: Roster, governments: list[dict], promi
             problems.append(f"government is not marked as invented: {g}")
     texts = [(f"claim {c['id']}", c[k]) for c in claims for k in ("text", "speaker", "title", "checker", "context") if c[k]]
     texts += [(f"promise {p['id']}", p[k]) for p in promises for k in ("title", "made_by", "tracker", "quote") if p[k] and p[k] != REGISTER]
+    texts += [(f"correction {r['id']}", r[k]) for r in corrections for k in ("member_name", "said", "corrected", "subject", "office", "department", "url") if r[k]]
     for a in (read_json(LEDGER / "ai" / "promise_assessments.json") or {}).values():
         texts += [("promise assessment", a["why"]), ("promise assessment", a["model"])] + [("promise assessment", e["title"]) for e in a["evidence"]]
     for iv in interviews:
@@ -941,7 +969,7 @@ def write_ledger() -> dict:
     make_reaction(rng, most_checked, interviews)
     make_summaries(rng, most_checked, said_by, promises, roster, governments, states)
     make_search(rng, claims)
-    refuse_if_anything_looks_real(roster, governments, promises, claims, interviews)
+    refuse_if_anything_looks_real(roster, governments, promises, claims, interviews, make_corrections(roster))
     return {"people": len(roster.everyone()), "promises": len(promises), "claims": len(claims), "interviews": len(interviews), "series": len(series)}
 
 

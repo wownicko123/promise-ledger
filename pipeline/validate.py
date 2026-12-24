@@ -94,9 +94,12 @@ NEED = {
     "series": ["key", "country", "geography", "name", "topic", "publisher", "page_url", "units", "frequency", "caveats", "latest", "points"],
     "reaction": ["model", "updated", "min_sample", "caveat", "people", "interviews"],
     "status": ["generated", "sources"],
+    "corrections": ["source", "read_from", "read_to", "n", "people", "unread", "years", "by_month", "newest"],
+    "correction": ["id", "date", "said_on", "member_name", "member_id", "person_id", "office", "department", "said", "corrected",
+                   "subject", "url", "marks"],
 }
 REQUIRED_FILES = ["meta.json", "promises.json", "claims/index.json", "people/index.json", "places/us.json",
-                  "places/uk.json", "pairs.json", "interviews/index.json"]
+                  "places/uk.json", "pairs.json", "interviews/index.json", "corrections.json"]
 # reaction.json may hold these keys and no others: anything else could be a post or a username
 REACTION_TOP = {"model", "updated", "min_sample", "caveat", "people", "interviews", "attention"}
 REACTION_ENTRY = {"source", "query", "n", "from", "to", "days", "too_few"}
@@ -297,6 +300,65 @@ def check_interview(t: Checks, iv: dict, where: str, group: str, claim_ids: set 
         t.test(k_ai, not problems, at, "; ".join(dict.fromkeys(problems)))
 
 
+# ---------------------------------------------------------------- the House of Commons' corrections
+
+def check_corrections_ledger(t: Checks, root: Path) -> None:
+    """ledger/corrections: every record names a member, holds both texts and links to Hansard, and is filed under its year."""
+    k = t.begin("Ledger", "corrections pass the schema check")
+    seen: set = set()
+    for f in sorted((root / "corrections").glob("*.jsonl")):
+        for n, r in enumerate(read_jsonl(f), 1):
+            errs = schema.check_correction(r)
+            errs += ["this id is already used"] if r.get("id") in seen else []
+            errs += ["filed under the wrong year"] if str(r.get("date"))[:4] != f.stem else []
+            errs += ["dated after today"] if str(r.get("date")) > latest_allowed() else []
+            t.test(k, not errs, f"corrections/{f.name} line {n} ({r.get('id', '?')})", "; ".join(errs))
+            seen.add(r.get("id"))
+
+
+def check_corrections_data(t: Checks, data: dict, people: dict, strict: bool) -> None:
+    """corrections.json and corrections/<person>.json: sound records, counts that add up, and people who exist."""
+    k = t.begin("Site data", "corrections are sound and add up")
+    doc = data.get("corrections.json")
+    if not need(t, k, doc, "corrections", "corrections.json"):
+        return
+    files = {rel: d for rel, d in data.items() if rel.startswith("corrections/") and isinstance(d, dict)}
+    held: dict[str, dict] = {}
+    for rel, rows in [("corrections.json", doc["newest"])] + [(rel, d.get("corrections") or []) for rel, d in files.items()]:
+        for r in rows:
+            where = f"{rel} ({r.get('id', '?') if isinstance(r, dict) else '?'})"
+            if not need(t, k, r, "correction", where):
+                continue
+            errs = schema.check_correction(r)
+            for side in ("said", "corrected"):
+                spans = (r["marks"] or {}).get(side)
+                if not isinstance(spans, list) or not all(isinstance(x, list) and len(x) == 2 and 0 <= x[0] < x[1] <= len(r[side]) for x in spans):
+                    errs.append(f"marks for {side} do not fit the text")
+            if r["date"] > latest_allowed():
+                errs.append("dated after today")
+            if r["person_id"] is not None and r["person_id"] not in people:
+                errs.append(f"person_id {r['person_id']!r} is not in the people files")
+            if strict and not r["url"].startswith("https://hansard.parliament.uk/"):
+                errs.append("the link is not to Hansard")
+            if held.setdefault(r["id"], r) != r:
+                errs.append("two files hold different copies of this record")
+            t.test(k, not errs, where, "; ".join(errs))
+        dates = [r.get("date", "") for r in rows if isinstance(r, dict)]
+        t.test(k, dates == sorted(dates, reverse=True), rel, "not newest first")
+    for rel, d in files.items():
+        pid = d.get("id")
+        t.test(k, rel == f"corrections/{str(pid).replace(':', '-')}.json" and all(r.get("person_id") == pid for r in d.get("corrections") or []), rel,
+               "holds a record that is not this person's, or the id does not match the file name")
+    want = {pid: p["corrections"].get("n") for pid, p in people.items() if p.get("corrections")}
+    have = {d.get("id"): len(d.get("corrections") or []) for d in files.values()}
+    t.test(k, want == have, "corrections/", f"the people files count {sum(v or 0 for v in want.values())} for {len(want)} people, these files hold {sum(have.values())} for {len(have)}")
+    n = doc["n"]
+    t.test(k, n == sum(y.get("n", 0) for y in doc["years"]) == sum(m.get("n", 0) for m in doc["by_month"]), "corrections.json", "the years or the months do not add up to n")
+    t.test(k, sum(have.values()) <= n and doc["people"] == len(have) and len(doc["newest"]) == min(n, 10), "corrections.json", "people or newest does not match what the files hold")
+    t.test(k, iso_date(doc["read_from"]) == doc["read_from"] and iso_date(doc["read_to"]) == doc["read_to"] and doc["read_from"] <= doc["read_to"],
+           "corrections.json", "read_from and read_to are not two dates in order")
+
+
 # ---------------------------------------------------------------- the ledger
 
 def check_ledger(t: Checks, root: Path) -> None:
@@ -390,6 +452,7 @@ def check_ledger(t: Checks, root: Path) -> None:
         t.test(k_url, bool(http_url(iv.get("source_url"))), where, "no http(s) source URL")
 
     check_search(t, G, root / "search", claim_ids, "search")
+    check_corrections_ledger(t, root)
 
     # pairs and series
     pairs_file = common.read_json(root / "pairs.json", {}) or {}
@@ -647,6 +710,8 @@ def check_data(t: Checks, root: Path, strict: bool) -> None:
         t.test(k_count, len(ids) == claims_of.get(rec["id"], 0), rel, f"{len(ids)} claims here, {claims_of.get(rec['id'], 0)} in the claim files")
         t.test(k_promise, all(i in promises and promises[i].get("person_id") == rec["id"] for i in rec["promises"]), rel, "lists a promise that is not this person's")
         t.test(k_count, len(rec["promises"]) == promises_of.get(rec["id"], 0), rel, "promise list does not match promises.json")
+
+    check_corrections_data(t, data, in_shards, strict)
 
     # ---- places
     us = get("places/us.json", {})

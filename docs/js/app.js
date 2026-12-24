@@ -525,6 +525,9 @@ function pSpeakers() {
   say('spk', `${top[0].speaker} has the most stored fact-checks in this list, ${fmt(top[0].n)}. ${fmt(many.length)} of the ${plural(all.length, 'claimant')} in view ${many.length === 1 ? 'has' : 'have'} 20 or more. The counts measure how often fact-checkers looked, not how accurate anyone is.`);
 }
 
+/* ---------- corrections to the official record: drawn by js/corrections.js ---------- */
+const pCorr = () => PL.corrections.panel({ country: S.country, from: S.from, to: P.m, end: END, other: S.gov || S.party || S.topic, blank, plot, twin, say, note });
+
 /* ---------- across the map ---------- */
 /* The places Plotly's state map can draw: the fifty states and the District of Columbia. Territories stay in the table. */
 const DRAWN = new Set('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '));
@@ -664,7 +667,7 @@ function credits() {
 /* ---------- drawing only what is on screen ---------- */
 /* While the player runs, 'month' panels are redrawn every month and 'year' panels when the year changes; the rest wait until it stops. */
 const PANELS = [['walls', pWalls, 'month'], ['pFlow', pFlow, 'month'], ['pSankey', pSankey, 'year'], ['changes', pChanges, 'year'], ['pShape', pShape, 'year'], ['pPair', pPair, 'month'], ['pairwrap', pPairGrid, 'year'],
-  ['pClaims', pClaims, 'month'], ['checkers', pCheckers, 'year'], ['pTopics', pTopics, 'year'], ['spk', pSpeakers, ''], ['pMap', pMap, 'year'], ['results', pSearch, '']];
+  ['pClaims', pClaims, 'month'], ['checkers', pCheckers, 'year'], ['pTopics', pTopics, 'year'], ['spk', pSpeakers, ''], ['pCorr', pCorr, 'month'], ['pMap', pMap, 'year'], ['results', pSearch, '']];
 const onScreen = new Set(), stale = new Set();
 const run = (id, level) => { const p = PANELS.find(x => x[0] === id); stale.delete(id); try { p[1](level); } catch (e) { console.error('Panel ' + id + ' could not be drawn', e); } };
 const watcher = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {

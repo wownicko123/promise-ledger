@@ -43,6 +43,12 @@ files so browsers fetch the new ones.
 | Promises | The documents they were made in: manifestos, platforms, official speeches (see `pipeline/config/promises.yml` and `documents.yml`) | Quoted briefly, linked |
 | Public reaction | Totals of post tone from Bluesky's public search, optional YouTube comments; Wikipedia pageviews are stored but not yet shown on a page | Counts only: no post text or usernames are stored |
 
+**Corrections to the official record.** When something said in the House of Commons was inaccurate, the member corrects it and
+Hansard prints both versions. The ledger reads that list from Parliament's Hansard data service and ties each correction to the
+member by their Parliament id. It is an official record, not a rating, and covers the Commons only. Until 2024 it was for
+ministers' corrections, so it cannot be used to compare people or parties. Contains Parliamentary information licensed under the
+[Open Parliament Licence v3.0](https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/).
+
 **What is deliberately not used.** PolitiFact's terms say that creating a database from its content is prohibited, and
 Full Fact's content is all rights reserved. So neither their fact-check records (which do appear in the ClaimReview
 feed) nor their promise trackers are stored: the site links to them instead. If either gives written permission,
