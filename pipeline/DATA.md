@@ -258,6 +258,32 @@ A source with fewer than `min_sample` posts for a person keeps its total `n`, ha
 `attention` (optional) is how often the person's Wikipedia article was read, as `[date, views]`: interest, not tone.
 Reaction is shown on its own and never changes a rating or an AI verdict.
 
+## corrections.json and corrections/<safe-id>.json (the House of Commons' own record of corrections)
+
+When something said in the House of Commons was inaccurate, the member corrects it and Hansard prints the words as said and as corrected.
+`pipeline/corrections.py` reads these from the Hansard API. They are an official record, not a rating, and cover the House of Commons only.
+`corrections.json` is always present; until the first run its dates are `""`, its counts 0 and its lists empty.
+
+```json
+{"source": {"name": "Hansard, House of Commons", "url": "https://hansard.parliament.uk/", "licence": "Open Parliament Licence v3.0", "licence_url": "https://…"},
+ "read_from": "2023-08-22", "read_to": "2026-12-24", "n": 0, "people": 0, "unread": 0,
+ "years": [{"year": 2026, "n": 0, "complete": true}], "by_month": [{"m": "2026-12", "n": 0}],
+ "newest": [{"id": "cor_0123456789ab", "date": "2026-12-01", "said_on": "2026-11-23", "member_name": "…", "member_id": 1234, "person_id": "uk:12345",
+   "office": "Minister for …", "department": "…", "said": "…", "corrected": "…", "subject": "…", "url": "https://hansard.parliament.uk/…",
+   "marks": {"said": [[12, 16]], "corrected": [[12, 16]]}}]}
+```
+
+`date` is the day the correction was printed, `said_on` the day of the original statement. `said` and `corrected` are the part of each text around the change, at most 400 characters; `…` marks a cut.
+`marks` gives the words that differ, as `[start, end]` places in each text counted in characters (Python's, so take the text apart by code point). Empty when the texts have little in common.
+`member_id` is the UK Parliament's id for the member, and the only thing a link rests on: `person_id` is `null` when no one in the roster carries it. `office`, `department`, `subject`, `said_on` may be `""`.
+`read_from` to `read_to` is the latest unbroken run of days that has been read. A year is `complete` when every day of it (or, for the latest year, up to `read_to`) has been read: only then is its count comparable.
+`unread` counts corrections that were printed but could not be read with confidence. They are not stored. `newest` holds the ten newest.
+
+`corrections/<safe-id>.json` exists only for people who have any: `{"id": "uk:12345", "corrections": [ …the same records, newest first… ]}`. Their record in `people/<shard>.json` then also carries `"corrections": {"n": 3}`.
+
+The ledger holds the same records, without `marks` and with `retrieved`, in `ledger/corrections/<year>.jsonl`, and in `ledger/corrections/state.json` the days already read.
+Counts follow who held office, how much was said and the rules of the time (until 2024 the section was for ministers' corrections), so pages must not compare people or parties by them.
+
 ## status.json
 
 The run report: `{"generated": "…", "sources": {"<name>": {"ok": true, "ran": "…", "last_success": "…", "error": "", …}}}`.

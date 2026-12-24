@@ -224,9 +224,10 @@ async function profile(id) {
   timeline(roles, p);
   $('claims').hidden = !nC; if (nC) claimsBlock(claims, p, nC);
   $('promises').hidden = !nP; if (nP) promisesBlock(pids, p);
+  const nK = cnt(p.corrections); $('corrections').hidden = !nK; if (nK) PL.corrections.person(id);
   const rx = react && react.people && Array.isArray(react.people[id]) ? react.people[id] : [];
   $('reaction').hidden = !rx.length; if (rx.length) reactionBlock(rx, react);
-  PL.chrome('people', [['#about', 'On record'], ['#roles', 'Roles'], nC ? ['#claims', 'Claims'] : null, nP ? ['#promises', 'Promises'] : null, rx.length ? ['#reaction', 'Reaction'] : null].filter(Boolean));
+  PL.chrome('people', [['#about', 'On record'], ['#roles', 'Roles'], nC ? ['#claims', 'Claims'] : null, nP ? ['#promises', 'Promises'] : null, nK ? ['#corrections', 'Corrections'] : null, rx.length ? ['#reaction', 'Reaction'] : null].filter(Boolean));
   fitBars();
 }
 
