@@ -105,6 +105,7 @@ table.small tbody th{color:var(--haze);font-weight:500;font-size:13px;white-spac
 #sclist,#sprlist,#nprlist{display:grid;gap:12px}
 #sclist .more,#sprlist .more,#nprlist .more{margin-top:0}
 #sprlist-t,#nprlist-t{display:grid;gap:12px}
+#sprlist-t td:first-child,#nprlist-t td:first-child{min-width:200px}
 h2[tabindex]:focus:not(:focus-visible),h3[tabindex]:focus:not(:focus-visible){outline:none}
 .stats:empty{display:none}
 .ntiles > .empty{grid-column:1/-1;background:var(--asphalt);border:0}
