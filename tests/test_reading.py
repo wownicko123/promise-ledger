@@ -108,7 +108,8 @@ def test_a_pdf_as_a_browser_prints_it_gives_every_commitment_word_for_word():
     said = {reading.quote_norm(line) for line in (folder / "invented_address.txt").read_text(encoding="utf-8").splitlines()}
     who, problem = documents.maker({"title": "x", "country": "US", "level": "state", "area": "TX", "office": "Governor of Texas", "made_by": "Pat Example", "date": "2026-01-13"}, {})
     hits, _n = documents.commitments(doc, who, documents.Voice(who, {}))
-    assert problem == "" and {reading.quote_norm(h["quote"]) for h in hits} == said and len(said) == 39
+    commitments = {t for t in said if not t.startswith("i am proposing")}                       # a mere proposal is not offered
+    assert problem == "" and {reading.quote_norm(h["quote"]) for h in hits} == commitments and len(said) == 39 and 20 < len(commitments) < 39
     assert [b.text for b in doc.blocks if b.kind == "h"][:2] == ["Chapter 1: Invented homes", "Chapter 2: Invented schools"]
     assert "State of the State address" not in doc.text and reading.DOUBT not in doc.text and documents.date_check(doc, "2026-01-13")[0] == "page"
 

@@ -345,9 +345,7 @@ class Build:
         """Leave out records the owner has withdrawn (config/withdrawn.yml). The ledger never deletes, so a record
         that was wrong (a mistyped source, a promise that should not have been added) is taken off the site here."""
         if not hasattr(self, "_withdrawn"):
-            f = common.CONFIG / "withdrawn.yml"
-            data = (yaml.safe_load(f.read_text(encoding="utf-8")) or {}) if f.exists() else {}
-            self._withdrawn = {str(k): str(v or "") for k, v in data.items()} if isinstance(data, dict) else {}
+            self._withdrawn = common.withdrawn()
         gone = [i for i in records if i in self._withdrawn]
         if gone:
             self.notes.append(f"{len(gone)} withdrawn {what} record(s) left out: {', '.join(sorted(gone)[:10])}")
@@ -987,7 +985,7 @@ class Build:
                 self.notes.append(f"{lost} reaction entr(ies) are for a person or interview that is not in the data and were left out")
             self.files["reaction.json"] = out
 
-    # ---- step 9: the in-browser matcher's index, made by another step and copied byte for byte
+    # ---- step 9: the in-browser matcher's index, made by another step and copied byte for byte, less what was withdrawn
 
     def _search(self) -> None:
         folder = self.ledger / "search"
@@ -999,6 +997,24 @@ class Build:
         for f in sorted(folder.iterdir()):
             if re.fullmatch(r"\d{4}\.(json|bin)", f.name):
                 self.copies[f"search/{f.name}"] = f.read_bytes()
+        gone = common.withdrawn()
+        index = read_json(folder / "index.json") or {}
+        for entry in index.get("years") or [] if gone else []:
+            name, dim = f"search/{entry['year']}", int(index.get("dim") or 0)
+            if f"{name}.json" not in self.copies or f"{name}.bin" not in self.copies:
+                continue
+            data = json.loads(self.copies[f"{name}.json"])
+            keep = [i for i, row in enumerate(data["rows"]) if row[0] not in gone]
+            if len(keep) == len(data["rows"]) or len(self.copies[f"{name}.bin"]) != len(data["rows"]) * dim:
+                continue                                       # nothing to take out; or damaged, which validate.py reports
+            vectors = self.copies.pop(f"{name}.bin")
+            del self.copies[f"{name}.json"]
+            entry["n"] = len(keep)
+            if keep:
+                self.copies[f"{name}.bin"] = b"".join(vectors[i * dim:(i + 1) * dim] for i in keep)
+                self.files[f"{name}.json"] = {**data, "rows": [data["rows"][i] for i in keep]}
+            self.files["search/index.json"] = {**index, "years": [y for y in index["years"] if y["n"]]}
+            self.copies.pop("search/index.json", None)
 
     # ---- step 10: meta.json
 

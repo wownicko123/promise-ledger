@@ -904,7 +904,7 @@ class Run:
     def _offered(self) -> dict[str, dict]:
         """The sentences documents.py put in front of the reader: {id: {"quote", "where", "source_made"}}."""
         listed = (read_json(self.work / "documents.json") or {}).get("documents") or []
-        return {c["id"]: {"quote": c.get("quote", ""), "where": c.get("where", ""), "source_made": d.get("url", "")}
+        return {c["id"]: {"quote": c.get("quote", ""), "where": documents.told_place(c.get("where", ""), d.get("title", ""), d.get("made_by", "")), "source_made": d.get("url", "")}
                 for d in listed if isinstance(d, dict) for c in d.get("candidates") or [] if isinstance(c, dict) and c.get("id")}
 
     def _candidate(self, item: dict, offered: dict[str, dict]) -> tuple[dict, str]:

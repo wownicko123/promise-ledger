@@ -40,8 +40,6 @@ def score(entry, sentence):
 
 @pytest.mark.parametrize("entry,sentence", [
     (GOVERNOR, "We will build 5,000 invented homes for veterans by 2028."),
-    (GOVERNOR, "I am proposing $50 million for invented rural clinics."),
-    (GOVERNOR, "My budget includes $200 million for invented water pipes."),
     (GOVERNOR, "I will veto any bill that raises the invented sales tax."),
     (GOVERNOR, "We're going to cut the invented income tax to 3 percent within five years."),
     (GOVERNOR, "That is why we will hire 1,000 new invented troopers."),
@@ -66,6 +64,7 @@ def test_a_commitment_is_found(entry, sentence):
     (GOVERNOR, "I will never stop thanking our 5,000 invented first responders."), (GOVERNOR, "Will we build 5,000 invented homes by 2028?"),
     (GOVERNOR, "They said we would never build 5,000 invented homes by 2028."), (GOVERNOR, "We did not cut 200 invented schools last year."),
     (GOVERNOR, "If the legislature sends me 12 invented bills, we will celebrate."), (GOVERNOR, "Critics say we will miss the 2028 invented target."),
+    (GOVERNOR, "I am proposing $50 million for invented rural clinics."), (GOVERNOR, "My budget includes $200 million for invented water pipes."),
     (GOVERNOR, "We will cut taxes."), (GOVERNOR, "There will be no more excuses."), (CABINET, "Other measures will be laid before you."),
     (GOVERNOR, "I hope we will pass 20 invented bills this year."), (GOVERNOR, "We will win the future."), (GOVERNOR, "Together, we will write the next invented chapter."),
     (CABINET, "The OBR forecasts that invented borrowing will fall by £4 billion by 2028."), (CABINET, "Inflation will fall to 2% by 2026."),
@@ -336,3 +335,12 @@ def test_a_trial_prints_and_writes_nothing(desk, capsys):
 def test_a_deadline_is_kept_only_when_the_quote_gives_it(deadline, quote, ok):
     """The document is of 13 June 2024 and the government took office on 5 July 2024: its first 100 days run from then."""
     assert (documents.deadline_problem(deadline, quote, "2024-06-13", "2024-07-05") == "") is ok
+
+
+def test_a_heading_that_says_nothing_about_the_place_is_left_out():
+    told = documents.told_place
+    for where in ("***", "January 8, 2026", "Address Before a Joint Session of the Congress on the…", "Pat Example (1st Term)", "AddToAny share buttons", "", "Tuesday, 13 January 2026",
+                  "Invented State of the State 2026"):
+        assert told(where, "Invented State of the State address, 2026", "Pat Example") == "", where
+    for where in ("page 4 of the PDF", "Securing the invented water", "2. Secure the Border", "Tax", "Tax, after “we will:”"):
+        assert told(where, "Invented State of the State address, 2026", "Pat Example") == where

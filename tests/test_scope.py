@@ -1,4 +1,6 @@
 """Whose fact-checks the ledger keeps (pipeline/scope.py). Every name here is invented."""
+import json
+
 import common
 import factchecks as fc
 import ledger as ledger_store
@@ -137,3 +139,40 @@ def test_a_withdrawn_record_is_left_out_of_the_published_data(tmp_path, monkeypa
     b.notes = []
     left = b._not_withdrawn(ledger_store.load_claims(tmp_path / "ledger"), "fact-check")
     assert list(left) == [recs[1]["id"]] and "withdrawn" in b.notes[0]
+
+
+def test_a_withdrawn_fact_check_leaves_the_search_index_and_is_never_offered_as_evidence(tmp_path, monkeypatch):
+    """24 December 2026: the first withdrawal stopped the site from being published, because its row stayed in the matcher's index."""
+    import build
+    import embed
+    import ledger as ledger_store
+    import match
+    monkeypatch.setenv("PL_FAKE_EMBED", "1")
+    ledger = tmp_path / "ledger"
+    recs = [schema.claim(text=t, speaker="Invented Party", rating_label="False", checker="Invented Checker", url=f"https://checker.invented.example/{i}",
+                         reviewed_on=d, country="US") for i, (t, d) in enumerate((("Invented bridges are the longest in the invented world", "2026-03-01"),
+                                                                                    ("Invented schools have twice the invented pupils", "2026-02-01"),
+                                                                                    ("Invented trains are always late", "2025-02-01")))]
+    ledger_store.upsert_claims(recs, "feed", root=ledger)
+    embed.build_index(ledger)
+    cfg = tmp_path / "config"
+    cfg.mkdir()
+    monkeypatch.setattr(build.common, "CONFIG", cfg)
+
+    def published():
+        b = build.Build.__new__(build.Build)
+        b.ledger, b.files, b.copies, b.notes = ledger, {}, {}, []
+        b._search()
+        rows = [r for k, v in b.files.items() if k[7:11].isdigit() for r in v["rows"]] + [r for k, v in b.copies.items() if k.endswith(".json") and k[7:11].isdigit() for r in json.loads(v)["rows"]]
+        index = b.files.get("search/index.json") or json.loads(b.copies["search/index.json"])
+        assert {y["year"]: y["n"] * index["dim"] for y in index["years"]} == {int(k[7:11]): len(v) for k, v in b.copies.items() if k.endswith(".bin")}
+        assert not set(b.files) & set(b.copies)
+        return {r[0] for r in rows}
+    everything = {r["id"] for r in recs}
+    assert published() == everything
+    (cfg / "withdrawn.yml").write_text(f"{recs[0]['id']}: Names the wrong person.\n", encoding="utf-8")
+    assert published() == everything - {recs[0]["id"]}
+    found = match.candidates([r["text"] for r in recs], floor=0.9, index=match.load(ledger, fresh=True))
+    assert [[c["claim_id"] for c in x] for x in found] == [[], [recs[1]["id"]], [recs[2]["id"]]]                    # and the vectors still belong to their rows
+    (cfg / "withdrawn.yml").write_text(f"{recs[2]['id']}: The only one of its year.\n", encoding="utf-8")
+    assert published() == everything - {recs[2]["id"]}

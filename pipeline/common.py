@@ -229,6 +229,14 @@ def write_json(path: Path, data, pretty: bool = False) -> None:
     tmp.replace(path)
 
 
+def withdrawn(config: Path | None = None) -> dict[str, str]:
+    """Records taken off the site by hand, with the reason: {id: reason} from config/withdrawn.yml."""
+    import yaml
+    f = Path(config or CONFIG) / "withdrawn.yml"
+    data = (yaml.safe_load(f.read_text(encoding="utf-8")) or {}) if f.exists() else {}
+    return {str(k): str(v or "") for k, v in data.items()} if isinstance(data, dict) else {}
+
+
 def read_jsonl(path: Path) -> list[dict]:
     path = Path(path)
     if not path.exists():

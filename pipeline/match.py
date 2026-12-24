@@ -51,9 +51,11 @@ class Index:
                                  f"Run python pipeline/embed.py to repair it.")
             rows.extend(got)
             blocks.append(raw.reshape(len(got), self.dim))
-        self.rows = rows
+        gone = common.withdrawn()
+        keep = [i for i, row in enumerate(rows) if row[0] not in gone]        # a fact-check taken off the site is never offered as evidence
+        self.rows = [rows[i] for i in keep]
         if blocks:
-            v = np.concatenate(blocks).astype(np.float32) / 127.0
+            v = np.concatenate(blocks)[keep].astype(np.float32) / 127.0
             # rounding to bytes leaves each vector a hair off length one; put that right so the
             # score is a true cosine and a sentence scores exactly 1 against itself
             v /= np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-12)

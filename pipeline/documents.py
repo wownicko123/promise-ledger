@@ -10,8 +10,8 @@ was written from) and before build.py. For every document in config/documents.ym
   2. keep only the maker's own words: not the audience's, not another person quoted in a press release, and
      in a legislature's journal only the leader's address;
   3. pick the sentences that commit the maker to something ("we will", "my government will", "a Bill will be
-     introduced", "I am proposing", "my budget includes $..."), leaving out thanks, questions, sentiments and
-     anything that hangs on what others do;
+     introduced"), leaving out thanks, questions, sentiments, anything that hangs on what others do, and mere
+     proposals ("I am proposing", "my budget includes $..."): those are kept the moment they are spoken;
   4. rank them by how testable they are (a figure, a date, a named law or body, a concrete verb) and take the
      best, spread over the whole document.
 
@@ -285,7 +285,7 @@ _STRONG = set("""build cut hire ban introduce raise repeal open recruit abolish 
  renegotiate nationalise nationalize privatise privatize devolve roll plug add offer waive exempt refund forgive cancel bring move transfer allow permit stop halt
  suspend reverse rescind revoke overturn amend enact codify ratify approve award allocate commission construct convert buy purchase sell hold mandate impose levy
  redirect merge finish house seal terminate declassify pardon prosecute criminalise criminalize decriminalise legalise legalize license ration lift slash axe
- make rebuild reopen resettle reform settle clear enrol enroll vaccinate send deploy equip grant subsidise subsidize submit propose rename dissolve bar""".split())
+ make rebuild reopen resettle reform settle clear enrol enroll vaccinate send deploy equip grant subsidise subsidize submit rename dissolve bar""".split())
 _MEDIUM = set("""strengthen improve boost protect secure unlock accelerate speed simplify streamline modernise modernize overhaul maintain expand transform tackle
  meet target tighten toughen increase widen broaden enhance bolster adopt implement update review consult develop design put take turn conduct hold work
  enforce crack root digitise digitize combat match keep preserve direct order call ask""".split())
@@ -314,19 +314,15 @@ def _patterns(who: dict) -> list[tuple[str, re.Pattern]]:
              r"funding|powers?|targets?))")
     brought = (r"(?:introduced|brought\s+(?:forward|in|before)|published|taken|put\s+(?:forward|in\s+place|to)|made|set\s+out|passed|enacted|strengthened|extended|created|"
                r"established|given|provided|increased|reduced|repealed|implemented|delivered|laid|presented|tabled|enshrined|reformed|changed|amended|abolished|updated)")
-    money = (r"(?:includes?|invests?|provides?|proposes?|funds?|allocates?|commits?|recommends?|sets?\s+aside|delivers?|contains?|calls?\s+for|adds?|increases?|cuts?|"
-             r"reduces?|doubles?|dedicates?|devotes?|puts?|makes?|maintains?|holds?|fully\s+funds)")
     found = [
         ("self", rf"\b(?P<who>we|I){_WILL}(?P<verb>[\w-]+)"),
         ("self", rf"\b(?P<who>we|I)\s+(?:are|am|have|want|believe|support|back)\b[^.;:]{{3,140}}?\s(?:and|but)\s+(?:will|shall)(?P<no>\s+(?:not|never))?\s+{_ADVERB}(?P<verb>[\w-]+)"),
         ("vow", rf"\b(?P<who>we|I)\s+(?:also\s+|hereby\s+|today\s+|\w+ly\s+)?{vow}(?:\s+(?:ourselves|myself))?\s+(?:that\s+(?:we|I)\s+will\s+|to\s+){_ADVERB}(?:(?P<no>not|never)\s+)?(?P<verb>[\w-]+)"),
         ("vow", rf"\b(?P<who>we|I)(?:\s+(?:are|am)|['’](?:re|m))\s+(?:\w+ly\s+|also\s+)?(?:committed|committing)\s+to\s+{_ADVERB}(?:(?P<no>not|never)\s+)?(?P<verb>[\w-]+)"),
-        ("plan", rf"\b(?P<who>we|I)(?:(?:\s+(?:are|am)|['’](?:re|m))\s+{_ADVERB}proposing|\s+{_ADVERB}propose)\s+(?:(?:that\s+)?(?:we|the\s+state)\s+|to\s+)?(?P<verb>[\w$£-]+)"),
         ("doing", rf"\b(?P<who>we|I)(?:\s+(?:are|am)|['’](?:re|m))\s+{_ADVERB}(?P<verb>\w{{2,}}ing)\b"),
         ("government", rf"\b(?P<who>(?:my|our|this|the|a|your|(?:his|her)\s+majesty['’]s)\s+{ours}{body}|(?:my|our)\s+ministers){_WILL}(?P<verb>[\w-]+)"),
         ("government", rf"\b(?P<who>(?:my|our|this|the|a)\s+{ours}{body}|we|I)\s+(?:is\s+|are\s+)?(?:commits?|pledges?|committed)\s+to\s+{_ADVERB}(?P<verb>[\w-]+)"),
         ("bill", rf"\b(?P<who>{thing})(?:\s+(?:to|for|on)\s+[^.;:]{{3,120}}?)?\s+will\s+{_ADVERB}be\s+(?:\w+ly\s+)?(?P<verb>{brought})\b"),
-        ("budget", rf"\b(?P<who>(?:my|our|this|the|his|her|the\s+president['’]s|the\s+governor['’]s)\s+(?:[\w-]+\s+){{0,3}}?budget(?:\s+(?:proposal|plan|request|recommendations?|submission))?)\s+{_ADVERB}(?P<verb>{money})\b"),
         ("passive", rf"(?P<who>\S+)\s+will\s+{_ADVERB}be\s+(?:\w+ly\s+)?(?P<verb>\w+(?:ed|en)|built|cut|set|made|paid|spent|put|given|frozen|shut|split|brought|held|laid)\b"),
         ("effect", r"(?P<who>\S+)\s+will\s+(?:also\s+)?(?P<verb>rise|increase|fall|go\s+up|come\s+down|double|start|open|close|take\s+effect|come\s+into\s+force|receive|get|pay|have|"
                    r"be\s+(?:free|able|entitled|eligible))\b"),
@@ -392,16 +388,12 @@ def _verb_weight(kind: str, m: re.Match, sentence: str) -> float | None:
     negated = bool(g.get("no") or g.get("no3")) or g.get("no2") is not None or bool(re.search(r"\b(?:not|never)\b", m[0][-30:], re.I))
     if kind == "bill":
         return 3.0
-    if kind == "budget":
-        return 2.0
     if kind == "effect":
         return None if negated else 1.0
     if kind == "there":
         return 3.0 if said.startswith("no") else 1.0
     if kind == "doing":                                   # a Budget's "I am extending the freeze until 2028": the figure or date is what makes it testable
         return 1.0 if _stem(said) in _STRONG and _stem(said) != said and not negated else None
-    if kind == "plan" and _stem(said) not in _STRONG:
-        return 2.0                                        # "I am proposing a constitutional amendment"
     if said in ("be", "have"):                            # "will be investing", "will have built"
         nxt = re.match(r"\s+(?:also\s+|now\s+)?(\w+)", rest)
         word = nxt[1].casefold() if nxt else ""
@@ -460,7 +452,7 @@ def weigh(sentence: str, who: dict, patterns: list, implied: bool = False) -> fl
                     continue
                 if kind == "government" and re.search(rf"\b(?:{_ANY_PARTY})\b", m["who"], re.I) and not re.search(_PARTY_NAMES.get(who["party"], r"(?!x)x"), m["who"], re.I):
                     continue                              # "the Conservative government will" in Labour's manifesto
-                if kind == "budget" and not figure or kind == "doing" and not (figure or dated):
+                if kind == "doing" and not (figure or dated):
                     continue
                 if kind in ("passive", "effect"):
                     if _BARE.match(m["who"].strip("“”\"'’(),")) or _FORECAST.search(before + " " + m["who"]):
@@ -586,6 +578,20 @@ def place(b: Block, at: int, note: str = "") -> str:
     else:
         where = clean(b.where.replace(DOUBT, ""), WHERE_LIMIT - (len(note) + 2 if note else 0))
     return clean(", ".join(x for x in (where, note) if x), WHERE_LIMIT)
+
+
+_FURNITURE = re.compile(r"share\s+buttons?|newsroom|\bmenu\b|cookie|subscribe|skip\s+to|breadcrumb|log\s?in", re.I)
+_SAYS_NOTHING = set("""the and for its this that with from before address addresses remarks speech speeches statement message delivered delivery prepared state states union session
+ joint congress legislature assembly general term president governor prime minister mrs january february march april may june july august september october november december
+ monday tuesday wednesday thursday friday saturday sunday""".split())
+
+
+def told_place(where: str, title: str = "", made_by: str = "") -> str:
+    """The heading a quotation stands under, or "" when it says nothing about the place: stars, a date, the site's own furniture, the document's title or its maker's name."""
+    where = clean(where)
+    said = set(re.findall(r"[^\W\d_]{3,}", where.casefold()))
+    known = _SAYS_NOTHING | set(re.findall(r"[^\W\d_]{3,}", f"{title} {made_by}".casefold()))
+    return "" if said <= known or _FURNITURE.search(where) else where
 
 
 def spread(found: list[dict], cap: int) -> list[dict]:
@@ -843,7 +849,7 @@ def run(ledger: Path = common.LEDGER, config: Path = common.CONFIG, http=None, m
     given = share_out(pools, dealt, limit)
     for i, cands in given.items():
         cands = sorted(cands, key=lambda c: c.get("at", 0))                               # in the document's own order
-        rows[i]["candidates"] = [{"id": c["id"], "quote": c["quote"], "where": c["where"]} for c in cands]
+        rows[i]["candidates"] = [{"id": c["id"], "quote": c["quote"], "where": told_place(c["where"], rows[i]["title"], rows[i]["made_by"])} for c in cands]
     offered = sum(len(r.get("candidates") or []) for r in rows)
     info = {"documents": len(entries), "read": states["read"], "not_read": len(entries) - states["read"], "commitments_found": sum(r.get("found", 0) for r in rows),
             "offered": offered, "limit": limit, "already_considered": len(held.considered), "requests": getattr(reader.http, "count", 0) if reader.http else 0,
