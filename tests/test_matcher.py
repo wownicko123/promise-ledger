@@ -266,8 +266,8 @@ def check_failures(site):
 
 
 def check_no_data(site_docs):
-    """With no data at all the section still works and says what is missing."""
-    page, errors, outside = site_docs.page()
+    """With no data at all the section still works and says what is missing. (docs/ holds data by now, so it is withheld here.)"""
+    page, errors, outside = site_docs.page(routes={"**/data/**": lambda route: route.fulfill(status=404, body="")})
     run(page, "This sentence is long enough to be looked up in the index.")
     assert "The search index has not been built yet" in page.inner_text("#mstate")
     assert not errors and not outside, (errors, outside)
