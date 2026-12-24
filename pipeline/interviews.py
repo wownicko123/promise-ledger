@@ -1200,7 +1200,7 @@ def _check_speech(reading: Reading, turns: list[dict], speakers: list[str], labe
 
 def tally(counts: Counter) -> str:
     """"The Prime Minister 45, Chair 12 and 14 other labels (31)": labels and numbers only, never what was said."""
-    often = [(k, n) for k, n in counts.most_common(6) if n > 1]
+    often = [(k, n) for k, n in sorted(counts.items(), key=lambda x: (-x[1], x[0]))[:6] if n > 1]
     rest = [n for k, n in counts.items() if k not in dict(often)]
     parts = ", ".join(f"{clean(k, 60)} {n}" for k, n in often)
     more = f"{len(rest)} other label{'s' if len(rest) != 1 else ''} ({sum(rest)})" if rest else ""
