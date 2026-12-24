@@ -92,6 +92,7 @@ drop more than a tenth of the promises or claims refuses to publish.
 - `people/`, `places/`: rosters and geography.
 - `series/`: official statistics. `pairs.json`: promises set against a series.
 - `interviews/`, `transcripts/`: checked interviews.
+- `corrections/`: corrections MPs asked to have printed in Hansard.
 - `ai/`: what the AI pass was asked (`work/`), what it wrote and was accepted (`summaries.json`, `promise_assessments.json`), what was refused and why (`rejected.jsonl`), and a log of runs.
 - `reaction.json`: tone totals.
 
@@ -101,12 +102,13 @@ it is taken out, and git keeps the history.
 
 ### The AI pass
 
-Code does everything mechanical: splitting transcripts, finding candidate fact-checks, looking up official figures,
-all arithmetic, all validation. A scheduled Claude session does the reading and judging and writes its findings to an
+Code does everything mechanical: reading the documents and picking out the sentences that commit their maker to something
+(`pipeline/documents.py`), splitting transcripts and refusing any in which it is not certain who is speaking (`pipeline/interviews.py`),
+finding candidate fact-checks, looking up official figures, all arithmetic, all validation. A scheduled Claude session does the reading and judging and writes its findings to an
 inbox, which is all it commits. GitHub Actions then runs `pipeline/ai_apply.py` on every item (evidence present and
 on an official or fact-checker domain, no finding that goes against a matched fact-check or a figure, figures compared
-in code, a proposed promise's quote found word for word in the fetched document, no accusation words, lengths,
-labels) and refuses anything that fails. `validate.py` repeats the checks on what is stored.
+in code, every cited page opened, every number in a reason found on a cited page or in the stored figures, a proposed
+promise's quote found word for word in the fetched document, no accusation words, lengths, labels) and refuses anything that fails. `validate.py` repeats the checks on what is stored.
 The contract is in `pipeline/AI.md` and the agent's instructions are in `AGENT.md`.
 
 ## Things you can do
@@ -115,11 +117,14 @@ The contract is in `pipeline/AI.md` and the agent's instructions are in `AGENT.m
   must be under an open licence, such as an official government transcript: broadcast interviews wait until there is
   somewhere private to keep their transcripts.
 - **Add a promise by hand.** Add it to `pipeline/config/promises.yml` with the exact quote and a link to where it was made.
-- **Add a document for the AI pass to read.** Add it to `pipeline/config/documents.yml`.
+- **Add a document for the AI pass to read** (a manifesto, a King's Speech, a State of the State address). Add it to `pipeline/config/documents.yml`: the next run reads it,
+  and the table at the foot of the Ledger page says whether it could be read and whether its date is on the page.
 - **Fix a wrong link between a name and a person.** Add the name to `pipeline/config/aliases.yml` with the right id, or with no id to stop it being linked at all. For one single record, use `claim_links.yml`.
 - **Record a change in the US Cabinet**: edit `pipeline/config/cabinet.yml` (the file explains how), then run the "Weekly rosters" workflow. No downloaded roster lists the Cabinet, so nothing else will notice the change.
 - **Keep fact-checks of a public figure who has held no office since 2016** (a candidate): add the name to `pipeline/config/claimants.yml`.
 - **Map a fact-checker's label** that shows as "No rating given": add it to `pipeline/config/labels.yml`.
+- **When a Parliament is dissolved**, fill in the date in `pipeline/config/parliaments.yml` and add the new one: promises with no date fall due then. When a government changes, add it to `governments.yml`.
+- **Raise the AI pass's daily limits**: `pipeline/config/ai.yml`, or for a while the repository variable `PL_AI_LIMITS` (for example `promises=40`).
 - **Mark an AI finding as reviewed**: edit the record in `ledger/` and commit; the history stays in git.
 - **Withdraw a wrong record**: add its id to `pipeline/config/withdrawn.yml` with the reason. The ledger keeps it; the site drops it.
 
