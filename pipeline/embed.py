@@ -176,8 +176,8 @@ def _row(c: dict) -> list:
 
 def _year_of(c: dict) -> int | None:
     """The year a claim is filed under: the review date's, else the date it was said. None if neither is known."""
-    d = c.get("reviewed_on") or c.get("said_on") or ""
-    return int(d[:4]) if re.match(r"^\d{4}-\d{2}-\d{2}", d) else None
+    d = common.day_or_month(c.get("reviewed_on")) or common.day_or_month(c.get("said_on"))      # a review may be dated to the month
+    return int(d[:4]) if d else None
 
 
 def _indexable(c: dict) -> bool:

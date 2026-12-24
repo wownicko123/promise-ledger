@@ -7,12 +7,19 @@
     ledger/interviews/<id>.json       checked interviews
 
 Rules:
-  * A record is never deleted. If a source stops listing it, it stays, with the date it was last seen.
+  * No run deletes a record. If a source stops listing it, it stays, with the date it was last seen.
     (`last_seen` is refreshed when a record changes and otherwise about once a month, so that a day on
-    which nothing changed does not rewrite every line of the ledger.)
+    which nothing changed does not rewrite every line of the ledger.) One command here does take records
+    out: drop-translations, for Spanish copies of checks the ledger also holds in English.
   * When a rating changes, the old one is written to the history file first.
   * A fetch that returns far fewer records than last time is treated as a broken source and ignored.
 Git keeps every earlier state of these files, so the history of the record is itself on the record.
+
+Housekeeping, from the command line. Each command can be run again at any time and then changes nothing:
+
+    python pipeline/ledger.py remap                ratings and statuses worked out again from labels.yml (runs daily)
+    python pipeline/ledger.py redate               review dates that were missing, read from the review's own address
+    python pipeline/ledger.py drop-translations    Spanish translations of English checks taken out
 """
 from __future__ import annotations
 
@@ -21,7 +28,7 @@ import zlib
 from collections import defaultdict
 from pathlib import Path
 
-from common import LEDGER, read_jsonl, today, write_jsonl
+from common import LEDGER, address_date, is_translation, read_json, read_jsonl, today, write_json, write_jsonl
 
 # A source must return at least this share of what it returned before, or the run keeps the old data.
 MIN_KEEP_SHARE = 0.5
@@ -104,6 +111,8 @@ def upsert_claims(new: list[dict], via: str, root: Path = LEDGER, complete: bool
         for k in CLAIM_MUTABLE:
             if k in ("rating", "rating_label"):
                 continue                      # the pair moves together, below
+            if k == "reviewed_on" and old.get(k) and r.get(k) == address_date(r.get("url")):
+                continue                      # a date read from the address never replaces the one on record, which is as good or better
             if r.get(k) not in (None, "", []):
                 old[k] = r[k]
         if r.get("rating_label"):             # a fetch that brought no label never wipes the one on record
@@ -215,11 +224,86 @@ def remap_labels(root: Path = LEDGER) -> dict:
     return {"claims_remapped": moved_claims, "promises_remapped": moved_promises}
 
 
+# ---------------------------------------------------------------- putting right what was stored before a rule was written
+
+def redate(root: Path = LEDGER) -> dict:
+    """Give every fact-check that has no review date the one its own address prints (common.address_date).
+
+    Many reviews reach the ledger with no date of publication in their metadata. claimreview.py now reads it from the
+    address when a check is fetched; this does the same for the ones already stored. A day is never made up: an address
+    that names only the month gives YYYY-MM. A date already on record is left alone. A record whose year changes moves
+    to that year's file.
+    """
+    claims = load_claims(root)
+    done = {"dated_to_the_day": 0, "dated_to_the_month": 0, "moved_to_another_year": 0, "still_undated": 0}
+    for r in claims.values():
+        if r.get("reviewed_on"):
+            continue
+        found = address_date(r.get("url"))
+        if not found:
+            done["still_undated"] += 1
+            continue
+        filed = _year(r)
+        r["reviewed_on"] = found
+        done["dated_to_the_day" if len(found) == 10 else "dated_to_the_month"] += 1
+        done["moved_to_another_year"] += _year(r) != filed
+    if done["dated_to_the_day"] or done["dated_to_the_month"]:
+        save_claims(claims, root)
+    return done
+
+
+def drop_translations(root: Path = LEDGER) -> dict:
+    """Take out FactCheck.org's Spanish translations of its own checks (common.is_translation), and their search rows.
+
+    A one-off, written in December 2026 when nine were held. Each was a second copy of a check that is also here in
+    English, so the same finding was counted twice. claimreview.py no longer lets them in, so there is nothing left
+    to take out once this has run. Git keeps the lines.
+    """
+    claims = load_claims(root)
+    gone = sorted(i for i, r in claims.items() if is_translation(r.get("url")))
+    if gone:
+        save_claims({i: r for i, r in claims.items() if i not in gone}, root)
+    return {"translations_removed": len(gone), "ids": gone, "search_rows_removed": _drop_search_rows(root)}
+
+
+def _drop_search_rows(root: Path) -> int:
+    """Remove the translations' rows from ledger/search (made by embed.py), each with its vector of `dim` bytes."""
+    folder = root / "search"
+    index = read_json(folder / "index.json") or {}
+    removed, years = 0, []
+    for entry in index.get("years") or []:
+        rows_file, vectors_file = folder / f"{entry['year']}.json", folder / f"{entry['year']}.bin"
+        doc = read_json(rows_file) or {}
+        rows, dim = doc.get("rows") or [], int(index["dim"])
+        keep = [n for n, row in enumerate(rows) if not is_translation(row[5])]       # column 5 is the address (embed.ROW_COLS)
+        if len(keep) == len(rows):
+            years.append(entry)
+            continue
+        vectors = vectors_file.read_bytes()
+        removed += len(rows) - len(keep)
+        if keep:
+            tmp = vectors_file.with_suffix(".bin.tmp")
+            tmp.write_bytes(b"".join(vectors[n * dim:(n + 1) * dim] for n in keep))
+            tmp.replace(vectors_file)
+            write_json(rows_file, {**doc, "rows": [rows[n] for n in keep]})
+            years.append({**entry, "n": len(keep)})
+        else:
+            rows_file.unlink()
+            vectors_file.unlink()
+    if removed:
+        write_json(folder / "index.json", {**index, "years": years})
+    return removed
+
+
+COMMANDS = {"remap": remap_labels, "redate": redate, "drop-translations": drop_translations}
+
 if __name__ == "__main__":
     import argparse
 
     ap = argparse.ArgumentParser(description="Ledger housekeeping.")
-    ap.add_argument("command", choices=["remap"], help="remap: re-derive ratings and statuses from labels.yml")
+    ap.add_argument("command", choices=list(COMMANDS), help="remap: re-derive ratings and statuses from labels.yml; "
+                    "redate: read missing review dates from the review's address; "
+                    "drop-translations: take out Spanish translations of English checks")
     ap.add_argument("--ledger", default=str(LEDGER))
     a = ap.parse_args()
-    print(remap_labels(Path(a.ledger)))
+    print(COMMANDS[a.command](Path(a.ledger)))

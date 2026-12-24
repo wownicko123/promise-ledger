@@ -3,6 +3,10 @@
 Nothing reaches the site unless it names its source: a record with no http(s) source URL is rejected.
 Ratings and statuses are mapped to one common scale by `config/labels.yml`; a label that is not in
 that file is kept as written and shown as "not rated" rather than guessed at.
+
+Two ratings are findings but not points between true and false: `misleading` (misleading, or missing
+context) and `unsupported` (no evidence, or in dispute). They are counted as findings and never as
+"false" or "true". `unrated` is for a fact-check with no finding on the list at all.
 """
 from __future__ import annotations
 
@@ -11,9 +15,10 @@ from functools import lru_cache
 
 import yaml
 
-from common import CONFIG, FIRST_YEAR, clean, http_url, iso_date, today
+from common import CONFIG, FIRST_YEAR, clean, day_or_month, http_url, iso_date, today
 
-RATINGS = ["true", "mostly-true", "mixed", "mostly-false", "false", "unrated"]
+# The order every list, stack and count uses. docs/js/common.js holds the same list for the pages (tests compare them).
+RATINGS = ["true", "mostly-true", "mixed", "misleading", "unsupported", "mostly-false", "false", "unrated"]
 STATUSES = ["kept", "partly-kept", "in-progress", "stalled", "broken", "not-rated"]
 AI_VERDICTS = ["supported", "mixed", "contradicted", "no-evidence"]
 COUNTRIES = ["US", "UK"]
@@ -32,30 +37,44 @@ def _key(label: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", (label or "").lower()).strip()
 
 
+@lru_cache(maxsize=2)
+def _places(table: str) -> dict:
+    """labels.yml turned round: each listed wording, ready to compare, and its place on the scale."""
+    return {_key(word): place for place, words in labels()[table].items() for word in words}
+
+
+# A label, a full stop, and then the sentence that explains it: "False. The claim that ...". An ellipsis is not a
+# full stop, and a sentence that opens by taking something back ("Accurate. However, ...") leaves the label unsure.
+_LABEL_FIRST = re.compile(r"^\s*([^.…]+)\.(?![.…])\s*(?!(?:but|however|although|though)\b)\S", re.I)
+
+
+def _place(label: str, table: str) -> str:
+    """Where labels.yml puts a source's wording, or "" when it does not say.
+
+    The whole wording must be on the list. For fact-checks there is one other way in: FactCheckNI and the BBC
+    write the label first and then explain it, so when the words before the first full stop are a listed label,
+    that label counts. Followed by anything else (a comma, a dash, "but", "because") it does not.
+    """
+    places = _places(table)
+    found = places.get(_key(label), "")
+    if not found and table == "ratings":
+        first = _LABEL_FIRST.match(label or "")
+        found = places.get(_key(first[1]), "") if first else ""
+    return found
+
+
 def norm_rating(label: str) -> str:
     """Map a fact-checker's own wording to the common scale. Unknown wording stays unrated."""
-    table = labels()["ratings"]
-    k = _key(label)
-    for rating, words in table.items():
-        if k in {_key(w) for w in words}:
-            return rating
-    return "unrated"
+    return _place(label, "ratings") or "unrated"
 
 
 def norm_status(label: str) -> str:
     """Map a promise tracker's own wording to the common scale. Unknown wording stays not-rated."""
-    table = labels()["statuses"]
-    k = _key(label)
-    for status, words in table.items():
-        if k in {_key(w) for w in words}:
-            return status
-    return "not-rated"
+    return _place(label, "statuses") or "not-rated"
 
 
 def known_label(label: str, kind: str) -> bool:
-    table = labels()["ratings" if kind == "rating" else "statuses"]
-    k = _key(label)
-    return any(k in {_key(w) for w in words} for words in table.values())
+    return bool(_place(label, "ratings" if kind == "rating" else "statuses"))
 
 
 # ---------------------------------------------------------------- builders
@@ -65,6 +84,7 @@ def claim(*, text, speaker, rating_label, checker, url, title="", said_on="", re
     """A statement someone made and a named fact-checker's published rating of it."""
     from common import make_id, now_iso
     url = http_url(url)
+    label = clean(rating_label, LIMITS["label"])
     return {
         "id": make_id("c", url, clean(text, LIMITS["text"]).lower()),
         "text": clean(text, LIMITS["text"]),
@@ -72,13 +92,13 @@ def claim(*, text, speaker, rating_label, checker, url, title="", said_on="", re
         "person_id": None,
         "said_on": iso_date(said_on),
         "context": clean(context, 60),
-        "rating": norm_rating(rating_label),
-        "rating_label": clean(rating_label, LIMITS["label"]),
+        "rating": norm_rating(label),        # from the wording as stored, so it can always be worked out again
+        "rating_label": label,
         "checker": clean(checker, 60),
         "checker_site": clean(checker_site, 60),
         "url": url,
         "title": clean(title, LIMITS["title"]),
-        "reviewed_on": iso_date(reviewed_on),
+        "reviewed_on": day_or_month(reviewed_on),     # YYYY-MM when only the month is known (see check_claim)
         "country": country,
         "area": clean(area, 60),
         "topics": [clean(t, 40) for t in (topics or []) if clean(t)][:6],
@@ -137,6 +157,15 @@ def _date_ok(s: str, allow_empty=True) -> bool:
     return iso_date(s) == s and str(FIRST_YEAR - 60) <= s[:4] and s <= "2100-01-01"
 
 
+def _review_date_problem(on: str, url: str) -> str:
+    """What is wrong with a review date, or "". A month on its own is allowed only where the review's address gives
+    that month and no day (/2021/10/title/), so an incomplete date from anywhere else is still caught."""
+    if day_or_month(on) == on and len(on) == 7:
+        given = re.search(rf"/{on[:4]}/{on[5:]}/(?!\d\d/)", url or "")
+        return "" if given and _date_ok(f"{on}-01") else "reviewed_on is a month that the review's address does not give"
+    return "" if _date_ok(on) else "bad date in reviewed_on"
+
+
 def check_claim(r: dict) -> list[str]:
     e = []
     if not re.match(r"^c_[0-9a-f]{12}$", r.get("id", "")):
@@ -157,9 +186,11 @@ def check_claim(r: dict) -> list[str]:
         e.append("rating does not match the checker's label")
     if r.get("country") not in COUNTRIES:
         e.append(f"country {r.get('country')!r}")
-    for f in ("said_on", "reviewed_on"):
-        if not _date_ok(r.get(f, "")):
-            e.append(f"bad date in {f}")
+    if not _date_ok(r.get("said_on", "")):
+        e.append("bad date in said_on")
+    wrong = _review_date_problem(r.get("reviewed_on") or "", r.get("url", ""))
+    if wrong:
+        e.append(wrong)
     return e
 
 

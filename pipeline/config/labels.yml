@@ -3,16 +3,34 @@
 # "No rating given" / "Not yet rated", and the run report lists the unmapped label so it can be added.
 # Matching ignores case and punctuation.
 
-# Fact-check ratings. A label is listed only when a named fact-checker is known to use it and it sits
-# squarely on the true-to-false scale. The whole label must match: "False" matches, a sentence that
-# begins "False, because ..." does not.
+# Fact-check ratings. A label is listed only when a named fact-checker is known to use it and its meaning is plain.
+# The whole label must match: "False" matches, a sentence that begins "False, because ..." does not.
+# The one other way in is a listed label, a full stop, and then the explanation, which is how FactCheckNI and the
+# BBC write ("False. The claim that ..."): the label counts. It does not count when the explanation starts by taking
+# something back ("Accurate. However, ..."). The rule is in pipeline/schema.py; the wording shown is always the source's.
+#
+# Five places run from true to false. Two hold findings that are NOT a point between true and false, and are shown and
+# counted apart from them:
+#   misleading    "Misleading or missing context": the claim gives a wrong impression, stretches a fact or leaves
+#                 out what matters.
+#   unsupported   "Unsupported or disputed": no evidence was found for it, it could not be shown, it is doubtful, or
+#                 the people who would know disagree about it.
+# Neither is ever counted as false. A checker who found a claim false has a label that says so.
 #
 # Deliberately NOT listed, so they show as "No rating given" beside the fact-checker's own wording:
-#   * labels that are not a point between true and false: Misleading, Missing context, Needs context,
-#     Lacks context, Unproven, Unsupported (The Ferret), Unsubstantiated (FactCheckNI),
-#     It's complicated (FactCheckNI), Satire, Outdated, Miscaptioned, Misattributed, Scam, Legend;
+#   * headings that announce an explanation and give no finding: We Explain the Science, We Review the Facts,
+#     Here's What Trump Said, Timeline;
+#   * answers that no answer is possible yet: Unclear, Not Yet Clear, Too Early to Say, Too Soon to Tell,
+#     Verdict Pending, Unknown (FactCheckNI);
+#   * counts, and wording about the particulars of one claim: It's 37 Percent, Memo Was Released First. The BBC and
+#     Full Fact mostly write such sentences. Only sentences that would read the same about any claim are listed;
+#   * wording that says the evidence goes against a claim but not how far: Not What Data Show, Experts Say That's
+#     Wrong, Analysis Contradicts, Debunked Rumor, Not Quite, This is not quite right;
+#   * wording that could sit in more than one place: Depends on the math, Studies Show Mixed Results, Technically
+#     correct, Elements are false, Outdated Figure, Conspiracy theory, It's complicated (FactCheckNI);
+#   * labels about the kind of post and not the claim: Satire, Miscaptioned, Misattributed, Scam, Legend;
 #   * PolitiFact's Flip-O-Meter (No Flip, Half Flip, Full Flop), which rates consistency, not truth;
-#   * free-text verdicts (Full Fact writes a sentence or two) and ratings given only as a number;
+#   * ratings given only as a number;
 #   * The Washington Post's "Bottomless Pinocchio" (a claim repeated many times, not a point on the scale);
 #   * Snopes's labels beyond True-to-False: its list has not been confirmed from its own pages.
 #
@@ -23,10 +41,14 @@ ratings:
   "true":
     # PolitiFact, The Ferret, Snopes
     - "True"
-    # FactCheckNI
+    # FactCheckNI; it also writes the verdict as a sentence
     - "Accurate"
+    - "This is accurate"
+    - "The claim is accurate"
     # plain wording, not tied to one fact-checker
     - "Correct"
+    # BBC
+    - "This is correct"
     # The Washington Post Fact Checker
     - "Geppetto Checkmark"
   mostly-true:
@@ -50,6 +72,100 @@ ratings:
     - "Half Right"
     # The Washington Post Fact Checker
     - "Two Pinocchios"
+    # FactCheck.org, USA Today; FactCheckNI. "Partly" says that one part is wrong and another is not, which is what
+    # this place means. It does not say which part is the larger, so "mostly false" would be a guess.
+    - "Partly False"
+    - "Partly Accurate"
+  misleading:
+    # FactCheck.org and The Washington Post Fact Checker, their commonest findings after "False"
+    - "Misleading"
+    - "Distorts the Facts"
+    - "Spins the Facts"
+    - "Not the Whole Story"
+    - "Exaggerates"
+    - "Exaggerated"
+    - "Cherry Picks"
+    - "Cherry Picking"
+    - "Cherry-Picked Number"
+    - "Cherry-Picked Data"
+    # the same two, and USA Today, Reuters and AP for "Missing context"
+    - "Lacks Context"
+    - "Needs Context"
+    - "Need Context"
+    - "Missing Context"
+    - "Out of Context"
+    # FactCheck.org: a true result, but not the speaker's doing to the extent claimed
+    - "Takes Undue Credit"
+    - "Takes Too Much Credit"
+    # BBC
+    - "This is misleading"
+    - "Misleading figures"
+    - "This is exaggerated"
+    - "Not the full story"
+    - "This needs context"
+    - "This needs some context"
+    - "This requires context"
+    - "Requires context"
+    # FactCheckNI
+    - "The claim, while technically accurate, is misleading"
+  unsupported:
+    # FactCheck.org and The Washington Post Fact Checker: no evidence, or too little
+    - "No Evidence"
+    - "No Evidence Yet"
+    - "No Clear Evidence"
+    - "Lacks Evidence"
+    - "Evidence Is Slim"
+    - "Evidence Unclear"
+    - "Data Inconclusive"
+    - "Unsupported"                      # also a rating of The Ferret
+    - "Baseless"
+    - "Baseless Claim"
+    - "Not Based in Science"
+    - "Not Based on Science"
+    - "No Evidence of Fraud"
+    - "No Evidence from Lab"
+    - "No Evidence It Works"
+    - "No Evidence He Supports It"
+    # not shown to be so
+    - "Unproven"
+    - "Not Proven"
+    - "Not Verified"
+    - "Cannot be verified"
+    - "Unsubstantiated"                  # FactCheckNI
+    # open to serious doubt
+    - "Doubtful"
+    - "Dubious"
+    - "Not Plausible"
+    - "Shaky Estimate"
+    - "That figure is questionable"
+    - "Experts Doubt That"
+    - "Experts Question That"
+    - "Experts Are Skeptical"
+    # in dispute
+    - "Disputed"
+    - "In Dispute"
+    - "Matter of Dispute"
+    - "A Matter of Dispute"
+    - "Subject to Dispute"
+    - "Number in Dispute"
+    - "Evidence in Dispute"
+    - "Disputed Job Figure"
+    - "Obama Advisers Dispute That"
+    - "Experts Disagree"
+    - "Legal Experts Disagree"
+    - "Some Scientists Disagree"
+    - "CBO Disagrees"
+    - "Experts Divided"
+    - "Experts Are Divided"
+    # BBC
+    - "There is no evidence to support this claim"
+    - "There's no evidence to support this claim"
+    - "We can find no evidence to support this claim"
+    - "Insufficient evidence to support this claim"
+    - "No evidence to support the claim"
+    - "No evidence to support these claims"
+    - "There is no evidence of malpractice"
+    - "This is no evidence of wrongdoing"
   mostly-false:
     # PolitiFact, The Ferret, Snopes
     - "Mostly False"
@@ -64,6 +180,8 @@ ratings:
   "false":
     # PolitiFact, The Ferret, Snopes
     - "False"
+    # FactCheck.org's Spanish pages (translations, so not stored; listed in case one arrives another way)
+    - "Falso"
     # PolitiFact: its strongest rating. The record keeps the wording "Pants on Fire".
     - "Pants on Fire"
     - "Pants on Fire!"
@@ -75,6 +193,14 @@ ratings:
     - "Incorrect"
     # The Washington Post Fact Checker
     - "Four Pinocchios"
+    # FactCheck.org and The Washington Post Fact Checker
+    - "Wrong"
+    # BBC, which says "not right" and "not correct" where others say wrong and incorrect
+    - "This is false"
+    - "This is not correct"
+    - "This is not right"
+    - "This isn't right"
+    - "That's not right"
 
 statuses:
   kept:

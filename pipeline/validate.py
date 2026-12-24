@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common  # noqa: E402
 import schema  # noqa: E402
-from common import http_url, iso_date, read_jsonl  # noqa: E402
+from common import day_or_month, http_url, iso_date, read_jsonl  # noqa: E402
 
 MAX_FILE_BYTES = 20 * 1024 * 1024     # no single file the browser has to load may be bigger than this
 MAX_LINES_PER_CHECK = 25              # after this many failures of one kind, the rest are only counted
@@ -349,7 +349,7 @@ def check_ledger(t: Checks, root: Path) -> None:
             t.test(k_url, bool(http_url(c.get("url"))), where, "no http(s) source URL")
             not_future(c, ("said_on", "reviewed_on", "first_seen"), where)
             when = c.get("reviewed_on") or c.get("said_on") or c.get("first_seen") or ""
-            t.test(k, bool(iso_date(when)), where, "no review date, statement date or first-seen date, so it cannot be filed")
+            t.test(k, bool(day_or_month(when)), where, "no review date, statement date or first-seen date, so it cannot be filed")
             old += 1 if when and when[:4] < str(common.FIRST_YEAR) else 0
     if old:
         t.notes.append(f"{old:,} claims are dated before {common.FIRST_YEAR}, the year the ledger starts")
