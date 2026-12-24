@@ -1,0 +1,46 @@
+{
+ "model": "Claude session (Claude Opus 5.6)",
+ "items": [
+  {
+   "id": "p_22bb00eb392a",
+   "status": "stalled",
+   "why": "The ten years run past Donald Trump's first term and end in January 2027. In thousands of jobs, the gain since January 2017 was 13,581 by November 2026, a little over half the 25,000 estimated. The date has not passed, so this is not yet broken, but a gap that size cannot close in the time left.",
+   "evidence": [
+    {
+     "title": "Change in total nonfarm payroll employment since January 2017",
+     "url": "https://data.bls.gov/timeseries/CES0000000001",
+     "kind": "official"
+    }
+   ],
+   "digest": "aef18865dca61c6c97ca527ad420ec7a61918702"
+  },
+  {
+   "id": "p_5df3cbd7f88c",
+   "status": "in-progress",
+   "why": "In progress: the Parliament has not ended and the measure used here is slightly above its starting level. Real household disposable income per head was £6,538 in July to September 2024 and £6,547 in July to September 2026. These are figures for the whole UK, so they do not show whether every part of it has gained.",
+   "evidence": [
+    {
+     "title": "Real household disposable income per head",
+     "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/crxx/ukea",
+     "kind": "official"
+    }
+   ],
+   "digest": "10b87977fc2eb519ea2d3cf86b9e2787fc86672c"
+  },
+  {
+   "id": "p_7ff6995f85ca",
+   "status": "stalled",
+   "why": "The average long-term fixed mortgage rate was 7.21% on 24 December 2026. It was 7.04% just before Donald Trump took office in January 2025. It fell during 2025 and early 2026 but has since risen, so it is further from 3% than at the start. He gave no date, and his term has not ended.",
+   "evidence": [
+    {
+     "title": "30-year fixed mortgage rate, weekly average (Freddie Mac PMMS)",
+     "url": "https://www.freddiemac.com/pmms",
+     "kind": "official"
+    }
+   ],
+   "digest": "170c25afe261e801937d50a954e99328a4dcd78b"
+  }
+ ],
+ "new": [],
+ "considered": []
+}
