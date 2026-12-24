@@ -176,3 +176,52 @@ def test_a_sitting_senator_is_linked_although_a_state_legislator_elsewhere_share
     assert lk.match("Tam Invented", "US", on="2011-05-22") is None                             # before the Senate: the name alone cannot say who
     member = dict(senator, id="us:H8", body="US House", roles=[{"body": "US House", "start": "2013-01-02", "end": ""}])
     assert Linker([member, mayor], aliases={}, claim_links={}, checkers=[]).match("Tam Invented", "US", on="2023-05-22") is None   # not for the House
+
+
+# ---- the US Cabinet: national office with no seat and no state
+
+def test_a_cabinet_member_in_office_is_linked_although_a_state_legislator_shares_the_name():
+    secretary = person("us:cab-tam-invented", "Tam Invented", "US Cabinet", roles=[{"body": "US Cabinet", "title": "Secretary of Examples", "start": "2017-01-20", "end": "2019-01-02"}])
+    member = person("usst:wv1", "Tam Invented", "West Virginia House of Delegates", level="state", area="WV", roles=[{"body": "West Virginia House of Delegates", "start": "", "end": "2022-12-01"}])
+    lk = Linker([secretary, member], aliases={}, claim_links={}, checkers=[])
+    assert lk.match("Tam Invented", "US", on="2018-05-22") == "us:cab-tam-invented"
+    assert lk.match("Tam Invented", "US", "WV", on="2018-05-22") is None                       # the record names the legislator's state
+    assert lk.match("Tam Invented", "US", "TX", on="2018-05-22") == "us:cab-tam-invented"      # any other state is no bar: a Cabinet member has none
+    assert lk.match("Tam Invented", "US", on="2021-05-22") is None                             # out of office: the name alone cannot say who
+    assert Linker([secretary], aliases={}, claim_links={}, checkers=[]).match("Tam Invented", "US", on="2021-05-22") == "us:cab-tam-invented"
+
+
+def test_a_one_word_name_is_matched_only_with_the_suffix_the_roster_gives_it():
+    junior = person("us:cab-dale-r-invented-jr", "Dale R. Invented Jr.", "US Cabinet", aliases=["DRI Jr.", "DRI"])
+    lk = Linker([junior], aliases={}, claim_links={}, checkers=[])
+    assert lk.match("DRI Jr.", "US") == lk.match("DRI, Jr", "US") == junior["id"]
+    for printed in ("DRI III", "DRI Sr.", "Invented Jr."):
+        assert lk.match(printed, "US") is None, printed
+    bare = Linker([person("us:X1", "Dale Invented", "US Senate", area="TX", aliases=["DRI"])], aliases={}, claim_links={}, checkers=[])
+    assert bare.match("DRI", "US") is None and "dri" not in bare.index                         # one word with no suffix is still never indexed
+
+
+def test_a_son_s_bare_name_can_be_switched_off_while_his_full_name_links():
+    junior = person("us:cab-dale-r-invented-jr", "Dale R. Invented Jr.", "US Cabinet")
+    assert Linker([junior], aliases={}).match("Dale R. Invented", "US") == junior["id"]        # the usual rule: nobody in the roster is plain
+    lk = Linker([junior], aliases={"Dale R. Invented": None})                                  # but his father is known outside it
+    assert lk.match("Dale R. Invented", "US") is None and not lk.national_namesake("Dale R. Invented", "US")
+    assert lk.match("Dale R. Invented Jr.", "US") == junior["id"]
+
+
+def test_an_office_in_front_of_the_name_is_no_bar():
+    secretary = person("us:cab-dale-invented-jr", "Dale Invented Jr.", "US Cabinet")
+    minister = person("uk:7", "Terry Invented", "House of Commons", country="UK", area="England")
+    pres = person("us:P8", "Lee Invented", "President")
+    lk = Linker([secretary, minister, pres], aliases={}, claim_links={}, checkers=[])
+    for office in ("Defense Secretary", "US Defence Secretary", "U.S. Secretary of Defense", "Secretary of State", "Former Secretary of the Treasury", "Acting Attorney General",
+                   "then-Attorney General", "HHS Secretary", "Health and Human Services Secretary", "Secretary of Health and Human Services", "The US Health Secretary", "EPA Administrator",
+                   "White House chief of staff", "U.S. Trade Representative", "U.N. Ambassador", "US Ambassador to the UN", "Director of National Intelligence", "Secretary", "former"):
+        assert lk.match(f"{office} Dale Invented Jr.", "US") == secretary["id"], office
+        assert lk.match(f"{office} Dale Invented Sr.", "US") is None, office                   # the suffix still has to agree
+    for office in ("Health Secretary", "Shadow Health Secretary", "The Foreign Secretary", "UK Home Secretary", "Work and Pensions Secretary", "former Health and Social Care Secretary"):
+        assert lk.match(f"{office} Terry Invented", "UK") == "uk:7", office
+    assert lk.match("Former President Lee Invented", "US") == lk.match("then-President Lee Invented", "UK") == "us:P8"
+    for printed in ("Press Secretary Dale Invented Jr.", "Defense lawyer Dale Invented Jr.", "Assistant Secretary of State Dale Invented Jr.", "Florida Attorney General Dale Invented Jr.",
+                    "The Defense Secretary", "Secretary of State", "Attorney General", "Former", "Former Dale", "Health Secretary Invented"):
+        assert lk.match(printed, "US") is None and lk.match(printed, "UK") is None, printed

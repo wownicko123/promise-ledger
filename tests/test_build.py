@@ -9,6 +9,7 @@ import build as build_step
 import common
 import ledger as ledger_store
 import sample
+import validate
 from common import read_json, read_jsonl, write_json, write_jsonl
 
 CLAIM_KEYS = ["id", "text", "speaker", "person_id", "said_on", "context", "rating", "rating_label", "checker", "checker_site",
@@ -316,6 +317,34 @@ def test_a_person_s_area_is_the_seat_held_at_the_time():
         {"body": "UK Government", "party": "Con", "area": "", "district": "", "start": "2022-10-25", "end": "2024-07-05", "title": "Prime Minister"}])
     assert areas.of_person(minister, "2023-06-01") == "England"                                    # the office has no area; the seat has
     assert areas.of_person(sample.PRESIDENT, "2022-01-01") == "" and areas.of_person(sample.SENATOR, "2010-01-01") == "TX"
+    secretary = sample.person("us:C1", "Cass Cabinet", "US Cabinet", roles=[
+        {"body": "US Senate", "party": "R", "area": "TX", "district": "", "start": "2011-01-05", "end": "2025-01-20", "title": ""},
+        {"body": "US Cabinet", "party": "R", "area": "", "district": "", "start": "2025-01-21", "end": "", "title": "Secretary of State"}])
+    assert areas.of_person(secretary, "2020-05-01") == "TX"                                        # said as a senator for Texas
+    assert areas.of_person(secretary, "2026-05-01") == "" and areas.of_person(secretary) == ""     # a Cabinet member speaks for no state
+    mayor = sample.person("usst:m1", "Kit Mayor", "US Cabinet", roles=[                              # a source that dates the end of his time as mayor too late
+        {"body": "US Cabinet", "party": "D", "area": "", "district": "", "start": "2021-03-23", "end": "2023-03-11", "title": "Secretary of Labor"},
+        {"body": "Mayor", "party": "", "area": "TX", "district": "Exampleton", "start": "", "end": "2022-12-31", "title": ""}])
+    assert areas.of_person(mayor, "2018-05-01") == "TX" and areas.of_person(mayor, "2022-05-01") == ""
+
+
+def test_a_cabinet_member_is_published_with_no_seat_and_no_place(tmp_path):
+    ledger = sample.tiny_ledger(tmp_path)
+    source = [{"label": "Dates in office (example.org)", "url": "https://example.org/former-secretaries"}]
+    secretary = {**sample.person("us:cab-robin-examples-jr", "Robin Examples Jr.", "US Cabinet", party="", start="2021-02-13", title="Secretary of Examples"), "party_name": "", "links": source}
+    write_jsonl(ledger / "people" / "us-cabinet.jsonl", [secretary])
+    ledger_store.upsert_claims([sample.claim(text="Nobody has ever counted this.", speaker="Robin Examples, Jr.", rating_label="False", checker="Checker One",
+                                             url="https://checker.example.org/cab1", reviewed_on="2024-05-02", country="US", via="one")], "one", root=ledger)
+    out = tmp_path / "out"
+    sample.run_build(ledger, out)
+    assert claim_by_url(out, "https://checker.example.org/cab1")["person_id"] == "us:cab-robin-examples-jr"
+    assert ["us:cab-robin-examples-jr", "Robin Examples Jr.", "US", "national", "US Cabinet", "", "", "", 1, 1, 0, "us-cabinet"] in load(out, "people/index.json")["rows"]
+    person, = load(out, "people/us-cabinet.json")["people"]
+    assert (person["area_name"], person["roles"][0]["title"], person["links"]) == ("", "Secretary of Examples", source)
+    assert load(out, "people/records/us-cab-robin-examples-jr.json")["claims"][0]["speaker"] == "Robin Examples, Jr."
+    assert not any(row["area"] == "" for row in load(out, "claims/index.json")["by_area"])          # the claim is filed under no state
+    assert not any("us:cab-robin-examples-jr" == r[0] for st in ("TX", "CA") for r in load(out, f"places/us/{st}.json")["people"]["rows"])
+    assert validate.main(["--ledger", str(ledger), "--data", str(out)]) == 0                       # and the publishing gate has no quarrel with it
 
 
 # ---------------------------------------------------------------- the map files

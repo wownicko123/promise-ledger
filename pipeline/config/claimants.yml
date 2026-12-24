@@ -54,7 +54,7 @@ governments_and_offices:
   - Welsh Government
   - Northern Ireland Executive
 
-# Public figures who are not in the roster (it holds elected office-holders, not candidates or cabinet members).
+# Public figures who are not in the roster. It holds people who have been in office since 2016, not candidates. US Cabinet
+# members are in it: a change there goes in cabinet.yml, not here.
 public_figures:
   - Hillary Clinton              # Democratic nominee for President, 2016
-  - Robert F. Kennedy Jr.        # candidate for President, 2024; US health secretary from 2025

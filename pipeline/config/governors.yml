@@ -1,0 +1,32 @@
+# Governors the downloaded roster (openstates/people) does not have, or shows as having left. pipeline/people.py reads this file.
+# It is a stopgap, not a second roster: a row is used only until the source itself lists a governor of that state for the same
+# time, and people.py then prints a note saying the row can go. Alaska and Hawaii both swore in a governor on 7 December 2026,
+# the day the source's own terms for them end.
+#
+# Same layout as cabinet.yml (see the notes there):
+#     name, aliases, party (as a source states it), is, official, source, and
+#     roles      state (two letters), start and end (days in office; `end: ""` means in office now)
+#
+# Read 24 December 2026.
+
+- name: Jonathan Kreiss-Tomkins
+  is: usst:8d0e5fc5-f11a-4c7a-a708-c5db6a96644d            # Alaska House, District 35, to January 2023
+  party: Democratic                                        # as the report of his swearing-in gives it
+  official: https://gov.alaska.gov/
+  source: https://alaskabeacon.com/2026/12/07/democrat-jonathan-kreiss-tomkins-sworn-in-as-alaska-governor
+  roles:
+  - {state: AK, start: 2026-12-07, end: ""}
+
+- name: Bill Walker
+  aliases: [William Walker]
+  party: Independent
+  source: https://raw.githubusercontent.com/nickoneill/us-governors-1/master/source/us-governors.csv      # start and party; he left the day Mike Dunleavy took office (openstates/people)
+  roles:
+  - {state: AK, start: 2014-12-01, end: 2018-12-03}
+
+- name: Josh Green
+  is: usst:c7e5e0d4-7a5d-42dc-a3cc-d7b54b1dc51b            # his first term, from 5 December 2022
+  party: Democratic
+  source: https://www.hawaiinewsnow.com/2026/12/07/gov-josh-green-lt-gov-derek-kawakami-sworn-hawaii-state-capitol/
+  roles:
+  - {state: HI, start: 2026-12-07, end: ""}

@@ -34,6 +34,7 @@ files so browsers fetch the new ones.
 | --- | --- | --- |
 | Members of Congress, presidents, vice presidents | [unitedstates/congress-legislators](https://github.com/unitedstates/congress-legislators) | Public domain (CC0) |
 | US state legislators, governors, big-city mayors | [openstates/people](https://github.com/openstates/people) | Public domain (CC0) |
+| US Cabinet members; governors the source above lacks | Kept by hand in `pipeline/config/cabinet.yml` and `governors.yml`: chiefly Wikipedia's pages on each Cabinet and FiveThirtyEight's [table of Cabinet turnover](https://raw.githubusercontent.com/fivethirtyeight/data/master/cabinet-turnover/cabinet-turnover.csv), checked against senate.gov and whitehouse.gov. Every row carries the address it was read on. | Facts only: names, offices and dates |
 | MPs, peers, MSPs, Senedd members, MLAs, ministers | [mySociety parlparse](https://github.com/mysociety/parlparse) | See the repository |
 | UK constituencies (2024 boundaries) | [mySociety 2025-constituencies](https://github.com/mysociety/2025-constituencies) | See the repository |
 | Map shapes | US counties and states from [us-atlas](https://github.com/topojson/us-atlas) (US Census Bureau); UK constituency hex layout from Open Innovations | See `docs/topojson/README.md` |
@@ -115,7 +116,8 @@ The contract is in `pipeline/AI.md` and the agent's instructions are in `AGENT.m
 - **Add a promise by hand.** Add it to `pipeline/config/promises.yml` with the exact quote and a link to where it was made.
 - **Add a document for the AI pass to read.** Add it to `pipeline/config/documents.yml`.
 - **Fix a wrong link between a name and a person.** Add the name to `pipeline/config/aliases.yml` with the right id, or with no id to stop it being linked at all. For one single record, use `claim_links.yml`.
-- **Keep fact-checks of a public figure who is not an office-holder** (a candidate, a cabinet member): add the name to `pipeline/config/claimants.yml`.
+- **Record a change in the US Cabinet**: edit `pipeline/config/cabinet.yml` (the file explains how), then run the "Weekly rosters" workflow. No downloaded roster lists the Cabinet, so nothing else will notice the change.
+- **Keep fact-checks of a public figure who has held no office since 2016** (a candidate): add the name to `pipeline/config/claimants.yml`.
 - **Map a fact-checker's label** that shows as "No rating given": add it to `pipeline/config/labels.yml`.
 - **Mark an AI finding as reviewed**: edit the record in `ledger/` and commit; the history stays in git.
 - **Withdraw a wrong record**: add its id to `pipeline/config/withdrawn.yml` with the reason. The ledger keeps it; the site drops it.

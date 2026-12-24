@@ -173,7 +173,10 @@ function charts() {
 /* =====================================================================================
    One person
    ===================================================================================== */
-const roleLine = p => [p.body, seatText(p.district), p.area_name || areaName(p.country, p.area)].filter((v, i, a) => v && a.indexOf(v) === i).join(' · ');
+/* A US Cabinet member has no seat and no place on the map, so the office itself is named: "Secretary of State · US Cabinet". */
+const CABINET = 'US Cabinet';
+const office = p => p.body !== CABINET || !Array.isArray(p.roles) ? '' : (p.roles.filter(r => r.body === p.body && r.start === p.start && r.end === p.end).pop() || {}).title || '';
+const roleLine = p => [office(p), p.body, seatText(p.district), p.area_name || areaName(p.country, p.area)].filter((v, i, a) => v && a.indexOf(v) === i).join(' · ');
 function aiSummary(s) {
   if (!s || !s.text) return '';
   const b = s.basis || {};
@@ -215,7 +218,7 @@ async function profile(id) {
   $('ptiles').innerHTML = [[p.current ? 'In office' : 'Not in office', p.current ? (p.start ? `in this role since ${day(p.start)}` : 'now') : gone ? gone.replace(/^Left office on /, 'left on ').replace(/^No longer in office$/, 'date of leaving not recorded') : ''],
     [fmt(nC) || 0, 'fact-checked claims linked'], [fmt(nP) || 0, 'promises on record'], [fmt(roles.length) || 0, roles.length === 1 ? 'role since 2016' : 'roles since 2016']].map(([b, l]) => `<div class="stat"><b>${esc(b)}</b>${esc(l)}</div>`).join('');
   const links = (Array.isArray(p.links) ? p.links : []).filter(l => l && PL.safeUrl(l.url));
-  $('plinks').innerHTML = links.length ? `<p class="src">Official links: ${links.map(l => link(l.url, l.label || PL.host(l.url))).join(' · ')}</p>` : '';
+  $('plinks').innerHTML = links.length ? `<p class="src">Links: ${links.map(l => link(l.url, l.label || PL.host(l.url))).join(' · ')}</p>` : '';
   $('psum').innerHTML = aiSummary(sums && sums.people && sums.people[id]);
   $('pnone').innerHTML = (!full ? `<p class="note">The full record for this person (people/${esc(shardName || '?')}.json) could not be loaded, so their roles and links are missing.</p>` : '') +
     (!nC && !nP ? `<div class="empty">No fact-checks or promises on record are linked to this person. That says nothing about their record: it means no source we read has published one under this name.</div>` : '') +
@@ -239,7 +242,7 @@ function timeline(roles, p) {
   const asof = META && META.generated ? String(META.generated).slice(0, 10) : new Date().toISOString().slice(0, 10), b = Math.max(t(asof), a + 864e5), x = v => Math.max(0, Math.min(100, 100 * (v - a) / (b - a)));
   const years = []; for (let y = y0; t(y + '-01-01') <= b; y++) years.push(y);
   const step = years.length > 8 ? 2 : 1, grid = years.map(y => `<s style="left:${x(t(y + '-01-01')).toFixed(2)}%"></s>`).join('');
-  $('rolenote').textContent = `One bar for each office held on or after 1 January ${y0}. A role that has not ended runs to ${day(asof)}, when the data was last refreshed.`;
+  $('rolenote').textContent = `One bar for each office held on or after 1 January ${y0}. A role that has not ended runs to ${day(asof)}, when the data was last refreshed.${roles.some(r => r.body === CABINET) ? ' “US Cabinet” means the heads of the 15 executive departments and the other posts the White House of the day gave Cabinet rank.' : ''}`;
   el.innerHTML = `<div class="tl"><div class="tlrow axis" aria-hidden="true"><span></span><div class="track">${years.filter((y, i) => i % step === 0).map(y => `<em style="left:${x(t(y + '-01-01')).toFixed(2)}%">${y}</em>`).join('')}</div></div>` +
     roles.map(r => { const s = r.start ? t(r.start) : NaN, e = r.end ? t(r.end) : b, ok = isFinite(s) && isFinite(e), l = ok ? x(s) : 0, w = ok ? Math.max(.6, x(e) - l) : 0;
       const when = r.start ? `${day(r.start)} to ${r.end ? day(r.end) : 'now'}` : 'dates not recorded', where = [seatText(r.district), areaName(p.country, r.area)].filter((v, i, arr) => v && arr.indexOf(v) === i).join(' · ');
