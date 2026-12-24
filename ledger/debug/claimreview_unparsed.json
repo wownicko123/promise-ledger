@@ -1,16 +1,16 @@
 {
  "about": "Records the fact-check pipeline could not read, shortened, with what each channel saw. Written by pipeline/factchecks.py for debugging. Nothing on the site reads this file.",
  "datacommons-feed": {
-  "ran": "2026-12-24T07:17:43Z",
+  "ran": "2026-12-24T11:45:39Z",
   "seen": {
    "records": 4094,
    "warning": "",
    "source": {
     "url": "https://storage.googleapis.com/datacommons-feeds/factcheck/latest/data.json",
     "bytes": 209557589,
-    "last_modified": "Thu, 24 Dec 2026 07:15:25 GMT"
+    "last_modified": "Thu, 24 Dec 2026 11:40:30 GMT"
    },
-   "read_seconds": 15.9,
+   "read_seconds": 16.5,
    "entries": 94716,
    "reviews": 107609,
    "skipped": {
@@ -106,7 +106,7 @@
     "@context": "text 'http://schema.org'",
     "@type": "text 'DataFeed'",
     "dataFeedElement": "list of 94716",
-    "dateModified": "text '2026-12-24T07:15:12.407406051+00:00'",
+    "dateModified": "text '2026-12-24T11:40:14.311982324+00:00'",
     "name": "text ''"
    },
    "element_keys": {

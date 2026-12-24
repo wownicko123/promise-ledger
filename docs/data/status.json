@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-24T07:28:45Z",
+ "generated": "2026-12-24T11:59:03Z",
  "sources": {
   "Interview transcripts": {
    "ok": true,
-   "ran": "2026-12-24T07:18:47Z",
-   "last_success": "2026-12-24T07:18:47Z",
+   "ran": "2026-12-24T11:46:42Z",
+   "last_success": "2026-12-24T11:46:42Z",
    "error": "",
    "queued": 0,
    "prepared": 0,
@@ -15,11 +15,11 @@
   },
   "Search index (claim matcher)": {
    "ok": true,
-   "ran": "2026-12-24T07:18:37Z",
-   "last_success": "2026-12-24T07:18:37Z",
+   "ran": "2026-12-24T11:46:32Z",
+   "last_success": "2026-12-24T11:46:32Z",
    "error": "",
-   "records": 1921,
-   "new": 1921,
+   "records": 1907,
+   "new": 1907,
    "years": 11,
    "text_changed_upstream": 0,
    "undated_skipped": 0,
@@ -28,24 +28,24 @@
   },
   "fact-checks: Data Commons feed": {
    "ok": true,
-   "ran": "2026-12-24T07:17:23Z",
-   "last_success": "2026-12-24T07:17:23Z",
+   "ran": "2026-12-24T11:45:19Z",
+   "last_success": "2026-12-24T11:45:19Z",
    "error": "",
-   "fetched": 1921,
+   "fetched": 1907,
    "new": 0,
    "rating_changes": 0,
-   "held": 1921,
+   "held": 1907,
    "already_from_feed": 0,
    "matched_to_held_record": 0,
-   "claimant_outside_scope": 2173,
+   "claimant_outside_scope": 2187,
    "records": 4094,
    "warning": "",
    "source": {
     "url": "https://storage.googleapis.com/datacommons-feeds/factcheck/latest/data.json",
     "bytes": 209557589,
-    "last_modified": "Thu, 24 Dec 2026 07:15:25 GMT"
+    "last_modified": "Thu, 24 Dec 2026 11:40:30 GMT"
    },
-   "read_seconds": 15.9,
+   "read_seconds": 16.5,
    "entries": 94716,
    "reviews": 107609,
    "skipped": {
@@ -141,7 +141,7 @@
     "@context": "text 'http://schema.org'",
     "@type": "text 'DataFeed'",
     "dataFeedElement": "list of 94716",
-    "dateModified": "text '2026-12-24T07:15:12.407406051+00:00'",
+    "dateModified": "text '2026-12-24T11:40:14.311982324+00:00'",
     "name": "text ''"
    },
    "element_keys": {
@@ -208,14 +208,14 @@
   },
   "fact-checks: Google API": {
    "ok": false,
-   "ran": "2026-12-24T07:17:43Z",
+   "ran": "2026-12-24T11:45:40Z",
    "error": "skipped: no key",
    "skipped": true
   },
   "official statistics": {
    "ok": true,
-   "ran": "2026-12-24T07:17:43Z",
-   "last_success": "2026-12-24T07:17:43Z",
+   "ran": "2026-12-24T11:45:40Z",
+   "last_success": "2026-12-24T11:45:40Z",
    "error": "",
    "series": 69,
    "stored": 69,
@@ -237,8 +237,8 @@
   },
   "promise register": {
    "ok": true,
-   "ran": "2026-12-24T07:18:36Z",
-   "last_success": "2026-12-24T07:18:36Z",
+   "ran": "2026-12-24T11:46:32Z",
+   "last_success": "2026-12-24T11:46:32Z",
    "error": "",
    "fetched": 27,
    "new": 0,
@@ -266,49 +266,50 @@
   },
   "reaction: Bluesky": {
    "ok": true,
-   "ran": "2026-12-24T07:18:49Z",
-   "last_success": "2026-12-24T07:18:49Z",
+   "ran": "2026-12-24T11:46:45Z",
+   "last_success": "2026-12-24T11:46:45Z",
    "error": "",
    "skipped": false,
-   "names": 145,
+   "names": 166,
    "days": [
     "2026-12-23"
    ],
-   "name_days_stored": 145,
-   "gaps": 0,
-   "requests": 580,
-   "classified": 2864,
-   "hits_reported": 8637,
+   "name_days_stored": 165,
+   "gaps": 1,
+   "requests": 663,
+   "classified": 2699,
+   "hits_reported": 8343,
    "signed_in": "no",
    "stopped": "",
    "http": {
-    "200": 580
+    "200": 662,
+    "500": 1
    },
    "counts": {
-    "missing_text": 61,
-    "not_sampled": 61,
-    "posts_received": 4496,
-    "skipped_duplicate_text": 468,
-    "skipped_opted_out": 747,
-    "skipped_same_author": 295
+    "missing_text": 57,
+    "not_sampled": 60,
+    "posts_received": 4293,
+    "skipped_duplicate_text": 431,
+    "skipped_opted_out": 714,
+    "skipped_same_author": 278
    }
   },
   "reaction: Wikipedia pageviews": {
    "ok": true,
-   "ran": "2026-12-24T07:06:02Z",
-   "last_success": "2026-12-24T07:06:02Z",
+   "ran": "2026-12-24T11:58:04Z",
+   "last_success": "2026-12-24T11:58:04Z",
    "error": "",
    "skipped": false,
-   "names": 5,
-   "no_article_title_on_record": 1,
-   "asked": 4,
-   "with_data": 4,
+   "names": 166,
+   "no_article_title_on_record": 47,
+   "asked": 119,
+   "with_data": 119,
    "not_found": 0,
-   "days_received": 120,
-   "requests": 4,
+   "days_received": 3570,
+   "requests": 119,
    "stopped": "",
    "http": {
-    "200": 4
+    "200": 119
    },
    "counts": {},
    "contact_in_user_agent": false,
@@ -316,14 +317,14 @@
   },
   "reaction: YouTube comments": {
    "ok": false,
-   "ran": "2026-12-24T07:28:45Z",
+   "ran": "2026-12-24T11:58:04Z",
    "error": "no YOUTUBE_API_KEY is set",
    "skipped": true
   },
   "reaction: tone model": {
    "ok": true,
-   "ran": "2026-12-24T07:18:47Z",
-   "last_success": "2026-12-24T07:18:47Z",
+   "ran": "2026-12-24T11:46:42Z",
+   "last_success": "2026-12-24T11:46:42Z",
    "error": "",
    "skipped": false,
    "fake": false,
@@ -345,27 +346,29 @@
   },
   "reaction: totals file": {
    "ok": true,
-   "ran": "2026-12-24T07:06:04Z",
-   "last_success": "2026-12-24T07:06:04Z",
+   "ran": "2026-12-24T11:59:03Z",
+   "last_success": "2026-12-24T11:59:03Z",
    "error": "",
    "skipped": false,
-   "people": 5,
+   "people": 165,
    "interviews": 0,
-   "attention": 4,
-   "labelled_this_run": 656,
+   "attention": 119,
+   "labelled_this_run": 2699,
    "label_cap": 40000,
    "rules_applied": {
-    "thin_days_not_stored_by_tone": 1,
-    "entries": 5,
-    "too_few": 1
+    "thin_days_not_stored_by_tone": 42,
+    "too_few": 141,
+    "entries": 165
    },
    "who": {
-    "tracked": 5,
+    "tracked": 166,
     "by_reason": {
      "office": 3,
-     "most-linked": 2
+     "most-linked": 163
     },
-    "left_out": {},
+    "left_out": {
+     "name made of common words": 1
+    },
     "not_matched": []
    },
    "notes": []
