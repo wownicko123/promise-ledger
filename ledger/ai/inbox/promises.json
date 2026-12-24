@@ -1,0 +1,500 @@
+{
+ "model": "Claude session (Claude Opus 5.6)",
+ "items": [
+  {
+   "id": "p_c93f2c51d98d",
+   "status": "kept",
+   "why": "In January 2026 the governor put his fiscal plan to the Legislature. It includes a spending cap, a seasonal sales tax and a constitutional amendment on the Permanent Fund dividend. The journals of both chambers show his tax bill sent to committees. “Kept” covers the introduction only. We could not establish what became of the bills afterwards.",
+   "evidence": [
+    {
+     "title": "Alaska House Journal, 28 January 2026: the Governor's tax bill and his letter on the fiscal plan",
+     "url": "https://www.akleg.gov/pdf/34/J/H2026-01-28.PDF",
+     "kind": "official"
+    },
+    {
+     "title": "Alaska Senate Journal, 28 January 2026",
+     "url": "https://www.akleg.gov/pdf/34/J/S2026-01-28.PDF",
+     "kind": "official"
+    }
+   ],
+   "digest": "f896c008bdc9ba709121ae1c86e13e4e4da91a1d"
+  },
+  {
+   "id": "p_5efdee4c21ca",
+   "status": "kept",
+   "why": "The governor said this as he set out his January budget plan. The budget as enacted puts the state's reserves higher than in that plan, with no single reserve below the level he proposed. The promise does not say how the $7.3 billion is made up. This is money set aside, not a year-end count.",
+   "evidence": [
+    {
+     "title": "California 2026-27 enacted budget summary",
+     "url": "https://ebudget.ca.gov/2026-27/pdf/Enacted/BudgetSummary/FullBudgetSummary.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "California 2026-27 Governor's Budget summary (January 2026)",
+     "url": "https://ebudget.ca.gov/2026-27/pdf/BudgetSummary/FullBudgetSummary.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "5a9be34a6c72ea07d3e53b6f684fee678c1ea498"
+  },
+  {
+   "id": "p_d8c736c55682",
+   "status": "kept",
+   "why": "The state budget signed in July 2026 sets aside $56.2 million for the Massachusetts Emergency Food Assistance Program, which supports food banks. That is more than the previous year's budget act gave it.",
+   "evidence": [
+    {
+     "title": "Governor Healey Signs Budget That Lowers Costs with No New Taxes or Fees (July 2026)",
+     "url": "https://www.mass.gov/news/governor-healey-signs-budget-that-lowers-costs-with-no-new-taxes-or-fees",
+     "kind": "official"
+    },
+    {
+     "title": "Massachusetts FY2026 budget: line 2511-0105, Emergency Food Assistance",
+     "url": "https://budget.digital.mass.gov/summary/fy26/enacted/energy-and-environmental-affairs/agricultural-resources/25110105/",
+     "kind": "official"
+    }
+   ],
+   "digest": "21a9c31ad8e3c315f3223601b3ab4f8e96190204"
+  },
+  {
+   "id": "p_f61bc6776890",
+   "status": "kept",
+   "why": "Trains now run on the new Portal North Bridge. Its first track went into service in March 2026, days after this promise, according to a federal rail report published that summer, which said the second was planned for the autumn. This status covers the opening, which the title names, not the words about ending delays.",
+   "evidence": [
+    {
+     "title": "Federal Railroad Administration: New York Penn Station Service Optimization Study, Phase I report, July 2026 (page 2-13)",
+     "url": "https://railroads.dot.gov/sites/fra.dot.gov/files/2026-07/2026.07.13_Penn%20Station%20SOS_Phase%20I%20Report_FINAL.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "c419724b3778517f6bbafdeb9dd4c4ad8ac0d0aa"
+  },
+  {
+   "id": "p_ba1977669c02",
+   "status": "in-progress",
+   "why": "AB398, passed in the 2025 legislative session, sets aside money in both years of the state budget to raise the pay of teachers and support staff at charter schools, shared out across all of them. That is money set aside: we found no official page showing that the raises have been paid.",
+   "evidence": [
+    {
+     "title": "Nevada Legislature: Assembly Bill 398 (2025), as enrolled, section 8.7",
+     "url": "https://archive.leg.state.nv.us/Session/83rd2025/Bills/AB/AB398_EN.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "Nevada State Public Charter School Authority: Executive Director's report (17 June 2025)",
+     "url": "https://charterschools.nv.gov/uploadedFiles/CharterSchoolsnvgov/content/News/2025/20250617_EDReport_memo.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "a66985e8c4e9a9ea9295a96e68e7514736f96d32"
+  },
+  {
+   "id": "p_15edd29c7629",
+   "status": "not-rated",
+   "why": "We found no official page showing 100 troopers permanently placed in Shelby County. The budget lawmakers passed in spring 2026 pays for fewer additional state troopers than that, and the Governor's office describes them as improving public safety across the state, without linking them to Shelby County.",
+   "evidence": [
+    {
+     "title": "Governor of Tennessee: close of the 2026 legislative session (23 April 2026)",
+     "url": "https://www.tn.gov/governor/news/2026/4/23/gov--lee-marks-the-close-of-the-2026-legislative-session.html",
+     "kind": "official"
+    },
+    {
+     "title": "Governor of Tennessee: State of the State release with the budget proposals (2 February 2026)",
+     "url": "https://www.tn.gov/governor/news/2026/2/2/gov-lee-delivers-2026-state-of-the-state-address.html",
+     "kind": "official"
+    }
+   ],
+   "digest": "8e4bfa74e96eb82796a307d1625d0890857e9501"
+  },
+  {
+   "id": "p_9081cdafea2c",
+   "status": "kept",
+   "why": "The governor signed an order in March 2026 calling the Legislature into special session that April to take up a ban on partisan gerrymandering. Days after the session was due to start, his office said Republicans in both chambers planned to leave it open indefinitely. The promise was to call the session, not to pass the amendment.",
+   "evidence": [
+    {
+     "title": "Office of the Governor of Wisconsin: executive order calling the special session (3 March 2026)",
+     "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/40c6c50",
+     "kind": "official"
+    },
+    {
+     "title": "Office of the Governor of Wisconsin: radio address on the special session (17 April 2026)",
+     "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/41352b7",
+     "kind": "official"
+    }
+   ],
+   "digest": "9a0cfff9c1353199844164bf15f6d7eb4040554e"
+  },
+  {
+   "id": "p_41ee1c6c91f6",
+   "status": "broken",
+   "why": "In January 2017 a justice minister said the government would return to its proposals once the arrangements for leaving the EU were known. Parliament's human rights committee later reported that Bill of Rights proposals announced the year before this promise were never introduced. A new consultation on replacing the Human Rights Act came years later, in another Parliament.",
+   "evidence": [
+    {
+     "title": "Hansard, House of Commons, 24 January 2017: Human Rights Act 1998",
+     "url": "https://hansard.parliament.uk/Commons/2017-01-24/debates/0093E5AB-78F3-4BA9-A4F2-7395D3EF8A84/HumanRightsAct1998",
+     "kind": "official"
+    },
+    {
+     "title": "Joint Committee on Human Rights: Human Rights Act Reform",
+     "url": "https://publications.parliament.uk/pa/jt5802/jtselect/jtrights/1033/report.html",
+     "kind": "official"
+    },
+    {
+     "title": "Commons Library briefing CBP-9406, 21 December 2021",
+     "url": "https://researchbriefings.files.parliament.uk/documents/CBP-9406/CBP-9406.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "34db0307a0770b2668d6ed07c83e78c26cea0d7a"
+  },
+  {
+   "id": "p_b5f015a334f3",
+   "status": "broken",
+   "why": "A Commons Library briefing says the all-academy proposals were not taken forward at the time. A Department for Education paper of March 2022, after the deadline, says 39% of primary schools and 80% of secondary schools were academies.",
+   "evidence": [
+    {
+     "title": "Commons Library briefing CBP-9511, April 2022",
+     "url": "https://researchbriefings.files.parliament.uk/documents/CBP-9511/CBP-9511.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "Department for Education: The case for a fully trust-led system, March 2022",
+     "url": "https://assets.publishing.service.gov.uk/media/62865295d3bf7f1f433ae170/The_case_for_a_fully_trust-led_system.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "6df57fd5a70c0b951e1185edec85f8521f45d917"
+  },
+  {
+   "id": "p_5e63a4c36b9c",
+   "status": "kept",
+   "why": "The Digital Economy Act 2017 received Royal Assent on 27 April 2017 and allowed ministers to create the right. They used that power after the 2017 election. People without a decent connection could then ask for one, up to a cost limit for each property.",
+   "evidence": [
+    {
+     "title": "Digital Economy Bill receives Royal Assent",
+     "url": "https://www.gov.uk/government/news/digital-economy-bill-receives-royal-assent",
+     "kind": "official"
+    },
+    {
+     "title": "Commons Library briefing CBP-8146: The Universal Service Obligation for broadband",
+     "url": "https://researchbriefings.files.parliament.uk/documents/CBP-8146/CBP-8146.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "0cbcd569224678dbd5cb8efe51fa1234b0f90a6b"
+  },
+  {
+   "id": "p_ce51ddefa32a",
+   "status": "broken",
+   "why": "The Parliament it was promised for ended in May 2024. A House of Commons Library briefing written after that says the Royal Commission had not been established. It records a justice minister saying earlier that the work was paused because of Covid-19 and would still go ahead.",
+   "evidence": [
+    {
+     "title": "Government reviews and investigations (House of Commons Library, SN02599, 4 November 2025)",
+     "url": "https://researchbriefings.files.parliament.uk/documents/SN02599/SN02599.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "4493a084e098e52f16663efeb4958713280b062c"
+  },
+  {
+   "id": "p_e1cf56388823",
+   "status": "in-progress",
+   "why": "Two clusters, HyNet and the East Coast Cluster, are under contract and being built, according to a letter from the Energy Secretary to a Commons committee. Ministers have since dropped capital money for further clusters but said they would honour deals already signed. The 2030 date has not passed.",
+   "evidence": [
+    {
+     "title": "Letter from the Energy Secretary to the Energy Security and Net Zero Committee (UK Parliament, 18 November 2026)",
+     "url": "https://committees.parliament.uk/publications/56008/standard/pdf/",
+     "kind": "official"
+    },
+    {
+     "title": "The UK's plans and progress to reach net zero by 2050 (House of Commons Library, 18 December 2026)",
+     "url": "https://researchbriefings.files.parliament.uk/documents/CBP-9888/CBP-9888.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "Government 10-year Plan: Prime Minister's statement (Hansard, 17 December 2026)",
+     "url": "https://hansard.parliament.uk/commons/2026-12-17/debates/4C0D357F-BEBA-434B-A49D-0C8BC4AA7E6D/Government10-YearPlan",
+     "kind": "official"
+    }
+   ],
+   "digest": "f0152714456c57a80d1f18a4f86ac8dc4de571f1"
+  },
+  {
+   "id": "p_e702be94f0dc",
+   "status": "kept",
+   "why": "The Employment Rights Bill was introduced in October 2024, within 100 days of the government taking office. It has since become law as the Employment Rights Act. This rates the dated pledge to introduce the law, not whether the whole plan has been carried out.",
+   "evidence": [
+    {
+     "title": "Employment Rights Bill, Commons Library briefing CBP-10109",
+     "url": "https://researchbriefings.files.parliament.uk/documents/CBP-10109/CBP-10109.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "Employment Rights Act 2025 (chapter 36)",
+     "url": "https://www.legislation.gov.uk/ukpga/2025/36",
+     "kind": "official"
+    },
+    {
+     "title": "Employment Rights Act 2025: publications",
+     "url": "https://bills.parliament.uk/bills/3737/publications",
+     "kind": "official"
+    }
+   ],
+   "digest": "628b4e5ad8d31fc5f2f3cb4414468d401e0fd7d1"
+  },
+  {
+   "id": "p_d19d81b6b868",
+   "status": "kept",
+   "why": "Parliament passed the Passenger Railway Services (Public Ownership) Act 2024. The government also brought forward a Railways Bill to create Great British Railways. When this was written, that Bill was in its final stages, with Lords amendments still to be settled, and was not yet law. The promise was to bring forward legislation.",
+   "evidence": [
+    {
+     "title": "Passenger Railway Services (Public Ownership) Act 2024",
+     "url": "https://bills.parliament.uk/bills/3732",
+     "kind": "official"
+    },
+    {
+     "title": "Railways Bill: stages and latest version",
+     "url": "https://bills.parliament.uk/bills/4030",
+     "kind": "official"
+    },
+    {
+     "title": "Railways Bill: explanatory notes (HL Bill 25)",
+     "url": "https://bills.parliament.uk/publications/66625/documents/8367",
+     "kind": "official"
+    }
+   ],
+   "digest": "8f1879bca507e64ed2a1c7bfb9d104a8192a1caf"
+  },
+  {
+   "id": "p_707e1eabca41",
+   "status": "kept",
+   "why": "The promise was to bring a Bill forward. The government introduced the Sentencing Bill, which covered sentences for murder and sexual offences, in the House of Commons in November 2023. It had not become law when Parliament was dissolved in May 2024.",
+   "evidence": [
+    {
+     "title": "UK Parliament: Sentencing Bill (2023-24)",
+     "url": "https://bills.parliament.uk/bills/3510",
+     "kind": "official"
+    }
+   ],
+   "digest": "9d282132d14d7856e3cd97d61aa9a03aad3c9bbb"
+  },
+  {
+   "id": "p_e96959b798a1",
+   "status": "kept",
+   "why": "The guarantee continued for the further year, ending on 31 March 2024. It was held at £2,500 until the end of June 2023, which meant lower bills than the promised £3,000. The higher level was due from July 2023, but by then Ofgem's price cap was lower still, so most households were charged under the cap.",
+   "evidence": [
+    {
+     "title": "National Audit Office: Energy bills support, an update (November 2024)",
+     "url": "https://www.nao.org.uk/wp-content/uploads/2024/11/energy-bills-support-an-update.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "House of Commons Library: Energy Price Guarantee briefing (CBP-9714)",
+     "url": "https://researchbriefings.files.parliament.uk/documents/CBP-9714/CBP-9714.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "49bc3fe934d395af45a0d1c81ed7b166cc4c4e60"
+  },
+  {
+   "id": "p_5fd8df8497d2",
+   "status": "broken",
+   "why": "No such Bill was brought forward before the Parliament ended in May 2024. The last King's Speech before the election, in November 2023, did not list one. A Planning and Infrastructure Bill was introduced after the election, by the Labour government that followed, and has since become law.",
+   "evidence": [
+    {
+     "title": "What was in the 2023 King's speech? (Institute for Government, updated 8 November 2023)",
+     "url": "https://www.instituteforgovernment.org.uk/explainer/kings-speech-2023",
+     "kind": "official"
+    },
+    {
+     "title": "Planning and Infrastructure Act 2025: stages (UK Parliament)",
+     "url": "https://bills.parliament.uk/bills/3946/stages",
+     "kind": "official"
+    }
+   ],
+   "digest": "f5b06ec4938233a371b497d68a2cfda10e52b3e9"
+  },
+  {
+   "id": "p_820a8ae5e946",
+   "status": "not-rated",
+   "why": "The official target year for this network was 2030, so it cannot fairly be tested at the end of the term. There were 200,000 public charging ports in October 2024. The next administration withdrew the federal charging programme's guidance in February 2025 and issued new guidance in August 2025.",
+   "evidence": [
+    {
+     "title": "Joint Office of Energy and Transportation: 200,000 places to charge (October 2024)",
+     "url": "https://driveelectric.gov/news/places-to-charge",
+     "kind": "official"
+    },
+    {
+     "title": "GAO-25-106992, electric vehicle charging infrastructure (July 2025)",
+     "url": "https://files.gao.gov/reports/GAO-25-106992/index.html",
+     "kind": "official"
+    },
+    {
+     "title": "Federal Register: National Electric Vehicle Infrastructure Formula Program Guidance (August 2025)",
+     "url": "https://www.federalregister.gov/documents/2025/08/13/2025-15370/national-electric-vehicle-infrastructure-formula-program-guidance",
+     "kind": "official"
+    }
+   ],
+   "digest": "22dcbf1b218a85f24ff62f62dea64730c5c133bb"
+  },
+  {
+   "id": "p_98a86e889102",
+   "status": "broken",
+   "why": "No extension on that scale happened. The trustees' 2024 report, the last of the term, expected Medicare's hospital insurance fund to run out in 2036, five years later than their 2023 report did. Their 2025 report brought the date forward again.",
+   "evidence": [
+    {
+     "title": "Medicare Trustees Report 2024 (Centers for Medicare & Medicaid Services)",
+     "url": "https://www.cms.gov/oact/tr/2024",
+     "kind": "official"
+    },
+    {
+     "title": "US Treasury: fact sheet on the 2024 Social Security and Medicare trustees reports",
+     "url": "https://home.treasury.gov/system/files/136/TR-2024-Fact-Sheet.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "Trustees Report Summary 2025",
+     "url": "https://www.ssa.gov/OACT/TRSUM/2025/index.html",
+     "kind": "official"
+    }
+   ],
+   "digest": "1f21a23bfa4d7eb76f89cea46d6d197b49777b49"
+  },
+  {
+   "id": "p_002501b5ddd8",
+   "status": "kept",
+   "why": "We found no law that cut Social Security or Medicare benefits during the term. The Social Security trustees' last report of the term lists no benefit cut among changes in law. The trustees' 2025 summary, which covers both programmes, describes one change to benefits: the Social Security Fairness Act, which raised payments to some pensioners.",
+   "evidence": [
+    {
+     "title": "Trustees Report Summary 2025, Social Security and Medicare",
+     "url": "https://www.ssa.gov/OACT/TRSUM/2025/index.html",
+     "kind": "official"
+    },
+    {
+     "title": "Social Security trustees' 2024 report: long-range estimates and reasons for change",
+     "url": "https://www.ssa.gov/OACT/TR/2024/IV_B_LRest.html",
+     "kind": "official"
+    }
+   ],
+   "digest": "ff5858cbe99cce04f820ce9e49d509f21f0744fa"
+  },
+  {
+   "id": "p_c72800d77622",
+   "status": "broken",
+   "why": "The Hyde Amendment, which restricts federal funding of abortion, was not repealed: a January 2025 executive order says Congress has passed it every year for nearly five decades. Nor were reproductive rights put in federal law. A Senate vote to take up the Women's Health Protection Act failed 49-51 in May 2022.",
+   "evidence": [
+    {
+     "title": "Executive Order 14182 on the Hyde Amendment (Federal Register, January 2025)",
+     "url": "https://www.federalregister.gov/documents/2025/01/31/2025-02175/enforcing-the-hyde-amendment",
+     "kind": "official"
+    },
+    {
+     "title": "White House copy of the same order, 24 January 2025",
+     "url": "https://www.whitehouse.gov/presidential-actions/2025/01/enforcing-the-hyde-amendment/",
+     "kind": "official"
+    },
+    {
+     "title": "Senate roll call: cloture on the Women's Health Protection Act, 11 May 2022",
+     "url": "https://www.democrats.senate.gov/2022/05/11/roll-call-vote-cloture-on-the-mtp-to-s4132-womens-health",
+     "kind": "official"
+    }
+   ],
+   "digest": "6ec0c53b6224570d768bab13df814d7ec2ac9ee6"
+  },
+  {
+   "id": "p_2bc3ba481970",
+   "status": "partly-kept",
+   "why": "In its first months the administration announced the return of economic, humanitarian and security aid, and funding of UNRWA, the UN agency for Palestinian refugees, resumed. That funding was paused about a year before the term ended, then barred by law past its end. The term ended with a separate Office of Palestinian Affairs, since merged into the US embassy.",
+   "evidence": [
+    {
+     "title": "State Department: The United States Restores Assistance for the Palestinians (April 2021)",
+     "url": "https://2021-2025.state.gov/the-united-states-restores-assistance-for-the-palestinians/",
+     "kind": "official"
+    },
+    {
+     "title": "GAO-26-107708, West Bank and Gaza: funding for UNRWA",
+     "url": "https://files.gao.gov/reports/GAO-26-107708/index.html",
+     "kind": "official"
+    },
+    {
+     "title": "State Department press briefing, 6 May 2025",
+     "url": "https://www.state.gov/briefings/department-press-briefing-may-6-2025",
+     "kind": "official"
+    }
+   ],
+   "digest": "33913444185277f24e187217e597b753b568a259"
+  },
+  {
+   "id": "p_9da9ef087019",
+   "status": "in-progress",
+   "why": "The deadline has not passed. There were an estimated 31,800 new HIV infections in 2022, down 12% from 2018. The federal Ending the HIV Epidemic programme, announced the year before this speech, set out to cut them by 75% by 2025 and 90% by 2030. The health department says the first goal was missed; the programme is still funded.",
+   "evidence": [
+    {
+     "title": "CDC: Fast Facts, HIV in the United States",
+     "url": "https://www.cdc.gov/hiv/data-research/facts-stats/index.html",
+     "kind": "official"
+    },
+    {
+     "title": "CDC: Ending the HIV Epidemic in the US, goals",
+     "url": "https://www.cdc.gov/ehe/php/about/goals.html",
+     "kind": "official"
+    },
+    {
+     "title": "US health department (ASPE): Aligning Initiatives to End the HIV Epidemic in the United States, August 2026",
+     "url": "https://aspe.hhs.gov/sites/default/files/documents/030f40707c7500315be12a5270b11b0f/FINAL_Ryan%20White%20HIV%20AIDS%20Program%20Issue%20Brief.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "689d88765c49389ca7d4c149b3f01ed36bc4d00a"
+  },
+  {
+   "id": "p_81d6939a5052",
+   "status": "broken",
+   "why": "Federal subsidies still went to plans that covered abortion. A December 2019 federal rule put the number of people in such marketplace plans at about 3.04 million that year. Tax credits could not pay for the abortion cover itself, but they could go towards the rest of the premium.",
+   "evidence": [
+    {
+     "title": "Federal Register, 27 December 2019: Exchange Program Integrity, final rule (page 71698)",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2019-12-27/pdf/2019-27713.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "23d5191d123f41f9223aacfa721e955a5335b170"
+  },
+  {
+   "id": "p_5e7ca47073ea",
+   "status": "partly-kept",
+   "why": "Treatment grew: a federal survey shows the number of treatment facilities, stable for years, rising after 2017, though federal auditors said gaps remained. Drugs were not stopped. In March 2021 the Drug Enforcement Administration said Mexican cartels were supplying more of the US market's fentanyl and that overdose deaths had risen.",
+   "evidence": [
+    {
+     "title": "SAMHSA: National Survey of Substance Abuse Treatment Services, 2019",
+     "url": "https://www.samhsa.gov/data/sites/default/files/reports/rpt29389/2019_NSSATS/2019_NSSATS.html",
+     "kind": "official"
+    },
+    {
+     "title": "Government Accountability Office: Substance Use Disorder, GAO-21-58, December 2020",
+     "url": "https://www.gao.gov/products/gao-21-58",
+     "kind": "official"
+    },
+    {
+     "title": "Drug Enforcement Administration: 2020 National Drug Threat Assessment released, 2 March 2021",
+     "url": "https://www.dea.gov/press-releases/2021/03/02/dea-releases-2020-national-drug-threat-assessment",
+     "kind": "official"
+    }
+   ],
+   "digest": "e2568cade55e44a51d950b89cdf751365ee82081"
+  },
+  {
+   "id": "p_22075c4293f8",
+   "status": "kept",
+   "why": "An executive order issued in January 2025, at the start of the term, revoked President Biden's October 2023 order on artificial intelligence. That order, Executive Order 14110, is named in its list of revoked orders.",
+   "evidence": [
+    {
+     "title": "Executive Order 14148: Initial Rescissions of Harmful Executive Orders and Actions, section 2 (Federal Register, 28 January 2025)",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-28/html/2025-01901.htm",
+     "kind": "official"
+    }
+   ],
+   "digest": "141877e3080871e270ef287855bf3423f97d2d1c"
+  }
+ ],
+ "new": [],
+ "considered": []
+}
