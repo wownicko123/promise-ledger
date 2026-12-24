@@ -1,0 +1,54 @@
+# Settings for the AI pass. Read by pipeline/ai_queue.py, pipeline/interviews.py and pipeline/ai_apply.py.
+# See pipeline/AI.md for who does what.
+
+# How much one scheduled run may be handed. Whatever is left over waits; the queue lists
+# whatever has waited longest first, so nothing is starved.
+limits:
+  interviews: 3       # interviews to check per run
+  summaries: 60       # person, place and government summaries per run
+  promises: 15        # register promises to assess per run
+  new_promises: 20    # promises the run may propose from the documents in documents.yml
+
+# A stored fact-check is offered as a candidate for a statement only at or above this similarity
+# (0 to 1, cosine). 0.72 is a starting value for Xenova/bge-small-en-v1.5: it has not yet been
+# tuned on a labelled set of political claims. Raise it if unrelated fact-checks show up as candidates.
+similarity_floor: 0.72
+candidates_per_statement: 5
+
+# Length limits, in words, on what the model writes.
+max_words:
+  why: 60
+  summary: 90
+
+# The site never calls anyone dishonest: ratings belong to whoever gave them. Anything the model
+# writes (a reason, a summary, a title, the title it gives a link, even its own name) is refused if
+# it contains one of these as a whole word or phrase. Letter case, odd spacing, look-alike
+# characters and invisible characters make no difference. Whole words only: "lied" does not catch
+# "applied", "lie" does not catch "believe" or "earlier".
+# With this list empty or unreadable, ai_apply.py and validate.py --strict refuse to run at all.
+# The list holds words that accuse a person. Words that are also ordinary subjects of public debate
+# ("fraud", "corruption") are left off it, so a finding about benefit fraud figures can say so;
+# AGENT.md tells the agent never to use them of the speaker.
+banned_words:
+  - lie
+  - lies
+  - a lie
+  - lied
+  - lying
+  - liar
+  - liars
+  - dishonest
+  - dishonesty
+  - dishonestly
+  - deceit
+  - deceitful
+  - deceive
+  - deceived
+  - deceives
+  - deceiving
+  - deception
+  - misled deliberately
+  - deliberately misled
+  - fraudster
+  - crook
+  - crooked

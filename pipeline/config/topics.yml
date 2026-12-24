@@ -1,0 +1,319 @@
+# The neutral topic list, and the words that put a record under each topic.
+#
+# How it is used (pipeline/build.py):
+#   * A fact-checked claim that arrives WITHOUT topics gets every topic whose keyword appears in its
+#     text or title as a whole word or whole phrase. At most three topics are kept (the ones with the
+#     most different keywords found; ties go to the topic listed first here). None found means "Other".
+#   * A promise keeps the topic its tracker gave it. If the tracker gave none, the same rule picks one.
+#   * A claim or promise that arrives WITH topics from its source keeps them unchanged.
+#
+# Rules for this file:
+#   * lower case only; matching ignores case and punctuation ("covid-19" matches "Covid 19")
+#   * whole words only, so list plurals separately ("tax", "taxes")
+#   * no party names and no people's names, so that no topic leans towards one side
+#   * keep the lists short and obvious; a word that fits two topics belongs in neither
+#
+# The order here is the order the site shows. "Other" must stay last and has no keywords.
+
+topics:
+  - name: Economy
+    keywords:
+      - economy
+      - economic
+      - gdp
+      - inflation
+      - recession
+      - economic growth
+      - interest rate
+      - interest rates
+      - cost of living
+      - prices
+      - trade deal
+      - trade deficit
+      - tariff
+      - tariffs
+      - exports
+      - imports
+      - stock market
+      - manufacturing
+      - productivity
+
+  - name: Jobs and pay
+    keywords:
+      - jobs
+      - job
+      - unemployment
+      - unemployed
+      - employment
+      - wage
+      - wages
+      - minimum wage
+      - living wage
+      - salary
+      - salaries
+      - pay rise
+      - pay gap
+      - workers
+      - workforce
+      - strike
+      - strikes
+      - trade union
+      - trade unions
+      - apprenticeship
+      - apprenticeships
+
+  - name: Tax and spending
+    keywords:
+      - tax
+      - taxes
+      - taxation
+      - taxpayer
+      - taxpayers
+      - income tax
+      - vat
+      - national insurance
+      - tax cut
+      - tax cuts
+      - budget
+      - spending
+      - deficit
+      - national debt
+      - debt ceiling
+      - borrowing
+      - austerity
+
+  - name: Health
+    keywords:
+      - health
+      - healthcare
+      - health care
+      - nhs
+      - hospital
+      - hospitals
+      - doctors
+      - nurses
+      - medicare
+      - medicaid
+      - affordable care act
+      - health insurance
+      - vaccine
+      - vaccines
+      - vaccination
+      - covid
+      - covid-19
+      - coronavirus
+      - pandemic
+      - abortion
+      - mental health
+      - waiting list
+      - waiting lists
+      - social care
+
+  - name: Immigration and borders
+    keywords:
+      - immigration
+      - immigrant
+      - immigrants
+      - migrant
+      - migrants
+      - migration
+      - net migration
+      - border
+      - borders
+      - asylum
+      - refugee
+      - refugees
+      - deportation
+      - deportations
+      - deported
+      - visa
+      - visas
+      - small boats
+      - citizenship
+      - undocumented
+
+  - name: Crime and justice
+    keywords:
+      - crime
+      - crimes
+      - criminal
+      - criminals
+      - police
+      - policing
+      - prison
+      - prisons
+      - prisoners
+      - murder
+      - murders
+      - homicide
+      - homicides
+      - gun
+      - guns
+      - firearms
+      - shooting
+      - shootings
+      - knife crime
+      - violent crime
+      - courts
+      - supreme court
+      - sentencing
+      - death penalty
+      - law enforcement
+
+  - name: Education
+    keywords:
+      - education
+      - school
+      - schools
+      - teacher
+      - teachers
+      - student
+      - students
+      - pupils
+      - university
+      - universities
+      - college
+      - colleges
+      - tuition
+      - tuition fees
+      - student loan
+      - student loans
+      - student debt
+      - classroom
+      - classrooms
+      - curriculum
+
+  - name: Housing
+    keywords:
+      - housing
+      - house prices
+      - homes
+      - homelessness
+      - homeless
+      - rent
+      - rents
+      - renters
+      - landlord
+      - landlords
+      - mortgage
+      - mortgages
+      - home ownership
+      - homeownership
+      - housebuilding
+      - affordable housing
+      - social housing
+      - eviction
+      - evictions
+
+  - name: Energy and environment
+    keywords:
+      - energy
+      - energy bills
+      - climate
+      - climate change
+      - global warming
+      - emissions
+      - carbon
+      - net zero
+      - renewable
+      - renewables
+      - wind farm
+      - wind farms
+      - solar
+      - oil
+      - gas prices
+      - fracking
+      - coal
+      - nuclear power
+      - electricity
+      - environment
+      - environmental
+      - pollution
+      - sewage
+      - wildfire
+      - wildfires
+      - flooding
+
+  - name: Foreign affairs and defence
+    keywords:
+      - foreign policy
+      - foreign aid
+      - defence
+      - defense
+      - military
+      - troops
+      - army
+      - navy
+      - air force
+      - armed forces
+      - veterans
+      - nato
+      - war
+      - ukraine
+      - russia
+      - china
+      - iran
+      - iraq
+      - israel
+      - gaza
+      - afghanistan
+      - syria
+      - north korea
+      - brexit
+      - european union
+      - united nations
+      - sanctions
+      - nuclear weapons
+      - terrorism
+      - terrorist
+      - terrorists
+
+  - name: Elections and democracy
+    keywords:
+      - election
+      - elections
+      - vote
+      - votes
+      - voting
+      - voter
+      - voters
+      - ballot
+      - ballots
+      - referendum
+      - electoral
+      - electoral college
+      - voter fraud
+      - voter id
+      - mail-in
+      - postal vote
+      - postal votes
+      - turnout
+      - gerrymandering
+      - redistricting
+      - impeachment
+      - filibuster
+      - campaign finance
+
+  - name: Welfare and pensions
+    keywords:
+      - welfare
+      - benefits
+      - pension
+      - pensions
+      - pensioner
+      - pensioners
+      - state pension
+      - social security
+      - universal credit
+      - food stamps
+      - child benefit
+      - disability benefits
+      - retirement
+      - poverty
+      - child poverty
+      - food bank
+      - food banks
+      - winter fuel
+
+  - name: Other
+    keywords: []

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ledger · Promise ledger</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What UK and US politicians promised and claimed since 2016, set against fact-checkers’ findings, official figures and the linked evidence. Every record links to its source.">
+<meta name="theme-color" content="#04050b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%2304050b'/%3E%3Cpath d='M6 5h16v18H6z' fill='none' stroke='%23d9b25f' stroke-width='1.6'/%3E%3Cpath d='M10 10h8M10 14h8M10 18h5' fill='none' stroke='%23d9b25f' stroke-width='1.6'/%3E%3Ccircle cx='20.5' cy='19' r='2.6' fill='%23d9b25f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css?v=20261224-1">
+<link rel="stylesheet" href="css/index.css?v=20261224-1">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas><div class="shade"></div>
+<header class="top"></header>
+<main id="top"><div class="wrap">
+<section class="head">
+  <h1>Promise ledger</h1>
+  <p class="lede">What UK and US politicians promised and claimed since 2016, set against fact-checkers’ findings, official figures and the linked evidence.</p>
+  <p class="asof" id="asof"></p>
+</section>
+<div id="preview" class="note" hidden>These records were invented to test the page. None of them is real.</div>
+
+<div class="bar" id="filters">
+  <div class="row">
+    <div class="seg" role="group" aria-label="Country" data-k="country"><button type="button" data-v="Both">Both</button><button type="button" data-v="UK">UK</button><button type="button" data-v="US">US</button></div>
+    <select id="gov" aria-label="Government"></select>
+    <select id="party" aria-label="Party"></select>
+    <select id="topic" aria-label="Topic"></select>
+    <select id="by" aria-label="Who gave a promise its status"><option value="">Promises: all</option><option value="tracker">Promises: rated by a tracker</option><option value="ai">Promises: AI-assessed</option><option value="none">Promises: awaiting assessment</option></select>
+    <select id="from" aria-label="From year"></select><select id="to" aria-label="To year"></select>
+    <button class="mini" id="reset" type="button">Reset</button>
+  </div>
+  <div class="player">
+    <button class="mini" id="play" type="button" aria-pressed="false">Play through time</button>
+    <input type="range" id="scrub" aria-label="Month in view">
+    <output id="playmonth" for="scrub"></output>
+    <div class="seg" role="group" aria-label="Speed" data-k="speed"><button type="button" data-v="0.5">Slow</button><button type="button" data-v="1">Normal</button><button type="button" data-v="2.5">Fast</button></div>
+  </div>
+</div>
+
+<div class="stats" id="stats"></div>
+
+<div class="stack">
+
+<section class="panel" id="promises">
+  <h2>Promises, government by government</h2>
+  <p>One mark for each promise on record, coloured by its status at the month in view. A promise is taken from the document it was made in. Its status is an AI assessment made from linked evidence, or a named tracker's rating where one is stored. The bar above each wall shows the same promises as shares, and the line under it says who gave the statuses. Press a mark to read the promise, the evidence and how its status has moved. A promise counts from the day it was made, awaiting assessment until someone assesses it. The From year keeps promises made in or after that year.</p>
+  <div id="walllegend"></div>
+  <div id="walls"></div>
+  <p class="msg" id="k-walls" hidden></p>
+  <p class="note">A status marked AI-assessed was written by an AI model from the evidence linked on the record, and has not been reviewed by a person unless its label says so. It is not a tracker's rating. Lists differ in which promises they hold, and not every government is covered: a longer wall means a longer list, not more promises made.</p>
+</section>
+
+<section class="panel" id="journeys">
+  <h2>How the ratings moved</h2>
+  <p>How many promises stood at each status, month by month. A promise counts from the first date it was recorded and holds its latest status, whether a tracker's rating or an AI assessment, until that changes. It follows the player above.</p>
+  <div class="plot" id="pFlow" style="height:400px"></div>
+  <p class="msg" id="k-pFlow" hidden></p>
+  <h3 id="sankeytitle">From first status to the status now</h3>
+  <p>Left, the first status recorded for each promise. Right, its status at the month in view. The width of each band is the number of promises.</p>
+  <div class="plot" id="pSankey" style="height:400px"></div>
+  <p class="msg" id="k-pSankey" hidden></p>
+  <h3>The 12 most recent changes of status</h3>
+  <div id="changes"></div>
+</section>
+
+<section class="panel" id="shapes">
+  <h2>Where the promises are</h2>
+  <p id="shapenote">Promises in view by government, topic and rating. Press a block of the tree map to open it.</p>
+  <div class="row"><div class="seg" role="group" aria-label="View" data-k="shape"><button type="button" data-v="tree">Tree map</button><button type="button" data-v="heat">Topic by rating</button><button type="button" data-v="cube">3D</button></div></div>
+  <div class="plot fit" id="pShape" style="height:560px"></div>
+  <p class="msg" id="k-pShape" hidden></p>
+  <p class="note" id="shapewarn" hidden></p>
+</section>
+
+<section class="panel" id="numbers">
+  <h2>Promise against the numbers</h2>
+  <p>Where a promise named a number and a date, the official series it referred to is drawn beside the target. The page states the figures and leaves the reading to you.</p>
+  <div class="row"><label class="lab">Promise<select id="pairsel"></select></label></div>
+  <p class="note" id="pairscope" hidden></p>
+  <div class="plot" id="pPair" style="height:400px"></div>
+  <p class="msg" id="k-pPair" hidden></p>
+  <div id="pairfacts" class="sub"></div>
+  <div class="sub" id="pairwrap"><h3 id="pairgridtitle">Every promise with an official series in view</h3>
+  <div class="cards" id="pairgrid"></div></div>
+</section>
+
+<section class="panel" id="claims">
+  <h2>Fact-checked claims</h2>
+  <p>Published fact-checks by the month they appeared, on one common scale. Press a bar to set the year filters to that year.</p>
+  <div class="row">
+    <div class="seg" role="group" aria-label="Interval" data-k="gran"><button type="button" data-v="year">Year</button><button type="button" data-v="quarter">Quarter</button><button type="button" data-v="month">Month</button></div>
+    <div class="seg" role="group" aria-label="Bars show" data-k="cmode"><button type="button" data-v="count">Count</button><button type="button" data-v="share">Share</button></div>
+  </div>
+  <p class="note" id="claimscope" hidden></p>
+  <div class="plot" id="pClaims" style="height:420px"></div>
+  <p class="msg" id="k-pClaims" hidden></p>
+  <p class="note">Fact-checkers choose what to check, and they tend to pick statements that look doubtful. This is a record of what was checked, not a sample of everything said.</p>
+  <div class="two">
+    <div class="sub"><h3>By fact-checker</h3>
+      <p>Each fact-checker has its own scale. The ledger maps them to a common one for these charts, and the fact-checker's own label is always shown on the record.</p>
+      <div id="checkers"></div>
+    </div>
+    <div class="sub"><h3>By topic</h3>
+      <p id="topicnote">Fact-checks in view for each topic, by rating. A fact-check can carry more than one topic.</p>
+      <div id="topiclegend"></div>
+      <div class="plot" id="pTopics" style="height:420px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="speakers">
+  <h2>Who gets checked most</h2>
+  <p>The 25 claimants with the most stored fact-checks. A name in gold underline opens that person's page.</p>
+  <div class="row"><div class="seg" role="group" aria-label="Claimants" data-k="who"><button type="button" data-v="person">People</button><button type="button" data-v="other">Parties and other sources</button></div></div>
+  <p class="note" id="speakerscope" hidden></p>
+  <div class="two">
+    <div class="sub"><h3>Number of fact-checks</h3><div id="spk"></div></div>
+    <div class="sub"><h3>Rating mix, for claimants with at least 20 fact-checks, in name order</h3>
+      <div id="mixlegend"></div>
+      <div id="mix"></div>
+    </div>
+  </div>
+  <p class="msg" id="k-spk" hidden></p>
+  <p class="note">Fact-checkers choose what to check, so a claimant's mix of ratings is not a sample of everything they say, and people who are checked more are not shown to be less accurate. The lists cannot be used to rank anyone.</p>
+</section>
+
+<section class="panel" id="map">
+  <h2>Across the map</h2>
+  <p>Press a state or a nation to open its page, with its people, counties and constituencies.</p>
+  <div class="row"><div class="seg" role="group" aria-label="Map shows" data-k="mapBy"><button type="button" data-v="claims">Fact-checked claims</button><button type="button" data-v="falseshare">Share rated false or mostly false</button><button type="button" data-v="people">People on record</button><button type="button" data-v="promises">Promises</button></div></div>
+  <p class="note" id="mapscope" hidden></p>
+  <div class="split">
+    <div class="sub"><h3>United States, by state</h3>
+      <div class="plot" id="pMap" style="height:430px"></div>
+      <label class="lab" id="gostatelab">Open a state's page<select id="gostate"></select></label>
+    </div>
+    <div class="sub"><h3>United Kingdom, by nation</h3>
+      <div id="nations"></div>
+    </div>
+  </div>
+  <p class="msg" id="k-pMap" hidden></p>
+</section>
+
+<section class="panel" id="search">
+  <h2>Search the ledger</h2>
+  <p id="searchnote">Every promise and fact-check in view. Press a row to read the record in full.</p>
+  <div class="row">
+    <div class="seg" role="group" aria-label="Search in" data-k="kind"><button type="button" data-v="promises">Promises</button><button type="button" data-v="claims">Claims</button></div>
+    <input type="search" id="q" placeholder="Title, quote, speaker or source" aria-label="Search">
+    <select id="rate" aria-label="Rating"></select>
+    <select id="cyear" aria-label="Year of fact-checks" hidden></select>
+  </div>
+  <p id="searchcount" aria-live="polite"></p>
+  <div id="results"></div>
+  <div class="pager" id="pager" hidden><button class="mini" id="prev" type="button">Previous 50</button><span id="pageinfo"></span><button class="mini" id="next" type="button">Next 50</button></div>
+</section>
+
+<section class="panel" id="method">
+  <h2>How this works, and what it misses</h2>
+  <ul class="plain">
+    <li>Every record links to its source. A fact-check's rating is the fact-checker's. A promise's status is an AI assessment made from linked evidence, or a named tracker's rating where one is stored, and the record always says which. No tracker's ratings are stored at present: the two large trackers' terms do not allow it without permission.</li>
+    <li>Promises are taken from where they were made: manifestos, platforms, speeches, interviews and government announcements. Each record links to that source.</li>
+    <li>A status marked AI-assessed was written by an AI model from the evidence linked on the record. It has not been reviewed by a person unless its label says so, and it is never shown as a tracker's rating. A promise on the register that has not been assessed is shown as awaiting assessment.</li>
+    <li>Where an independent tracker follows the same promise, the record links to the tracker's page. Where a tracker's own rating is stored, it is shown in the tracker's words.</li>
+    <li>Promise trackers and fact-checkers use different scales. The ledger maps each to a common scale so they can be counted together, and always shows the original wording beside it. A label it does not recognise is shown as not rated, not guessed at.</li>
+    <li>Trackers and fact-checkers choose what to look at, and the register holds only the promises it has been given. The counts here reflect that attention as well as what politicians did, so people, parties and governments cannot be ranked by them.</li>
+    <li>A name is linked to a person only when the roster of office holders leaves no doubt who is meant. Some records are therefore not attached to anyone's page.</li>
+    <li>AI is used to write summaries, to assess promises on the register and to check statements on the interviews page. It is always labelled, and it never sets or changes a tracker's or a fact-checker's rating.</li>
+    <li>Official figures are revised after they are published, and definitions differ between sources and over time. The caveats are shown with each series.</li>
+    <li>Coverage starts in January 2016 and depends on what each source has published. A gap in the ledger can be a gap in a source.</li>
+    <li>Counts by state and by claimant are stored as totals, so they do not follow the year filters or the player. Each panel says which filters it cannot apply.</li>
+    <li>The site does not score voice, face or body language, because research does not support judging honesty that way.</li>
+  </ul>
+  <p id="credits"></p>
+  <details id="sourcebox" hidden><summary>Every source and when it last worked</summary><div class="scroll" style="margin-top:12px"><table><thead><tr><th>Source</th><th>Last worked</th><th>Last run</th><th>State</th><th>Error</th></tr></thead><tbody id="srows"></tbody></table></div></details>
+</section>
+
+</div></div></main>
+<footer></footer>
+<script src="plotly.min.js"></script>
+<script src="js/common.js?v=20261224-1"></script>
+<script src="js/background.js?v=20261224-1"></script>
+<script src="js/app.js?v=20261224-1"></script>
+</body>
+</html>

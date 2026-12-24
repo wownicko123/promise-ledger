@@ -1,0 +1,13 @@
+# Speech-to-text and speaker labels from audio. NOT USED YET: pipeline/interviews.py has a marked
+# hook (transcribe_audio) and reports "needs a transcript" instead. Nothing installs this file today.
+# The versions are the ones research note A3 found to install together on Python 3.13 (24 December 2026).
+# None of these models could be downloaded or run where this was written, so treat every line as
+# untested until the first real run measures it.
+#
+#   pip install -r pipeline/requirements-ai.txt -r pipeline/requirements-asr.txt
+
+onnx-asr[cpu,hub]==0.13.0       # NVIDIA Parakeet TDT 0.6b v3 through ONNX (model is CC BY 4.0: credit NVIDIA)
+soundfile==0.14.0               # reads the audio file
+sherpa-onnx==2.0.4              # speaker labels without a gated download; also a Parakeet fallback
+faster-whisper==1.2.1           # fallback only if Parakeet fails on a file (needs tokenizers<1)
+yt-dlp[default,deno]==2026.12.12   # audio or captions from a video page; goes stale within weeks, update often

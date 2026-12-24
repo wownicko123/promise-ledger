@@ -1,0 +1,17 @@
+# Invented fact-checkers on reserved example domains, used only by the tests.
+checkers:
+  - name: Example Fact Check
+    sites: [example.org]
+    country: US
+    note: Invented for tests.
+
+  - name: Example Verify UK
+    sites: [factcheck.example]
+    country: UK
+    note: Invented for tests.
+
+  - name: Example Wire
+    sites: [wire.example]
+    country: US
+    uk_sections: [uk, united-kingdom]
+    note: Invented for tests. Filed under the US unless the address is in a UK section.

@@ -1,0 +1,110 @@
+/* Promise ledger: what the Places page adds to site.css. */
+.panel .stats{margin:0}
+.plot.is-empty{height:auto!important}
+.row.between{justify-content:space-between;flex-wrap:nowrap;align-items:flex-start}
+a.mini{display:inline-flex;align-items:center;text-decoration:none;flex:none}
+a.mini.on{background:var(--gold);color:var(--night)}
+.lab.inline{display:flex;align-items:center;gap:8px;font-size:14px}
+.lab.inline input{width:220px}
+.few{color:var(--haze);font-size:13px}
+.panel h3 small,.panel h4 small{font:400 13px/1.4 var(--body);letter-spacing:0;color:var(--haze);margin-left:6px;text-transform:none}
+.panel h4{margin:0;font:600 12px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--haze)}
+h3.big{color:var(--ice);font-size:16px}
+
+/* a button that reads as the text it opens */
+button.open{display:block;width:100%;padding:0;border:0;background:none;color:var(--ice);font:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(217,178,95,.45);text-underline-offset:.22em}
+button.open:hover{text-decoration-color:var(--gold)}
+
+/* a scrolling table with a fixed head: the state table and the seat list */
+.ttable{max-height:486px;overflow:auto;border:1px solid var(--line)}
+.ttable table{font-size:14px}
+.ttable th,.ttable td{padding:7px 10px}
+.ttable th:first-child,.ttable td:first-child{padding-left:12px}
+.ttable th:last-child,.ttable td:last-child{padding-right:14px}
+.ttable thead th{position:sticky;top:0;background:#0a0e1d;z-index:1;white-space:normal;vertical-align:bottom}
+.ttable th button{background:none;border:0;padding:0;color:var(--haze);font:500 13px/1.3 var(--body);cursor:pointer;text-align:inherit}
+.ttable th button:hover,.ttable th[aria-sort=ascending] button,.ttable th[aria-sort=descending] button{color:var(--ice)}
+.ttable th button.on{color:var(--gold)}
+.ttable tr.on td{background:rgba(217,178,95,.08)}
+table.small{font-size:13px}
+table.small th,table.small td{padding:6px 10px 6px 0}
+
+/* one whole split by party: the name sits on or beside its colour, never in it */
+.pbar{display:flex;gap:2px;height:28px;width:100%}
+/* no side padding: padding would put a floor under every block and make small parties look bigger than they are */
+.pbar span{display:flex;align-items:center;padding:0;border-radius:4px;font:600 12px/1 var(--body);overflow:hidden;white-space:nowrap;min-width:3px}
+.pbar span em{font-style:normal;padding-left:7px;flex:none}
+.pbar.mid{position:relative}
+.pbar.mid::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ice);border-radius:1px}
+.pkey{font-size:13px}
+.makeup{display:grid;gap:18px}
+.makeup:empty{display:none}
+.yrs{display:grid;gap:8px}
+.yr{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center}
+.yr b{font-weight:600;font-size:14px;color:var(--ice);font-variant-numeric:tabular-nums}
+
+/* AI summary */
+.aisum{display:grid;gap:8px;border-left:2px solid var(--lamp);background:rgba(125,146,255,.06);padding:12px 14px}
+.aisum p{color:var(--ice);font-size:15px;max-width:none}
+#stsum:empty,#nsum:empty,#strate:empty,#nrate:empty{display:none}
+
+/* the side panel for one county or one seat */
+.cpanel{background:rgba(10,14,29,.6);border:1px solid var(--line);padding:16px;align-content:start;gap:12px}
+.cpanel:focus{outline:none}
+.cpanel .people{grid-template-columns:minmax(0,1fr)}
+.cpanel h4.rule{border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+.cpanel .note{margin:0}
+.stats.tight{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* people lists */
+.tools input{width:min(300px,100%)}
+.groups{display:grid;gap:20px;margin-top:16px}
+
+/* nations */
+.ntiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.ntile{background:var(--asphalt);padding:16px;display:grid;gap:10px;align-content:start}
+.ntile.on{box-shadow:inset 3px 0 0 var(--gold)}
+
+/* hexagon map */
+.hexwrap{position:relative;display:grid;gap:10px}
+#hexmap svg{display:block;width:100%;max-height:min(760px,calc(100vh - 150px));margin:auto}
+#hexmap path{stroke:#0a0e1d;stroke-width:2px;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer}
+#hexmap path.off{cursor:default;stroke:#0a0e1d}
+#hexmap path:not(.off):not(.sel):hover{stroke:var(--ice);filter:brightness(1.25)}
+#hexmap path.sel{fill:none;stroke:var(--gold);stroke-width:3px;pointer-events:none}
+.tip{position:absolute;z-index:5;pointer-events:none;background:#11162c;border:1px solid var(--line-strong);padding:8px 10px;font-size:13px;line-height:1.4;color:var(--ice);display:grid;gap:2px;max-width:260px}
+.tip b{font-weight:600}.tip span{color:#c3c9e6}
+.ramp{display:grid;gap:4px;max-width:420px}
+.ramp .grad{height:8px;border-radius:4px}
+.ramp .ticks{position:relative;height:18px;font-size:12px;color:var(--haze)}
+.ramp .ticks i{position:absolute;top:0;transform:translateX(-50%);font-style:normal;font-variant-numeric:tabular-nums}
+.ramp .ticks i:first-child{transform:none}
+.ramp .ticks i:last-child{transform:translateX(-100%)}
+
+@media(min-width:861px){.cpanel{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow-y:auto}
+.split.wide{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+@media(max-width:860px){
+  .ntiles{grid-template-columns:minmax(0,1fr)}
+  .lab.inline{flex:1 1 100%}.lab.inline select,.lab.inline input{flex:1;width:auto}
+  .ttable{max-height:420px}
+  .ttable table{font-size:13px}
+  .ttable th,.ttable td,.ttable th:first-child,.ttable td:first-child,.ttable th:last-child,.ttable td:last-child{padding:7px 6px}
+  .ttable th button{font-size:12px}
+  #pStates{height:300px!important}
+  #pCounty{height:380px!important}
+  #pStates.is-empty,#pCounty.is-empty{height:auto!important}
+}
+
+/* people cards keep their hairlines but leave no filled gap where a row is short */
+.people{background:none;border:0;gap:0;padding:0 1px 1px 0}
+.people .who{border:1px solid #20253d;margin:0 -1px -1px 0}
+.sub{align-content:start}
+abbr{text-decoration:none}
+table.small tbody th{color:var(--haze);font-weight:500;font-size:13px;white-space:normal}
+.more{justify-self:start;margin-top:12px}
+#sclist,#sprlist{display:grid;gap:12px}
+#sclist .more,#sprtable .more{margin-top:0}
+#sprtable{display:grid;gap:12px}
+h2[tabindex]:focus:not(:focus-visible),h3[tabindex]:focus:not(:focus-visible){outline:none}
+.stats:empty{display:none}
+.ntiles > .empty{grid-column:1/-1;background:var(--asphalt);border:0}

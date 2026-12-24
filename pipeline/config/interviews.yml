@@ -1,0 +1,58 @@
+# Interviews and speeches waiting to be checked, statement by statement.
+#
+# HOW TO ADD ONE
+#   1. Get a transcript. Best: an official one (GOV.UK, Hansard, the White House, the Congressional
+#      Record). Either give its https address under `transcript`, or save the text as a file in this
+#      repository (for example transcripts/2026-11-30-example.txt) and give that path.
+#   2. Add an entry to the list at the bottom of this file, shaped like the example.
+#   3. Commit. The next daily run splits the transcript into statements and queues it; the scheduled
+#      AI pass checks it; the page appears once the checks have passed the code that validates them.
+#
+# RULES
+#   * Only interviews, speeches and statements by elected politicians or candidates speaking in a
+#     public role. No private individuals.
+#   * ONLY `licence: open` ENTRIES ARE PREPARED. `open` is for official transcripts published under
+#     an open licence (GOV.UK and Hansard: Open Government / Open Parliament Licence; White House
+#     and Congressional Record: US government works). The whole transcript is then stored and shown.
+#   * Everything else, including every broadcast interview, is `licence: excerpts`. Such an entry
+#     WAITS: this repository is public, so a transcript kept here would be published in full.
+#     Nothing from it is read, fetched or stored, and the status page says "needs a transcript
+#     under an open licence". You may still list it, so it is ready if that ever changes.
+#   * Do not save a broadcaster's transcript as a file in this repository.
+#   * Only https addresses are fetched, only the one you give under `transcript`, and only if that
+#     site's robots.txt allows it.
+#
+# FIELDS
+#   title        what the page calls it
+#   date         the day it took place, YYYY-MM-DD
+#   outlet       who published or broadcast it
+#   url          the public page for it (this is the link shown as the source; it is not fetched)
+#   speakers     the politicians whose statements are to be checked, by full name. Leave the
+#                interviewer out: questions are kept only as context for the answer that follows.
+#   licence      open | excerpts   (see the rules above: only `open` is prepared)
+#   transcript   a path in this repository, or an https address. Without one the status page says
+#                "needs a transcript". Video captions are not fetched.
+#   format       optional: text | vtt | srt | json | html. Worked out from the file when left out.
+#   country      optional: US or UK. Decides which official statistics are looked up. Worked out
+#                from the speakers when left out.
+#   labels       optional. How the transcript names each speaker, when it does not use their name:
+#                  labels: {"THE PRESIDENT": "Donald Trump", "PM": "Keir Starmer"}
+#   sole_speaker optional: true when the whole transcript is one listed person speaking (a speech)
+#                and the text carries no speaker names at all.
+#
+# A plain-text transcript should start each turn with the speaker's name and a colon:
+#     Laura Example: How many homes were built last year?
+#     Keir Starmer: We built 200,000 homes last year.
+# Captions (.vtt, .srt) are accepted as they are.
+#
+# EXAMPLE (remove the # signs and edit)
+# - title: Prime Minister's press conference on the economy
+#   date: "2026-11-30"
+#   outlet: GOV.UK
+#   url: https://www.gov.uk/government/speeches/example
+#   speakers: [Andy Burnham]
+#   licence: open
+#   transcript: https://www.gov.uk/government/speeches/example
+#   labels: {"PRIME MINISTER": "Andy Burnham"}
+
+[]

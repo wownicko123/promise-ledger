@@ -1,0 +1,79 @@
+# How each source's own wording maps to the ledger's common scales.
+# A label that is not listed here is NOT guessed: the record keeps the source's wording and shows as
+# "No rating given" / "Not yet rated", and the run report lists the unmapped label so it can be added.
+# Matching ignores case and punctuation.
+
+# Fact-check ratings. A label is listed only when a named fact-checker is known to use it and it sits
+# squarely on the true-to-false scale. The whole label must match: "False" matches, a sentence that
+# begins "False, because ..." does not.
+#
+# Deliberately NOT listed, so they show as "No rating given" beside the fact-checker's own wording:
+#   * labels that are not a point between true and false: Misleading, Missing context, Needs context,
+#     Lacks context, Unproven, Unsupported (The Ferret), Unsubstantiated (FactCheckNI),
+#     It's complicated (FactCheckNI), Satire, Outdated, Miscaptioned, Misattributed, Scam, Legend;
+#   * PolitiFact's Flip-O-Meter (No Flip, Half Flip, Full Flop), which rates consistency, not truth;
+#   * free-text verdicts (Full Fact writes a sentence or two) and ratings given only as a number;
+#   * The Washington Post's Pinocchio scale and Snopes's labels beyond True-to-False: their lists
+#     have not been confirmed from the publishers' own pages. Add them here once they have been.
+ratings:
+  "true":
+    # PolitiFact, The Ferret, Snopes
+    - "True"
+    # FactCheckNI
+    - "Accurate"
+    # plain wording, not tied to one fact-checker
+    - "Correct"
+  mostly-true:
+    # PolitiFact, The Ferret, Snopes
+    - "Mostly True"
+    # FactCheckNI (its site also prints the singular)
+    - "Accurate with considerations"
+    - "Accurate with consideration"
+    # plain wording, not tied to one fact-checker
+    - "Mostly Correct"
+    - "Mostly Accurate"
+  mixed:
+    # PolitiFact, The Ferret
+    - "Half True"
+    # FactCheckNI, Snopes
+    - "Mixture"
+    # plain wording, not tied to one fact-checker
+    - "Mixed"
+    - "Half Right"
+  mostly-false:
+    # PolitiFact, The Ferret, Snopes
+    - "Mostly False"
+    # FactCheckNI (its site also prints the singular)
+    - "Inaccurate with considerations"
+    - "Inaccurate with consideration"
+    # plain wording, not tied to one fact-checker
+    - "Mostly Incorrect"
+    - "Mostly Inaccurate"
+  "false":
+    # PolitiFact, The Ferret, Snopes
+    - "False"
+    # PolitiFact: its strongest rating. The record keeps the wording "Pants on Fire".
+    - "Pants on Fire"
+    - "Pants on Fire!"
+    # The Ferret: "FFS!" is its rating for a claim that is baseless or absurd
+    - "FFS!"
+    # FactCheckNI
+    - "Inaccurate"
+    # plain wording, not tied to one fact-checker
+    - "Incorrect"
+
+statuses:
+  kept:
+    - "Promise Kept"
+    - "Kept"
+  partly-kept:
+    - "Compromise"
+  in-progress:
+    - "In the Works"
+  stalled:
+    - "Stalled"
+  broken:
+    - "Promise Broken"
+    - "Broken"
+  not-rated:
+    - "Not Yet Rated"

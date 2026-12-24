@@ -1,0 +1,23 @@
+{
+ "claims": [
+  {"text": "Waiting times in the county fell by a third.", "claimant": "Chris Sample", "claimDate": "2024-05-01T00:00:00Z",
+   "claimReview": [{"publisher": {"name": "Example Fact Check", "site": "example.org"},
+                    "url": "https://example.org/checks/api-free-text-verdict",
+                    "title": "Did waiting times fall by a third?",
+                    "reviewDate": "2024-05-03T00:00:00Z",
+                    "textualRating": "Incorrect. The published figures show a fall of about a tenth over the period, and a rise in two of the six districts.",
+                    "languageCode": "en"}]},
+
+  {"text": "A claim that was checked before the ledger starts.", "claimant": "Old Speaker",
+   "claimReview": [{"publisher": {"name": "Example Fact Check", "site": "example.org"},
+                    "url": "https://example.org/checks/api-old", "title": "An old check",
+                    "reviewDate": "2015-03-01T00:00:00Z", "textualRating": "False", "languageCode": "en"}]},
+
+  {"text": "The harbour wall is 400 years old.", "claimant": "",
+   "claimReview": [{"publisher": {"name": "Example Fact Check", "site": "example.org"},
+                    "url": "https://example.org/checks/api-number-rating", "title": "How old is the harbour wall?",
+                    "reviewDate": "2024-06-01T00:00:00Z", "textualRating": "2/5", "languageCode": "en"}]},
+
+  "a stray string where a claim should be"
+ ]
+}

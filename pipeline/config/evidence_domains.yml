@@ -1,0 +1,68 @@
+# Where the AI pass may take evidence from.
+#
+# Every link the model supplies as evidence must be on one of these sites (or be a link the work
+# file itself supplied). A link anywhere else is rejected by pipeline/ai_apply.py and the finding
+# it came with is not published.
+#
+# "example.org" also covers www.example.org and every other subdomain. Upper or lower case makes no
+# difference. Never list a bare public suffix such as "co.uk" or "com".
+# The sites of every fact-checker in checkers.yml are added automatically when that file is there.
+
+# ---- United Kingdom: government, parliaments, official statistics and audit, and two reference bodies
+uk:
+  - gov.uk                          # every *.gov.uk site, central and local
+  - parliament.uk                   # Hansard, votes, committees
+  - commonslibrary.parliament.uk    # House of Commons Library briefings (covered by parliament.uk; listed for clarity)
+  - ons.gov.uk                      # Office for National Statistics
+  - obr.uk                          # Office for Budget Responsibility
+  - bankofengland.co.uk
+  - nhs.uk
+  - england.nhs.uk
+  - gov.scot
+  - parliament.scot
+  - gov.wales
+  - senedd.wales
+  - niassembly.gov.uk
+  - northernireland.gov.uk
+  - electoralcommission.org.uk
+  - nao.org.uk                      # National Audit Office
+  - ifs.org.uk                      # Institute for Fiscal Studies (reference, not government)
+  - instituteforgovernment.org.uk   # Institute for Government (reference, not government)
+
+# ---- United States: any host ending in .gov (federal, state and local government, and state
+# legislatures), with the most used ones listed so the list can be read at a glance.
+us:
+  - congress.gov
+  - govinfo.gov
+  - federalregister.gov
+  - bls.gov
+  - bea.gov
+  - census.gov
+  - cbo.gov
+  - gao.gov
+  - treasury.gov
+  - fiscaldata.treasury.gov
+  - eia.gov
+  - cbp.gov
+  - dhs.gov
+  - justice.gov
+  - fbi.gov
+  - cdc.gov
+  - whitehouse.gov
+  - senate.gov
+  - house.gov
+  - supremecourt.gov
+
+# Whole endings that are allowed whatever comes before them. ".gov" is run by the US government
+# and is only given to US government bodies, so every host under it is official.
+suffixes:
+  - .gov
+
+# ---- International bodies
+international:
+  - oecd.org
+  - imf.org
+  - worldbank.org
+  - un.org
+  - who.int
+  - nato.int

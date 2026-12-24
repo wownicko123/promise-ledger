@@ -1,0 +1,93 @@
+# National governments the ledger groups promises by, oldest first within each country.
+# Dates are the days the leader took and left office. `end: ""` means in office.
+# Sources: unitedstates/congress-legislators executive.yaml (US); UK Parliament Members API and GOV.UK (UK).
+# Checked 24 December 2026. When a government changes, add a row here; nothing else needs editing.
+
+- key: us-obama
+  country: US
+  label: Obama 2009 to 2017
+  leader: Barack Obama
+  party: D
+  start: "2009-01-20"
+  end: "2017-01-20"
+
+- key: us-trump-1
+  country: US
+  label: Trump 2017 to 2021
+  leader: Donald Trump
+  party: R
+  start: "2017-01-20"
+  end: "2021-01-20"
+
+- key: us-biden
+  country: US
+  label: Biden 2021 to 2025
+  leader: Joe Biden
+  party: D
+  start: "2021-01-20"
+  end: "2025-01-20"
+
+- key: us-trump-2
+  country: US
+  label: Trump 2025 to now
+  leader: Donald Trump
+  party: R
+  start: "2025-01-20"
+  end: ""
+
+- key: uk-cameron
+  country: UK
+  label: Cameron 2010 to 2016
+  leader: David Cameron
+  party: Con
+  start: "2010-05-11"
+  end: "2016-07-13"
+
+- key: uk-may
+  country: UK
+  label: May 2016 to 2019
+  leader: Theresa May
+  party: Con
+  start: "2016-07-13"
+  end: "2019-07-24"
+
+- key: uk-johnson
+  country: UK
+  label: Johnson 2019 to 2022
+  leader: Boris Johnson
+  party: Con
+  start: "2019-07-24"
+  end: "2022-09-06"
+
+- key: uk-truss
+  country: UK
+  label: Truss 2022
+  leader: Elizabeth Truss
+  party: Con
+  start: "2022-09-06"
+  end: "2022-10-25"
+
+- key: uk-sunak
+  country: UK
+  label: Sunak 2022 to 2024
+  leader: Rishi Sunak
+  party: Con
+  start: "2022-10-25"
+  end: "2024-07-05"
+
+- key: uk-starmer
+  country: UK
+  label: Starmer 2024 to 2026
+  leader: Keir Starmer
+  party: Lab
+  start: "2024-07-05"
+  end: "2026-07-20"
+  note: Labour's 2024 manifesto pledges were made under Keir Starmer and carry over to the Burnham government.
+
+- key: uk-burnham
+  country: UK
+  label: Burnham 2026 to now
+  leader: Andy Burnham
+  party: Lab
+  start: "2026-07-20"
+  end: ""

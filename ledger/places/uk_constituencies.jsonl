@@ -1,0 +1,650 @@
+{"gss":"E14001063","name":"Aldershot","nation":"England","region":"South East"}
+{"gss":"E14001064","name":"Aldridge-Brownhills","nation":"England","region":"West Midlands"}
+{"gss":"E14001065","name":"Altrincham and Sale West","nation":"England","region":"North West"}
+{"gss":"E14001066","name":"Amber Valley","nation":"England","region":"East Midlands"}
+{"gss":"E14001067","name":"Arundel and South Downs","nation":"England","region":"South East"}
+{"gss":"E14001068","name":"Ashfield","nation":"England","region":"East Midlands"}
+{"gss":"E14001069","name":"Ashford","nation":"England","region":"South East"}
+{"gss":"E14001070","name":"Ashton-under-Lyne","nation":"England","region":"North West"}
+{"gss":"E14001071","name":"Aylesbury","nation":"England","region":"South East"}
+{"gss":"E14001072","name":"Banbury","nation":"England","region":"South East"}
+{"gss":"E14001073","name":"Barking","nation":"England","region":"London"}
+{"gss":"E14001074","name":"Barnsley North","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001075","name":"Barnsley South","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001076","name":"Barrow and Furness","nation":"England","region":"North West"}
+{"gss":"E14001077","name":"Basildon and Billericay","nation":"England","region":"Eastern"}
+{"gss":"E14001078","name":"Basingstoke","nation":"England","region":"South East"}
+{"gss":"E14001079","name":"Bassetlaw","nation":"England","region":"East Midlands"}
+{"gss":"E14001080","name":"Bath","nation":"England","region":"South West"}
+{"gss":"E14001081","name":"Battersea","nation":"England","region":"London"}
+{"gss":"E14001082","name":"Beaconsfield","nation":"England","region":"South East"}
+{"gss":"E14001083","name":"Beckenham and Penge","nation":"England","region":"London"}
+{"gss":"E14001084","name":"Bedford","nation":"England","region":"Eastern"}
+{"gss":"E14001085","name":"Bermondsey and Old Southwark","nation":"England","region":"London"}
+{"gss":"E14001086","name":"Bethnal Green and Stepney","nation":"England","region":"London"}
+{"gss":"E14001087","name":"Beverley and Holderness","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001088","name":"Bexhill and Battle","nation":"England","region":"South East"}
+{"gss":"E14001089","name":"Bexleyheath and Crayford","nation":"England","region":"London"}
+{"gss":"E14001090","name":"Bicester and Woodstock","nation":"England","region":"South East"}
+{"gss":"E14001091","name":"Birkenhead","nation":"England","region":"North West"}
+{"gss":"E14001092","name":"Birmingham Edgbaston","nation":"England","region":"West Midlands"}
+{"gss":"E14001093","name":"Birmingham Erdington","nation":"England","region":"West Midlands"}
+{"gss":"E14001094","name":"Birmingham Hall Green and Moseley","nation":"England","region":"West Midlands"}
+{"gss":"E14001095","name":"Birmingham Hodge Hill and Solihull North","nation":"England","region":"West Midlands"}
+{"gss":"E14001096","name":"Birmingham Ladywood","nation":"England","region":"West Midlands"}
+{"gss":"E14001097","name":"Birmingham Northfield","nation":"England","region":"West Midlands"}
+{"gss":"E14001098","name":"Birmingham Perry Barr","nation":"England","region":"West Midlands"}
+{"gss":"E14001099","name":"Birmingham Selly Oak","nation":"England","region":"West Midlands"}
+{"gss":"E14001100","name":"Birmingham Yardley","nation":"England","region":"West Midlands"}
+{"gss":"E14001101","name":"Bishop Auckland","nation":"England","region":"North East"}
+{"gss":"E14001102","name":"Blackburn","nation":"England","region":"North West"}
+{"gss":"E14001103","name":"Blackley and Middleton South","nation":"England","region":"North West"}
+{"gss":"E14001104","name":"Blackpool North and Fleetwood","nation":"England","region":"North West"}
+{"gss":"E14001105","name":"Blackpool South","nation":"England","region":"North West"}
+{"gss":"E14001106","name":"Blaydon and Consett","nation":"England","region":"North East"}
+{"gss":"E14001107","name":"Blyth and Ashington","nation":"England","region":"North East"}
+{"gss":"E14001108","name":"Bognor Regis and Littlehampton","nation":"England","region":"South East"}
+{"gss":"E14001109","name":"Bolsover","nation":"England","region":"East Midlands"}
+{"gss":"E14001110","name":"Bolton North East","nation":"England","region":"North West"}
+{"gss":"E14001111","name":"Bolton South and Walkden","nation":"England","region":"North West"}
+{"gss":"E14001112","name":"Bolton West","nation":"England","region":"North West"}
+{"gss":"E14001113","name":"Bootle","nation":"England","region":"North West"}
+{"gss":"E14001114","name":"Boston and Skegness","nation":"England","region":"East Midlands"}
+{"gss":"E14001115","name":"Bournemouth East","nation":"England","region":"South West"}
+{"gss":"E14001116","name":"Bournemouth West","nation":"England","region":"South West"}
+{"gss":"E14001117","name":"Bracknell","nation":"England","region":"South East"}
+{"gss":"E14001118","name":"Bradford East","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001119","name":"Bradford South","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001120","name":"Bradford West","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001121","name":"Braintree","nation":"England","region":"Eastern"}
+{"gss":"E14001122","name":"Brent East","nation":"England","region":"London"}
+{"gss":"E14001123","name":"Brent West","nation":"England","region":"London"}
+{"gss":"E14001124","name":"Brentford and Isleworth","nation":"England","region":"London"}
+{"gss":"E14001125","name":"Brentwood and Ongar","nation":"England","region":"Eastern"}
+{"gss":"E14001126","name":"Bridgwater","nation":"England","region":"South West"}
+{"gss":"E14001127","name":"Bridlington and The Wolds","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001128","name":"Brigg and Immingham","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001129","name":"Brighton Kemptown and Peacehaven","nation":"England","region":"South East"}
+{"gss":"E14001130","name":"Brighton Pavilion","nation":"England","region":"South East"}
+{"gss":"E14001131","name":"Bristol Central","nation":"England","region":"South West"}
+{"gss":"E14001132","name":"Bristol East","nation":"England","region":"South West"}
+{"gss":"E14001133","name":"Bristol North East","nation":"England","region":"South West"}
+{"gss":"E14001134","name":"Bristol North West","nation":"England","region":"South West"}
+{"gss":"E14001135","name":"Bristol South","nation":"England","region":"South West"}
+{"gss":"E14001136","name":"Broadland and Fakenham","nation":"England","region":"Eastern"}
+{"gss":"E14001137","name":"Bromley and Biggin Hill","nation":"England","region":"London"}
+{"gss":"E14001138","name":"Bromsgrove","nation":"England","region":"West Midlands"}
+{"gss":"E14001139","name":"Broxbourne","nation":"England","region":"Eastern"}
+{"gss":"E14001140","name":"Broxtowe","nation":"England","region":"East Midlands"}
+{"gss":"E14001141","name":"Buckingham and Bletchley","nation":"England","region":"South East"}
+{"gss":"E14001142","name":"Burnley","nation":"England","region":"North West"}
+{"gss":"E14001143","name":"Burton and Uttoxeter","nation":"England","region":"West Midlands"}
+{"gss":"E14001144","name":"Bury North","nation":"England","region":"North West"}
+{"gss":"E14001145","name":"Bury South","nation":"England","region":"North West"}
+{"gss":"E14001146","name":"Bury St Edmunds and Stowmarket","nation":"England","region":"Eastern"}
+{"gss":"E14001147","name":"Calder Valley","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001148","name":"Camborne and Redruth","nation":"England","region":"South West"}
+{"gss":"E14001149","name":"Cambridge","nation":"England","region":"Eastern"}
+{"gss":"E14001150","name":"Cannock Chase","nation":"England","region":"West Midlands"}
+{"gss":"E14001151","name":"Canterbury","nation":"England","region":"South East"}
+{"gss":"E14001152","name":"Carlisle","nation":"England","region":"North West"}
+{"gss":"E14001153","name":"Carshalton and Wallington","nation":"England","region":"London"}
+{"gss":"E14001154","name":"Castle Point","nation":"England","region":"Eastern"}
+{"gss":"E14001155","name":"Central Devon","nation":"England","region":"South West"}
+{"gss":"E14001156","name":"Central Suffolk and North Ipswich","nation":"England","region":"Eastern"}
+{"gss":"E14001157","name":"Chatham and Aylesford","nation":"England","region":"South East"}
+{"gss":"E14001158","name":"Cheadle","nation":"England","region":"North West"}
+{"gss":"E14001159","name":"Chelmsford","nation":"England","region":"Eastern"}
+{"gss":"E14001160","name":"Chelsea and Fulham","nation":"England","region":"London"}
+{"gss":"E14001161","name":"Cheltenham","nation":"England","region":"South West"}
+{"gss":"E14001162","name":"Chesham and Amersham","nation":"England","region":"South East"}
+{"gss":"E14001163","name":"Chester North and Neston","nation":"England","region":"North West"}
+{"gss":"E14001164","name":"Chester South and Eddisbury","nation":"England","region":"North West"}
+{"gss":"E14001165","name":"Chesterfield","nation":"England","region":"East Midlands"}
+{"gss":"E14001166","name":"Chichester","nation":"England","region":"South East"}
+{"gss":"E14001167","name":"Chingford and Woodford Green","nation":"England","region":"London"}
+{"gss":"E14001168","name":"Chippenham","nation":"England","region":"South West"}
+{"gss":"E14001169","name":"Chipping Barnet","nation":"England","region":"London"}
+{"gss":"E14001170","name":"Chorley","nation":"England","region":"North West"}
+{"gss":"E14001171","name":"Christchurch","nation":"England","region":"South West"}
+{"gss":"E14001172","name":"Cities of London and Westminster","nation":"England","region":"London"}
+{"gss":"E14001173","name":"City of Durham","nation":"England","region":"North East"}
+{"gss":"E14001174","name":"Clacton","nation":"England","region":"Eastern"}
+{"gss":"E14001175","name":"Clapham and Brixton Hill","nation":"England","region":"London"}
+{"gss":"E14001176","name":"Colchester","nation":"England","region":"Eastern"}
+{"gss":"E14001177","name":"Colne Valley","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001178","name":"Congleton","nation":"England","region":"North West"}
+{"gss":"E14001179","name":"Corby and East Northamptonshire","nation":"England","region":"East Midlands"}
+{"gss":"E14001180","name":"Coventry East","nation":"England","region":"West Midlands"}
+{"gss":"E14001181","name":"Coventry North West","nation":"England","region":"West Midlands"}
+{"gss":"E14001182","name":"Coventry South","nation":"England","region":"West Midlands"}
+{"gss":"E14001183","name":"Cramlington and Killingworth","nation":"England","region":"North East"}
+{"gss":"E14001184","name":"Crawley","nation":"England","region":"South East"}
+{"gss":"E14001185","name":"Crewe and Nantwich","nation":"England","region":"North West"}
+{"gss":"E14001186","name":"Croydon East","nation":"England","region":"London"}
+{"gss":"E14001187","name":"Croydon South","nation":"England","region":"London"}
+{"gss":"E14001188","name":"Croydon West","nation":"England","region":"London"}
+{"gss":"E14001189","name":"Dagenham and Rainham","nation":"England","region":"London"}
+{"gss":"E14001190","name":"Darlington","nation":"England","region":"North East"}
+{"gss":"E14001191","name":"Dartford","nation":"England","region":"South East"}
+{"gss":"E14001192","name":"Daventry","nation":"England","region":"East Midlands"}
+{"gss":"E14001193","name":"Derby North","nation":"England","region":"East Midlands"}
+{"gss":"E14001194","name":"Derby South","nation":"England","region":"East Midlands"}
+{"gss":"E14001195","name":"Derbyshire Dales","nation":"England","region":"East Midlands"}
+{"gss":"E14001196","name":"Dewsbury and Batley","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001197","name":"Didcot and Wantage","nation":"England","region":"South East"}
+{"gss":"E14001198","name":"Doncaster Central","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001199","name":"Doncaster East and the Isle of Axholme","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001200","name":"Doncaster North","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001201","name":"Dorking and Horley","nation":"England","region":"South East"}
+{"gss":"E14001202","name":"Dover and Deal","nation":"England","region":"South East"}
+{"gss":"E14001203","name":"Droitwich and Evesham","nation":"England","region":"West Midlands"}
+{"gss":"E14001204","name":"Dudley","nation":"England","region":"West Midlands"}
+{"gss":"E14001205","name":"Dulwich and West Norwood","nation":"England","region":"London"}
+{"gss":"E14001206","name":"Dunstable and Leighton Buzzard","nation":"England","region":"Eastern"}
+{"gss":"E14001207","name":"Ealing Central and Acton","nation":"England","region":"London"}
+{"gss":"E14001208","name":"Ealing North","nation":"England","region":"London"}
+{"gss":"E14001209","name":"Ealing Southall","nation":"England","region":"London"}
+{"gss":"E14001210","name":"Earley and Woodley","nation":"England","region":"South East"}
+{"gss":"E14001211","name":"Easington","nation":"England","region":"North East"}
+{"gss":"E14001212","name":"East Grinstead and Uckfield","nation":"England","region":"South East"}
+{"gss":"E14001213","name":"East Ham","nation":"England","region":"London"}
+{"gss":"E14001214","name":"East Hampshire","nation":"England","region":"South East"}
+{"gss":"E14001215","name":"East Surrey","nation":"England","region":"South East"}
+{"gss":"E14001216","name":"East Thanet","nation":"England","region":"South East"}
+{"gss":"E14001217","name":"East Wiltshire","nation":"England","region":"South West"}
+{"gss":"E14001218","name":"East Worthing and Shoreham","nation":"England","region":"South East"}
+{"gss":"E14001219","name":"Eastbourne","nation":"England","region":"South East"}
+{"gss":"E14001220","name":"Eastleigh","nation":"England","region":"South East"}
+{"gss":"E14001221","name":"Edmonton and Winchmore Hill","nation":"England","region":"London"}
+{"gss":"E14001222","name":"Ellesmere Port and Bromborough","nation":"England","region":"North West"}
+{"gss":"E14001223","name":"Eltham and Chislehurst","nation":"England","region":"London"}
+{"gss":"E14001224","name":"Ely and East Cambridgeshire","nation":"England","region":"Eastern"}
+{"gss":"E14001225","name":"Enfield North","nation":"England","region":"London"}
+{"gss":"E14001226","name":"Epping Forest","nation":"England","region":"Eastern"}
+{"gss":"E14001227","name":"Epsom and Ewell","nation":"England","region":"South East"}
+{"gss":"E14001228","name":"Erewash","nation":"England","region":"East Midlands"}
+{"gss":"E14001229","name":"Erith and Thamesmead","nation":"England","region":"London"}
+{"gss":"E14001230","name":"Esher and Walton","nation":"England","region":"South East"}
+{"gss":"E14001231","name":"Exeter","nation":"England","region":"South West"}
+{"gss":"E14001232","name":"Exmouth and Exeter East","nation":"England","region":"South West"}
+{"gss":"E14001233","name":"Fareham and Waterlooville","nation":"England","region":"South East"}
+{"gss":"E14001234","name":"Farnham and Bordon","nation":"England","region":"South East"}
+{"gss":"E14001235","name":"Faversham and Mid Kent","nation":"England","region":"South East"}
+{"gss":"E14001236","name":"Feltham and Heston","nation":"England","region":"London"}
+{"gss":"E14001237","name":"Filton and Bradley Stoke","nation":"England","region":"South West"}
+{"gss":"E14001238","name":"Finchley and Golders Green","nation":"England","region":"London"}
+{"gss":"E14001239","name":"Folkestone and Hythe","nation":"England","region":"South East"}
+{"gss":"E14001240","name":"Forest of Dean","nation":"England","region":"South West"}
+{"gss":"E14001241","name":"Frome and East Somerset","nation":"England","region":"South West"}
+{"gss":"E14001242","name":"Fylde","nation":"England","region":"North West"}
+{"gss":"E14001243","name":"Gainsborough","nation":"England","region":"East Midlands"}
+{"gss":"E14001244","name":"Gateshead Central and Whickham","nation":"England","region":"North East"}
+{"gss":"E14001245","name":"Gedling","nation":"England","region":"East Midlands"}
+{"gss":"E14001246","name":"Gillingham and Rainham","nation":"England","region":"South East"}
+{"gss":"E14001247","name":"Glastonbury and Somerton","nation":"England","region":"South West"}
+{"gss":"E14001248","name":"Gloucester","nation":"England","region":"South West"}
+{"gss":"E14001249","name":"Godalming and Ash","nation":"England","region":"South East"}
+{"gss":"E14001250","name":"Goole and Pocklington","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001251","name":"Gorton and Denton","nation":"England","region":"North West"}
+{"gss":"E14001252","name":"Gosport","nation":"England","region":"South East"}
+{"gss":"E14001253","name":"Grantham and Bourne","nation":"England","region":"East Midlands"}
+{"gss":"E14001254","name":"Gravesham","nation":"England","region":"South East"}
+{"gss":"E14001255","name":"Great Grimsby and Cleethorpes","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001256","name":"Great Yarmouth","nation":"England","region":"Eastern"}
+{"gss":"E14001257","name":"Greenwich and Woolwich","nation":"England","region":"London"}
+{"gss":"E14001258","name":"Guildford","nation":"England","region":"South East"}
+{"gss":"E14001259","name":"Hackney North and Stoke Newington","nation":"England","region":"London"}
+{"gss":"E14001260","name":"Hackney South and Shoreditch","nation":"England","region":"London"}
+{"gss":"E14001261","name":"Halesowen","nation":"England","region":"West Midlands"}
+{"gss":"E14001262","name":"Halifax","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001263","name":"Hamble Valley","nation":"England","region":"South East"}
+{"gss":"E14001264","name":"Hammersmith and Chiswick","nation":"England","region":"London"}
+{"gss":"E14001265","name":"Hampstead and Highgate","nation":"England","region":"London"}
+{"gss":"E14001266","name":"Harborough, Oadby and Wigston","nation":"England","region":"East Midlands"}
+{"gss":"E14001267","name":"Harlow","nation":"England","region":"Eastern"}
+{"gss":"E14001268","name":"Harpenden and Berkhamsted","nation":"England","region":"Eastern"}
+{"gss":"E14001269","name":"Harrogate and Knaresborough","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001270","name":"Harrow East","nation":"England","region":"London"}
+{"gss":"E14001271","name":"Harrow West","nation":"England","region":"London"}
+{"gss":"E14001272","name":"Hartlepool","nation":"England","region":"North East"}
+{"gss":"E14001273","name":"Harwich and North Essex","nation":"England","region":"Eastern"}
+{"gss":"E14001274","name":"Hastings and Rye","nation":"England","region":"South East"}
+{"gss":"E14001275","name":"Havant","nation":"England","region":"South East"}
+{"gss":"E14001276","name":"Hayes and Harlington","nation":"England","region":"London"}
+{"gss":"E14001277","name":"Hazel Grove","nation":"England","region":"North West"}
+{"gss":"E14001278","name":"Hemel Hempstead","nation":"England","region":"Eastern"}
+{"gss":"E14001279","name":"Hendon","nation":"England","region":"London"}
+{"gss":"E14001280","name":"Henley and Thame","nation":"England","region":"South East"}
+{"gss":"E14001281","name":"Hereford and South Herefordshire","nation":"England","region":"West Midlands"}
+{"gss":"E14001282","name":"Herne Bay and Sandwich","nation":"England","region":"South East"}
+{"gss":"E14001283","name":"Hertford and Stortford","nation":"England","region":"Eastern"}
+{"gss":"E14001284","name":"Hertsmere","nation":"England","region":"Eastern"}
+{"gss":"E14001285","name":"Hexham","nation":"England","region":"North East"}
+{"gss":"E14001286","name":"Heywood and Middleton North","nation":"England","region":"North West"}
+{"gss":"E14001287","name":"High Peak","nation":"England","region":"East Midlands"}
+{"gss":"E14001288","name":"Hinckley and Bosworth","nation":"England","region":"East Midlands"}
+{"gss":"E14001289","name":"Hitchin","nation":"England","region":"Eastern"}
+{"gss":"E14001290","name":"Holborn and St Pancras","nation":"England","region":"London"}
+{"gss":"E14001291","name":"Honiton and Sidmouth","nation":"England","region":"South West"}
+{"gss":"E14001292","name":"Hornchurch and Upminster","nation":"England","region":"London"}
+{"gss":"E14001293","name":"Hornsey and Friern Barnet","nation":"England","region":"London"}
+{"gss":"E14001294","name":"Horsham","nation":"England","region":"South East"}
+{"gss":"E14001295","name":"Houghton and Sunderland South","nation":"England","region":"North East"}
+{"gss":"E14001296","name":"Hove and Portslade","nation":"England","region":"South East"}
+{"gss":"E14001297","name":"Huddersfield","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001298","name":"Huntingdon","nation":"England","region":"Eastern"}
+{"gss":"E14001299","name":"Hyndburn","nation":"England","region":"North West"}
+{"gss":"E14001300","name":"Ilford North","nation":"England","region":"London"}
+{"gss":"E14001301","name":"Ilford South","nation":"England","region":"London"}
+{"gss":"E14001302","name":"Ipswich","nation":"England","region":"Eastern"}
+{"gss":"E14001303","name":"Isle of Wight East","nation":"England","region":"South East"}
+{"gss":"E14001304","name":"Isle of Wight West","nation":"England","region":"South East"}
+{"gss":"E14001305","name":"Islington North","nation":"England","region":"London"}
+{"gss":"E14001306","name":"Islington South and Finsbury","nation":"England","region":"London"}
+{"gss":"E14001307","name":"Jarrow and Gateshead East","nation":"England","region":"North East"}
+{"gss":"E14001308","name":"Keighley and Ilkley","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001309","name":"Kenilworth and Southam","nation":"England","region":"West Midlands"}
+{"gss":"E14001310","name":"Kensington and Bayswater","nation":"England","region":"London"}
+{"gss":"E14001311","name":"Kettering","nation":"England","region":"East Midlands"}
+{"gss":"E14001312","name":"Kingston and Surbiton","nation":"England","region":"London"}
+{"gss":"E14001313","name":"Kingston upon Hull East","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001314","name":"Kingston upon Hull North and Cottingham","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001315","name":"Kingston upon Hull West and Haltemprice","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001316","name":"Kingswinford and South Staffordshire","nation":"England","region":"West Midlands"}
+{"gss":"E14001317","name":"Knowsley","nation":"England","region":"North West"}
+{"gss":"E14001318","name":"Lancaster and Wyre","nation":"England","region":"North West"}
+{"gss":"E14001319","name":"Leeds Central and Headingley","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001320","name":"Leeds East","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001321","name":"Leeds North East","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001322","name":"Leeds North West","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001323","name":"Leeds South","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001324","name":"Leeds South West and Morley","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001325","name":"Leeds West and Pudsey","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001326","name":"Leicester East","nation":"England","region":"East Midlands"}
+{"gss":"E14001327","name":"Leicester South","nation":"England","region":"East Midlands"}
+{"gss":"E14001328","name":"Leicester West","nation":"England","region":"East Midlands"}
+{"gss":"E14001329","name":"Leigh and Atherton","nation":"England","region":"North West"}
+{"gss":"E14001330","name":"Lewes","nation":"England","region":"South East"}
+{"gss":"E14001331","name":"Lewisham East","nation":"England","region":"London"}
+{"gss":"E14001332","name":"Lewisham North","nation":"England","region":"London"}
+{"gss":"E14001333","name":"Lewisham West and East Dulwich","nation":"England","region":"London"}
+{"gss":"E14001334","name":"Leyton and Wanstead","nation":"England","region":"London"}
+{"gss":"E14001335","name":"Lichfield","nation":"England","region":"West Midlands"}
+{"gss":"E14001336","name":"Lincoln","nation":"England","region":"East Midlands"}
+{"gss":"E14001337","name":"Liverpool Garston","nation":"England","region":"North West"}
+{"gss":"E14001338","name":"Liverpool Riverside","nation":"England","region":"North West"}
+{"gss":"E14001339","name":"Liverpool Walton","nation":"England","region":"North West"}
+{"gss":"E14001340","name":"Liverpool Wavertree","nation":"England","region":"North West"}
+{"gss":"E14001341","name":"Liverpool West Derby","nation":"England","region":"North West"}
+{"gss":"E14001342","name":"Loughborough","nation":"England","region":"East Midlands"}
+{"gss":"E14001343","name":"Louth and Horncastle","nation":"England","region":"East Midlands"}
+{"gss":"E14001344","name":"Lowestoft","nation":"England","region":"Eastern"}
+{"gss":"E14001345","name":"Luton North","nation":"England","region":"Eastern"}
+{"gss":"E14001346","name":"Luton South and South Bedfordshire","nation":"England","region":"Eastern"}
+{"gss":"E14001347","name":"Macclesfield","nation":"England","region":"North West"}
+{"gss":"E14001348","name":"Maidenhead","nation":"England","region":"South East"}
+{"gss":"E14001349","name":"Maidstone and Malling","nation":"England","region":"South East"}
+{"gss":"E14001350","name":"Makerfield","nation":"England","region":"North West"}
+{"gss":"E14001351","name":"Maldon","nation":"England","region":"Eastern"}
+{"gss":"E14001352","name":"Manchester Central","nation":"England","region":"North West"}
+{"gss":"E14001353","name":"Manchester Rusholme","nation":"England","region":"North West"}
+{"gss":"E14001354","name":"Manchester Withington","nation":"England","region":"North West"}
+{"gss":"E14001355","name":"Mansfield","nation":"England","region":"East Midlands"}
+{"gss":"E14001356","name":"Melksham and Devizes","nation":"England","region":"South West"}
+{"gss":"E14001357","name":"Melton and Syston","nation":"England","region":"East Midlands"}
+{"gss":"E14001358","name":"Meriden and Solihull East","nation":"England","region":"West Midlands"}
+{"gss":"E14001359","name":"Mid Bedfordshire","nation":"England","region":"Eastern"}
+{"gss":"E14001360","name":"Mid Buckinghamshire","nation":"England","region":"South East"}
+{"gss":"E14001361","name":"Mid Cheshire","nation":"England","region":"North West"}
+{"gss":"E14001362","name":"Mid Derbyshire","nation":"England","region":"East Midlands"}
+{"gss":"E14001363","name":"Mid Dorset and North Poole","nation":"England","region":"South West"}
+{"gss":"E14001364","name":"Mid Leicestershire","nation":"England","region":"East Midlands"}
+{"gss":"E14001365","name":"Mid Norfolk","nation":"England","region":"Eastern"}
+{"gss":"E14001366","name":"Mid Sussex","nation":"England","region":"South East"}
+{"gss":"E14001367","name":"Middlesbrough and Thornaby East","nation":"England","region":"North East"}
+{"gss":"E14001368","name":"Middlesbrough South and East Cleveland","nation":"England","region":"North East"}
+{"gss":"E14001369","name":"Milton Keynes Central","nation":"England","region":"South East"}
+{"gss":"E14001370","name":"Milton Keynes North","nation":"England","region":"South East"}
+{"gss":"E14001371","name":"Mitcham and Morden","nation":"England","region":"London"}
+{"gss":"E14001372","name":"Morecambe and Lunesdale","nation":"England","region":"North West"}
+{"gss":"E14001373","name":"New Forest East","nation":"England","region":"South East"}
+{"gss":"E14001374","name":"New Forest West","nation":"England","region":"South East"}
+{"gss":"E14001375","name":"Newark","nation":"England","region":"East Midlands"}
+{"gss":"E14001376","name":"Newbury","nation":"England","region":"South East"}
+{"gss":"E14001377","name":"Newcastle upon Tyne Central and West","nation":"England","region":"North East"}
+{"gss":"E14001378","name":"Newcastle upon Tyne East and Wallsend","nation":"England","region":"North East"}
+{"gss":"E14001379","name":"Newcastle upon Tyne North","nation":"England","region":"North East"}
+{"gss":"E14001380","name":"Newcastle-under-Lyme","nation":"England","region":"West Midlands"}
+{"gss":"E14001381","name":"Newton Abbot","nation":"England","region":"South West"}
+{"gss":"E14001382","name":"Newton Aycliffe and Spennymoor","nation":"England","region":"North East"}
+{"gss":"E14001383","name":"Normanton and Hemsworth","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001384","name":"North Bedfordshire","nation":"England","region":"Eastern"}
+{"gss":"E14001385","name":"North Cornwall","nation":"England","region":"South West"}
+{"gss":"E14001386","name":"North Cotswolds","nation":"England","region":"South West"}
+{"gss":"E14001387","name":"North Devon","nation":"England","region":"South West"}
+{"gss":"E14001388","name":"North Dorset","nation":"England","region":"South West"}
+{"gss":"E14001389","name":"North Durham","nation":"England","region":"North East"}
+{"gss":"E14001390","name":"North East Cambridgeshire","nation":"England","region":"Eastern"}
+{"gss":"E14001391","name":"North East Derbyshire","nation":"England","region":"East Midlands"}
+{"gss":"E14001392","name":"North East Hampshire","nation":"England","region":"South East"}
+{"gss":"E14001393","name":"North East Hertfordshire","nation":"England","region":"Eastern"}
+{"gss":"E14001394","name":"North East Somerset and Hanham","nation":"England","region":"South West"}
+{"gss":"E14001395","name":"North Herefordshire","nation":"England","region":"West Midlands"}
+{"gss":"E14001396","name":"North Norfolk","nation":"England","region":"Eastern"}
+{"gss":"E14001397","name":"North Northumberland","nation":"England","region":"North East"}
+{"gss":"E14001398","name":"North Shropshire","nation":"England","region":"West Midlands"}
+{"gss":"E14001399","name":"North Somerset","nation":"England","region":"South West"}
+{"gss":"E14001400","name":"North Warwickshire and Bedworth","nation":"England","region":"West Midlands"}
+{"gss":"E14001401","name":"North West Cambridgeshire","nation":"England","region":"Eastern"}
+{"gss":"E14001402","name":"North West Essex","nation":"England","region":"Eastern"}
+{"gss":"E14001403","name":"North West Hampshire","nation":"England","region":"South East"}
+{"gss":"E14001404","name":"North West Leicestershire","nation":"England","region":"East Midlands"}
+{"gss":"E14001405","name":"North West Norfolk","nation":"England","region":"Eastern"}
+{"gss":"E14001406","name":"Northampton North","nation":"England","region":"East Midlands"}
+{"gss":"E14001407","name":"Northampton South","nation":"England","region":"East Midlands"}
+{"gss":"E14001408","name":"Norwich North","nation":"England","region":"Eastern"}
+{"gss":"E14001409","name":"Norwich South","nation":"England","region":"Eastern"}
+{"gss":"E14001410","name":"Nottingham East","nation":"England","region":"East Midlands"}
+{"gss":"E14001411","name":"Nottingham North and Kimberley","nation":"England","region":"East Midlands"}
+{"gss":"E14001412","name":"Nottingham South","nation":"England","region":"East Midlands"}
+{"gss":"E14001413","name":"Nuneaton","nation":"England","region":"West Midlands"}
+{"gss":"E14001414","name":"Old Bexley and Sidcup","nation":"England","region":"London"}
+{"gss":"E14001415","name":"Oldham East and Saddleworth","nation":"England","region":"North West"}
+{"gss":"E14001416","name":"Oldham West, Chadderton and Royton","nation":"England","region":"North West"}
+{"gss":"E14001417","name":"Orpington","nation":"England","region":"London"}
+{"gss":"E14001418","name":"Ossett and Denby Dale","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001419","name":"Oxford East","nation":"England","region":"South East"}
+{"gss":"E14001420","name":"Oxford West and Abingdon","nation":"England","region":"South East"}
+{"gss":"E14001421","name":"Peckham","nation":"England","region":"London"}
+{"gss":"E14001422","name":"Pendle and Clitheroe","nation":"England","region":"North West"}
+{"gss":"E14001423","name":"Penistone and Stocksbridge","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001424","name":"Penrith and Solway","nation":"England","region":"North West"}
+{"gss":"E14001425","name":"Peterborough","nation":"England","region":"Eastern"}
+{"gss":"E14001426","name":"Plymouth Moor View","nation":"England","region":"South West"}
+{"gss":"E14001427","name":"Plymouth Sutton and Devonport","nation":"England","region":"South West"}
+{"gss":"E14001428","name":"Pontefract, Castleford and Knottingley","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001429","name":"Poole","nation":"England","region":"South West"}
+{"gss":"E14001430","name":"Poplar and Limehouse","nation":"England","region":"London"}
+{"gss":"E14001431","name":"Portsmouth North","nation":"England","region":"South East"}
+{"gss":"E14001432","name":"Portsmouth South","nation":"England","region":"South East"}
+{"gss":"E14001433","name":"Preston","nation":"England","region":"North West"}
+{"gss":"E14001434","name":"Putney","nation":"England","region":"London"}
+{"gss":"E14001435","name":"Queen's Park and Maida Vale","nation":"England","region":"London"}
+{"gss":"E14001436","name":"Rawmarsh and Conisbrough","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001437","name":"Rayleigh and Wickford","nation":"England","region":"Eastern"}
+{"gss":"E14001438","name":"Reading Central","nation":"England","region":"South East"}
+{"gss":"E14001439","name":"Reading West and Mid Berkshire","nation":"England","region":"South East"}
+{"gss":"E14001440","name":"Redcar","nation":"England","region":"North East"}
+{"gss":"E14001441","name":"Redditch","nation":"England","region":"West Midlands"}
+{"gss":"E14001442","name":"Reigate","nation":"England","region":"South East"}
+{"gss":"E14001443","name":"Ribble Valley","nation":"England","region":"North West"}
+{"gss":"E14001444","name":"Richmond and Northallerton","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001445","name":"Richmond Park","nation":"England","region":"London"}
+{"gss":"E14001446","name":"Rochdale","nation":"England","region":"North West"}
+{"gss":"E14001447","name":"Rochester and Strood","nation":"England","region":"South East"}
+{"gss":"E14001448","name":"Romford","nation":"England","region":"London"}
+{"gss":"E14001449","name":"Romsey and Southampton North","nation":"England","region":"South East"}
+{"gss":"E14001450","name":"Rossendale and Darwen","nation":"England","region":"North West"}
+{"gss":"E14001451","name":"Rother Valley","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001452","name":"Rotherham","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001453","name":"Rugby","nation":"England","region":"West Midlands"}
+{"gss":"E14001454","name":"Ruislip, Northwood and Pinner","nation":"England","region":"London"}
+{"gss":"E14001455","name":"Runcorn and Helsby","nation":"England","region":"North West"}
+{"gss":"E14001456","name":"Runnymede and Weybridge","nation":"England","region":"South East"}
+{"gss":"E14001457","name":"Rushcliffe","nation":"England","region":"East Midlands"}
+{"gss":"E14001458","name":"Rutland and Stamford","nation":"England","region":"East Midlands"}
+{"gss":"E14001459","name":"Salford","nation":"England","region":"North West"}
+{"gss":"E14001460","name":"Salisbury","nation":"England","region":"South West"}
+{"gss":"E14001461","name":"Scarborough and Whitby","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001462","name":"Scunthorpe","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001463","name":"Sefton Central","nation":"England","region":"North West"}
+{"gss":"E14001464","name":"Selby","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001465","name":"Sevenoaks","nation":"England","region":"South East"}
+{"gss":"E14001466","name":"Sheffield Brightside and Hillsborough","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001467","name":"Sheffield Central","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001468","name":"Sheffield Hallam","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001469","name":"Sheffield Heeley","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001470","name":"Sheffield South East","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001471","name":"Sherwood Forest","nation":"England","region":"East Midlands"}
+{"gss":"E14001472","name":"Shipley","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001473","name":"Shrewsbury","nation":"England","region":"West Midlands"}
+{"gss":"E14001474","name":"Sittingbourne and Sheppey","nation":"England","region":"South East"}
+{"gss":"E14001475","name":"Skipton and Ripon","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001476","name":"Sleaford and North Hykeham","nation":"England","region":"East Midlands"}
+{"gss":"E14001477","name":"Slough","nation":"England","region":"South East"}
+{"gss":"E14001478","name":"Smethwick","nation":"England","region":"West Midlands"}
+{"gss":"E14001479","name":"Solihull West and Shirley","nation":"England","region":"West Midlands"}
+{"gss":"E14001480","name":"South Basildon and East Thurrock","nation":"England","region":"Eastern"}
+{"gss":"E14001481","name":"South Cambridgeshire","nation":"England","region":"Eastern"}
+{"gss":"E14001482","name":"South Cotswolds","nation":"England","region":"South West"}
+{"gss":"E14001483","name":"South Derbyshire","nation":"England","region":"East Midlands"}
+{"gss":"E14001484","name":"South Devon","nation":"England","region":"South West"}
+{"gss":"E14001485","name":"South Dorset","nation":"England","region":"South West"}
+{"gss":"E14001486","name":"South East Cornwall","nation":"England","region":"South West"}
+{"gss":"E14001487","name":"South Holland and The Deepings","nation":"England","region":"East Midlands"}
+{"gss":"E14001488","name":"South Leicestershire","nation":"England","region":"East Midlands"}
+{"gss":"E14001489","name":"South Norfolk","nation":"England","region":"Eastern"}
+{"gss":"E14001490","name":"South Northamptonshire","nation":"England","region":"East Midlands"}
+{"gss":"E14001491","name":"South Ribble","nation":"England","region":"North West"}
+{"gss":"E14001492","name":"South Shields","nation":"England","region":"North East"}
+{"gss":"E14001493","name":"South Shropshire","nation":"England","region":"West Midlands"}
+{"gss":"E14001494","name":"South Suffolk","nation":"England","region":"Eastern"}
+{"gss":"E14001495","name":"South West Devon","nation":"England","region":"South West"}
+{"gss":"E14001496","name":"South West Hertfordshire","nation":"England","region":"Eastern"}
+{"gss":"E14001497","name":"South West Norfolk","nation":"England","region":"Eastern"}
+{"gss":"E14001498","name":"South West Wiltshire","nation":"England","region":"South West"}
+{"gss":"E14001499","name":"Southampton Itchen","nation":"England","region":"South East"}
+{"gss":"E14001500","name":"Southampton Test","nation":"England","region":"South East"}
+{"gss":"E14001501","name":"Southend East and Rochford","nation":"England","region":"Eastern"}
+{"gss":"E14001502","name":"Southend West and Leigh","nation":"England","region":"Eastern"}
+{"gss":"E14001503","name":"Southgate and Wood Green","nation":"England","region":"London"}
+{"gss":"E14001504","name":"Southport","nation":"England","region":"North West"}
+{"gss":"E14001505","name":"Spelthorne","nation":"England","region":"South East"}
+{"gss":"E14001506","name":"Spen Valley","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001507","name":"St Albans","nation":"England","region":"Eastern"}
+{"gss":"E14001508","name":"St Austell and Newquay","nation":"England","region":"South West"}
+{"gss":"E14001509","name":"St Helens North","nation":"England","region":"North West"}
+{"gss":"E14001510","name":"St Helens South and Whiston","nation":"England","region":"North West"}
+{"gss":"E14001511","name":"St Ives","nation":"England","region":"South West"}
+{"gss":"E14001512","name":"St Neots and Mid Cambridgeshire","nation":"England","region":"Eastern"}
+{"gss":"E14001513","name":"Stafford","nation":"England","region":"West Midlands"}
+{"gss":"E14001514","name":"Staffordshire Moorlands","nation":"England","region":"West Midlands"}
+{"gss":"E14001515","name":"Stalybridge and Hyde","nation":"England","region":"North West"}
+{"gss":"E14001516","name":"Stevenage","nation":"England","region":"Eastern"}
+{"gss":"E14001517","name":"Stockport","nation":"England","region":"North West"}
+{"gss":"E14001518","name":"Stockton North","nation":"England","region":"North East"}
+{"gss":"E14001519","name":"Stockton West","nation":"England","region":"North East"}
+{"gss":"E14001520","name":"Stoke-on-Trent Central","nation":"England","region":"West Midlands"}
+{"gss":"E14001521","name":"Stoke-on-Trent North","nation":"England","region":"West Midlands"}
+{"gss":"E14001522","name":"Stoke-on-Trent South","nation":"England","region":"West Midlands"}
+{"gss":"E14001523","name":"Stone, Great Wyrley and Penkridge","nation":"England","region":"West Midlands"}
+{"gss":"E14001524","name":"Stourbridge","nation":"England","region":"West Midlands"}
+{"gss":"E14001525","name":"Stratford and Bow","nation":"England","region":"London"}
+{"gss":"E14001526","name":"Stratford-on-Avon","nation":"England","region":"West Midlands"}
+{"gss":"E14001527","name":"Streatham and Croydon North","nation":"England","region":"London"}
+{"gss":"E14001528","name":"Stretford and Urmston","nation":"England","region":"North West"}
+{"gss":"E14001529","name":"Stroud","nation":"England","region":"South West"}
+{"gss":"E14001530","name":"Suffolk Coastal","nation":"England","region":"Eastern"}
+{"gss":"E14001531","name":"Sunderland Central","nation":"England","region":"North East"}
+{"gss":"E14001532","name":"Surrey Heath","nation":"England","region":"South East"}
+{"gss":"E14001533","name":"Sussex Weald","nation":"England","region":"South East"}
+{"gss":"E14001534","name":"Sutton and Cheam","nation":"England","region":"London"}
+{"gss":"E14001535","name":"Sutton Coldfield","nation":"England","region":"West Midlands"}
+{"gss":"E14001536","name":"Swindon North","nation":"England","region":"South West"}
+{"gss":"E14001537","name":"Swindon South","nation":"England","region":"South West"}
+{"gss":"E14001538","name":"Tamworth","nation":"England","region":"West Midlands"}
+{"gss":"E14001539","name":"Tatton","nation":"England","region":"North West"}
+{"gss":"E14001540","name":"Taunton and Wellington","nation":"England","region":"South West"}
+{"gss":"E14001541","name":"Telford","nation":"England","region":"West Midlands"}
+{"gss":"E14001542","name":"Tewkesbury","nation":"England","region":"South West"}
+{"gss":"E14001543","name":"The Wrekin","nation":"England","region":"West Midlands"}
+{"gss":"E14001544","name":"Thirsk and Malton","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001545","name":"Thornbury and Yate","nation":"England","region":"South West"}
+{"gss":"E14001546","name":"Thurrock","nation":"England","region":"Eastern"}
+{"gss":"E14001547","name":"Tipton and Wednesbury","nation":"England","region":"West Midlands"}
+{"gss":"E14001548","name":"Tiverton and Minehead","nation":"England","region":"South West"}
+{"gss":"E14001549","name":"Tonbridge","nation":"England","region":"South East"}
+{"gss":"E14001550","name":"Tooting","nation":"England","region":"London"}
+{"gss":"E14001551","name":"Torbay","nation":"England","region":"South West"}
+{"gss":"E14001552","name":"Torridge and Tavistock","nation":"England","region":"South West"}
+{"gss":"E14001553","name":"Tottenham","nation":"England","region":"London"}
+{"gss":"E14001554","name":"Truro and Falmouth","nation":"England","region":"South West"}
+{"gss":"E14001555","name":"Tunbridge Wells","nation":"England","region":"South East"}
+{"gss":"E14001556","name":"Twickenham","nation":"England","region":"London"}
+{"gss":"E14001557","name":"Tynemouth","nation":"England","region":"North East"}
+{"gss":"E14001558","name":"Uxbridge and South Ruislip","nation":"England","region":"London"}
+{"gss":"E14001559","name":"Vauxhall and Camberwell Green","nation":"England","region":"London"}
+{"gss":"E14001560","name":"Wakefield and Rothwell","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001561","name":"Wallasey","nation":"England","region":"North West"}
+{"gss":"E14001562","name":"Walsall and Bloxwich","nation":"England","region":"West Midlands"}
+{"gss":"E14001563","name":"Walthamstow","nation":"England","region":"London"}
+{"gss":"E14001564","name":"Warrington North","nation":"England","region":"North West"}
+{"gss":"E14001565","name":"Warrington South","nation":"England","region":"North West"}
+{"gss":"E14001566","name":"Warwick and Leamington","nation":"England","region":"West Midlands"}
+{"gss":"E14001567","name":"Washington and Gateshead South","nation":"England","region":"North East"}
+{"gss":"E14001568","name":"Watford","nation":"England","region":"Eastern"}
+{"gss":"E14001569","name":"Waveney Valley","nation":"England","region":"Eastern"}
+{"gss":"E14001570","name":"Weald of Kent","nation":"England","region":"South East"}
+{"gss":"E14001571","name":"Wellingborough and Rushden","nation":"England","region":"East Midlands"}
+{"gss":"E14001572","name":"Wells and Mendip Hills","nation":"England","region":"South West"}
+{"gss":"E14001573","name":"Welwyn Hatfield","nation":"England","region":"Eastern"}
+{"gss":"E14001574","name":"West Bromwich","nation":"England","region":"West Midlands"}
+{"gss":"E14001575","name":"West Dorset","nation":"England","region":"South West"}
+{"gss":"E14001576","name":"West Ham and Beckton","nation":"England","region":"London"}
+{"gss":"E14001577","name":"West Lancashire","nation":"England","region":"North West"}
+{"gss":"E14001578","name":"West Suffolk","nation":"England","region":"Eastern"}
+{"gss":"E14001579","name":"West Worcestershire","nation":"England","region":"West Midlands"}
+{"gss":"E14001580","name":"Westmorland and Lonsdale","nation":"England","region":"North West"}
+{"gss":"E14001581","name":"Weston-super-Mare","nation":"England","region":"South West"}
+{"gss":"E14001582","name":"Wetherby and Easingwold","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001583","name":"Whitehaven and Workington","nation":"England","region":"North West"}
+{"gss":"E14001584","name":"Widnes and Halewood","nation":"England","region":"North West"}
+{"gss":"E14001585","name":"Wigan","nation":"England","region":"North West"}
+{"gss":"E14001586","name":"Wimbledon","nation":"England","region":"London"}
+{"gss":"E14001587","name":"Winchester","nation":"England","region":"South East"}
+{"gss":"E14001588","name":"Windsor","nation":"England","region":"South East"}
+{"gss":"E14001589","name":"Wirral West","nation":"England","region":"North West"}
+{"gss":"E14001590","name":"Witham","nation":"England","region":"Eastern"}
+{"gss":"E14001591","name":"Witney","nation":"England","region":"South East"}
+{"gss":"E14001592","name":"Woking","nation":"England","region":"South East"}
+{"gss":"E14001593","name":"Wokingham","nation":"England","region":"South East"}
+{"gss":"E14001594","name":"Wolverhampton North East","nation":"England","region":"West Midlands"}
+{"gss":"E14001595","name":"Wolverhampton South East","nation":"England","region":"West Midlands"}
+{"gss":"E14001596","name":"Wolverhampton West","nation":"England","region":"West Midlands"}
+{"gss":"E14001597","name":"Worcester","nation":"England","region":"West Midlands"}
+{"gss":"E14001598","name":"Worsley and Eccles","nation":"England","region":"North West"}
+{"gss":"E14001599","name":"Worthing West","nation":"England","region":"South East"}
+{"gss":"E14001600","name":"Wycombe","nation":"England","region":"South East"}
+{"gss":"E14001601","name":"Wyre Forest","nation":"England","region":"West Midlands"}
+{"gss":"E14001602","name":"Wythenshawe and Sale East","nation":"England","region":"North West"}
+{"gss":"E14001603","name":"Yeovil","nation":"England","region":"South West"}
+{"gss":"E14001604","name":"York Central","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"E14001605","name":"York Outer","nation":"England","region":"Yorkshire and the Humber"}
+{"gss":"N05000001","name":"Belfast East","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"N05000002","name":"Belfast North","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"N05000003","name":"Belfast South and Mid Down","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"N05000004","name":"Belfast West","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"N05000005","name":"East Antrim","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"N05000006","name":"East Londonderry","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"N05000007","name":"Fermanagh and South Tyrone","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"N05000008","name":"Foyle","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"N05000009","name":"Lagan Valley","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"N05000010","name":"Mid Ulster","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"N05000011","name":"Newry and Armagh","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"N05000012","name":"North Antrim","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"N05000013","name":"North Down","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"N05000014","name":"South Antrim","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"N05000015","name":"South Down","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"N05000016","name":"Strangford","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"N05000017","name":"Upper Bann","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"N05000018","name":"West Tyrone","nation":"Northern Ireland","region":"Northern Ireland"}
+{"gss":"S14000021","name":"East Renfrewshire","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000027","name":"Na h-Eileanan an Iar","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000045","name":"Midlothian","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000048","name":"North Ayrshire and Arran","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000051","name":"Orkney and Shetland","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000060","name":"Aberdeen North","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000061","name":"Aberdeen South","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000062","name":"Aberdeenshire North and Moray East","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000063","name":"Airdrie and Shotts","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000064","name":"Alloa and Grangemouth","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000065","name":"Angus and Perthshire Glens","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000066","name":"Arbroath and Broughty Ferry","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000067","name":"Argyll, Bute and South Lochaber","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000068","name":"Bathgate and Linlithgow","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000069","name":"Caithness, Sutherland and Easter Ross","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000070","name":"Coatbridge and Bellshill","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000071","name":"Cowdenbeath and Kirkcaldy","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000072","name":"Cumbernauld and Kirkintilloch","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000073","name":"Dumfries and Galloway","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000074","name":"Dumfriesshire, Clydesdale and Tweeddale","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000075","name":"Dundee Central","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000076","name":"Dunfermline and Dollar","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000077","name":"East Kilbride and Strathaven","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000078","name":"Edinburgh East and Musselburgh","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000079","name":"Edinburgh North and Leith","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000080","name":"Edinburgh South","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000081","name":"Edinburgh South West","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000082","name":"Edinburgh West","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000083","name":"Falkirk","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000084","name":"Glasgow East","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000085","name":"Glasgow North","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000086","name":"Glasgow North East","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000087","name":"Glasgow South","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000088","name":"Glasgow South West","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000089","name":"Glasgow West","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000090","name":"Glenrothes and Mid Fife","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000091","name":"Gordon and Buchan","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000092","name":"Hamilton and Clyde Valley","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000093","name":"Inverclyde and Renfrewshire West","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000094","name":"Inverness, Skye and West Ross-shire","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000095","name":"Livingston","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000096","name":"Lothian East","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000097","name":"Mid Dunbartonshire","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000098","name":"Moray West, Nairn and Strathspey","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000099","name":"Motherwell, Wishaw and Carluke","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000100","name":"North East Fife","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000101","name":"Paisley and Renfrewshire North","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000102","name":"Paisley and Renfrewshire South","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000103","name":"Perth and Kinross-shire","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000104","name":"Rutherglen","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000105","name":"Stirling and Strathallan","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000106","name":"West Dunbartonshire","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000107","name":"Ayr, Carrick and Cumnock","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000108","name":"Berwickshire, Roxburgh and Selkirk","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000109","name":"Central Ayrshire","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000110","name":"Kilmarnock and Loudoun","nation":"Scotland","region":"Scotland"}
+{"gss":"S14000111","name":"West Aberdeenshire and Kincardine","nation":"Scotland","region":"Scotland"}
+{"gss":"W07000081","name":"Aberafan Maesteg","nation":"Wales","region":"Wales"}
+{"gss":"W07000082","name":"Alyn and Deeside","nation":"Wales","region":"Wales"}
+{"gss":"W07000083","name":"Bangor Aberconwy","nation":"Wales","region":"Wales"}
+{"gss":"W07000084","name":"Blaenau Gwent and Rhymney","nation":"Wales","region":"Wales"}
+{"gss":"W07000085","name":"Brecon, Radnor and Cwm Tawe","nation":"Wales","region":"Wales"}
+{"gss":"W07000086","name":"Bridgend","nation":"Wales","region":"Wales"}
+{"gss":"W07000087","name":"Caerfyrddin","nation":"Wales","region":"Wales"}
+{"gss":"W07000088","name":"Caerphilly","nation":"Wales","region":"Wales"}
+{"gss":"W07000089","name":"Cardiff East","nation":"Wales","region":"Wales"}
+{"gss":"W07000090","name":"Cardiff North","nation":"Wales","region":"Wales"}
+{"gss":"W07000091","name":"Cardiff South and Penarth","nation":"Wales","region":"Wales"}
+{"gss":"W07000092","name":"Cardiff West","nation":"Wales","region":"Wales"}
+{"gss":"W07000093","name":"Ceredigion Preseli","nation":"Wales","region":"Wales"}
+{"gss":"W07000094","name":"Clwyd East","nation":"Wales","region":"Wales"}
+{"gss":"W07000095","name":"Clwyd North","nation":"Wales","region":"Wales"}
+{"gss":"W07000096","name":"Dwyfor Meirionnydd","nation":"Wales","region":"Wales"}
+{"gss":"W07000097","name":"Gower","nation":"Wales","region":"Wales"}
+{"gss":"W07000098","name":"Llanelli","nation":"Wales","region":"Wales"}
+{"gss":"W07000099","name":"Merthyr Tydfil and Aberdare","nation":"Wales","region":"Wales"}
+{"gss":"W07000100","name":"Mid and South Pembrokeshire","nation":"Wales","region":"Wales"}
+{"gss":"W07000101","name":"Monmouthshire","nation":"Wales","region":"Wales"}
+{"gss":"W07000102","name":"Montgomeryshire and Glyndŵr","nation":"Wales","region":"Wales"}
+{"gss":"W07000103","name":"Neath and Swansea East","nation":"Wales","region":"Wales"}
+{"gss":"W07000104","name":"Newport East","nation":"Wales","region":"Wales"}
+{"gss":"W07000105","name":"Newport West and Islwyn","nation":"Wales","region":"Wales"}
+{"gss":"W07000106","name":"Pontypridd","nation":"Wales","region":"Wales"}
+{"gss":"W07000107","name":"Rhondda and Ogmore","nation":"Wales","region":"Wales"}
+{"gss":"W07000108","name":"Swansea West","nation":"Wales","region":"Wales"}
+{"gss":"W07000109","name":"Torfaen","nation":"Wales","region":"Wales"}
+{"gss":"W07000110","name":"Vale of Glamorgan","nation":"Wales","region":"Wales"}
+{"gss":"W07000111","name":"Wrexham","nation":"Wales","region":"Wales"}
+{"gss":"W07000112","name":"Ynys Môn","nation":"Wales","region":"Wales"}

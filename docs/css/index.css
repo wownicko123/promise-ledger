@@ -1,0 +1,102 @@
+/* Promise ledger, main page only: the few things site.css does not have. */
+
+/* filter bar: four player controls here, not five, and seven filters that share one row on a wide screen */
+@media(min-width:861px){#filters .player{grid-template-columns:auto minmax(120px,1fr) auto auto}}
+#filters .player output{min-width:6.4em;text-align:right;font-size:18px}
+#play{min-width:150px}
+#filters .row{gap:8px}
+#filters select{font-size:15px;padding:0 8px}
+#filters .mini{padding:0 10px}
+#filters .row .seg button{padding:0 10px}
+#gov{width:158px}#party{width:116px}#topic{width:120px}#by{width:128px}#from{width:116px}#to{width:102px}
+.seg button:disabled,.mini:disabled{opacity:.38;cursor:not-allowed}
+.mini:disabled{pointer-events:none}
+.panel input[type=search]{flex:1 1 220px;max-width:340px}
+
+/* eight number tiles: one row on a wide screen, then four by two, then two by four */
+#stats{grid-template-columns:repeat(8,minmax(0,1fr))}
+#stats .stat{padding:12px 14px}
+#stats .stat small{display:block;font-size:12px;color:var(--haze);margin-top:2px}
+@media(max-width:1099px){#stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){#stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* blocks set side by side start at the top, whatever the height of their neighbour */
+.two>.sub,.split>.sub{align-content:start}
+
+/* an empty panel does not hold a chart's height open */
+.plot.is-empty{height:auto!important;max-height:none!important}
+
+/* promise walls */
+#walllegend{display:grid;gap:6px}
+#walllegend .chip{white-space:normal}
+.ctry{margin-top:10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--gold)!important;font-size:12px!important;letter-spacing:.14em!important;text-transform:uppercase}
+.ctry:first-child{margin-top:0}
+.wallrow .side{display:grid;gap:3px;align-content:start}
+.wallrow .dot{margin-right:6px}
+.wallrow .body{display:grid;gap:8px;align-content:start}
+.sharerow{display:flex;gap:10px;align-items:center}
+.sharerow .share{flex:1 1 0}
+.how{font-size:13px!important;max-width:none!important}
+.how a{color:var(--ice)}
+/* a round mark is an AI assessment; a square one is a tracker's rating or a promise still waiting */
+.wall button.ai-set{border-radius:50%}
+#walls .none{font-size:14px;padding:10px 0;border-top:1px solid #171d36;max-width:none}
+
+/* a line of text that opens a record */
+.linkish{font:inherit;color:var(--ice);background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(217,178,95,.55);text-underline-offset:.22em}
+.linkish:hover{text-decoration-color:var(--gold)}
+tr[data-open]{cursor:pointer}
+tr[data-open]:hover td{background:rgba(125,146,255,.06)}
+#results table{font-size:14px}
+#results td{padding:7px 14px 7px 0}
+#results td small{font-size:12px}
+#results td:nth-child(2),#results td:nth-child(5){min-width:150px}
+#results td:nth-child(3){min-width:260px}
+#searchcount{font-size:14px}
+.changes td{font-size:14px;padding:7px 12px 7px 0}
+.changes .chip{white-space:normal}
+.changes th:nth-child(2){width:42%}.changes th:nth-child(5){width:15%}
+
+/* labelled bars made of plain HTML, so each label can be a link and carry a party dot */
+.hbars,.mix{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.hbars li,.mix li{display:grid;grid-template-columns:minmax(110px,40%) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;line-height:1.25}
+.hbars .nm,.mix .nm{display:flex;gap:8px;align-items:baseline;color:var(--ice);overflow:hidden}
+.hbars .nm span,.hbars .nm a,.mix .nm span,.mix .nm a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:.28em}
+.hbars .dot,.mix .dot{align-self:center}
+.hbars .nodot,.mix .nodot{width:9px;flex:none}
+.hbars .track{height:12px;display:block}
+.hbars .track i{display:block;height:100%;min-width:2px;background:var(--c1);border-radius:0 4px 4px 0}
+.hbars .val,.mix .val{font-variant-numeric:tabular-nums;color:var(--ice);min-width:3.2em;text-align:right}
+.hbars .val small{color:var(--haze);font-size:12px}
+
+/* rating mix: one row for each claimant, in a box that scrolls when the list is long */
+.mixbox{max-height:742px;overflow-y:auto;border-top:1px solid #171d36;border-bottom:1px solid #171d36;padding:6px 8px 6px 0}
+.mix{gap:6px}
+.mix .share.thin{height:12px}
+
+/* promise against the numbers */
+.quote{margin:0;padding:10px 14px;border-left:2px solid var(--gold);background:rgba(217,178,95,.05);color:var(--ice);font-size:16px;max-width:54em}
+#pairfacts .src{font-size:14px;max-width:none}
+#pairgrid .card{gap:8px}
+#pairgrid .card b{display:block;font-size:14px;line-height:1.35}
+#pairgrid .card span{font-size:13px;line-height:1.35}
+.spark{display:block;width:100%;height:46px;overflow:visible}
+
+/* fact-checker table, the map's neighbours, the source table */
+#checkers td:last-child{min-width:150px;width:42%;vertical-align:middle;padding-right:0}
+#gostatelab{max-width:260px}
+.failed{color:var(--ice);font-weight:600}
+
+@media(max-width:860px){
+  #filters select{max-width:100%;flex:1 1 150px}
+  #gov,#party,#topic,#by,#from,#to{width:auto}
+  #filters .player output{font-size:16px;min-width:5.6em}
+  .sharerow{flex-wrap:wrap;gap:6px}
+  .sharerow .share{flex:1 1 100%}
+  .wallrow .share span{padding:0 2px;font-size:10.5px;letter-spacing:-.02em}
+  .hbars li,.mix li{grid-template-columns:minmax(0,1fr) auto}
+  .hbars .track,.mix .share{grid-column:1/-1;order:3}
+  .mixbox{max-height:520px}
+  #checkers td:last-child{min-width:104px;width:34%}
+  #results td:nth-child(3){min-width:200px}
+}

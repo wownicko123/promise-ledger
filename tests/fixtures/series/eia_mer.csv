@@ -1,0 +1,107 @@
+"MSN","YYYYMM","Value","Column_Order","Description","Unit"
+PAPRP48,202501,13000.000,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202502,13009.500,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202503,13019.000,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202504,13028.500,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202505,13038.000,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202506,13047.500,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202507,13057.000,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202508,13066.500,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202509,13076.000,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202510,13085.500,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202511,13095.000,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202512,13104.500,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202513,13057.000,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202601,13114.000,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202602,13123.500,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202603,13133.000,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202604,13142.500,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202605,13152.000,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202606,13161.500,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202607,13171.000,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRP48,202608,13180.500,1,"Crude Oil Production, 48 States",Thousand Barrels per Day
+PAPRPUS,202501,13400.000,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202502,13411.250,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202503,13422.500,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202504,13433.750,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202505,13445.000,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202506,13456.250,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202507,13467.500,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202508,13478.750,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202509,13490.000,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202510,13501.250,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202511,13512.500,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202512,13523.750,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202513,13661.934,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202601,13535.000,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202602,13546.250,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202603,13557.500,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202604,13568.750,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202605,13580.000,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202606,13591.250,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202607,13602.500,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202608,13850.419,3,"Crude Oil Production, Total",Thousand Barrels per Day
+PAPRPUS,202609,Not Available,3,"Crude Oil Production, Total",Thousand Barrels per Day
+"ELETPUS","202501","340000.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202502","341500.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202503","343000.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202504","344500.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202505","346000.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202506","347500.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202507","349000.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202508","350500.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202509","352000.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202510","353500.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202511","355000.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202512","356500.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+ELETPUS,202513,349000.000,13,"Electricity Net Generation Total (including from sources not shown), All Sectors",Million Kilowatthours
+"ELETPUS","202601","358000.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202602","359500.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202603","361000.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202604","362500.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202605","364000.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202606","365500.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202607","367000.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"ELETPUS","202608","368500.000","13","Electricity Net Generation Total (including from sources not shown), All Sectors","Million Kilowatthours"
+"TETCEUS","202501","400.000","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202502","401.500","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202503","403.000","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202504","404.500","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202505","406.000","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202506","407.500","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202507","409.000","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202508","410.500","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202509","412.000","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202510","413.500","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202511","415.000","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202512","416.500","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+TETCEUS,202513,409.000,14,"Total Energy CO2 Emissions",Million Metric Tons of Carbon Dioxide
+"TETCEUS","202601","418.000","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202602","419.500","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202603","421.000","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202604","422.500","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202605","424.000","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202606","425.500","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202607","427.000","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"TETCEUS","202608","428.500","14","Total Energy CO2 Emissions","Million Metric Tons of Carbon Dioxide"
+"ESRCUUS","202501","16.200","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202502","16.300","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202503","16.400","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202504","16.500","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202505","16.600","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202506","16.700","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202507","16.800","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202508","16.900","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202509","17.000","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202510","17.100","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202511","17.200","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202512","17.300","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+ESRCUUS,202513,16.800,1,"Average Price of Electricity to Ultimate Customers, Residential",Cents per Kilowatthour, Including Taxes
+"ESRCUUS","202601","17.400","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202602","17.500","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202603","17.600","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202604","17.700","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202605","17.800","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202606","18.34","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202607","18.000","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"
+"ESRCUUS","202608","18.100","1","Average Price of Electricity to Ultimate Customers, Residential","Cents per Kilowatthour, Including Taxes"

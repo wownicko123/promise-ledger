@@ -1,0 +1,14 @@
+# What the pipeline needs to run. Ranges, not exact pins: each allows fixes within the major version
+# that was tested, and stops at the next major version, which may change behaviour.
+#
+#   pip install -r pipeline/requirements.txt
+#
+# Tests also need pytest (pip install pytest). The optional AI steps list their own needs in AI.md.
+
+requests>=2.32,<3            # polite HTTP in common.py
+PyYAML>=6.0.1,<7             # the files under pipeline/config/
+ijson>=3.3,<4                # reads the 210 MB fact-check feed as a stream (factchecks.py)
+python-dateutil>=2.9,<3      # dates as trackers print them
+beautifulsoup4>=4.12,<5      # HTML tables published by trackers
+lxml>=5.2,<7                 # the parser beautifulsoup4 uses
+pypdf>=6,<8                  # reads a PDF manifesto so ai_apply.py can confirm a quoted promise is really in it

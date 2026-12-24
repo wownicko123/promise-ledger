@@ -1,0 +1,44 @@
+{
+ "generated": "2026-12-24T06:59:37Z",
+ "sources": {
+  "promise register": {
+   "ok": true,
+   "ran": "2026-12-24T06:59:37Z",
+   "last_success": "2026-12-24T06:59:37Z",
+   "error": "",
+   "fetched": 27,
+   "new": 0,
+   "rating_changes": 0,
+   "held": 27,
+   "pairs": 0,
+   "pairs_waiting": [
+    "us-trump1-gdp-growth-4pct: no series chosen yet",
+    "us-trump1-25m-jobs-decade: series us-nonfarm-payroll-jobs-since-jan-2017 has not been downloaded",
+    "us-trump1-federal-debt-zero-8yrs: series us-federal-debt-total-millions has not been downloaded",
+    "us-biden-100m-shots-100-days: no series chosen yet",
+    "us-biden-min-wage-15: no series chosen yet",
+    "us-biden-70pct-adults-one-dose: no series chosen yet",
+    "us-biden-emissions-50pct-2030: no series chosen yet",
+    "us-trump2-energy-prices-half: series us-cpi-energy-change-since-jan-2025 has not been downloaded",
+    "us-trump2-gasoline-below-2: no series chosen yet",
+    "us-trump2-mortgage-rate-3pct: series us-mortgage-rate-30yr-fixed has not been downloaded",
+    "uk-may-net-migration-below-100k: no series chosen yet",
+    "uk-may-balanced-budget-mid-2020s: series uk-public-sector-net-borrowing-financial-year has not been downloaded",
+    "uk-may-million-homes-2020: no series chosen yet",
+    "uk-may-rd-2-4pct-gdp: no series chosen yet",
+    "uk-johnson-50000-nurses: no series chosen yet",
+    "uk-johnson-20000-police: no series chosen yet",
+    "uk-johnson-300k-homes-a-year: no series chosen yet",
+    "uk-johnson-debt-lower-end-parliament: series uk-public-sector-net-debt-pct-gdp has not been downloaded",
+    "uk-sunak-halve-inflation: series uk-cpi-annual-rate has not been downloaded",
+    "uk-sunak-grow-economy: series uk-gdp-growth-quarterly has not been downloaded",
+    "uk-sunak-debt-falling: series uk-public-sector-net-debt-pct-gdp has not been downloaded",
+    "uk-sunak-nhs-waiting-lists-fall: no series chosen yet",
+    "uk-labour-1-5m-homes: no series chosen yet",
+    "uk-labour-92pct-18-weeks: no series chosen yet",
+    "uk-labour-13000-neighbourhood-police: no series chosen yet",
+    "uk-labour-living-standards-rhdi: series uk-real-household-disposable-income-per-head has not been downloaded"
+   ]
+  }
+ }
+}

@@ -1,0 +1,110 @@
+# The fact-checkers whose published ratings the ledger accepts.
+#
+# Fact-check metadata reaches the ledger only through the two channels fact-checkers themselves use to
+# publish it for reuse (the Data Commons ClaimReview feed and the Google Fact Check Tools API). A record
+# from either channel is kept only if the web address of the review is on one of the sites listed here.
+# Everything else is skipped and counted in the run report, where the commonest unlisted sites are named.
+#
+# Each entry:
+#   name         how the fact-checker is named on the site. Taken from here, never from the record,
+#                so the spelling is the same everywhere.
+#   sites        domains the review may be on. "example.org" also covers www.example.org and any other
+#                subdomain; upper or lower case makes no difference. Never list a bare suffix like "co.uk".
+#   country      US or UK: which country's politics this fact-checker mainly covers.
+#   note         why it is here and what is known about its ratings.
+#   uk_sections  optional. Folder names in the review's address that mark it as UK coverage for a
+#                fact-checker that is otherwise filed under the US. Whole folder names only:
+#                /world/uk/story matches "uk"; /article/uk-factcheck-story does not.
+#
+# To add a fact-checker: add an entry, then add its rating words to labels.yml if it uses a fixed scale.
+
+checkers:
+
+  # ---- United States
+  - name: PolitiFact
+    sites: [politifact.com]
+    country: US
+    note: >-
+      Truth-O-Meter scale (True to Pants on Fire). Seen in Google's index of ClaimReview records.
+      Records after its 2026 move to a new platform may be missing from both channels.
+
+  - name: FactCheck.org
+    sites: [factcheck.org]
+    country: US
+    note: Annenberg Public Policy Center. Writes its findings in prose and uses no fixed scale.
+
+  - name: The Washington Post Fact Checker
+    sites: [washingtonpost.com]
+    country: US
+    note: >-
+      Pinocchio scale. The column's lead writer left in July 2025, so recent records may be few.
+      Its labels are not yet mapped in labels.yml (the list has not been confirmed).
+
+  - name: Snopes
+    sites: [snopes.com]
+    country: US
+    note: Covers politics and much else. Only its plain True-to-False labels are mapped in labels.yml.
+
+  - name: AP Fact Check
+    sites: [apnews.com]
+    country: US
+    uk_sections: [uk, united-kingdom]
+    note: Associated Press. Filed under the US unless the review's address is in a UK section.
+
+  - name: Reuters Fact Check
+    sites: [reuters.com]
+    country: US
+    uk_sections: [uk, united-kingdom]
+    note: >-
+      Filed under the US unless the review's address is in a UK section. Older Reuters addresses
+      that merely begin "uk-factcheck-" are not a UK section: that prefix was used for US stories too.
+
+  - name: USA Today
+    sites: [usatoday.com]
+    country: US
+    note: USA Today's fact-check desk.
+
+  - name: Lead Stories
+    sites: [leadstories.com]
+    country: US
+    note: Checks viral claims, many of them about US politics.
+
+  - name: Check Your Fact
+    sites: [checkyourfact.com]
+    country: US
+    note: Checks viral and political claims in the US.
+
+  - name: CNN
+    sites: [cnn.com]
+    country: US
+    note: CNN Facts First. No fixed scale.
+
+  # ---- United Kingdom
+  - name: Full Fact
+    sites: [fullfact.org]
+    country: UK
+    note: >-
+      Writes each verdict as a sentence or two, with no fixed scale, so its records show the verdict's
+      opening words and "No rating given". Seen in Google's index of ClaimReview records.
+
+  - name: Channel 4 FactCheck
+    sites: [channel4.com]
+    country: UK
+    note: Channel 4 News. No fixed scale; a handful of checks a year.
+
+  - name: BBC
+    sites: [bbc.co.uk, bbc.com]
+    country: UK
+    note: BBC Verify, earlier Reality Check. No fixed scale.
+
+  - name: The Ferret Fact Service
+    sites: [theferret.scot]
+    country: UK
+    note: Scotland. Scale True, Mostly True, Half True, Mostly False, False, FFS!, Unsupported.
+
+  - name: FactCheckNI
+    sites: [factcheckni.org]
+    country: UK
+    note: >-
+      Northern Ireland. Scale Accurate, Accurate with considerations, Inaccurate with considerations,
+      Inaccurate, Unsubstantiated, Mixture, It's complicated.

@@ -1,0 +1,26 @@
+# Names that are tied to one person by hand, whatever country or place a record names.
+# Use this for nicknames the roster does not record ("Liz Truss" is Elizabeth Truss) and for heads of the
+# devolved governments, who are checked across the UK. Each line was checked against the roster: the id on the
+# right is the only person there with that name. A line whose id is not in the roster is ignored.
+#
+# To switch a name OFF, give it no id:
+#     Some Name:
+# That name is then never linked to anyone. Use it when a candidate, commentator or private person who is not in
+# the roster shares a full name with someone who is, so their words cannot land on the office-holder's page.
+# "Jr.", "Sr.", "II" and the like are part of the name here: "X Jr." and "X" are separate lines.
+Arlene Foster: uk:13790
+Carwyn Jones: uk:26155
+Emma Little-Pengelly: uk:25452
+Humza Yousaf: uk:25119
+John Swinney: uk:10581
+Liz Truss: uk:24941
+Mark Drakeford: uk:26140
+Michelle O'Neill: uk:13915
+Nicola Sturgeon: uk:14105
+Paul Givan: uk:24972
+Rhun ap Iorwerth: uk:26165
+Vaughan Gething: uk:26184
+# The roster lists President Biden without the "Jr." that official documents print.
+Joseph R. Biden Jr.: us:B000444
+Joseph Biden Jr.: us:B000444
+Joe Biden Jr.: us:B000444

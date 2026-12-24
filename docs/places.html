@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Places · Promise ledger</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Who represents every US state and county and every UK nation and constituency, with the fact-checked claims and recorded promises tied to each place.">
+<meta name="theme-color" content="#04050b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%2304050b'/%3E%3Cpath d='M6 5h16v18H6z' fill='none' stroke='%23d9b25f' stroke-width='1.6'/%3E%3Cpath d='M10 10h8M10 14h8M10 18h5' fill='none' stroke='%23d9b25f' stroke-width='1.6'/%3E%3Ccircle cx='20.5' cy='19' r='2.6' fill='%23d9b25f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css?v=20261224-1">
+<link rel="stylesheet" href="css/places.css?v=20261224-1">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas><div class="shade"></div>
+<header class="top"></header>
+<main id="top"><div class="wrap">
+  <section class="head">
+    <h1>Places</h1>
+    <p class="lede">Who holds office in each US state and county and each UK nation and constituency, with the fact-checked claims and recorded promises tied to them.</p>
+    <p class="asof" id="asof"></p>
+    <div class="row"><div class="seg" role="group" aria-label="Country" data-k="country"><button data-v="US">United States</button><button data-v="UK">United Kingdom</button></div></div>
+  </section>
+  <div id="preview" class="note" hidden>These records were invented to test the page. None of them is real.</div>
+  <div class="stack">
+
+  <!-- ===================== United States ===================== -->
+  <div class="stack" id="us">
+
+    <section class="panel" id="usmap">
+      <h2 id="ustitle">What is on record, state by state</h2>
+      <p id="usnote"></p>
+      <div class="row"><div class="seg" role="group" aria-label="Map shows" data-k="usm"><button data-v="people">People on record</button><button data-v="claims">Fact-checked claims</button><button data-v="false">Share rated false or mostly false</button><button data-v="promises">Promises</button></div></div>
+      <div class="split wide">
+        <div class="sub">
+          <div class="plot" id="pStates" style="height:430px"></div>
+          <div class="legend" id="uskey" hidden></div>
+          <p class="msg" id="usmsg" hidden></p>
+        </div>
+        <div class="sub">
+          <h3 id="sttitle">Every state, the same measures</h3>
+          <div class="ttable" id="stTable" tabindex="0" role="region" aria-labelledby="sttitle"></div>
+          <p class="note">Fact-checkers choose what to check, so the share rated false or mostly false is not a sample of everything said in a state, and states cannot be ranked by it. States with fewer than 20 rated fact-checks show “too few”.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="stack" id="usState" hidden>
+      <section class="panel" id="state">
+        <div class="crumbs" id="crumbs" role="navigation" aria-label="Breadcrumb"></div>
+        <h2 id="stname"></h2>
+        <div class="stats" id="ststats"></div>
+        <div id="stsum"></div>
+        <div id="strate"></div>
+      </section>
+
+      <section class="panel" id="office">
+        <h2>Who holds office</h2>
+        <p id="officenote">The governor and the other statewide officers on record, then the party make-up of the people now in office. Party colours follow each country's own convention.</p>
+        <div id="officers"></div>
+        <div class="makeup" id="makeup"></div>
+      </section>
+
+      <section class="panel" id="counties">
+        <h2 id="cotitle">Counties</h2>
+        <p id="conote">How each county voted for president. This is context about the place: nothing on this site tests whether a county's vote has any bearing on what its representatives say or do.</p>
+        <div class="row">
+          <div class="seg" role="group" aria-label="County map shows" data-k="cm"><button data-v="2024">2024 lead</button><button data-v="2020">2020 lead</button><button data-v="2016">2016 lead</button><button data-v="none">Outlines only</button></div>
+          <label class="lab inline"><span id="colab">County</span> <select id="cosel"></select></label>
+        </div>
+        <div class="split">
+          <div class="sub">
+            <div class="plot" id="pCounty" style="height:480px"></div>
+            <div class="legend" id="cokey"></div>
+            <p class="msg" id="comsg" hidden></p>
+          </div>
+          <div class="sub cpanel" id="county" tabindex="-1" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="statepeople">
+        <h2 id="sptitle">People on record</h2>
+        <p>Everyone in the roster for this state since 2016, grouped by the body they sit or sat in. Each card opens that person's page.</p>
+        <div id="splist"></div>
+      </section>
+
+      <section class="panel" id="stateclaims">
+        <h2 id="sctitle">Newest fact-checked claims</h2>
+        <p>Up to 50 of the most recent fact-checks tied to this state. The rating is the fact-checker's own; open a row for the full record and its source.</p>
+        <div id="sclist"></div>
+      </section>
+
+      <section class="panel" id="statepromises">
+        <h2 id="sprtitle">Promises</h2>
+        <p>Commitments tied to this state. Each status says who gave it: a named tracker in its own words, or an AI assessment made from linked evidence.</p>
+        <div id="sprlist"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================== United Kingdom ===================== -->
+  <div class="stack" id="uk" hidden>
+
+    <section class="panel" id="nations">
+      <div class="crumbs" id="ukcrumbs" role="navigation" aria-label="Breadcrumb"></div>
+      <h2>The four nations</h2>
+      <p>House of Commons seats by the party of the sitting MP and, for Scotland, Wales and Northern Ireland, the make-up of the devolved legislature. Open a nation to filter the map and list its devolved members.</p>
+      <div class="ntiles" id="ntiles"></div>
+      <p class="msg" id="nationmsg" hidden></p>
+    </section>
+
+    <section class="panel" id="ukmap">
+      <h2 id="hextitle">650 constituencies, one hexagon each</h2>
+      <p id="hexnote">Every House of Commons seat is drawn the same size and placed roughly where it sits on the map, so a city seat counts for as much as a rural one. Pick a hexagon, or search by name, to open a seat.</p>
+      <div class="row">
+        <div class="seg" role="group" aria-label="Colour hexagons by" data-k="ukm"><button data-v="party">Party of the MP</button><button data-v="claims">Fact-checked claims</button></div>
+        <label class="lab inline">Nation <select id="nsel"></select></label>
+        <label class="lab inline">Region <select id="rsel"></select></label>
+        <label class="lab inline">Find a seat <input type="search" id="seatq" list="seatlist" placeholder="Constituency or MP" autocomplete="off"></label><datalist id="seatlist"></datalist>
+      </div>
+      <div class="split">
+        <div class="sub">
+          <div class="hexwrap" id="hexwrap"><div id="hexmap"></div><div class="tip" id="hextip" hidden></div></div>
+          <div id="hexkey"></div>
+          <p class="msg" id="hexmsg" hidden></p>
+        </div>
+        <div class="sub cpanel" id="seat" tabindex="-1" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="nation" hidden>
+      <h2 id="ntitle"></h2>
+      <div class="stats" id="nstats"></div>
+      <div id="nsum"></div>
+      <div id="nrate"></div>
+      <div class="makeup" id="nmakeup"></div>
+      <h3 id="nmtitle"></h3>
+      <div id="nmembers"></div>
+    </section>
+  </div>
+
+  <section class="panel" id="covers">
+    <h2>What this covers</h2>
+    <ul class="plain" id="coverlist"></ul>
+  </section>
+
+  </div>
+</div></main>
+<footer></footer>
+<script src="plotly.min.js"></script>
+<script src="js/common.js?v=20261224-1"></script>
+<script src="js/background.js?v=20261224-1"></script>
+<script src="js/places.js?v=20261224-1"></script>
+</body>
+</html>

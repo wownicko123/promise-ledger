@@ -1,0 +1,15 @@
+# Extra packages for the "Prepare" step of the AI pass (embed.py, match.py, interviews.py).
+# Exact pins: these make the search vectors, and the browser must make the same vectors from the
+# same model, so a silent upgrade here is not wanted. Checked on PyPI on 24 December 2026.
+#
+#   pip install -r pipeline/requirements.txt -r pipeline/requirements-ai.txt
+#
+# ai_apply.py, ai_queue.py and figures.py need none of these (only requirements.txt), so the
+# scheduled Claude session can run Apply without installing them.
+# Speech-to-text packages are kept apart in requirements-asr.txt so the daily run stays light.
+
+numpy==2.5.5                    # vectors and the similarity search
+onnxruntime==1.32.0             # runs the embedding model on the CPU, no PyTorch
+tokenizers==0.23.3              # the model's own tokeniser (0.23.x: faster-whisper in requirements-asr.txt needs <1)
+huggingface_hub==2.8.0          # downloads the pinned model files once; Actions caches them
+webvtt-py==1.0.0                # reads .vtt and .srt caption files

@@ -1,0 +1,2341 @@
+# Official statistical series the pipeline downloads (pipeline/series.py) and stores as ledger/series/<key>.json.
+# They are used in two places: the "promise against the numbers" charts (config/promises.yml, pair.series_key)
+# and checking statements that contain a figure (pipeline/figures.py).
+#
+# The rule is "no mistakes": nothing here is guessed. Entries marked `confirmed: true` were read on the
+# publisher's own site on 24 December 2026 (research catalogue A6): id, title, units and address match it.
+# Entries marked `confirmed: false` could not be read then. For those the fetcher checks, on every download,
+# that the response names the same series id and that every value sits inside `sanity`, and stores nothing
+# if either check fails. No entry uses FRED: its terms forbid storing its data.
+#
+#   key              kebab-case, never changed once published (the file name and the charts use it)
+#   family           which parser reads it: ons | boe | treasury | nyfed | eia | freddiemac | cdc | worldbank | bls | derived
+#   series_id        the publisher's own id, checked against the response wherever the response names it
+#   data_url         what is downloaded. Series with the same data_url share one download.
+#                    ONS: alt_data_url (the documented API host) is tried first, data_url (the website) second.
+#                    BLS: all series go in one POST per span of years; BLS_API_KEY (optional) allows longer spans
+#                    and returns each series' title, which is then checked against title_must_contain.
+#   read             ONS only: which list of the response holds this series' figures (months | quarters | years)
+#   column / field   Treasury, Freddie Mac, New York Fed, CDC: which column or field holds the figure
+#   multiply         optional: every figure is multiplied by this (used once, to turn stored-negative borrowing positive)
+#   zero_is_missing  optional: a 0 in the file is a placeholder, not a figure
+#   merge_previous   optional: the source only returns a recent window, so new figures are added to the stored ones
+#   units            written by hand, never generated. figures.py reads this text to compare like with like.
+#   frequency        daily | weekly | monthly | quarterly | annual (the publisher's fuller wording is in frequency_note)
+#   aliases          everyday names a speaker might use; figures.py offers the series when one appears in a statement
+#   caveats          what the figure is and is not. Shown with the figure. Never trim a warning about a definition.
+#   tolerance        optional: the largest difference that still counts as agreeing with a stated figure, in the
+#                    series' units, set only where the series' own rounding makes it obvious (0.05 for a rate
+#                    published to one decimal place). `decimals` is that rounding: if a download has more
+#                    decimal places than this, the tolerance is left out of the file and the run report says so.
+#   sanity           {min, max}: a wide range every figure must sit in. Required when confirmed is false.
+#   derived          {from: <key>, op: ..., date: ..., round: ...}: arithmetic on another stored series, done exactly.
+#                      pct_change_year      % change on the same period a year earlier
+#                      change_since         figure minus the figure at `date`, from `date` onward
+#                      pct_change_since     % change from the figure at `date`, from `date` onward
+#                      index_to             figure as an index where the figure at `date` is 100
+#                      scale                figure multiplied by `factor`
+#                      sum_financial_year   twelve months, April to March, added up and filed under the final March
+#                    A derived series is only as confirmed as the series it comes from.
+#   confirmed        true | false (see above)
+#
+# Three-month averages (ONS labour market series): ONS files each average under the MIDDLE month of its window
+# and gives the window in a label. series.py files it under the LAST month, so 2026-10 is August to October,
+# and says so at the start of the stored caveats.
+
+- key: us-federal-debt-total
+  country: US
+  geography: United States
+  name: Total public debt outstanding (the national debt)
+  topic: Public finances
+  publisher: U.S. Department of the Treasury, Bureau of the Fiscal Service
+  source: Treasury Fiscal Data API
+  family: treasury
+  series_id: tot_pub_debt_out_amt
+  dataset_id: Debt to the Penny (v2/accounting/od/debt_to_penny)
+  page_url: "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/"
+  data_url: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?fields=record_date,debt_held_public_amt,intragov_hold_amt,tot_pub_debt_out_amt&sort=-record_date&page[size]=10000&format=csv"
+  units: US dollars
+  frequency: daily
+  frequency_note: daily (business days)
+  seasonally_adjusted: "na"
+  direction_good: "none"
+  aliases:
+    - national debt
+    - the national debt
+    - federal debt
+    - total public debt
+    - debt of 40 trillion
+    - debt has increased by
+    - the debt clock
+    - gross federal debt
+    - added to the debt
+  caveats: >-
+    Gross debt = debt held by the public + intragovernmental holdings (trust funds). Seen 2026-12-22:
+    40,865,066,749,677.99. Economists usually compare 'debt held by the public' (us-federal-debt-held-by-public)
+    with GDP; politicians usually quote the gross figure. Debt (stock) is not the deficit (flow). Debt 'added under
+    president X' depends on the start and end dates chosen. No % of GDP series is published here: a ratio must be
+    computed against BEA nominal GDP (see not_automated us-federal-debt-pct-gdp).
+  reuse_terms: >-
+    Fiscal Data API documentation: open API, no key or registration; data offered 'free, without restriction' for
+    commercial or non-commercial use.
+  column: tot_pub_debt_out_amt
+  format: csv
+  confirmed: true
+
+- key: us-federal-debt-held-by-public
+  country: US
+  geography: United States
+  name: Federal debt held by the public
+  topic: Public finances
+  publisher: U.S. Department of the Treasury, Bureau of the Fiscal Service
+  source: Treasury Fiscal Data API
+  family: treasury
+  series_id: debt_held_public_amt
+  dataset_id: Debt to the Penny (v2/accounting/od/debt_to_penny)
+  page_url: "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/"
+  data_url: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?fields=record_date,debt_held_public_amt,intragov_hold_amt,tot_pub_debt_out_amt&sort=-record_date&page[size]=10000&format=csv"
+  units: US dollars
+  frequency: daily
+  frequency_note: daily (business days)
+  seasonally_adjusted: "na"
+  direction_good: "none"
+  aliases:
+    - debt held by the public
+    - publicly held debt
+    - public debt
+    - federal debt held by the public
+    - debt owed to investors
+  caveats: >-
+    Excludes debt the government owes its own trust funds (intragov_hold_amt, same file). Seen 2026-12-22:
+    33,058,462,227,029.14. This is the measure CBO uses for debt-to-GDP. Includes Treasuries held by the Federal
+    Reserve.
+  reuse_terms: >-
+    Fiscal Data API documentation: open API, no key or registration; data offered 'free, without restriction' for
+    commercial or non-commercial use.
+  column: debt_held_public_amt
+  format: csv
+  confirmed: true
+
+- key: us-customs-duties-revenue
+  country: US
+  geography: United States
+  name: Customs duties collected (tariff revenue), monthly
+  topic: Public finances
+  publisher: U.S. Department of the Treasury, Bureau of the Fiscal Service
+  source: Treasury Fiscal Data API
+  family: treasury
+  series_id: Customs Duties
+  dataset_id: Monthly Treasury Statement, Table 9 (v1/accounting/mts/mts_table_9)
+  page_url: "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/"
+  data_url: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_9?filter=classification_desc:eq:Customs%20Duties&sort=-record_date&page[size]=500"
+  units: US dollars
+  frequency: monthly
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - tariff revenue
+    - tariffs are bringing in
+    - customs duties
+    - tariff income
+    - money from tariffs
+    - tariffs raised
+    - billions in tariffs
+    - tariff collections
+  caveats: >-
+    Fiscal year runs October to September: 'this year' may mean fiscal or calendar year. Seen: November 2026 =
+    19,903,224,272.34; fiscal 2026 full year (record 2026-09-30, FYTD) = 173,218,614,643.40. Gross collections
+    recorded by Treasury; refunds and the question of who ultimately pays (importers/consumers) are not in the
+    number. Claims that 'foreign countries paid' cannot be tested with this series. Units are inferred from the '$'
+    data format in meta.
+  reuse_terms: >-
+    Fiscal Data API documentation: open API, no key or registration; data offered 'free, without restriction' for
+    commercial or non-commercial use.
+  column: current_month_rcpt_outly_amt
+  format: json
+  confirmed: true
+
+- key: us-fed-funds-effective-rate
+  country: US
+  geography: United States
+  name: Effective federal funds rate (EFFR)
+  topic: Economy
+  publisher: Federal Reserve Bank of New York
+  source: New York Fed Markets Data API
+  family: nyfed
+  series_id: EFFR
+  dataset_id: rates/unsecured/effr
+  page_url: "https://www.newyorkfed.org/markets/reference-rates/effr"
+  data_url: "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/250.json"
+  units: "% per annum"
+  frequency: daily
+  frequency_note: daily (business days)
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - interest rates
+    - the fed funds rate
+    - federal funds rate
+    - the fed rate
+    - fed cut rates
+    - rates are at
+    - borrowing costs
+    - fed interest rate
+  caveats: >-
+    Volume-weighted median of overnight federal funds transactions; it trades inside the FOMC target range (same
+    record: targetRateFrom/targetRateTo). When a politician says 'the Fed's rate is x%', they usually mean the
+    target range. Rates are set by the FOMC, not by the president or Congress.
+  reuse_terms: >-
+    New York Fed terms of use not opened; US central-bank reference rate, cite 'Federal Reserve Bank of New York'.
+  field: percentRate
+  merge_previous: true
+  confirmed: true
+
+- key: us-fed-funds-target-range-lower
+  country: US
+  geography: United States
+  name: Federal funds target range, lower bound
+  topic: Economy
+  publisher: Federal Reserve Bank of New York (target set by the FOMC)
+  source: New York Fed Markets Data API
+  family: nyfed
+  series_id: EFFR
+  dataset_id: rates/unsecured/effr
+  page_url: "https://www.newyorkfed.org/markets/reference-rates/effr"
+  data_url: "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/250.json"
+  units: "% per annum (lower bound of the target range)"
+  frequency: daily
+  frequency_note: daily (changes only at FOMC decisions)
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - fed target rate
+    - "the fed's benchmark rate"
+    - fed cut rates by
+    - fed raised rates
+    - rate cut
+    - quarter-point cut
+    - "interest rates were x% when"
+    - policy rate
+  caveats: >-
+    This file holds the LOWER BOUND only; the other bound is in us-fed-funds-target-range-upper. A range, not a
+    single number: report both bounds (seen: 3.75 to 4.00 in October 2026). The date in the record is the rate date,
+    so a decision announced on a Wednesday shows from the next business day.
+  reuse_terms: "New York Fed terms of use not opened; cite 'Federal Reserve Bank of New York'."
+  field: targetRateFrom
+  merge_previous: true
+  confirmed: true
+  tolerance: 0.005
+  decimals: 2
+
+- key: us-fed-funds-target-range-upper
+  country: US
+  geography: United States
+  name: Federal funds target range, upper bound
+  topic: Economy
+  publisher: Federal Reserve Bank of New York (target set by the FOMC)
+  source: New York Fed Markets Data API
+  family: nyfed
+  series_id: EFFR
+  dataset_id: rates/unsecured/effr
+  page_url: "https://www.newyorkfed.org/markets/reference-rates/effr"
+  data_url: "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/250.json"
+  units: "% per annum (upper bound of the target range)"
+  frequency: daily
+  frequency_note: daily (changes only at FOMC decisions)
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - fed target rate
+    - "the fed's benchmark rate"
+    - fed cut rates by
+    - fed raised rates
+    - rate cut
+    - quarter-point cut
+    - "interest rates were x% when"
+    - policy rate
+  caveats: >-
+    This file holds the UPPER BOUND only; the other bound is in us-fed-funds-target-range-lower. A range, not a
+    single number: report both bounds (seen: 3.75 to 4.00 in October 2026). The date in the record is the rate date,
+    so a decision announced on a Wednesday shows from the next business day.
+  reuse_terms: "New York Fed terms of use not opened; cite 'Federal Reserve Bank of New York'."
+  field: targetRateTo
+  merge_previous: true
+  confirmed: true
+  tolerance: 0.005
+  decimals: 2
+
+- key: us-mortgage-rate-30yr-fixed
+  country: US
+  geography: United States
+  name: "30-year fixed mortgage rate, weekly average (Freddie Mac PMMS)"
+  topic: Housing
+  publisher: Freddie Mac
+  source: Freddie Mac Primary Mortgage Market Survey
+  family: freddiemac
+  series_id: pmms30
+  dataset_id: PMMS_history.csv
+  page_url: "https://www.freddiemac.com/pmms"
+  data_url: "https://www.freddiemac.com/pmms/docs/PMMS_history.csv"
+  units: "% per annum"
+  frequency: weekly
+  frequency_note: weekly (Thursdays)
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - mortgage rates
+    - "30-year mortgage rate"
+    - average mortgage rate
+    - mortgage rates have doubled
+    - mortgage rates are down
+    - cost of a mortgage
+    - home loan rates
+    - "30-year fixed"
+  caveats: >-
+    Not a government statistic: Freddie Mac is a government-sponsored enterprise and holds the copyright. Method
+    changed on 17 November 2022 (from a lender survey to loan applications submitted to Freddie Mac), so levels
+    before and after are not strictly comparable; points/fees and adjustable-rate columns stopped then. Seen: 7.15
+    on 12/17/2026. Mortgage News Daily and MBA rates quoted in the press differ.
+  reuse_terms: >-
+    PMMS page disclaimer: 'Information from this document may be used with proper attribution' and alteration of the
+    document is prohibited. The separate Terms of Use page was NOT read: confirm it before committing the full
+    history to a public repository; always credit 'Freddie Mac'.
+  column: pmms30
+  confirmed: true
+
+- key: us-crude-oil-production
+  country: US
+  geography: United States
+  name: US crude oil production
+  topic: Energy and environment
+  publisher: U.S. Energy Information Administration
+  source: EIA Monthly Energy Review (keyless CSV)
+  family: eia
+  series_id: PAPRPUS
+  dataset_id: MER Table 3.1 (T03.01)
+  page_url: "https://www.eia.gov/totalenergy/data/monthly/"
+  data_url: "https://www.eia.gov/totalenergy/data/browser/csv.php?tbl=T03.01"
+  units: thousand barrels per day
+  frequency: monthly
+  frequency_note: "monthly; annual average in month code 13"
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - oil production
+    - crude oil production
+    - drill baby drill
+    - record oil production
+    - energy independence
+    - producing more oil than ever
+    - barrels a day
+    - american energy production
+  caveats: >-
+    MER description: 'Crude Oil Production, Total' (includes lease condensate). Seen: 202608 = 13850.419; 2025
+    annual average (202513) = 13661.934. Production is decided by private companies and prices; it is not the same
+    as energy independence, net exports or gasoline prices. EIA's petroleum navigator carries the same measure as
+    series MCRFPUS2 (page https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=MCRFPUS2&f=M, legacy .xls
+    download https://www.eia.gov/dnav/pet/hist_xls/MCRFPUS2m.xls, layout not inspected); small differences between
+    the two tables are possible.
+  reuse_terms: >-
+    EIA says its data are free of charge and should be used in line with its Copyrights and Reuse policy (policy
+    page not opened); US federal government work, cite 'U.S. Energy Information Administration'.
+  confirmed: true
+
+- key: us-electricity-net-generation-total
+  country: US
+  geography: United States
+  name: US electricity net generation, all sectors, total
+  topic: Energy and environment
+  publisher: U.S. Energy Information Administration
+  source: EIA Monthly Energy Review (keyless CSV)
+  family: eia
+  series_id: ELETPUS
+  dataset_id: MER Table 7.2a (T07.02A)
+  page_url: "https://www.eia.gov/totalenergy/data/monthly/"
+  data_url: "https://www.eia.gov/totalenergy/data/browser/csv.php?tbl=T07.02A"
+  units: million kilowatthours
+  frequency: monthly
+  frequency_note: "monthly; annual total in month code 13"
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - electricity generation
+    - power generation
+    - electricity demand
+    - total power output
+    - how much electricity america generates
+  caveats: >-
+    MER description: 'Electricity Net Generation Total (including from sources not shown), All Sectors'. This is the
+    DENOMINATOR for 'share of electricity from renewables/coal/gas' claims; the same file holds each source (coal is
+    CLETPUS, petroleum PAETPUS; the codes for wind, solar and hydro were not read: see not_automated
+    us-renewables-share-of-electricity). Utility-scale plus estimated small-scale solar treatment varies by table.
+  reuse_terms: >-
+    EIA says its data are free of charge and should be used in line with its Copyrights and Reuse policy (policy
+    page not opened); US federal government work, cite 'U.S. Energy Information Administration'.
+  confirmed: true
+
+- key: us-energy-co2-emissions
+  country: US
+  geography: United States
+  name: US energy-related carbon dioxide emissions
+  topic: Energy and environment
+  publisher: U.S. Energy Information Administration
+  source: EIA Monthly Energy Review (keyless CSV)
+  family: eia
+  series_id: TETCEUS
+  dataset_id: MER Table 11.1 (T11.01)
+  page_url: "https://www.eia.gov/totalenergy/data/monthly/"
+  data_url: "https://www.eia.gov/totalenergy/data/browser/csv.php?tbl=T11.01"
+  units: million metric tons of carbon dioxide
+  frequency: monthly
+  frequency_note: "monthly; annual total in month code 13"
+  seasonally_adjusted: false
+  direction_good: down
+  aliases:
+    - carbon emissions
+    - co2 emissions
+    - emissions are down
+    - us emissions
+    - emissions have fallen since 2005
+    - carbon dioxide emissions
+    - climate pollution
+  caveats: >-
+    MER description: 'Total Energy CO2 Emissions'. Energy-related CO2 ONLY: it excludes methane, nitrous oxide,
+    industrial process emissions and land-use sinks, so it is lower than the EPA greenhouse gas inventory total
+    (6,343 million metric tons CO2e for 2022 vs 4,945 here) that underlies official targets. Label it
+    'energy-related CO2 (EIA)'. Claims about 'greenhouse gas emissions' need the EPA inventory (not automated).
+  reuse_terms: >-
+    EIA says its data are free of charge and should be used in line with its Copyrights and Reuse policy (policy
+    page not opened); US federal government work, cite 'U.S. Energy Information Administration'.
+  confirmed: true
+
+- key: us-residential-electricity-price
+  country: US
+  geography: United States
+  name: Average retail price of electricity, residential
+  topic: Prices
+  publisher: U.S. Energy Information Administration
+  source: EIA Monthly Energy Review (keyless CSV)
+  family: eia
+  series_id: ESRCUUS
+  dataset_id: MER Table 9.8 (T09.08)
+  page_url: "https://www.eia.gov/totalenergy/data/monthly/"
+  data_url: "https://www.eia.gov/totalenergy/data/browser/csv.php?tbl=T09.08"
+  units: cents per kilowatthour, including taxes
+  frequency: monthly
+  frequency_note: "monthly; annual average in month code 13"
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - electricity prices
+    - electric bills
+    - power bills
+    - electricity costs
+    - price of electricity
+    - utility bills
+    - cut electricity prices in half
+    - energy bills
+  caveats: >-
+    MER description: 'Average Price of Electricity to Ultimate Customers, Residential'. Nominal, national average
+    revenue per kWh; strongly seasonal and varies several-fold by state (state claims need EIA state data via the
+    keyed API). Commercial is ESCMUUS in the same file. Seen: 202606 = 18.34. The BLS 'average price per kWh'
+    city-average series is a different survey.
+  reuse_terms: >-
+    EIA says its data are free of charge and should be used in line with its Copyrights and Reuse policy (policy
+    page not opened); US federal government work, cite 'U.S. Energy Information Administration'.
+  confirmed: true
+
+- key: us-drug-overdose-deaths-12-month
+  country: US
+  geography: United States
+  name: Drug overdose deaths, 12-month ending provisional count
+  topic: Health
+  publisher: CDC, National Center for Health Statistics
+  source: data.cdc.gov (Socrata)
+  family: cdc
+  series_id: Number of Drug Overdose Deaths
+  dataset_id: xkb8-kh2a (VSRR Provisional Drug Overdose Death Counts)
+  page_url: "https://www.cdc.gov/nchs/nvss/vsrr/drug-overdose-data.htm"
+  data_url: "https://data.cdc.gov/resource/xkb8-kh2a.json?state=US&indicator=Number%20of%20Drug%20Overdose%20Deaths&$limit=5000"
+  units: deaths in the 12 months ending in the stated month
+  frequency: monthly
+  frequency_note: monthly (rolling 12-month totals)
+  seasonally_adjusted: "na"
+  direction_good: down
+  aliases:
+    - overdose deaths
+    - drug overdose deaths
+    - fentanyl deaths
+    - overdoses are down
+    - opioid deaths
+    - drug deaths
+    - people dying from fentanyl
+    - overdose crisis
+  caveats: >-
+    STORED HERE: predicted_value (CDC's estimate after adjusting for late reports), for the United States, 12 months
+    ending in the month shown. Use predicted_value for the headline (CDC's estimate after adjusting for late
+    reports); data_value is the count reported so far and understates recent months. Provisional and revised every
+    month; final annual counts come from a separate NCHS release. All drugs, not only fentanyl or opioids (other
+    indicator values cover drug classes). US total excludes Puerto Rico. Counts are by state of occurrence. Seen: 12
+    months ending March 2026 = 67,670 reported, 68,093 predicted.
+  reuse_terms: >-
+    CDC/NCHS federal statistics (public domain by default; no licence statement was read). Socrata: no app token
+    needed for simple queries, but unauthenticated requests share a throttled pool.
+  field: predicted_value
+  confirmed: true
+
+- key: us-life-expectancy-world-bank
+  country: US
+  geography: United States
+  name: Life expectancy at birth, total (World Bank estimate)
+  topic: Health
+  publisher: World Bank (World Development Indicators)
+  source: World Bank API
+  family: worldbank
+  series_id: SP.DYN.LE00.IN
+  dataset_id: WDI (source id 2)
+  page_url: "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=US"
+  data_url: "https://api.worldbank.org/v2/country/USA/indicator/SP.DYN.LE00.IN?format=json&per_page=100"
+  units: years
+  frequency: annual
+  seasonally_adjusted: "na"
+  direction_good: up
+  aliases:
+    - life expectancy
+    - americans are living longer
+    - life expectancy has fallen
+    - average lifespan
+    - life expectancy is lower than other rich countries
+  caveats: >-
+    NOT the official US figure. The official source is CDC/NCHS (its page gave 79.0 years for 2024; World Bank gave
+    78.89 for 2024 and 78.39 for 2023). Use this series for international comparisons and as a cross-check only, and
+    label it 'World Bank estimate'. NCHS publishes PDFs and data briefs (see not_automated us-life-expectancy-nchs).
+  reuse_terms: >-
+    World Bank open data (CC BY 4.0 is the World Bank's standard dataset licence; licence page not opened).
+  country_code: USA
+  confirmed: true
+
+- key: us-defense-spending-pct-gdp-sipri
+  country: US
+  geography: United States
+  name: "Military expenditure, % of GDP (SIPRI definition, via World Bank)"
+  topic: Defence
+  publisher: "World Bank (World Development Indicators; underlying source SIPRI)"
+  source: World Bank API
+  family: worldbank
+  series_id: MS.MIL.XPND.GD.ZS
+  dataset_id: WDI (source id 2)
+  page_url: "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS?locations=US"
+  data_url: "https://api.worldbank.org/v2/country/USA/indicator/MS.MIL.XPND.GD.ZS?format=json&per_page=100"
+  units: "% of GDP"
+  frequency: annual
+  frequency_note: annual (calendar year)
+  seasonally_adjusted: "na"
+  direction_good: "none"
+  aliases:
+    - defense spending
+    - military spending
+    - defense budget as a share of gdp
+    - "nato 2% target"
+    - defense spending as a percentage of gdp
+    - pentagon budget
+    - "5% of gdp on defense"
+  caveats: >-
+    SIPRI definition, not the NATO definition used for alliance targets and not the federal budget's 'national
+    defense' function. Seen: 2025 = 3.12, 2024 = 3.43, 2023 = 3.29. Calendar years; the US budget runs on fiscal
+    years. Label it 'SIPRI definition'.
+  reuse_terms: "World Bank open data; SIPRI is the underlying source and asks for attribution."
+  country_code: USA
+  confirmed: true
+
+- key: uk-cpi-annual-rate
+  country: UK
+  geography: United Kingdom
+  name: CPI inflation, annual rate (all items)
+  topic: Prices
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: D7G7
+  dataset_id: MM23
+  page_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23"
+  data_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/d7g7/mm23"
+  units: "% change on a year earlier"
+  frequency: monthly
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - inflation
+    - cpi
+    - cpi inflation
+    - consumer prices index
+    - the rate of inflation
+    - prices are rising by
+    - cost of living rises
+    - headline inflation
+    - inflation target
+    - inflation is down to
+  caveats: >-
+    ONS title: 'CPI ANNUAL RATE 00: ALL ITEMS 2015=100'. This is CPI, the Bank of England target measure (2%). Do
+    not confuse with CPIH (L55O, includes owner occupiers' housing costs) or RPI (CZBH, legacy, usually higher).
+    'Inflation has halved' compares two annual rates; 'prices are falling' would need the index (D7BT) to fall. A
+    lower rate still means prices are rising.
+  read: months
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-cpi-index
+  country: UK
+  geography: United Kingdom
+  name: CPI index (all items, 2015=100)
+  topic: Prices
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: D7BT
+  dataset_id: MM23
+  page_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23"
+  data_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/d7bt/mm23"
+  units: index, 2015=100
+  frequency: monthly
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - cpi index
+    - price level
+    - prices are up since
+    - prices have risen by
+    - cumulative inflation
+    - "prices are x% higher than"
+  caveats: >-
+    Use for cumulative price change between two dates (ratio of index values). Index is published to one decimal
+    place, so short-period changes are rounded.
+  read: months
+  confirmed: true
+
+- key: uk-cpih-annual-rate
+  country: UK
+  geography: United Kingdom
+  name: "CPIH inflation, annual rate (all items, includes owner occupiers' housing costs)"
+  topic: Prices
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: L55O
+  dataset_id: MM23
+  page_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l55o/mm23"
+  data_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l55o/mm23/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/l55o/mm23"
+  units: "% change on a year earlier"
+  frequency: monthly
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - cpih
+    - cpih inflation
+    - inflation including housing costs
+    - ons lead measure of inflation
+    - inflation including owner occupiers housing costs
+  caveats: >-
+    CPIH is the ONS lead measure but most political claims about 'inflation' mean CPI (D7G7). Only match to CPIH
+    when the claim says CPIH or 'including housing costs'.
+  read: months
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-cpih-index
+  country: UK
+  geography: United Kingdom
+  name: CPIH index (all items, 2015=100)
+  topic: Prices
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: L522
+  dataset_id: MM23
+  page_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l522/mm23"
+  data_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l522/mm23/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/l522/mm23"
+  units: index, 2015=100
+  frequency: monthly
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - cpih index
+    - price level including housing costs
+    - cpih price level
+    - prices including housing costs
+    - cumulative cpih inflation
+  caveats: See uk-cpih-annual-rate.
+  read: months
+  confirmed: true
+
+- key: uk-rpi-annual-rate
+  country: UK
+  geography: United Kingdom
+  name: RPI inflation, annual rate (all items)
+  topic: Prices
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: CZBH
+  dataset_id: MM23
+  page_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/czbh/mm23"
+  data_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/czbh/mm23/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/czbh/mm23"
+  units: "% change on a year earlier"
+  frequency: monthly
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - rpi
+    - rpi inflation
+    - retail prices index
+    - retail price inflation
+    - rpi-linked
+    - rail fares rise by rpi
+    - student loan interest rpi
+  caveats: >-
+    ONS title: 'RPI All Items: Percentage change over 12 months: Jan 1987=100'. RPI is a legacy measure that
+    typically runs above CPI; it is still used for rail fares, index-linked gilts and student loan interest. The
+    page carries a 2019 notice that an April 2019 error was not corrected: RPI is never revised.
+  read: months
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-rpi-index
+  country: UK
+  geography: United Kingdom
+  name: RPI index (all items, January 1987=100)
+  topic: Prices
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: CHAW
+  dataset_id: MM23
+  page_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chaw/mm23"
+  data_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chaw/mm23/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/chaw/mm23"
+  units: index, January 1987=100
+  frequency: monthly
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - rpi index
+    - retail prices index level
+    - rpi all items index
+    - rpi price level
+    - index-linked to rpi
+  caveats: See uk-rpi-annual-rate.
+  read: months
+  confirmed: true
+
+- key: uk-core-cpi-annual-rate
+  country: UK
+  geography: United Kingdom
+  name: Core CPI inflation, annual rate (excluding energy, food, alcohol and tobacco)
+  topic: Prices
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: DKO8
+  dataset_id: MM23
+  page_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23"
+  data_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/dko8/mm23"
+  units: "% change on a year earlier"
+  frequency: monthly
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - core inflation
+    - core cpi
+    - underlying inflation
+    - inflation excluding food and energy
+    - inflation stripping out energy and food
+  caveats: >-
+    ONS title: 'CPI 12mth: Excluding Energy, food, alcoholic beverages & tobacco 2015=100'. This is the usual UK
+    definition of core; other 'core' definitions exist (e.g. excluding energy only).
+  read: months
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-food-inflation-annual-rate
+  country: UK
+  geography: United Kingdom
+  name: Food and non-alcoholic beverages inflation, annual rate (CPI division 01)
+  topic: Prices
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: D7G8
+  dataset_id: MM23
+  page_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g8/mm23"
+  data_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g8/mm23/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/d7g8/mm23"
+  units: "% change on a year earlier"
+  frequency: monthly
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - food inflation
+    - food prices
+    - grocery inflation
+    - the price of food
+    - food price inflation
+    - supermarket prices
+    - the weekly shop
+  caveats: >-
+    CPI component (food and non-alcoholic beverages). Excludes alcohol, tobacco and catering. Industry trackers
+    (e.g. BRC, Kantar) are different measures.
+  read: months
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-rent-inflation-cpi-annual-rate
+  country: UK
+  geography: United Kingdom
+  name: Actual rents for housing, annual rate (CPI class 04.1)
+  topic: Housing
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: D7GQ
+  dataset_id: MM23
+  page_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7gq/mm23"
+  data_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7gq/mm23/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/d7gq/mm23"
+  units: "% change on a year earlier"
+  frequency: monthly
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - rents
+    - rent inflation
+    - rents are rising by
+    - private rents
+    - the cost of renting
+    - rental prices
+  caveats: >-
+    This is the CPI rents component (private and social rents in the CPI basket), NOT the ONS Price Index of Private
+    Rents headline that is usually quoted for 'private rents up x%' (see not_automated: uk-private-rents-pipr).
+  read: months
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-energy-inflation-cpi-annual-rate
+  country: UK
+  geography: United Kingdom
+  name: Electricity, gas and other fuels, annual rate (CPI group 04.5)
+  topic: Energy and environment
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: D7GT
+  dataset_id: MM23
+  page_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7gt/mm23"
+  data_url: "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7gt/mm23/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/d7gt/mm23"
+  units: "% change on a year earlier"
+  frequency: monthly
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - energy bills
+    - energy prices
+    - gas and electricity prices
+    - household energy costs
+    - energy inflation
+    - fuel bills
+  caveats: >-
+    Percentage change in the CPI household energy component, not a bill in pounds. Claims in pounds ('bills down by
+    300 pounds') need the Ofgem price cap (not automated). Excludes petrol/diesel.
+  read: months
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-unemployment-rate
+  country: UK
+  geography: United Kingdom
+  name: Unemployment rate (aged 16 and over, seasonally adjusted)
+  topic: Jobs and pay
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: MGSX
+  dataset_id: LMS
+  page_url: "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms"
+  data_url: "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms"
+  units: "% of the economically active population aged 16+"
+  frequency: monthly
+  frequency_note: "monthly (rolling three-month average); also quarterly and annual"
+  seasonally_adjusted: true
+  direction_good: down
+  aliases:
+    - unemployment
+    - unemployment rate
+    - the jobless rate
+    - joblessness
+    - out of work
+    - unemployment is the lowest since
+    - unemployment has risen to
+    - dole queues
+  caveats: >-
+    Monthly items are rolling three-month averages, not single months: description.monthLabelStyle is 'three month
+    average', item.date is the MIDDLE month and item.label gives the window (seen: date '2026 SEP' has label '2026
+    AUG-OCT'). Use item.label to match a claim to a period. Labour Force Survey estimate (sample survey; ONS has
+    flagged response-rate problems since 2023, though no warning is shown on the series page). Not the claimant
+    count (BCJD). Rate is a share of the economically active, not of all adults.
+  read: months
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-unemployment-level
+  country: UK
+  geography: United Kingdom
+  name: Unemployed people (aged 16 and over, seasonally adjusted)
+  topic: Jobs and pay
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: MGSC
+  dataset_id: LMS
+  page_url: "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsc/lms"
+  data_url: "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsc/lms/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsc/lms"
+  units: thousands of persons
+  frequency: monthly
+  frequency_note: "monthly (rolling three-month average); also quarterly and annual"
+  seasonally_adjusted: true
+  direction_good: down
+  aliases:
+    - number of unemployed
+    - unemployed people
+    - people out of work
+    - jobless total
+    - unemployment has risen by
+    - unemployment has fallen by
+  caveats: >-
+    Monthly items are rolling three-month averages, not single months: description.monthLabelStyle is 'three month
+    average', item.date is the MIDDLE month and item.label gives the window (seen: date '2026 SEP' has label '2026
+    AUG-OCT'). Use item.label to match a claim to a period. ONS title: 'LFS: Unemployed: UK: All: Aged 16+: 000s:
+    SA: Annual = 4 quarter average'. Values are thousands (1687 = 1.687 million).
+  read: months
+  confirmed: true
+
+- key: uk-youth-unemployment-rate
+  country: UK
+  geography: United Kingdom
+  name: Youth unemployment rate (aged 16 to 24, seasonally adjusted)
+  topic: Jobs and pay
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: MGWY
+  dataset_id: LMS
+  page_url: "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgwy/lms"
+  data_url: "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgwy/lms/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgwy/lms"
+  units: "% of the economically active population aged 16-24"
+  frequency: monthly
+  frequency_note: "monthly (rolling three-month average); also quarterly and annual"
+  seasonally_adjusted: true
+  direction_good: down
+  aliases:
+    - youth unemployment
+    - young people out of work
+    - unemployment among 16 to 24 year olds
+    - youth jobless rate
+    - young people unemployed
+  caveats: >-
+    Monthly items are rolling three-month averages, not single months: description.monthLabelStyle is 'three month
+    average', item.date is the MIDDLE month and item.label gives the window (seen: date '2026 SEP' has label '2026
+    AUG-OCT'). Use item.label to match a claim to a period. Includes full-time students who are looking for work.
+    Not the NEET rate (not in education, employment or training), which is a separate ONS release.
+  read: months
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-employment-rate
+  country: UK
+  geography: United Kingdom
+  name: Employment rate (aged 16 to 64, seasonally adjusted)
+  topic: Jobs and pay
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: LF24
+  dataset_id: LMS
+  page_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/lf24/lms"
+  data_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/lf24/lms/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/lf24/lms"
+  units: "% of population aged 16-64"
+  frequency: monthly
+  frequency_note: "monthly (rolling three-month average); also quarterly and annual"
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - employment rate
+    - proportion of people in work
+    - share of people in work
+    - record employment rate
+    - employment rate target
+    - "80% employment rate"
+  caveats: >-
+    Monthly items are rolling three-month averages, not single months: description.monthLabelStyle is 'three month
+    average', item.date is the MIDDLE month and item.label gives the window (seen: date '2026 SEP' has label '2026
+    AUG-OCT'). Use item.label to match a claim to a period. Rate is for ages 16-64; the level series (MGRZ) is for
+    16 and over.
+  read: months
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-employment-level
+  country: UK
+  geography: United Kingdom
+  name: People in employment (aged 16 and over, seasonally adjusted)
+  topic: Jobs and pay
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: MGRZ
+  dataset_id: LMS
+  page_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/mgrz/lms"
+  data_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/mgrz/lms/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/mgrz/lms"
+  units: thousands of persons
+  frequency: monthly
+  frequency_note: "monthly (rolling three-month average); also quarterly and annual"
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - people in work
+    - number of people in employment
+    - record numbers in work
+    - jobs created
+    - more people in work than
+    - employment has risen by
+  caveats: >-
+    Monthly items are rolling three-month averages, not single months: description.monthLabelStyle is 'three month
+    average', item.date is the MIDDLE month and item.label gives the window (seen: date '2026 SEP' has label '2026
+    AUG-OCT'). Use item.label to match a claim to a period. Counts people, not jobs: 'x jobs created' claims may
+    instead refer to workforce jobs or HMRC payrolled employees (different series, not in this catalogue). Values in
+    thousands.
+  read: months
+  confirmed: true
+
+- key: uk-economic-inactivity-rate
+  country: UK
+  geography: United Kingdom
+  name: Economic inactivity rate (aged 16 to 64, seasonally adjusted)
+  topic: Jobs and pay
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: LF2S
+  dataset_id: LMS
+  page_url: "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/economicinactivity/timeseries/lf2s/lms"
+  data_url: "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/economicinactivity/timeseries/lf2s/lms/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peoplenotinwork/economicinactivity/timeseries/lf2s/lms"
+  units: "% of population aged 16-64"
+  frequency: monthly
+  frequency_note: "monthly (rolling three-month average); also quarterly and annual"
+  seasonally_adjusted: true
+  direction_good: "none"
+  aliases:
+    - economic inactivity
+    - inactivity rate
+    - economically inactive
+    - people not working or looking for work
+    - out of the labour market
+  caveats: >-
+    Monthly items are rolling three-month averages, not single months: description.monthLabelStyle is 'three month
+    average', item.date is the MIDDLE month and item.label gives the window (seen: date '2026 SEP' has label '2026
+    AUG-OCT'). Use item.label to match a claim to a period. Inactive = neither in work nor looking for work
+    (students, carers, long-term sick, early retired).
+  read: months
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-inactivity-long-term-sick
+  country: UK
+  geography: United Kingdom
+  name: Economically inactive because of long-term sickness (aged 16 to 64, seasonally adjusted)
+  topic: Jobs and pay
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: LF69
+  dataset_id: LMS
+  page_url: "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/economicinactivity/timeseries/lf69/lms"
+  data_url: "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/economicinactivity/timeseries/lf69/lms/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peoplenotinwork/economicinactivity/timeseries/lf69/lms"
+  units: thousands of persons
+  frequency: monthly
+  frequency_note: "monthly (rolling three-month average); also quarterly and annual"
+  seasonally_adjusted: true
+  direction_good: down
+  aliases:
+    - long-term sick
+    - long-term sickness
+    - off work sick
+    - people out of work due to ill health
+    - inactive due to long-term sickness
+    - "2.8 million long-term sick"
+  caveats: >-
+    Monthly items are rolling three-month averages, not single months: description.monthLabelStyle is 'three month
+    average', item.date is the MIDDLE month and item.label gives the window (seen: date '2026 SEP' has label '2026
+    AUG-OCT'). Use item.label to match a claim to a period. Counts people whose MAIN reason for inactivity is
+    long-term sickness; it is not the number claiming health-related benefits (DWP data). Values in thousands.
+  read: months
+  confirmed: true
+
+- key: uk-vacancies
+  country: UK
+  geography: United Kingdom
+  name: Job vacancies (UK total)
+  topic: Jobs and pay
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: AP2Y
+  dataset_id: LMS
+  page_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ap2y/lms"
+  data_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ap2y/lms/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ap2y/lms"
+  units: thousands of vacancies
+  frequency: monthly
+  frequency_note: "monthly (three-month average); also quarterly and annual"
+  seasonally_adjusted: true
+  direction_good: "none"
+  aliases:
+    - vacancies
+    - job vacancies
+    - unfilled jobs
+    - job openings
+    - a million vacancies
+    - vacancies have fallen to
+  caveats: >-
+    ONS title: 'UK Vacancies (thousands) - Total'. From the ONS Vacancy Survey of employers (excludes agriculture,
+    forestry and fishing). Figures are three-month averages: read item.label for the exact window (window labelling
+    for this series was not confirmed in the JSON, only the latest date '2026 OCT'). Also published in dataset UNEM
+    with the same CDID.
+  read: months
+  confirmed: true
+
+- key: uk-awe-total-pay-growth
+  country: UK
+  geography: United Kingdom
+  name: Average weekly earnings growth, total pay (three-month average, year on year)
+  topic: Jobs and pay
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: KAC3
+  dataset_id: LMS
+  page_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kac3/lms"
+  data_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kac3/lms/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kac3/lms"
+  units: "% change on a year earlier (three-month average)"
+  frequency: monthly
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - wage growth
+    - pay growth
+    - average earnings growth
+    - wages are rising by
+    - pay rises
+    - earnings growth including bonuses
+    - total pay growth
+  caveats: >-
+    Nominal (not adjusted for inflation), INCLUDES bonuses, Great Britain employees. ONS title: 'AWE: Whole Economy
+    Year on Year Three Month Average Growth (%): Seasonally Adjusted Total Pay Excluding Arrears'. The headline
+    usually quoted is REGULAR pay (KAI9). For 'real wages' use A3WW/A2FA. Item dated '2026 OCT' was the latest in
+    the 15 December 2026 release (three months to October); check item.label.
+  read: months
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-awe-regular-pay-growth
+  country: UK
+  geography: United Kingdom
+  name: >-
+    Average weekly earnings growth, regular pay excluding bonuses (three-month average, year on year)
+  topic: Jobs and pay
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: KAI9
+  dataset_id: LMS
+  page_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms"
+  data_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms"
+  units: "% change on a year earlier (three-month average)"
+  frequency: monthly
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - wage growth
+    - pay growth excluding bonuses
+    - regular pay growth
+    - basic pay growth
+    - wages are rising by
+    - earnings growth
+  caveats: >-
+    Nominal, EXCLUDES bonuses, Great Britain employees. ONS title: 'AWE: Whole Economy Year on Year Three Month
+    Average Growth (%): Seasonally Adjusted Regular Pay Excluding Arrears'. Public vs private sector rates differ
+    and are separate series.
+  read: months
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-real-total-pay-growth
+  country: UK
+  geography: United Kingdom
+  name: Real average weekly earnings growth, total pay (three-month average, year on year)
+  topic: Jobs and pay
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: A3WW
+  dataset_id: LMS
+  page_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/a3ww/lms"
+  data_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/a3ww/lms/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/a3ww/lms"
+  units: "% change on a year earlier, real terms (three-month average)"
+  frequency: monthly
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - real wages
+    - real pay
+    - real wage growth
+    - wages after inflation
+    - pay is rising faster than prices
+    - real terms pay
+    - living standards pay
+  caveats: >-
+    ONS title: 'AWE: Whole Economy Real Terms Year on Year Three Month Growth (%): Seasonally Adjusted Total Pay'.
+    The series page does not say which price index deflates it (ONS real AWE has used CPIH; ONS also publishes
+    CPI-deflated figures in its bulletin): state 'ONS real AWE' and do not describe it as CPI-adjusted without
+    checking the current bulletin.
+  read: months
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-real-regular-pay-growth
+  country: UK
+  geography: United Kingdom
+  name: Real average weekly earnings growth, regular pay (three-month average, year on year)
+  topic: Jobs and pay
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: A2FA
+  dataset_id: LMS
+  page_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/a2fa/lms"
+  data_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/a2fa/lms/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/a2fa/lms"
+  units: "% change on a year earlier, real terms (three-month average)"
+  frequency: monthly
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - real wages
+    - real regular pay
+    - real pay excluding bonuses
+    - wages after inflation
+    - real terms wage growth
+    - pay keeping up with inflation
+  caveats: >-
+    ONS title: 'AWE: Whole Economy Real Terms Year on Year three Month Growth (%): Seasonally Adjusted Regular Pay'.
+    Deflator not stated on the series page: see uk-real-total-pay-growth.
+  read: months
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-awe-total-pay-level
+  country: UK
+  geography: United Kingdom
+  name: Average weekly earnings, total pay (level)
+  topic: Jobs and pay
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: KAB9
+  dataset_id: LMS
+  page_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kab9/lms"
+  data_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kab9/lms/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kab9/lms"
+  units: pounds per week (nominal)
+  frequency: monthly
+  frequency_note: "monthly; also quarterly and annual"
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - average weekly earnings
+    - average weekly pay
+    - average pay
+    - the average wage
+    - average earnings of
+    - typical weekly wage
+  caveats: >-
+    Mean (not median) weekly pay per employee job in Great Britain, including bonuses, nominal. 'Median earnings'
+    and annual salary claims come from ASHE (annual survey), a different source.
+  read: months
+  confirmed: true
+
+- key: uk-claimant-count
+  country: UK
+  geography: United Kingdom
+  name: Claimant count (people claiming unemployment-related benefits, seasonally adjusted)
+  topic: Jobs and pay
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: BCJD
+  dataset_id: UNEM
+  page_url: "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/bcjd/unem"
+  data_url: "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/bcjd/unem/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/bcjd/unem"
+  units: thousands of persons
+  frequency: monthly
+  frequency_note: "monthly; also quarterly and annual"
+  seasonally_adjusted: true
+  direction_good: "none"
+  aliases:
+    - claimant count
+    - people claiming unemployment benefits
+    - benefit claimants
+    - on the dole
+    - universal credit jobseekers
+    - people signing on
+  caveats: >-
+    ONS title: 'Claimant Count : K02000001 UK : People : SA : Thousands'. Administrative count of Jobseeker's
+    Allowance plus Universal Credit claimants required to seek work; affected by benefit rule changes, so NOT the
+    unemployment measure (use MGSX/MGSC). Use dataset UNEM: the LMS copy of BCJD was last released in 2017 and is
+    stale.
+  read: months
+  confirmed: true
+
+- key: uk-productivity-growth
+  country: UK
+  geography: United Kingdom
+  name: Output per hour worked, whole economy (annual growth)
+  topic: Economy
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: LZVD
+  dataset_id: PRDY
+  page_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/labourproductivity/timeseries/lzvd/prdy"
+  data_url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/labourproductivity/timeseries/lzvd/prdy/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/labourproductivity/timeseries/lzvd/prdy"
+  units: "% change on a year earlier"
+  frequency: quarterly
+  frequency_note: "quarterly; also annual"
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - productivity
+    - productivity growth
+    - output per hour
+    - output per hour worked
+    - labour productivity
+    - "britain's productivity problem"
+  caveats: >-
+    ONS title: 'UK Whole Economy: Output per hour worked % change per annum SA'. Rows before 1998 exist but are
+    blank: skip empty values. Output per worker and output per job are different series. Depends on LFS hours data.
+  read: quarters
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-gdp-growth-quarterly
+  country: UK
+  geography: United Kingdom
+  name: Real GDP growth, quarter on previous quarter
+  topic: Economy
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: IHYQ
+  dataset_id: QNA
+  page_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/qna"
+  data_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/qna/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/ihyq/qna"
+  units: "% change on previous quarter (chained volume, seasonally adjusted)"
+  frequency: quarterly
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - gdp growth
+    - economic growth
+    - the economy grew by
+    - growth this quarter
+    - the economy shrank
+    - recession
+    - fastest growing economy
+    - quarterly growth
+  caveats: >-
+    NOT annualised (US quarterly growth is annualised: never compare directly). The same CDID is published in
+    several datasets: QNA (quarterly national accounts), PN2 (first quarterly estimate, released earlier: URI
+    .../ihyq/pn2) and UKEA. Fetch both /qna and /pn2 and use the one with the later description.releaseDate. Heavily
+    revised. A 'recession' is conventionally two consecutive negative quarters. G7 ranking claims need OECD/IMF
+    data, not this series.
+  read: quarters
+  alternates:
+    - "https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/ihyq/pn2"
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-gdp-growth-annual
+  country: UK
+  geography: United Kingdom
+  name: Real GDP growth, calendar year on previous year
+  topic: Economy
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: IHYP
+  dataset_id: QNA
+  page_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyp/qna"
+  data_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyp/qna/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/ihyp/qna"
+  units: "% change on previous year (chained volume)"
+  frequency: annual
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - annual growth
+    - growth last year
+    - gdp growth in 2025
+    - "the economy grew by x% last year"
+    - annual gdp growth
+    - economic growth over the year
+  caveats: >-
+    ONS title: 'Gross Domestic Product: Year on Year growth: CVM SA %'. The series has ANNUAL observations only
+    (years[]). For a quarter compared with the same quarter a year earlier use IHYR. Also in PN2 and UKEA: see
+    uk-gdp-growth-quarterly.
+  read: years
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-gdp-growth-quarter-on-year-ago
+  country: UK
+  geography: United Kingdom
+  name: Real GDP growth, quarter on same quarter a year earlier
+  topic: Economy
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: IHYR
+  dataset_id: QNA
+  page_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyr/qna"
+  data_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyr/qna/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/ihyr/qna"
+  units: "% change on same quarter a year earlier (chained volume, seasonally adjusted)"
+  frequency: quarterly
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - annual growth rate
+    - growth over the past year
+    - "the economy is x% bigger than a year ago"
+    - year on year growth
+    - gdp compared with a year ago
+  caveats: >-
+    ONS title: 'Gross Domestic Product: q-on-q4 growth rate CVM SA %'. Quarterly observations only. Do not confuse
+    with IHYP (calendar-year growth). Also in PN2 and UKEA.
+  read: quarters
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-real-gdp-level
+  country: UK
+  geography: United Kingdom
+  name: Real GDP, chained volume measure
+  topic: Economy
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: ABMI
+  dataset_id: QNA
+  page_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/abmi/qna"
+  data_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/abmi/qna/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/abmi/qna"
+  units: >-
+    pounds million, chained volume measure (reference year as stated in the release), seasonally adjusted
+  frequency: quarterly
+  frequency_note: "quarterly; also annual"
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - size of the economy
+    - gdp
+    - "the economy is x% bigger than"
+    - economy larger than before the pandemic
+    - gdp level
+    - real gdp
+  caveats: >-
+    ONS title: 'Gross Domestic Product: chained volume measures: Seasonally adjusted £m'. Quarterly values are for
+    one quarter (not annualised). Use for 'economy is x% larger than in <date>' claims. Levels change when ONS moves
+    the reference year, so compare ratios within one download. Also in PN2 and UKEA.
+  read: quarters
+  confirmed: true
+
+- key: uk-gdp-per-head
+  country: UK
+  geography: United Kingdom
+  name: Real GDP per head
+  topic: Economy
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: IHXW
+  dataset_id: QNA
+  page_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihxw/qna"
+  data_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihxw/qna/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/ihxw/qna"
+  units: pounds per person, chained volume measure (reference year 2024), seasonally adjusted
+  frequency: quarterly
+  frequency_note: "quarterly; also annual"
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - gdp per head
+    - gdp per capita
+    - living standards
+    - output per person
+    - gdp per person
+    - growth per head
+  caveats: >-
+    ONS title: 'Gross domestic product (Average) per head, CVM market prices (reference year = 2024) £: SA'. The
+    earliest rows (from 1946) contain 0, which are placeholders, not data: treat 0 as missing. Quarterly values are
+    per quarter (about a quarter of the annual figure). Also in PN2 and UKEA; the QNA page seen on 2026-12-21 still
+    showed the 30 September 2026 release.
+  read: quarters
+  zero_is_missing: true
+  confirmed: true
+
+- key: uk-gdp-per-head-growth-quarter-on-year-ago
+  country: UK
+  geography: United Kingdom
+  name: Real GDP per head growth, quarter on same quarter a year earlier
+  topic: Economy
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: N3Y8
+  dataset_id: QNA
+  page_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/n3y8/qna"
+  data_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/n3y8/qna/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/n3y8/qna"
+  units: "% change on same quarter a year earlier"
+  frequency: quarterly
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - gdp per head growth
+    - gdp per capita growth
+    - growth per person
+    - per capita recession
+    - living standards growth
+    - gdp per head is falling
+  caveats: >-
+    ONS title: 'GDP (Average) per head, q-on-q4 growth rate CVM SA %'. Calendar-year growth per head is N3Y6 ('year
+    on year growth rate'), which the search API lists in QNA/UKEA/PN2 but whose page was not opened.
+  read: quarters
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-monthly-gdp-growth
+  country: UK
+  geography: United Kingdom
+  name: Monthly GDP growth, month on previous month
+  topic: Economy
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: ECYX
+  dataset_id: MGDP
+  page_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ecyx/mgdp"
+  data_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ecyx/mgdp/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/ecyx/mgdp"
+  units: "% change on previous month (chained volume, seasonally adjusted)"
+  frequency: monthly
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - monthly gdp
+    - the economy grew in
+    - the economy shrank in
+    - monthly growth
+    - gdp in october
+    - growth last month
+  caveats: >-
+    ONS title: 'Gross Value Added - Monthly (period on period growth) :CVM SA': monthly 'GDP' is measured as gross
+    value added. The page does not print a unit; values are percentages (latest seen 0.0). Volatile and revised.
+    Three-month-on-three-month growth is ED3H in the same dataset.
+  read: months
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-monthly-gdp-index
+  country: UK
+  geography: United Kingdom
+  name: Monthly GDP index
+  topic: Economy
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: ECY2
+  dataset_id: MGDP
+  page_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ecy2/mgdp"
+  data_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ecy2/mgdp/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/ecy2/mgdp"
+  units: "index (base year not shown on the series page; 1 decimal place)"
+  frequency: monthly
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - monthly gdp index
+    - size of the economy this month
+    - economy bigger than before the election
+    - gdp since july 2024
+    - "the economy has grown by x% since"
+  caveats: >-
+    ONS title: 'Gross Value Added - Monthly (Index 1dp) :CVM SA'. Use ratios between two months; published to one
+    decimal place so small changes are rounded. The base year is not stated on the page: do not quote the level.
+  read: months
+  confirmed: true
+
+- key: uk-real-household-disposable-income-per-head
+  country: UK
+  geography: United Kingdom
+  name: Real household disposable income per head
+  topic: Economy
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: CRXX
+  dataset_id: UKEA
+  page_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/crxx/ukea"
+  data_url: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/crxx/ukea/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/crxx/ukea"
+  units: pounds per person, chained volume measure (reference year 2024), seasonally adjusted
+  frequency: quarterly
+  frequency_note: "quarterly; also annual"
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - living standards
+    - real disposable income
+    - household incomes
+    - real household disposable income
+    - rhdi per head
+    - people are better off
+    - people are worse off
+    - disposable income per person
+  caveats: >-
+    ONS title: 'Households: Real disposable Income, per head: Chained volume measure (reference year = 2024) £:
+    Seasonally adjusted'. Households sector only. The similar CDID IHXZ (households plus non-profit institutions)
+    was last released in 2017: do not use it. Quarterly values are per quarter. 'Living standards over the
+    parliament' claims use this measure via OBR forecasts.
+  read: quarters
+  confirmed: true
+
+- key: uk-population
+  country: UK
+  geography: United Kingdom
+  name: UK population, mid-year estimate
+  topic: Economy
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: UKPOP
+  dataset_id: pop
+  page_url: "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/timeseries/ukpop/pop"
+  data_url: "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/timeseries/ukpop/pop/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/peoplepopulationandcommunity/populationandmigration/populationestimates/timeseries/ukpop/pop"
+  units: persons
+  frequency: annual
+  seasonally_adjusted: "na"
+  direction_good: "none"
+  aliases:
+    - uk population
+    - population of the uk
+    - population has grown by
+    - population of 69 million
+    - the population is rising
+  caveats: >-
+    Mid-year (30 June) usual-resident estimates. The latest row seen was labelled '2026' (69,564,000) in a 26
+    November 2026 release, which is earlier than mid-year estimates normally appear: check whether the newest row is
+    an estimate or a projection before quoting it. Dataset id is lower case 'pop'.
+  read: years
+  confirmed: true
+
+- key: uk-public-sector-net-debt
+  country: UK
+  geography: United Kingdom
+  name: Public sector net debt excluding public sector banks
+  topic: Public finances
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: HF6W
+  dataset_id: PUSF
+  page_url: "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/hf6w/pusf"
+  data_url: "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/hf6w/pusf/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/hf6w/pusf"
+  units: pounds billion (current prices, not seasonally adjusted)
+  frequency: monthly
+  frequency_note: "monthly; also quarterly and annual"
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - national debt
+    - public sector net debt
+    - government debt
+    - the debt
+    - debt has risen to
+    - debt of 3 trillion
+    - psnd
+  caveats: >-
+    ONS title: 'PS: Net Debt (excluding public sector banks): £bn: CPNSA' ('PSND ex'). End-of-month stock. Annual
+    rows equal the December value (inferred from matching figures), but politicians usually quote financial-year
+    ends (March): use the monthly item. Other definitions: excluding the Bank of England (CPOA is the % of GDP
+    version), including banks (RUTN), and public sector net financial liabilities, the fiscal-rule measure since
+    October 2024 (not in this catalogue). Debt is not the deficit (see uk-public-sector-net-borrowing).
+  read: months
+  confirmed: true
+
+- key: uk-public-sector-net-debt-pct-gdp
+  country: UK
+  geography: United Kingdom
+  name: "Public sector net debt excluding public sector banks, % of GDP"
+  topic: Public finances
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: HF6X
+  dataset_id: PUSF
+  page_url: "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/hf6x/pusf"
+  data_url: "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/hf6x/pusf/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/hf6x/pusf"
+  units: "% of GDP"
+  frequency: monthly
+  frequency_note: "monthly; also quarterly and annual"
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - debt to gdp
+    - debt as a share of gdp
+    - national debt as a percentage of gdp
+    - "debt at 96% of gdp"
+    - highest debt since the 1960s
+    - debt is falling as a share of the economy
+  caveats: >-
+    ONS title: 'PS: Net Debt (excluding public sector banks) as a % of GDP: NSA'. Recent months use an estimated GDP
+    denominator and are revised. See uk-public-sector-net-debt for definition traps (ex Bank of England is CPOA and
+    is several points lower).
+  read: months
+  tolerance: 0.05
+  decimals: 1
+  confirmed: true
+
+- key: uk-public-sector-net-borrowing
+  country: UK
+  geography: United Kingdom
+  name: Public sector net borrowing excluding public sector banks (the deficit)
+  topic: Public finances
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: J5II
+  dataset_id: PUSF
+  page_url: "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/j5ii/pusf"
+  data_url: "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/j5ii/pusf/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/j5ii/pusf"
+  units: >-
+    pounds million (current prices, not seasonally adjusted); borrowing is shown as a positive number
+  frequency: monthly
+  frequency_note: "monthly; also quarterly and annual"
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - the deficit
+    - borrowing
+    - government borrowing
+    - public sector net borrowing
+    - budget deficit
+    - borrowing this year
+    - borrowing was the highest since
+    - psnb
+  caveats: >-
+    STORED HERE MULTIPLIED BY -1, so borrowing is a positive number as in the headline figure (the ONS file holds it
+    as a negative number). ONS title: 'PS: Net Borrowing (excluding public sector banks): £m: CPNSA' ('PSNB ex').
+    Sign trap: the stored series is negative when the government borrows (ONS tables show it as '-J5II'). Annual
+    rows are CALENDAR years (inferred: 2020 = -269,927); UK fiscal claims are almost always about FINANCIAL years
+    (April to March), so sum the twelve monthly items. Recent months are revised substantially. Borrowing (flow) is
+    not debt (stock). The % of GDP version J5IJ is in not_automated.
+  read: months
+  multiply: -1
+  confirmed: true
+
+- key: uk-trade-balance
+  country: UK
+  geography: United Kingdom
+  name: Trade balance, goods and services
+  topic: Economy
+  publisher: Office for National Statistics
+  source: ONS
+  family: ons
+  series_id: IKBJ
+  dataset_id: MRET
+  page_url: "https://www.ons.gov.uk/economy/nationalaccounts/balanceofpayments/timeseries/ikbj/mret"
+  data_url: "https://www.ons.gov.uk/economy/nationalaccounts/balanceofpayments/timeseries/ikbj/mret/data"
+  alt_data_url: "https://api.beta.ons.gov.uk/v1/data?uri=/economy/nationalaccounts/balanceofpayments/timeseries/ikbj/mret"
+  units: "pounds million (current prices, seasonally adjusted); negative = deficit"
+  frequency: monthly
+  frequency_note: "monthly; also quarterly and annual"
+  seasonally_adjusted: true
+  direction_good: "none"
+  aliases:
+    - trade deficit
+    - trade balance
+    - trade gap
+    - balance of trade
+    - exports minus imports
+    - trade surplus
+  caveats: >-
+    ONS title: 'Total Trade (TT): WW: Balance: BOP: CP: SA' (whole world, goods plus services, including precious
+    metals). The goods-only balance (BOKI) is much more negative; claims often mix the two. Annual and quarterly
+    rows exist from 1997. Not the current account. Same CDID is also in datasets PNBP, UKEA and QNA (quarterly
+    releases).
+  read: months
+  confirmed: true
+
+- key: uk-bank-rate
+  country: UK
+  geography: United Kingdom
+  name: Bank of England Bank Rate (official policy rate)
+  topic: Economy
+  publisher: Bank of England
+  source: Bank of England IADB
+  family: boe
+  series_id: IUDBEDR
+  dataset_id: IADB (Statistical Interactive Database)
+  page_url: "https://www.bankofengland.co.uk/boeapps/database/"
+  data_url: "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2010&Dateto=now&SeriesCodes=IUDBEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
+  units: "% per annum"
+  frequency: daily
+  frequency_note: "daily (business days; value changes only on MPC decisions)"
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - interest rates
+    - bank rate
+    - base rate
+    - the bank of england rate
+    - rates have been cut to
+    - interest rate cut
+    - interest rate rise
+    - borrowing costs
+  caveats: >-
+    BoE description: 'Official Bank Rate'. One row per business day carrying the rate in force (seen: 4 on 22 Dec
+    2026; 5.25 in Jan 2024). To date a change, find the first day with a new value. Bank Rate is set by the
+    independent MPC, so 'we cut interest rates' claims by ministers need that caveat. Mortgage rates are different
+    series. Fallback source: BIS policy-rate CSV
+    https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.GB?format=csv (columns TIME_PERIOD, OBS_VALUE;
+    confirmed 2026-12-24, stored copy dated 2026-11-25).
+  tolerance: 0.005
+  decimals: 2
+  confirmed: true
+
+- key: uk-mortgage-rate-2yr-fixed-75ltv
+  country: UK
+  geography: United Kingdom
+  name: "Quoted mortgage rate, 2-year fixed, 75% loan to value"
+  topic: Economy
+  publisher: Bank of England
+  source: Bank of England IADB
+  family: boe
+  series_id: IUMBV34
+  dataset_id: IADB (Statistical Interactive Database)
+  page_url: "https://www.bankofengland.co.uk/boeapps/database/"
+  data_url: "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2010&Dateto=now&SeriesCodes=IUMBV34,IUMBV42,IUMTLMV&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
+  units: "% per annum"
+  frequency: monthly
+  frequency_note: monthly (dated at month end)
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - mortgage rates
+    - two-year fixed mortgage
+    - "2 year fix"
+    - average mortgage rate
+    - mortgage costs
+    - cost of a new mortgage
+    - fixed rate mortgages
+  caveats: >-
+    BoE description (paraphrased): monthly interest rate of UK monetary financial institutions, sterling 2-year
+    fixed-rate mortgage at 75% LTV to households, not seasonally adjusted. A QUOTED (advertised) rate for one
+    product, not the average rate borrowers pay. Moneyfacts/Rightmove averages quoted in the press are different
+    commercial measures.
+  confirmed: true
+
+- key: uk-mortgage-rate-5yr-fixed-75ltv
+  country: UK
+  geography: United Kingdom
+  name: "Quoted mortgage rate, 5-year fixed, 75% loan to value"
+  topic: Economy
+  publisher: Bank of England
+  source: Bank of England IADB
+  family: boe
+  series_id: IUMBV42
+  dataset_id: IADB (Statistical Interactive Database)
+  page_url: "https://www.bankofengland.co.uk/boeapps/database/"
+  data_url: "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2010&Dateto=now&SeriesCodes=IUMBV34,IUMBV42,IUMTLMV&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
+  units: "% per annum"
+  frequency: monthly
+  frequency_note: monthly (dated at month end)
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - mortgage rates
+    - five-year fixed mortgage
+    - "5 year fix"
+    - average five-year mortgage rate
+    - mortgage costs
+    - fixed rate mortgages
+  caveats: "As IUMBV34 but for 5-year fixed-rate mortgages at 75% LTV. Quoted rate, not the average paid."
+  confirmed: true
+
+- key: uk-mortgage-rate-svr
+  country: UK
+  geography: United Kingdom
+  name: Quoted mortgage rate, revert-to-rate (standard variable rate)
+  topic: Economy
+  publisher: Bank of England
+  source: Bank of England IADB
+  family: boe
+  series_id: IUMTLMV
+  dataset_id: IADB (Statistical Interactive Database)
+  page_url: "https://www.bankofengland.co.uk/boeapps/database/"
+  data_url: "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2010&Dateto=now&SeriesCodes=IUMBV34,IUMBV42,IUMTLMV&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
+  units: "% per annum"
+  frequency: monthly
+  frequency_note: monthly (dated at month end)
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - standard variable rate
+    - svr
+    - variable rate mortgages
+    - revert rate
+    - mortgage rates
+    - people coming off fixed deals
+  caveats: >-
+    BoE description (paraphrased): monthly interest rate of UK MFIs, sterling revert-to-rate mortgage to households,
+    not seasonally adjusted. This is the rate borrowers move to when a fixed deal ends.
+  confirmed: true
+
+- key: uk-defence-spending-pct-gdp-sipri
+  country: UK
+  geography: United Kingdom
+  name: "Military expenditure, % of GDP (SIPRI definition, via World Bank)"
+  topic: Defence
+  publisher: "World Bank (World Development Indicators; underlying source SIPRI)"
+  source: World Bank API
+  family: worldbank
+  series_id: MS.MIL.XPND.GD.ZS
+  dataset_id: WDI (source id 2)
+  page_url: "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS?locations=GB"
+  data_url: "https://api.worldbank.org/v2/country/GBR/indicator/MS.MIL.XPND.GD.ZS?format=json&per_page=100"
+  units: "% of GDP"
+  frequency: annual
+  frequency_note: annual (calendar year)
+  seasonally_adjusted: "na"
+  direction_good: "none"
+  aliases:
+    - defence spending
+    - defence spending as a share of gdp
+    - "2% of gdp on defence"
+    - "2.5% of gdp on defence"
+    - nato target
+    - military spending
+    - defence budget
+  caveats: >-
+    NOT the NATO definition that UK ministers and the '2%/2.5%/3.5%' targets use. NATO figures include items such as
+    pensions and are usually higher (NATO publishes PDF/Excel only: see not_automated
+    uk-defence-spending-pct-gdp-nato). Seen: 2025 = 2.35, 2024 = 2.44, 2021 = 2.04. Calendar years, whereas UK
+    budgets are financial years. Use only as a cross-check and label it 'SIPRI definition'.
+  country_code: GBR
+  confirmed: true
+
+- key: us-cpi-index
+  country: US
+  geography: United States (urban consumers, city average)
+  name: Consumer price index (CPI-U, all items, US city average, not seasonally adjusted)
+  topic: Prices
+  publisher: U.S. Bureau of Labor Statistics
+  source: BLS Public Data API
+  family: bls
+  series_id: CUUR0000SA0
+  page_url: "https://www.bls.gov/developers/"
+  data_url: "https://api.bls.gov/publicAPI/v1/timeseries/data/"
+  units: index 1982-84=100
+  frequency: monthly
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - cpi index
+    - consumer price index
+    - price level
+    - cumulative inflation
+  caveats: >-
+    UNCONFIRMED: the series id was not confirmed on bls.gov when the catalogue was compiled; each download is
+    checked for the id and a plausible range before anything is stored. The index level, for cumulative price change
+    between two dates (ratio of index values). The twelve-month rate is in us-cpi-inflation. Headline '12-month
+    inflation' uses the NOT seasonally adjusted index; month-on-month uses the seasonally adjusted index. October
+    2025 has NO value (federal shutdown: BLS did not collect prices), which breaks 12-month changes for October 2026
+    and any code that assumes a complete series. PCE inflation (BEA) is the Fed's target measure and runs lower.
+    Core CPI excludes food and energy.
+  sanity: {min: 150, max: 600}
+  title_must_contain:
+    - all items
+  confirmed: false
+
+- key: us-unemployment-rate
+  country: US
+  geography: United States
+  name: Unemployment rate (U-3, 16 years and over, seasonally adjusted)
+  topic: Jobs and pay
+  publisher: U.S. Bureau of Labor Statistics
+  source: BLS Public Data API
+  family: bls
+  series_id: LNS14000000
+  page_url: "https://www.bls.gov/developers/"
+  data_url: "https://api.bls.gov/publicAPI/v1/timeseries/data/"
+  units: "% of the labor force"
+  frequency: monthly
+  seasonally_adjusted: true
+  direction_good: down
+  aliases:
+    - unemployment
+    - unemployment rate
+    - jobless rate
+    - lowest unemployment in 50 years
+    - unemployment is at
+    - out of work
+    - black unemployment
+    - record low unemployment
+  caveats: >-
+    UNCONFIRMED: the series id was not confirmed on bls.gov when the catalogue was compiled; each download is
+    checked for the id and a plausible range before anything is stored. U-3 is the headline; U-6 (including
+    discouraged and involuntary part-time) is much higher and sometimes quoted as 'real unemployment'. Household
+    survey; October 2025 is missing (shutdown). 'Lowest in N years' claims need the full history back to 1948.
+  sanity: {min: 1, max: 30}
+  title_must_contain:
+    - unemployment rate
+  tolerance: 0.05
+  decimals: 1
+  confirmed: false
+
+- key: us-nonfarm-payroll-jobs
+  country: US
+  geography: United States
+  name: Total nonfarm payroll employment (jobs)
+  topic: Jobs and pay
+  publisher: U.S. Bureau of Labor Statistics
+  source: BLS Public Data API
+  family: bls
+  series_id: CES0000000001
+  page_url: "https://www.bls.gov/developers/"
+  data_url: "https://api.bls.gov/publicAPI/v1/timeseries/data/"
+  units: thousands of jobs
+  frequency: monthly
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - jobs created
+    - jobs added
+    - payrolls
+    - nonfarm payrolls
+    - million new jobs
+    - job growth
+    - manufacturing jobs
+    - jobs lost
+    - record job creation
+  caveats: >-
+    UNCONFIRMED: the series id was not confirmed on bls.gov when the catalogue was compiled; each download is
+    checked for the id and a plausible range before anything is stored. Establishment survey: counts jobs, not
+    people. Monthly change = difference of levels; the two prior months are revised in each release and the whole
+    series is benchmarked every February (benchmark revisions have been several hundred thousand). 'Jobs created
+    under president X' depends on the start month. Not comparable with the household-survey employment level.
+  sanity: {min: 100000, max: 250000}
+  title_must_contain:
+    - all employees
+    - total nonfarm
+  confirmed: false
+
+- key: us-average-hourly-earnings
+  country: US
+  geography: United States
+  name: Average hourly earnings, all private employees
+  topic: Jobs and pay
+  publisher: U.S. Bureau of Labor Statistics
+  source: BLS Public Data API
+  family: bls
+  series_id: CES0500000003
+  page_url: "https://www.bls.gov/developers/"
+  data_url: "https://api.bls.gov/publicAPI/v1/timeseries/data/"
+  units: dollars per hour (nominal)
+  frequency: monthly
+  seasonally_adjusted: true
+  direction_good: up
+  aliases:
+    - wages
+    - wage growth
+    - average hourly earnings
+    - pay is rising
+    - real wages
+    - wages are up
+    - paychecks
+    - wages are outpacing inflation
+  caveats: >-
+    UNCONFIRMED: the series id was not confirmed on bls.gov when the catalogue was compiled; each download is
+    checked for the id and a plausible range before anything is stored. Nominal mean hourly earnings; 'real wages'
+    needs deflating by CPI (BLS publishes Real Earnings separately). Composition effects distort it (it jumped in
+    2020 when low-paid workers lost jobs). Series for production and nonsupervisory workers and median weekly
+    earnings (household survey) tell different stories.
+  sanity: {min: 10, max: 100}
+  title_must_contain:
+    - average hourly earnings
+    - total private
+  confirmed: false
+
+- key: us-cpi-energy-index
+  country: US
+  geography: United States (urban consumers, city average)
+  name: Consumer price index for energy (CPI-U, US city average, seasonally adjusted)
+  topic: Prices
+  publisher: U.S. Bureau of Labor Statistics
+  source: BLS Public Data API
+  family: bls
+  series_id: CUSR0000SA0E
+  page_url: "https://www.bls.gov/developers/"
+  data_url: "https://api.bls.gov/publicAPI/v1/timeseries/data/"
+  units: index 1982-84=100
+  frequency: monthly
+  seasonally_adjusted: true
+  direction_good: "none"
+  aliases:
+    - energy price index
+    - cpi energy
+    - consumer energy prices
+    - energy prices
+    - energy costs
+  caveats: >-
+    UNCONFIRMED: this series is not in the research catalogue at all. Its id, title, units and index base are from
+    memory and were not confirmed on bls.gov; each download is checked for the id and a plausible range before
+    anything is stored, and the title is checked when a BLS key is set. An index, not a price: it shows how
+    household energy prices (motor fuel, electricity, piped gas and fuel oil) have moved, not what anyone pays.
+    Seasonally adjusted, so it is revised each year. Wholesale crude oil or natural gas prices are a different
+    measure. October 2025 may have no value (federal shutdown).
+  sanity: {min: 100, max: 700}
+  title_must_contain:
+    - energy
+  confirmed: false
+
+- key: us-gasoline-price-bls
+  country: US
+  geography: United States (city average)
+  name: Average price of regular unleaded gasoline, US city average (BLS)
+  topic: Prices
+  publisher: U.S. Bureau of Labor Statistics
+  source: BLS Public Data API
+  family: bls
+  series_id: APU000074714
+  page_url: "https://www.bls.gov/developers/"
+  data_url: "https://api.bls.gov/publicAPI/v1/timeseries/data/"
+  units: dollars per gallon (including taxes)
+  frequency: monthly
+  seasonally_adjusted: false
+  direction_good: "none"
+  aliases:
+    - gas prices
+    - price of gas
+    - gasoline prices
+    - gas is under 3 dollars
+    - prices at the pump
+    - gas was 5 dollars a gallon
+    - cost of a gallon of gas
+  caveats: >-
+    UNCONFIRMED: the series id was not confirmed on bls.gov when the catalogue was compiled; each download is
+    checked for the id and a plausible range before anything is stored. Monthly city-average price from CPI
+    collection. The figure most often quoted day to day is AAA's (not official) or EIA's weekly retail price. State
+    prices differ by more than a dollar.
+  sanity: {min: 0.5, max: 15}
+  title_must_contain:
+    - gasoline
+    - unleaded regular
+  confirmed: false
+
+- key: us-cpi-inflation
+  country: US
+  geography: United States (urban consumers, city average)
+  name: Consumer price inflation (CPI-U, all items, US city average), twelve-month rate
+  topic: Prices
+  publisher: U.S. Bureau of Labor Statistics
+  source: Calculated by Promise ledger from us-cpi-index
+  family: derived
+  derived: {from: us-cpi-index, op: pct_change_year, round: 1}
+  page_url: "https://www.bls.gov/developers/"
+  units: "% change on the same month a year earlier"
+  frequency: monthly
+  aliases:
+    - inflation
+    - cpi
+    - consumer prices
+    - prices are up
+    - inflation is down to
+    - cost of living
+    - the inflation rate
+    - "prices have risen x% since"
+    - bidenflation
+    - "inflation was 9%"
+  caveats: >-
+    UNCONFIRMED until us-cpi-index is confirmed. CALCULATED by Promise ledger from the not seasonally adjusted index
+    (us-cpi-index) and rounded to one decimal place, which is how BLS states the headline rate. A month has no value
+    when either it or the same month a year earlier is missing. Headline '12-month inflation' uses the NOT
+    seasonally adjusted index; month-on-month uses the seasonally adjusted index. October 2025 has NO value (federal
+    shutdown: BLS did not collect prices), which breaks 12-month changes for October 2026 and any code that assumes
+    a complete series. PCE inflation (BEA) is the Fed's target measure and runs lower. Core CPI excludes food and
+    energy.
+  sanity: {min: -5, max: 20}
+  tolerance: 0.05
+  decimals: 1
+  confirmed: false
+
+- key: us-nonfarm-payroll-jobs-since-jan-2017
+  country: US
+  geography: United States
+  name: Change in total nonfarm payroll employment since January 2017
+  topic: Jobs and pay
+  publisher: U.S. Bureau of Labor Statistics
+  source: Calculated by Promise ledger from us-nonfarm-payroll-jobs
+  family: derived
+  derived: {from: us-nonfarm-payroll-jobs, op: change_since, date: "2017-01"}
+  page_url: "https://www.bls.gov/developers/"
+  units: thousands of jobs added since January 2017
+  frequency: monthly
+  aliases:
+    - jobs added since january 2017
+    - jobs created since january 2017
+  caveats: >-
+    UNCONFIRMED until us-nonfarm-payroll-jobs is confirmed. CALCULATED by Promise ledger: each month's level minus
+    the January 2017 level, both from the same download, so every figure moves when BLS revises or benchmarks the
+    series. Not a figure BLS publishes. Establishment survey: counts jobs, not people. Monthly change = difference
+    of levels; the two prior months are revised in each release and the whole series is benchmarked every February
+    (benchmark revisions have been several hundred thousand). 'Jobs created under president X' depends on the start
+    month. Not comparable with the household-survey employment level.
+  sanity: {min: -30000, max: 60000}
+  confirmed: false
+
+- key: us-cpi-energy-change-since-jan-2025
+  country: US
+  geography: United States (urban consumers, city average)
+  name: Change in the consumer price index for energy since January 2025
+  topic: Prices
+  publisher: U.S. Bureau of Labor Statistics
+  source: Calculated by Promise ledger from us-cpi-energy-index
+  family: derived
+  derived: {from: us-cpi-energy-index, op: pct_change_since, date: "2025-01", round: 1}
+  page_url: "https://www.bls.gov/developers/"
+  units: "% change from the January 2025 level"
+  frequency: monthly
+  aliases:
+    - energy prices since january 2025
+    - energy prices cut in half
+  caveats: >-
+    UNCONFIRMED until us-cpi-energy-index is confirmed. CALCULATED by Promise ledger: each month's index against the
+    January 2025 index, both from the same download, rounded to one decimal place. Not a figure BLS publishes. Minus
+    50 would mean the index had halved. The index covers household energy (motor fuel, electricity, piped gas and
+    fuel oil), seasonally adjusted; it is revised each year.
+  sanity: {min: -90, max: 300}
+  confirmed: false
+
+- key: us-federal-debt-total-millions
+  country: US
+  geography: United States
+  name: Total public debt outstanding (the national debt), in millions of dollars
+  topic: Public finances
+  publisher: U.S. Department of the Treasury, Bureau of the Fiscal Service
+  source: Calculated by Promise ledger from us-federal-debt-total
+  family: derived
+  derived: {from: us-federal-debt-total, op: scale, factor: "0.000001", round: 0}
+  page_url: "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/"
+  units: millions of US dollars (rounded to the nearest million)
+  frequency: daily
+  aliases:
+    - total public debt in millions
+  caveats: >-
+    The same figures as us-federal-debt-total divided by one million and rounded to the nearest million, for charts
+    whose target is stated in millions of dollars. Gross debt = debt held by the public + intragovernmental holdings
+    (trust funds). Seen 2026-12-22: 40,865,066,749,677.99. Economists usually compare 'debt held by the public'
+    (us-federal-debt-held-by-public) with GDP; politicians usually quote the gross figure. Debt (stock) is not the
+    deficit (flow). Debt 'added under president X' depends on the start and end dates chosen. No % of GDP series is
+    published here: a ratio must be computed against BEA nominal GDP (see not_automated us-federal-debt-pct-gdp).
+  confirmed: true
+
+- key: uk-public-sector-net-borrowing-financial-year
+  country: UK
+  geography: United Kingdom
+  name: Public sector net borrowing excluding public sector banks, financial-year total
+  topic: Public finances
+  publisher: Office for National Statistics
+  source: Calculated by Promise ledger from uk-public-sector-net-borrowing
+  family: derived
+  derived: {from: uk-public-sector-net-borrowing, op: sum_financial_year}
+  page_url: "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/j5ii/pusf"
+  units: >-
+    pounds million per financial year (April to March), current prices; borrowing is shown as a positive number
+  frequency: annual
+  aliases:
+    - borrowing in the financial year
+    - full-year borrowing
+    - borrowing for the financial year
+  caveats: >-
+    CALCULATED by Promise ledger: the twelve monthly figures from April to March added together. Each total is filed
+    under the March that ends the year, so 2025-03 is the financial year 2024-25, not the month of March. A year is
+    shown only when all twelve months are published. Borrowing is positive (the ONS file holds it as a negative
+    number). Recent months are revised substantially, so recent totals change. Borrowing (flow) is not debt (stock).
+    ONS title of the monthly series: 'PS: Net Borrowing (excluding public sector banks): £m: CPNSA'.
+  frequency_note: one figure per financial year (April to March), filed under its final month
+  confirmed: true

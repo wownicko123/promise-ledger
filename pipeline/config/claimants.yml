@@ -1,0 +1,60 @@
+# Claimants the ledger keeps fact-checks for, besides the people in the roster of office-holders.
+# A fact-check whose claimant is neither in the roster nor on this list is left out: viral posts, social media
+# accounts and private people are not what this site is about (see pipeline/scope.py).
+#
+# Names are compared without regard to capitals, accents, punctuation or a leading "the".
+# Add a person here only if they hold or have sought public office, or speak for a party or a government.
+
+parties_and_campaigns:
+  - Republican Party
+  - Republican National Committee
+  - Democratic Party
+  - Democratic National Committee
+  - House Republicans
+  - House Democrats
+  - Senate Republicans
+  - Senate Democrats
+  - National Republican Congressional Committee
+  - National Republican Senatorial Committee
+  - Democratic Congressional Campaign Committee
+  - Democratic Senatorial Campaign Committee
+  - Trump campaign
+  - Biden campaign
+  - Harris campaign
+  - Clinton campaign
+  - Labour Party
+  - Labour
+  - Conservative Party
+  - Conservatives
+  - Conservative and Unionist Party
+  - Liberal Democrats
+  - Reform UK
+  - Scottish National Party
+  - SNP
+  - Green Party
+  - Green Party of England and Wales
+  - Scottish Greens
+  - Plaid Cymru
+  - Democratic Unionist Party
+  - Sinn Féin
+
+governments_and_offices:
+  - White House
+  - UK Government
+  - HM Government
+  - Downing Street
+  - 10 Downing Street
+  - HM Treasury
+  - Home Office
+  - Department of Health and Social Care
+  - Department for Work and Pensions
+  - Department for Education
+  - Ministry of Defence
+  - Scottish Government
+  - Welsh Government
+  - Northern Ireland Executive
+
+# Public figures who are not in the roster (it holds elected office-holders, not candidates or cabinet members).
+public_figures:
+  - Hillary Clinton              # Democratic nominee for President, 2016
+  - Robert F. Kennedy Jr.        # candidate for President, 2024; US health secretary from 2025

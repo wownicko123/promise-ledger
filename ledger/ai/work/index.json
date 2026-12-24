@@ -1,0 +1,17 @@
+{
+ "generated": "2026-12-24T06:03:24Z",
+ "limits": {
+  "interviews": 3,
+  "summaries": 60,
+  "promises": 15,
+  "new_promises": 20
+ },
+ "interviews": [],
+ "summaries": 1,
+ "promises": 15,
+ "waiting": {
+  "interviews": 0,
+  "summaries": 1,
+  "promises": 27
+ }
+}

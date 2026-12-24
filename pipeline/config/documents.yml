@@ -1,0 +1,106 @@
+# Documents the scheduled AI pass may propose promises from: manifestos, platforms, official speeches.
+#
+# A proposed promise is accepted only if its `source_made` is exactly the `url` of an entry here AND
+# pipeline/ai_apply.py finds the quoted words in the document itself. Apply fetches the address
+# below when it runs (politely: robots.txt applies), reads the page or PDF, and checks the quote.
+# If the document cannot be read on that run, the proposal is refused and can be made again.
+# Who made the promise, the government and the country are taken from THIS file, never from the model.
+#
+# Each entry:
+#   url      the document's own address (https). Promises are tied to this exact address.
+#   country  US or UK
+#   gov      a key from governments.yml: the government the document's promises belong to
+#   title    what the document is called
+#   made_by  the person, party or office whose document it is (required)
+#   date     the day it was published, YYYY-MM-DD. Used as the date each promise was made.
+#   text     for tests and private working copies only: a path to a plain-text copy, used instead of
+#            fetching. Do NOT commit a manifesto's text to this repository: that would republish it.
+#            Only the quote, a fingerprint of the document and the date it was checked are ever stored.
+#
+# Example:
+# - url: https://example.org/manifesto-2024.pdf
+#   country: UK
+#   gov: uk-starmer
+#   title: Example manifesto 2024
+#   made_by: Example Party
+#   date: "2024-06-13"
+
+# United States. One platform per party per election where the party adopted one, plus the speeches the
+# first register entries came from. Platform texts are the American Presidency Project's copies.
+- url: https://www.presidency.ucsb.edu/documents/2016-republican-party-platform
+  country: US
+  gov: us-trump-1
+  title: 2016 Republican Party platform
+  made_by: Republican Party
+  date: "2016-07-18"
+
+- url: https://www.presidency.ucsb.edu/documents/remarks-the-economic-club-new-york-the-waldorf-astoria-new-york-city
+  country: US
+  gov: us-trump-1
+  title: Remarks to the Economic Club of New York, 15 September 2016
+  made_by: Donald Trump
+  date: "2016-09-15"
+
+- url: https://www.presidency.ucsb.edu/documents/2020-democratic-party-platform
+  country: US
+  gov: us-biden
+  title: 2020 Democratic Party platform
+  made_by: Democratic Party
+  date: "2020-08-17"
+
+- url: https://www.presidency.ucsb.edu/documents/2024-republican-party-platform
+  country: US
+  gov: us-trump-2
+  title: 2024 Republican Party platform
+  made_by: Republican Party
+  date: "2024-07-08"
+
+- url: https://econclubny.org/documents/10184/109144/20240905_Trump_Transcript.pdf
+  country: US
+  gov: us-trump-2
+  title: Speech to the Economic Club of New York, 5 September 2024
+  made_by: Donald Trump
+  date: "2024-09-05"
+
+# United Kingdom. The winning party's manifesto for each election, and the governing statements made between elections.
+- url: https://s3.eu-west-2.amazonaws.com/conservative-party-manifestos/Forward+Together+-+Our+Plan+for+a+Stronger+Britain+and+a+More+Prosperous....pdf
+  country: UK
+  gov: uk-may
+  title: Conservative and Unionist Party manifesto 2017
+  made_by: Conservative Party
+  date: "2017-05-18"
+
+- url: https://assets-global.website-files.com/5da42e2cae7ebd3f8bde353c/5dda924905da587992a064ba_Conservative%202019%20Manifesto.pdf
+  country: UK
+  gov: uk-johnson
+  title: Conservative and Unionist Party manifesto 2019
+  made_by: Conservative Party
+  date: "2019-11-24"
+
+- url: https://www.gov.uk/government/speeches/pm-speech-on-making-2023-the-first-year-of-a-new-and-better-future-4-january-2023
+  country: UK
+  gov: uk-sunak
+  title: Speech on building a better future, 4 January 2023
+  made_by: Rishi Sunak
+  date: "2023-01-04"
+
+- url: https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf
+  country: UK
+  gov: uk-starmer
+  title: Labour Party manifesto 2024
+  made_by: Labour Party
+  date: "2024-06-13"
+
+- url: https://www.gov.uk/government/news/pm-sets-out-blueprint-for-decade-of-national-renewal
+  country: UK
+  gov: uk-starmer
+  title: Press release on the Plan for Change, 5 December 2024
+  made_by: Prime Minister's Office
+  date: "2024-12-05"
+
+- url: https://www.gov.uk/government/news/prime-minister-unveils-ten-year-plan-to-reset-britain-and-take-back-control-for-people-and-places
+  country: UK
+  gov: uk-burnham
+  title: Press release on the ten-year plan, 17 December 2026
+  made_by: Prime Minister's Office
+  date: "2026-12-17"

@@ -1,0 +1,8 @@
+{
+ "claims": [
+  {"text": "Rail fares rose faster than wages last year.", "claimant": "Robin Variant", "claimDate": "2024-07-01T00:00:00Z",
+   "claimReview": [{"publisher": {"name": "Example Verify UK", "site": "factcheck.example"},
+                    "url": "https://www.factcheck.example/reviews/rail-fares", "title": "Did rail fares outpace wages?",
+                    "reviewDate": "2024-07-03T00:00:00Z", "textualRating": "Accurate", "languageCode": "en-GB"}]}
+ ]
+}

@@ -1,0 +1,66 @@
+/* Promise ledger: what the People page adds to site.css. */
+.panel .stats{margin:0}
+.plot.is-empty{height:auto!important}
+.mini[disabled]{opacity:.35;cursor:default;pointer-events:none}
+.lab.inline{display:flex;align-items:center;gap:8px;font-size:14px}
+.panel h3 small{font:400 13px/1.4 var(--body);letter-spacing:0;color:var(--haze);margin-left:6px}
+#q{flex:1 1 220px;min-width:160px}
+.bar select{max-width:230px}
+#count{outline:none}
+#psum:empty,#plinks:empty,#pnone:empty,#prshare:empty,#cshare:empty{display:none}
+#pnone,#cyears,#clistwrap,#prshare,#cshare{display:grid;gap:12px}
+
+/* the head of a person's page */
+.lede .pline{white-space:nowrap}
+.lede .dot{width:11px;height:11px;margin-right:2px}
+.lede .status{font-size:16px;color:var(--haze)}
+.lede a{font-size:16px}
+
+/* a button that reads as the text it opens */
+button.open{display:block;width:100%;padding:0;border:0;background:none;color:var(--ice);font:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(217,178,95,.45);text-underline-offset:.22em}
+button.open:hover{text-decoration-color:var(--gold)}
+
+/* one whole split by party: the name sits on or beside its colour, never in it */
+.pbar{display:flex;gap:2px;height:28px;width:100%}
+/* no side padding: padding would put a floor under every block and make small parties look bigger than they are */
+.pbar span{display:flex;align-items:center;padding:0;border-radius:4px;font:600 12px/1 var(--body);overflow:hidden;white-space:nowrap;min-width:3px}
+.pbar span em{font-style:normal;padding-left:7px;flex:none}
+.pkey{font-size:13px;margin-top:10px}
+
+/* AI summary */
+.aisum{display:grid;gap:8px;border-left:2px solid var(--lamp);background:rgba(125,146,255,.06);padding:12px 14px}
+.aisum p{color:var(--ice);font-size:15px;max-width:none}
+
+/* roles on a date axis */
+.tl{display:grid;gap:0}
+.tlrow{display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:16px;align-items:center;padding:10px 0;border-top:1px solid #171d36}
+.tlrow.axis{border-top:0;padding:0 0 4px}
+.lab2{display:flex;gap:9px;align-items:baseline;font-size:14px;color:var(--ice)}
+.lab2 b{font-weight:600;display:block}
+.lab2 small{display:block;color:var(--haze);font-size:13px;line-height:1.45}
+.track{position:relative;height:14px}
+.axis .track{height:18px}
+.track em{position:absolute;top:0;font-style:normal;font-size:12px;color:var(--haze);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.track em:first-child{transform:none}
+.track s{position:absolute;top:-11px;bottom:-11px;width:1px;background:#171d36}
+.track i{position:absolute;top:1px;height:12px;border-radius:4px;background:var(--c1);min-width:4px}
+.track i.before{border-top-left-radius:0;border-bottom-left-radius:0}
+.track i.open{border-top-right-radius:0;border-bottom-right-radius:0}
+
+@media(max-width:860px){
+  .bar select{max-width:none;flex:1 1 46%}
+  .tlrow{grid-template-columns:minmax(0,1fr);gap:8px}
+  .tlrow.axis span{display:none}
+  .track s{top:-4px;bottom:-4px}
+}
+
+/* people cards keep their hairlines but leave no filled gap where a row is short */
+.people{background:none;border:0;gap:0;padding:0 1px 1px 0}
+.people .who{border:1px solid #20253d;margin:0 -1px -1px 0}
+.sub{align-content:start}
+abbr{text-decoration:none}
+#pParty{display:grid;gap:18px}
+#pParty .pkey{margin-top:0}
+.query{color:var(--ice);background:rgba(160,175,255,.08);padding:1px 6px;border-radius:2px}
+#rlist{gap:26px}
+.stats:empty{display:none}

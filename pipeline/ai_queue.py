@@ -1,0 +1,426 @@
+#!/usr/bin/env python3
+"""Queue work for the AI pass: gather the records each summary and assessment must be written from.
+
+    python pipeline/ai_queue.py [--ledger ledger] [--data docs/data]
+
+Run after build.py. Writes the work files described in pipeline/AI.md:
+
+    ledger/ai/work/summaries.json   people, places and governments whose records changed
+    ledger/ai/work/promises.json    register promises to assess
+    ledger/ai/work/index.json       what is queued this run, and the limits
+    ledger/ai/work/waiting.json     (bookkeeping) the day each queued item first started waiting
+
+What goes in:
+  * a person with at least 5 linked records, a US state or UK nation with at least 10 linked
+    claims, a government with at least 5 promises: enough to say something, not so few that a
+    summary would only restate one record;
+  * a promise in the ledger's own register that has no assessment, or whose facts moved.
+Each item carries a `digest` of the records it was built from. It is queued only when that differs
+from the digest stored with the last accepted summary or assessment, so unchanged records cost nothing,
+and ai_apply.py drops any answer whose digest is no longer current.
+
+All counting is done here (`basis`, `counts`), so the model never counts anything itself:
+ai_apply.py only lets a summary use numbers that this file put in front of it.
+
+No more than the limits in config/ai.yml are handed over per run. Whatever has waited longest
+goes first, so a busy week cannot starve an item for ever.
+
+Needs only requirements.txt (no numpy).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import yaml  # noqa: E402
+
+import common  # noqa: E402
+import figures  # noqa: E402
+import schema  # noqa: E402
+from common import iso_date, read_json, read_jsonl, write_json  # noqa: E402
+
+REGISTER = "Promise ledger register"     # the same name as register.TRACKER
+MIN_PERSON, MIN_PLACE, MIN_GOVERNMENT = 5, 10, 5
+MAX_CLAIMS, MAX_PROMISES = 40, 20        # the newest records passed in full; the counts cover all of them
+DEFAULT_LIMITS = {"interviews": 3, "summaries": 60, "promises": 15, "new_promises": 20}
+UK_NATIONS = ["England", "Scotland", "Wales", "Northern Ireland"]
+SECTION = {"person": "people", "place": "places", "government": "governments"}
+
+
+def limits(config: Path = common.CONFIG) -> dict:
+    try:
+        given = (yaml.safe_load((Path(config) / "ai.yml").read_text(encoding="utf-8")) or {}).get("limits") or {}
+    except (OSError, yaml.YAMLError):
+        given = {}
+    return {k: int(given.get(k, v)) for k, v in DEFAULT_LIMITS.items()}
+
+
+def sha(obj) -> str:
+    return hashlib.sha1(json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def _ordered(counter: Counter, scale: list[str] | None = None) -> dict:
+    """Counts as a plain dict in a fixed order, so the work file is the same from run to run."""
+    keys = [k for k in (scale or []) if counter.get(k)] + sorted(k for k in counter if k not in (scale or []) and counter[k])
+    return {str(k): counter[k] for k in keys}
+
+
+# ---------------------------------------------------------------- summaries
+
+def claim_date(c: dict) -> str:
+    return c.get("reviewed_on") or c.get("said_on") or ""
+
+
+def make_item(kind: str, ident: str, name: str, claims: list[dict], promises: list[dict], totals: dict | None = None) -> dict:
+    """One summary's worth of work. `totals` is given when a place has more claims than the files list in full."""
+    newest = sorted(sorted(claims, key=lambda c: c.get("id", "")), key=claim_date, reverse=True)
+    recent = sorted(sorted(promises, key=lambda p: p.get("id", "")),
+                    key=lambda p: p.get("updated_on") or p.get("made_on") or "", reverse=True)
+    n_claims = totals["n"] if totals else len(claims)
+    if totals:
+        # only the split by rating is known for all of them; the other splits would be of a part and are left out
+        claim_counts = {"by_rating": _ordered(Counter(totals.get("ratings") or {}), schema.RATINGS)}
+    else:
+        claim_counts = {
+            "by_rating": _ordered(Counter(c.get("rating") for c in claims if c.get("rating")), schema.RATINGS),
+            "by_label": _ordered(Counter(c.get("rating_label") for c in claims if c.get("rating_label"))),
+            "by_checker": _ordered(Counter(c.get("checker") for c in claims if c.get("checker"))),
+            "by_year": _ordered(Counter(claim_date(c)[:4] for c in claims if claim_date(c)))}
+    promise_counts = {
+        "by_status": _ordered(Counter(p.get("status") for p in promises if p.get("status")), schema.STATUSES),
+        "by_label": _ordered(Counter(p.get("status_label") for p in promises if p.get("status_label"))),
+        "by_tracker": _ordered(Counter(p.get("tracker") for p in promises if p.get("tracker")))}
+    digest = sha({"claims": sorted([c.get("id", ""), c.get("rating", "")] for c in claims),
+                  "promises": sorted([p.get("id", ""), p.get("status", "")] for p in promises),
+                  "totals": totals or None})
+    return {
+        "kind": kind, "id": ident, "name": name, "digest": digest,
+        "basis": {"claims": n_claims, "promises": len(promises)},
+        "counts": {"claims": claim_counts, "promises": promise_counts},
+        "claims": [{"date": claim_date(c), "text": c.get("text", ""), "rating": c.get("rating", ""), "rating_label": c.get("rating_label", ""),
+                    "checker": c.get("checker", ""), "speaker": c.get("speaker", ""), "url": c.get("url", "")} for c in newest[:MAX_CLAIMS]],
+        "promises": [{"title": p.get("title", ""), "status": p.get("status", ""), "status_label": p.get("status_label", ""),
+                      "rated_by": p.get("rated_by", ""), "tracker": p.get("tracker", ""), "url": p.get("url", ""),
+                      "made_on": p.get("made_on", "")} for p in recent[:MAX_PROMISES]],
+    }
+
+
+def summary_items(data, minimum: bool = True) -> tuple[list[dict], list[str]]:
+    """Every person, place and government with enough records to summarise, and notes on any left out.
+
+    `data` is the built site data: the docs/data folder, or (for build.py, which checks stored
+    summaries against the records it is about to publish) a function from a file's path under
+    that folder to its content. `minimum=False` drops the "enough records" thresholds, to get the
+    current digest of anything a stored summary might be about.
+    """
+    min_person, min_place, min_gov = (MIN_PERSON, MIN_PLACE, MIN_GOVERNMENT) if minimum else (1, 1, 1)
+    if callable(data):
+        get, records = (lambda rel: data(rel) or {}), None
+    else:
+        data = Path(data)
+        get = lambda rel: read_json(data / rel) or {}  # noqa: E731
+        records = sorted(f"people/records/{f.name}" for f in (data / "people" / "records").glob("*.json")) if (data / "people" / "records").is_dir() else []
+    notes: list[str] = []
+    promises = {p["id"]: p for p in get("promises.json").get("promises") or [] if isinstance(p, dict) and p.get("id")}
+    index = get("people/index.json")
+    cols = {c: i for i, c in enumerate(index.get("cols") or [])}
+    people = {r[cols["id"]]: r for r in index.get("rows") or []} if "id" in cols else {}
+    items: list[dict] = []
+
+    # ---- people
+    if records is None:                                # no folder to list: ask for each person's file by name
+        records = [f"people/records/{pid.replace(':', '-')}.json" for pid in sorted(people)]
+    for rel in records:
+        rec = get(rel)
+        pid = rec.get("id")
+        claims = [c for c in rec.get("claims") or [] if isinstance(c, dict)]
+        mine = [promises[p] for p in rec.get("promises") or [] if p in promises]
+        if pid not in people or len(claims) + len(mine) < min_person:
+            continue
+        items.append(make_item("person", pid, people[pid][cols["name"]], claims, mine))
+
+    # ---- US states
+    for s in get("places/us.json").get("states") or []:
+        code, n = s.get("code"), (s.get("claims") or {}).get("n") or 0
+        if not code or n < min_place:
+            continue
+        page = get(f"places/us/{code}.json")
+        claims = [c for c in page.get("claims") or [] if isinstance(c, dict)]
+        mine = [promises[p] for p in page.get("promises") or [] if p in promises]
+        totals = None if len(claims) == n else {"n": n, "ratings": (s.get("claims") or {}).get("ratings") or {}}
+        items.append(make_item("place", f"US-{code}", s.get("name") or code, claims, mine, totals))
+
+    # ---- UK nations. places/uk.json holds only counts, so the records are gathered from the claim
+    # files by the same rule the build uses (the claim's own nation, else the seat of whoever said
+    # it). If that does not reproduce the published count exactly, the nation is left out this run
+    # rather than summarised from records that do not match the number shown on its page.
+    nations = [n for n in get("places/uk.json").get("nations") or []
+               if ((n.get("claims") or {}).get("n") or 0) >= min_place]
+    if nations:
+        area_of = {pid: r[cols["area"]] for pid, r in people.items()} if "area" in cols else {}
+        level_of = {pid: r[cols["level"]] for pid, r in people.items()} if "level" in cols else {}
+        roster = {}
+        for shard in sorted({r[cols["shard"]] for r in people.values() if r[cols["country"]] == "UK"}) if "shard" in cols else []:
+            for person in get(f"people/{shard}.json").get("people") or []:
+                roster[person.get("id")] = person
+
+        def seat(pid: str, on: str) -> str:
+            """The nation someone sat for on a date: the seat held then, else their latest (the build's own rule)."""
+            person = roster.get(pid)
+            if not person or person.get("country") != "UK":
+                return ""
+            held = [r for r in person.get("roles") or [] if on and (r.get("start") or "0000") <= on <= (r.get("end") or "9999")]
+            if held:
+                seats = [r.get("area") for r in held if r.get("area")]
+                return seats[-1] if seats and seats[-1] in UK_NATIONS else ""
+            return person.get("area") if person.get("area") in UK_NATIONS else ""
+
+        uk_claims: dict[str, list[dict]] = {}
+        for year in get("claims/index.json").get("years") or []:
+            for c in get(f"claims/{year}.json").get("claims") or []:
+                if c.get("area") in UK_NATIONS and c.get("country") == "UK":
+                    area = c["area"]
+                elif not c.get("area") or c.get("country") != "UK":
+                    area = seat(c.get("person_id"), claim_date(c)) if c.get("person_id") else ""
+                else:
+                    area = ""
+                if area:
+                    uk_claims.setdefault(area, []).append(c)
+        for n in nations:
+            name = n.get("name")
+            claims = uk_claims.get(name, [])
+            mine = [p for p in promises.values() if p.get("country") == "UK" and (
+                p.get("area") == name or (not p.get("area") and p.get("level") in ("state", "devolved", "local")
+                                          and area_of.get(p.get("person_id")) == name and level_of.get(p.get("person_id")) != "national"))]
+            if len(claims) != n["claims"]["n"] or len(mine) != ((n.get("promises") or {}).get("n") or 0):
+                notes.append(f"UK-{name}: found {len(claims)} claims and {len(mine)} promises in the published files, but its page "
+                             f"counts {n['claims']['n']} and {(n.get('promises') or {}).get('n') or 0}: not summarised this run")
+                continue
+            items.append(make_item("place", f"UK-{name}", name, claims, mine))
+
+    # ---- governments
+    labels = {g.get("key"): g.get("label") for g in get("meta.json").get("governments") or [] if isinstance(g, dict)}
+    by_gov: dict[str, list[dict]] = {}
+    for p in promises.values():
+        if p.get("gov"):
+            by_gov.setdefault(p["gov"], []).append(p)
+    for key in sorted(by_gov):
+        if len(by_gov[key]) >= min_gov:
+            items.append(make_item("government", key, labels.get(key) or by_gov[key][0].get("government") or key, [], by_gov[key]))
+    return items, notes
+
+
+# ---------------------------------------------------------------- promises
+
+def pair_outcome(pair: dict, series: dict, today: str) -> dict:
+    """What the stored figures say about a promise that named a number. All of it is arithmetic done here.
+
+    target       the number promised. "Lower than when we came in" (target_from: baseline) is the
+                 series' own figure for the baseline date, as build.py reads it.
+    figure       once the deadline has passed: the figure for the period the deadline falls in, or
+                 the latest one if that period is not published. None before the deadline.
+    met          True or False once there is a figure and a target to hold it against, else None.
+    """
+    start = iso_date(pair.get("baseline_date"))
+    target = pair.get("target_value")
+    if pair.get("target_from") == "baseline" and target is None and start:
+        base = figures.containing(series, start) or figures.published_before(series, start)
+        target = base[1] if base else None
+    deadline = iso_date(pair.get("deadline"))
+    passed = bool(deadline) and deadline <= today
+    figure = (figures.containing(series, deadline) or figures.latest(series)) if passed else None
+    met = None
+    usable = isinstance(target, (int, float)) and not isinstance(target, bool) and not pair.get("transform")
+    if figure and usable and pair.get("target_direction") in ("at_or_below", "at_or_above"):
+        met = figure[1] <= target if pair["target_direction"] == "at_or_below" else figure[1] >= target
+    return {"target": target, "deadline_passed": passed, "figure": figure, "met": met}
+
+
+def promise_items(ledger: Path) -> list[dict]:
+    """Every promise in the ledger's own register, shaped as AI.md's work item, with its digest.
+
+    ai_apply.py calls this too, so an assessment is checked against the promise and the figures
+    as they are on the day it is applied, not as they were when the work file was written.
+    """
+    ledger = Path(ledger)
+    series = figures.load_series(ledger)
+    pairs = {p.get("id"): p for p in (read_json(ledger / "pairs.json") or {}).get("pairs") or [] if isinstance(p, dict)}
+    today = common.today()
+    items = []
+    for p in read_jsonl(ledger / "promises.jsonl"):
+        if p.get("tracker") != REGISTER:
+            continue                                   # a tracker's promise keeps the tracker's rating; the AI never assesses it
+        item = {"id": p["id"], "title": p.get("title", ""), "quote": p.get("quote", ""), "made_by": p.get("made_by", ""),
+                "made_on": p.get("made_on", ""), "said_in": p.get("said_in", ""), "gov": p.get("gov", ""),
+                "source_made": p.get("source_made") or p.get("url", "")}
+        facts = None
+        pair = pairs.get(p["id"])
+        s = series.get(pair.get("series_key")) if pair else None
+        if pair and s and figures.latest(s):
+            # "at made": the figure for the period the promise (or its stated baseline) falls in, else the last before it.
+            start = iso_date(pair.get("baseline_date")) or iso_date(p.get("made_on"))
+            at_made = (figures.containing(s, start) or figures.published_before(s, start)) if start else None
+            outcome = pair_outcome(pair, s, today)
+            item["pair"] = {"target_value": outcome["target"], "target_unit": pair.get("target_unit", ""),
+                            "target_direction": pair.get("target_direction", ""), "deadline": pair.get("deadline", ""),
+                            "series": {"key": s["key"], "name": s.get("name", ""), "units": s.get("units", ""), "page_url": s.get("page_url", ""),
+                                       "at_made": at_made, "at_deadline": outcome["figure"], "latest": figures.latest(s)},
+                            "outcome": {k: outcome[k] for k in ("deadline_passed", "figure", "met")}}
+            # Once the deadline has passed its figure settles the matter: later figures do not reopen
+            # the assessment. Before it, each new figure does.
+            facts = [at_made, outcome["figure"], None if outcome["deadline_passed"] else figures.latest(s),
+                     outcome["target"], pair.get("target_direction", ""), pair.get("deadline", "")]
+        item["tracker_url"] = p.get("tracker_url", "")
+        item["digest"] = sha([item["quote"], facts, item["tracker_url"]])
+        items.append(item)
+    return items
+
+
+# ---------------------------------------------------------------- interviews
+
+def pending_interviews(ledger: Path) -> list[dict]:
+    """Prepared interviews that need checking: [{id, date, failed}].
+
+    One with no published check of the same transcript, or one whose published finding no longer
+    agrees with a matched fact-check because the fact-checker changed its rating since. For the
+    second kind the work file's candidates are brought up to date first, so the reader sees today's rating.
+    """
+    import ai_apply                                    # here, not at the top: ai_apply imports this module
+    import ledger as ledger_store
+
+    ledger = Path(ledger)
+    failed = Counter(r.get("id") for r in read_jsonl(ledger / "ai" / "rejected.jsonl") if r.get("kind") == "interview")
+    out, claims = [], None
+    folder = ledger / "ai" / "work" / "interviews"
+    for f in sorted(folder.glob("*.json")) if folder.is_dir() else []:
+        work = read_json(f) or {}
+        done = read_json(ledger / "interviews" / f"{f.stem}.json") or {}
+        if work.get("id") != f.stem or not work.get("digest"):
+            continue
+        due = done.get("digest") != work["digest"]
+        if not due and any(st.get("matches") for st in done.get("statements") or [] if isinstance(st, dict)):
+            claims = ledger_store.load_claims(ledger) if claims is None else claims
+            for st in done.get("statements") or []:
+                now = {**st, "matches": [{**m, "rating": (claims.get(m.get("claim_id")) or m).get("rating")} for m in st.get("matches") or []]}
+                if ai_apply.statement_direction(now, done.get("source_url") or ""):
+                    due = True
+            if due:
+                fresh = False
+                for st in work.get("statements") or []:
+                    for c in st.get("candidates") or []:
+                        cur = claims.get(c.get("claim_id")) or {}
+                        new = {k: cur[k] for k in ("rating", "rating_label", "url", "text") if k in cur and cur[k] != c.get(k)}
+                        if new:
+                            c.update(new)
+                            fresh = True
+                if fresh:
+                    write_json(f, work)
+        if due:
+            out.append({"id": f.stem, "date": work.get("date", ""), "failed": failed.get(f.stem, 0)})
+    return out
+
+
+# ---------------------------------------------------------------- the queue
+
+def _waiting(old: dict, keys: list[str], today: str) -> dict:
+    """The day each item started waiting: kept from earlier runs, set to today for newcomers, dropped once served."""
+    return {k: old.get(k, today) for k in sorted(keys)}
+
+
+def refresh_index(ledger: Path, config: Path = common.CONFIG, counts: dict | None = None) -> dict:
+    """Write ledger/ai/work/index.json from what is on disk. interviews.py calls this after preparing a transcript."""
+    ledger = Path(ledger)
+    work = ledger / "ai" / "work"
+    lim = limits(config)
+    today = common.today()
+    state = read_json(work / "waiting.json") or {}
+    pending = pending_interviews(ledger)
+    since = _waiting(state.get("interviews") or {}, [p["id"] for p in pending], today)
+    # an interview whose every finding was rejected twice goes to the back, so it cannot hold the three places for ever
+    pending.sort(key=lambda p: (p["failed"] >= 2, since[p["id"]], p["id"]))
+    state["interviews"] = since
+    if counts is None:
+        old = read_json(work / "index.json") or {}
+        counts = {"summaries": len((read_json(work / "summaries.json") or {}).get("items") or []),
+                  "promises": len((read_json(work / "promises.json") or {}).get("items") or []),
+                  "waiting": {k: v for k, v in (old.get("waiting") or {}).items() if k != "interviews"}}
+    index = {"generated": common.now_iso(), "limits": lim, "interviews": [p["id"] for p in pending[:lim["interviews"]]],
+             "summaries": counts["summaries"], "promises": counts["promises"],
+             "waiting": {"interviews": len(pending), **{k: counts["waiting"].get(k, 0) for k in ("summaries", "promises")}}}
+    old = read_json(work / "index.json") or {}
+    if {**old, "generated": ""} != {**index, "generated": ""}:      # a run that changes nothing leaves the file alone
+        write_json(work / "index.json", index, pretty=True)
+    if (read_json(work / "waiting.json") or {}) != state:
+        write_json(work / "waiting.json", state, pretty=True)
+    return index
+
+
+def run(ledger: Path = common.LEDGER, data: Path = common.DOCS_DATA, config: Path = common.CONFIG) -> dict:
+    ledger, data = Path(ledger), Path(data)
+    work = ledger / "ai" / "work"
+    lim = limits(config)
+    today = common.today()
+    state = read_json(work / "waiting.json") or {}
+
+    # ---- summaries: only those whose records differ from the stored summary's
+    stored = read_json(ledger / "ai" / "summaries.json") or {}
+    every, notes = summary_items(data)
+    due = [it for it in every if ((stored.get(SECTION[it["kind"]]) or {}).get(it["id"]) or {}).get("digest") != it["digest"]]
+    since = _waiting(state.get("summaries") or {}, [f"{it['kind']}|{it['id']}" for it in due], today)
+    due.sort(key=lambda it: (since[f"{it['kind']}|{it['id']}"],
+                             it["id"] in (stored.get(SECTION[it["kind"]]) or {}),          # never summarised before one that is only out of date
+                             -(it["basis"]["claims"] + it["basis"]["promises"]), it["kind"], it["id"]))
+    state["summaries"] = since
+    listed = due[:lim["summaries"]]
+    _write_if_changed(work / "summaries.json", {"items": listed})
+
+    # ---- promises: register promises with no assessment of their current facts
+    assessed = read_json(ledger / "ai" / "promise_assessments.json") or {}
+    waiting = [it for it in promise_items(ledger) if (assessed.get(it["id"]) or {}).get("digest") != it["digest"]]
+    psince = _waiting(state.get("promises") or {}, [it["id"] for it in waiting], today)
+    waiting.sort(key=lambda it: it["id"])
+    waiting.sort(key=lambda it: it["made_on"] or "", reverse=True)                        # most recently made first...
+    waiting.sort(key=lambda it: psince[it["id"]])                                         # ...among those that have waited equally long
+    state["promises"] = psince
+    plisted = waiting[:lim["promises"]]
+    _write_if_changed(work / "promises.json", {"items": plisted})
+
+    work.mkdir(parents=True, exist_ok=True)
+    kept = read_json(work / "waiting.json") or {}
+    kept.update({"summaries": since, "promises": psince})
+    if (read_json(work / "waiting.json") or {}) != kept:
+        write_json(work / "waiting.json", kept, pretty=True)
+    index = refresh_index(ledger, config, {"summaries": len(listed), "promises": len(plisted),
+                                           "waiting": {"summaries": len(due), "promises": len(waiting)}})
+    for n in notes:
+        print(f"[note] {n}", flush=True)
+    return {"summaries_queued": len(listed), "summaries_waiting": len(due), "promises_queued": len(plisted),
+            "promises_waiting": len(waiting), "interviews_queued": len(index["interviews"]),
+            "interviews_waiting": index["waiting"]["interviews"], "notes": notes}
+
+
+def _write_if_changed(path: Path, data: dict) -> None:
+    if read_json(path) != data:
+        write_json(path, data)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--ledger", default=str(common.LEDGER))
+    ap.add_argument("--data", default=str(common.DOCS_DATA))
+    ap.add_argument("--config", default=str(common.CONFIG))
+    args = ap.parse_args(argv)
+    # Printed, not written to status.json: this runs after build.py, which has already copied the run report.
+    info = run(Path(args.ledger), Path(args.data), Path(args.config))
+    print(f"[ok]   AI pass queue: {json.dumps({k: v for k, v in info.items() if k != 'notes'})}", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,15 @@
+# Extra packages for the public reaction step (pipeline/reaction.py): the tone model runs on the
+# runner itself, with no PyTorch and no outside AI service, so no post text ever leaves the machine.
+# Exact pins, the same versions as requirements-ai.txt (the two files are installed together in the
+# daily run, so they must never disagree). Checked on PyPI on 24 December 2026.
+#
+#   pip install -r pipeline/requirements.txt -r pipeline/requirements-reaction.txt
+#
+# requests and PyYAML come from requirements.txt. Tests need none of these: they use the keyword
+# stand-in (PL_FAKE_SENTIMENT=1). One test of the real model wrapper also wants `onnx`, and is
+# skipped when it is not installed.
+
+numpy==2.5.5                    # arrays handed to the model
+onnxruntime==1.32.0             # runs the int8 tone model on the CPU
+tokenizers==0.23.3              # the model's own tokeniser (0.23.x: faster-whisper in requirements-asr.txt needs <1)
+huggingface_hub==2.8.0          # downloads the model files once, at the commit named in reaction.py; Actions caches them

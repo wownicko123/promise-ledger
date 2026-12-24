@@ -1,0 +1,45 @@
+{
+ "claims": [
+  {"text": "The new bridge cost twice what was promised.", "claimant": "Alex Sample", "claimDate": "2021-02-20T00:00:00Z",
+   "claimReview": [{"publisher": {"name": "Example Fact Check", "site": "example.org"},
+                    "url": "https://example.org/checks/bridge-cost",
+                    "title": "No, the bridge did not cost twice the promised sum",
+                    "reviewDate": "2021-03-01T00:00:00Z", "textualRating": "False", "languageCode": "en"}]},
+
+  {"text": "Unemployment is at its lowest for “fifty years”", "claimant": "A Minister", "claimDate": "2021-03-30T00:00:00Z",
+   "claimReview": [{"publisher": {"name": "Example Fact Check", "site": "example.org"},
+                    "url": "http://www.example.org/checks/single-object/",
+                    "title": "Is unemployment at a fifty-year low?",
+                    "reviewDate": "2021-04-01T00:00:00Z", "textualRating": "MOSTLY TRUE", "languageCode": "en"}]},
+
+  {"text": "The council has built 2,000 homes since 2022.", "claimant": "Alex Sample", "claimDate": "2024-02-01T00:00:00Z",
+   "claimReview": [{"publisher": {"name": "Example Fact Check", "site": "example.org"},
+                    "url": "https://example.org/checks/api-only-homes",
+                    "title": "Has the council built 2,000 homes?",
+                    "reviewDate": "2024-02-05T00:00:00Z", "textualRating": "FALSE", "languageCode": "en"}]},
+
+  {"text": "Every school in the county has a library.", "claimant": "Pat Example", "claimDate": "2024-03-01T00:00:00Z",
+   "claimReview": [{"publisher": {"name": "Example Fact Check", "site": "example.org"},
+                    "url": "https://example.org/checks/api-two-reviews",
+                    "title": "Does every school have a library?",
+                    "reviewDate": "2024-03-04T00:00:00Z", "textualRating": "Half True", "languageCode": "en"},
+                   {"publisher": {"name": "Not On The List", "site": "example.net"},
+                    "url": "https://example.net/facts/school-libraries",
+                    "title": "School libraries", "reviewDate": "2024-03-05T00:00:00Z",
+                    "textualRating": "False", "languageCode": "en"}]},
+
+  {"text": "El ayuntamiento construyó 2.000 viviendas.", "claimant": "Alex Sample",
+   "claimReview": [{"publisher": {"name": "Example Fact Check", "site": "example.org"},
+                    "url": "https://example.org/es/checks/viviendas", "title": "¿2.000 viviendas?",
+                    "reviewDate": "2024-02-06T00:00:00Z", "textualRating": "Falso", "languageCode": "es"}]},
+
+  {"text": "A claim that arrived with no review attached.", "claimant": "Nobody"},
+
+  {"text": "The <b>town hall</b> was sold for &pound;1.", "claimant": "<i>Sam Example</i>", "claimDate": "2024-04-01T00:00:00Z",
+   "claimReview": {"publisher": {"name": "Example Fact Check", "site": "example.org"},
+                   "url": "https://example.org/checks/api-review-not-a-list",
+                   "title": "Was the town hall sold for &pound;1?",
+                   "reviewDate": "2024-04-02T00:00:00Z", "textualRating": "Pants on Fire", "languageCode": "en"}}
+ ],
+ "nextPageToken": "PAGE2"
+}

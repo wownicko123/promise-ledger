@@ -1,0 +1,90 @@
+# Public reaction: who is tracked, how much is read, and which sources are switched on.
+# Read by pipeline/reaction.py. The numbers follow the research note A5 (social sentiment) unless a line says otherwise.
+#
+# What this part of the site is: "the tone of public posts that mention X". It is reaction only.
+# It never feeds a rating, and the ledger keeps daily totals only: no post text, no usernames, no post ids.
+#
+# The code enforces a ceiling on every limit below, so a typing mistake here can lower a limit but never lift it.
+# Endpoints and hosts are fixed in the code, not here.
+
+# ---------------------------------------------------------------- what is kept
+
+keep_days: 400            # daily totals older than this are dropped
+min_sample: 30            # fewer chartable posts than this for one person and source: no daily counts are kept, only the total
+min_day: 10               # a day with fewer posts than this is never stored by tone (small numbers could point at individual authors)
+max_classified_per_run: 40000   # posts and comments labelled in one run, all sources together (200 names x 200 posts)
+
+# ---------------------------------------------------------------- who is tracked
+
+tracked:
+  max_names: 200          # the most prominent UK and US figures
+  interview_days: 30      # anyone who spoke in an interview on the site in the last 30 days is added
+
+  # Always tracked, in this order of priority:
+  #   1. the President, the Vice President and the Prime Minister now in office
+  #      (leaders from governments.yml whose `end` is empty, matched to a people record by exact name;
+  #       the Vice President is the people record whose current body is "Vice President");
+  #   2. the names under `extra` below;
+  #   3. interview speakers (see interview_days);
+  #   4. the people with the most linked fact-checks and promises in docs/data/people/index.json.
+
+  # Extra people to track. Give a person id from the people files, or the exact name on their record.
+  # A name that matches nobody, or more than one person, is reported and skipped: nothing is guessed.
+  extra: []
+  #  - "uk:10766"
+  #  - "Alma S. Adams"
+
+  # The search phrase is the name on the person's record, in quotes. Where posts write the name another way,
+  # give the phrase to search for instead (id: phrase). Use a form the record itself lists as an alias.
+  phrases:
+    "us:V000137": "JD Vance"     # the record's name is "J.D. Vance"; its own alias and Wikipedia title are "JD Vance"
+
+  # Never searched for, whatever the lists above say. Use this for a name that other people share,
+  # because a phrase search would collect posts about all of them. Give a person id or the exact record name.
+  deny: []
+  #  - "usst:00000000-0000-0000-0000-000000000000"   # example: shares a name with a footballer
+
+  # The one automatic rule: a name made only of the everyday words below (for example "Mark Green") is skipped,
+  # because the phrase turns up in posts about other things. `allow` overrides the rule for a person
+  # you have checked: give their id or exact record name. A one-word name is always skipped unless allowed.
+  common_words: [bill, mark, will, grant, rose, may, june, april, summer, dawn, hope, faith, grace, joy, rich, frank,
+                 art, gene, guy, pat, rob, sue, mike, jack, john, james, smith, jones, brown, green, white, black, gray, grey,
+                 young, long, short, small, little, king, queen, prince, lord, baker, cook, miller, carter, hunter, fisher,
+                 turner, walker, parker, hall, hill, wood, woods, field, fields, lake, rivers, stone, rock, park, lane, street,
+                 day, price, cash, banks, bond, north, south, east, west, best, good, wise, sharp, swift, strong, love, moon, snow]
+  allow: []
+
+  # English Wikipedia article titles for people whose record has none (ids.wikipedia), for the pageviews measure.
+  # A title is never guessed: with no title here and none on the record, that person has no pageviews series.
+  articles:
+    "uk:10766": "Andy Burnham"      # the UK roster carries no Wikipedia titles, so the Prime Minister's is given here
+
+# ---------------------------------------------------------------- sources
+
+sources:
+  bluesky:                # public post search; needs no key
+    enabled: true
+    windows_per_day: 4    # four 6-hour windows per name per day (a search without a login returns one page only)
+    limit: 100            # posts per call, the most the search allows
+    delay_seconds: 1.0    # one request a second
+    max_requests: 800     # per run: 200 names x 4 windows
+    sample_per_name_day: 200   # after duplicates are removed, a random 200 posts per name per day are labelled
+    signed_in_pages: 3    # with BLUESKY_HANDLE and BLUESKY_APP_PASSWORD set: pages read per window, while requests remain
+
+  youtube:                # comments on interviews whose source is a YouTube video
+    enabled: true         # runs only when YOUTUBE_API_KEY is set AND the variable YOUTUBE_DERIVED_METRICS_ACCEPTED is "yes"
+    pages_per_video: 5    # 500 top-level comments per video per run
+    max_videos: 50        # per run
+    daily_for_days: 14    # an interview is read every day for its first 14 days,
+    weekly_until_days: 56 # then once a week until it is 8 weeks old
+    max_requests: 250     # per run: 250 of the 10,000 daily quota units
+    delay_seconds: 0.2
+    retention_months: 36  # YouTube's cap on keeping derived figures
+
+  wikipedia:              # pageviews of the person's English Wikipedia article: a measure of attention, not of tone
+    enabled: true
+    window_days: 30       # each run asks for the last 30 days in one call and replaces those days
+    max_requests: 200     # one call per tracked person per run
+    delay_seconds: 0.5    # one request at a time
+
+# Not built, on purpose (see A5): X, Reddit, Threads, Facebook, Instagram, TikTok, Google Trends. Mastodon stays off.
