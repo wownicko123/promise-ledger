@@ -15,6 +15,7 @@ on:
       - "!pipeline/documents.py"              # these have a run of their own: prepare.yml
       - "!pipeline/reading.py"
       - "!pipeline/interviews.py"
+      - "!pipeline/discover.py"
       - "!pipeline/config/documents.yml"
       - "!pipeline/config/interviews.yml"
       - ".github/workflows/refresh.yml"

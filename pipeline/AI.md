@@ -5,7 +5,7 @@ and only reading and judgement is handled by a model.
 
 | Step | Where it runs | What it does |
 | --- | --- | --- |
-| Prepare | GitHub Actions (`pipeline/ai_queue.py`, `pipeline/interviews.py`, `pipeline/documents.py`) | Reads the documents listed in `config/documents.yml` and picks out the sentences in which the maker commits to something. Splits transcripts into statements, finds candidate fact-checks by embedding similarity, finds candidate official series for statements with a figure, gathers the records each summary must be written from, and works out what the stored figures say about each promise that named a number. Writes **work files**. |
+| Prepare | GitHub Actions (`pipeline/ai_queue.py`, `pipeline/discover.py`, `pipeline/interviews.py`, `pipeline/documents.py`) | Reads the documents listed in `config/documents.yml` and picks out the sentences in which the maker commits to something. Splits transcripts into statements, finds candidate fact-checks by embedding similarity, finds candidate official series for statements with a figure, gathers the records each summary must be written from, and works out what the stored figures say about each promise that named a number. Writes **work files**. |
 | Judge | A scheduled Claude session, following `AGENT.md` | Reads the work files, checks evidence (with web search where needed), writes **inbox files**, runs the dry run `python pipeline/ai_apply.py --check`, and commits **only `ledger/ai/inbox/**`**. It edits nothing else. |
 | Apply | GitHub Actions (`python pipeline/ai_apply.py`, in `publish.yml` and `refresh.yml`) | Validates every inbox item, fills in the published figures from the stored series, opens every evidence link, reads each document again to confirm a proposed promise's quote, stamps the model name and date, and moves accepted items into the ledger. Anything that fails is noted in `ledger/ai/rejected.jsonl` with the reason and is not published. |
 | Publish | GitHub Actions (`pipeline/build.py`, `pipeline/validate.py --strict`) | The build leaves out any AI text whose records have changed since it was written. The validator re-checks every AI-written string and link in the ledger with Apply's own rules, so a file edited by hand into something Apply would have refused cannot be published. |
@@ -41,7 +41,7 @@ The dry run (`--check`) applies exactly the same checks as Apply, prints one lin
 
 `candidates` are stored fact-checks whose wording is close to the statement (similarity 0 to 1, best first, at most 5).
 `context`, on the first statement of an answer, is `{"label", "text"}`: what was said just before, under the label of whoever said it. It is never the speaker's words, never checked and never published.
-`order` is the session's place in `config/interviews.yml`.
+`order` is the session's place in the two lists, read one after the other: `config/interviews.yml`, then `ledger/ai/sessions.json`, where `pipeline/discover.py` puts the sessions it finds (same shape, plus `added`).
 `series` are official series whose everyday names appear in the statement, with the published values nearest the interview date.
 
 `ledger/ai/work/summaries.json`
@@ -207,7 +207,7 @@ A candidate in neither list is offered again next time.
 
 ## Other details
 
-- Only `licence: open` entries in `config/interviews.yml` are prepared. Anything else waits ("needs a transcript under an open licence") and nothing from it is stored, because the repository is public. Video captions are not fetched.
+- Only `licence: open` entries are prepared, from either list (`config/interviews.yml`, and `ledger/ai/sessions.json` for the sessions code finds). Anything else waits ("needs a transcript under an open licence") and nothing from it is stored, because the repository is public. Video captions are not fetched.
 - An interview whose every listed statement is refused is not published and stays queued.
 - New promises proposed by the agent are stored with `via: "ai-pass"`.
 - `series[].at_date` in a work file is the last complete period before the interview.

@@ -70,7 +70,7 @@ sources ──► scheduled fetchers ──► ledger/ ──► AI pass ──�
 
 | Job | When | What it does |
 | --- | --- | --- |
-| `.github/workflows/prepare.yml` | Daily, 01:47 UTC, and when a document or interview is added to its list | Reads the official documents and transcripts on the lists, finds sentences that may be commitments, splits transcripts into numbered statements with candidate evidence. Judges nothing. |
+| `.github/workflows/prepare.yml` | Daily, 01:47 UTC, and when a document or interview is added to its list | Looks for new sessions, reads the official documents and transcripts on the lists, finds sentences that may be commitments, splits transcripts into numbered statements with candidate evidence. Judges nothing. |
 | `.github/workflows/refresh.yml` | Daily, 03:17 UTC | Fetches fact-checks, statistics, corrections and reaction; updates the promise register; queues work for the AI pass; rebuilds and publishes. |
 | `.github/workflows/rosters.yml` | Mondays, 04:41 UTC | Rebuilds who holds which office and the places they represent. |
 | Scheduled Claude session | Daily, after the refresh | Reads the work files, checks interview statements and promises against evidence, writes summaries. Follows `AGENT.md`. Commits only its findings, to `ledger/ai/inbox/`. |
@@ -119,6 +119,8 @@ The contract is in `pipeline/AI.md` and the agent's instructions are in `AGENT.m
 - **Add a promise by hand.** Add it to `pipeline/config/promises.yml` with the exact quote and a link to where it was made.
 - **Add a document for the AI pass to read** (a manifesto, a King's Speech, a State of the State address). Add it to `pipeline/config/documents.yml`: the next run reads it,
   and the table at the foot of the Ledger page says whether it could be read and whether its date is on the page.
+- **Keep a found session off the site.** `pipeline/discover.py` finds Prime Minister's Questions and presidential news conferences by itself, at most one a week for each country.
+  To stop one, take it out of `sessions` in `ledger/ai/sessions.json` and put its address under `passed_over`; the next run removes what was prepared. If it is already published, delete `ledger/interviews/<id>.json` too.
 - **Fix a wrong link between a name and a person.** Add the name to `pipeline/config/aliases.yml` with the right id, or with no id to stop it being linked at all. For one single record, use `claim_links.yml`.
 - **Record a change in the US Cabinet**: edit `pipeline/config/cabinet.yml` (the file explains how), then run the "Weekly rosters" workflow. No downloaded roster lists the Cabinet, so nothing else will notice the change.
 - **Keep fact-checks of a public figure who has held no office since 2016** (a candidate): add the name to `pipeline/config/claimants.yml`.
