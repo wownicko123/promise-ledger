@@ -464,7 +464,8 @@ def make_promises(rng: random.Random, roster: Roster, governments: list[dict], t
                     quote=f"Invented quote {n:04d}: we will act on {phrase} within the first two years (test data)",
                     made_on=made, country=country, party=gov["party"], gov=gov["key"], topic=topic, via="promise-ledger-register",
                     tracker_url=f"https://tracker-a.{HOST}/promise/{n:04d}" if rng.random() < 0.25 else "",
-                    said_in=f"Invented programme for government, page {rng.randint(2, 90)} (test data)")
+                    said_in=f"Invented programme for government, page {rng.randint(2, 90)} (test data)",
+                    deadline=shift(gov["start"], 365 * (2 + n % 3)) if n % 3 == 0 else "", deadline_note="end of the term" if n % 3 == 1 else "")
                 p["first_seen"], p["last_seen"], p["retrieved"] = "2026-10-01", "2026-10-01", "2026-10-01T06:00:00Z"
                 register.append(p)
                 if rng.random() < 1 / 3:
@@ -481,7 +482,7 @@ def make_promises(rng: random.Random, roster: Roster, governments: list[dict], t
         run = day_between(rng, "2026-10-20", DAY)
         evidence = [] if status == "not-rated" and rng.random() < 0.5 else [
             {"title": f"Invented evidence {k:04d}-{j} (test data)", "url": f"https://example.org/invented/evidence/{k:04d}-{j}",
-             "kind": rng.choice(["official", "official", "fact-check"])} for j in range(1, rng.randint(1, 3) + 1)]
+             "kind": rng.choice(["official", "official", "fact-check"]), "opened": run if (k + j) % 4 else ""} for j in range(1, rng.randint(1, 3) + 1)]
         assessments[p["id"]] = {
             "status": status,
             "why": f"Invented assessment {k:04d} (test data): the documents listed below were compared with the wording of the promise.",
