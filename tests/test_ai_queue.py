@@ -103,7 +103,7 @@ def test_who_gets_a_summary_and_what_the_item_holds(site):
     # Wales: its page counts 11 claims but only 3 can be found, so it is not summarised from a part
     assert any(n.startswith("UK-Wales") for n in info["notes"])
     index = common.read_json(site.ledger / "ai" / "work" / "index.json")
-    assert index["summaries"] == 5 and index["limits"] == {"interviews": 3, "summaries": 60, "promises": 15, "new_promises": 60, "candidates": 600}
+    assert index["summaries"] == 5 and index["limits"] == yaml.safe_load((site.config / "ai.yml").read_text())["limits"]
     assert index["interviews"] == [] and index["promises"] == 0 and index["waiting"]["summaries"] == 5
 
 
@@ -409,6 +409,8 @@ def test_an_open_assessment_is_asked_for_again_after_sixty_days_but_stays_good(s
 
 
 def test_limits_come_from_the_file_and_can_be_raised_for_one_run(site, monkeypatch, capsys):
+    ai = yaml.safe_load((site.config / "ai.yml").read_text())
+    (site.config / "ai.yml").write_text(yaml.safe_dump({**ai, "limits": {"interviews": 3, "summaries": 60, "promises": 15, "new_promises": 60, "candidates": 600}}))
     assert ai_queue.limits(site.config) == {"interviews": 3, "summaries": 60, "promises": 15, "new_promises": 60, "candidates": 600}
     monkeypatch.setenv("PL_AI_LIMITS", "promises=400, new_promises=500; summaries=5 bogus candidates=lots")
     assert ai_queue.limits(site.config) == {"interviews": 3, "summaries": 60, "promises": 400, "new_promises": 500, "candidates": 600}     # never lowered

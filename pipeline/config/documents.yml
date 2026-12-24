@@ -1,7 +1,7 @@
 # Documents the scheduled AI pass may propose promises from: manifestos, platforms, official speeches,
 # governors' addresses and the programmes of the devolved governments.
 #
-# pipeline/documents.py reads every one of them each day, finds the sentences that commit their maker to
+# pipeline/documents.py reads every one of them each day (.github/workflows/prepare.yml), finds the sentences that commit their maker to
 # something, and offers the best to the AI pass (ledger/ai/work/documents.json). The run report on the site
 # ("official documents") says for each whether it could be read and whether its `date` is on the page.
 #
