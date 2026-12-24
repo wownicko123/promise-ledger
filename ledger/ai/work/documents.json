@@ -73,6 +73,95 @@
    "candidates": []
   },
   {
+   "url": "https://obamawhitehouse.archives.gov/the-press-office/2016/07/06/statement-president-afghanistan",
+   "title": "Statement on Afghanistan, 6 July 2016",
+   "country": "US",
+   "gov": "us-obama",
+   "level": "national",
+   "area": "",
+   "office": "",
+   "made_by": "Barack Obama",
+   "party": "D",
+   "date": "2016-07-06",
+   "licence": "open",
+   "read": true,
+   "why_not": "",
+   "sentences": 105,
+   "found": 1,
+   "candidates": [
+    {
+     "id": "d_39ad5c8bd5f4",
+     "quote": "We’ll honor the memory of all those who’ve made the ultimate sacrifice, including more than 2,200 American patriots who have given their lives in Afghanistan.",
+     "where": ""
+    }
+   ]
+  },
+  {
+   "url": "https://obamawhitehouse.archives.gov/the-press-office/2016/03/31/us-china-joint-presidential-statement-climate-change",
+   "title": "Joint statement with China on climate change, 31 March 2016",
+   "country": "US",
+   "gov": "us-obama",
+   "level": "national",
+   "area": "",
+   "office": "",
+   "made_by": "Barack Obama",
+   "party": "D",
+   "date": "2016-03-31",
+   "licence": "open",
+   "read": true,
+   "why_not": "",
+   "sentences": 23,
+   "found": 0,
+   "candidates": []
+  },
+  {
+   "url": "https://obamawhitehouse.archives.gov/the-press-office/2016/03/10/us-canada-joint-statement-climate-energy-and-arctic-leadership",
+   "title": "Joint statement with Canada on climate, energy and the Arctic, 10 March 2016",
+   "country": "US",
+   "gov": "us-obama",
+   "level": "national",
+   "area": "",
+   "office": "",
+   "made_by": "Barack Obama",
+   "party": "D",
+   "date": "2016-03-10",
+   "licence": "open",
+   "read": true,
+   "why_not": "",
+   "sentences": 92,
+   "found": 2,
+   "candidates": [
+    {
+     "id": "d_2eddf9ded68b",
+     "quote": "We will take concrete steps to achieve and substantially surpass these national goals in the coming years.",
+     "where": "A shared Arctic leadership model"
+    },
+    {
+     "id": "d_c1d1a6315946",
+     "quote": "Specifically, we will work directly with Indigenous partners, state, territorial and provincial governments to establish this year a new, ambitious conservation goal for the Arctic based on the best available climate science and knowledge, Indigenous and non-Indigenous alike.",
+     "where": "A shared Arctic leadership model"
+    }
+   ]
+  },
+  {
+   "url": "https://obamawhitehouse.archives.gov/blog/2016/01/30/computer-science-all",
+   "title": "Computer Science for All, 30 January 2016",
+   "country": "US",
+   "gov": "us-obama",
+   "level": "national",
+   "area": "",
+   "office": "",
+   "made_by": "White House",
+   "party": "D",
+   "date": "2016-01-30",
+   "licence": "open",
+   "read": true,
+   "why_not": "",
+   "sentences": 143,
+   "found": 0,
+   "candidates": []
+  },
+  {
    "url": "https://www.presidency.ucsb.edu/documents/2016-republican-party-platform",
    "title": "2016 Republican Party platform",
    "country": "US",
@@ -89,11 +178,6 @@
    "sentences": 1955,
    "found": 21,
    "candidates": [
-    {
-     "id": "d_407210bbb24c",
-     "quote": "We will end the government's use of disparate impact theory in enforcing anti-discrimination laws with regard to lending.",
-     "where": "Freeing Financial Markets"
-    },
     {
      "id": "d_18fc30d3065d",
      "quote": "Recognizing that, over time, additional revenue will be needed to expand the carrying capacity of roads and bridges, we will remove legal roadblocks to public-private partnership agreements that can save the taxpayers' money and bring outside investment to meet a community's needs.",
@@ -113,11 +197,6 @@
      "id": "d_3ead36cee861",
      "quote": "Because most seniors desire to age at home, we will make homecare a priority in public policy and will implement programs to protect against elder abuse.",
      "where": "Restoring Patient Control and Preserving Quality in…"
-    },
-    {
-     "id": "d_8279b6dd4cd2",
-     "quote": "We will halt the current Administration's unconstitutional automatic denial of gun ownership to returning members of our Armed Forces who have had representatives appointed to manage their financial affairs.",
-     "where": "Honoring and Supporting Our Veterans: A Sacred Obligation"
     }
    ]
   },
@@ -146,6 +225,95 @@
    ]
   },
   {
+   "url": "https://www.presidency.ucsb.edu/documents/remarks-proposals-for-the-first-100-days-office-the-eisenhower-complex-gettysburg",
+   "title": "Contract with the American Voter, speech at Gettysburg, 22 October 2016",
+   "country": "US",
+   "gov": "us-trump-1",
+   "level": "national",
+   "area": "",
+   "office": "",
+   "made_by": "Donald Trump",
+   "party": "R",
+   "date": "2016-10-22",
+   "licence": "party",
+   "read": true,
+   "why_not": "",
+   "sentences": 333,
+   "found": 17,
+   "candidates": [
+    {
+     "id": "d_1a2faa41b02a",
+     "quote": "A deal we will not approve in my administration because it's too much concentration of power in the hands of too few.",
+     "where": ""
+    },
+    {
+     "id": "d_fe2293e32d0a",
+     "quote": "Therefore, on the first day of my term of office, my administration will immediately pursue the following six measures to clean up the corruption and special interest collusion in Washington, DC:",
+     "where": ""
+    },
+    {
+     "id": "d_2dc56999eae6",
+     "quote": "On the same day, I will begin taking and really taking strongly 7 actions to protect American workers.",
+     "where": ""
+    },
+    {
+     "id": "d_1e2ae17ad062",
+     "quote": "FIFTH, very importantly I will lift the restrictions on the production of $50 trillion dollars' worth of job producing American energy reserves, including shale, oil, natural gas and clean coal and we will put our miners back to work.",
+     "where": ""
+    },
+    {
+     "id": "d_79c3c1c3763b",
+     "quote": "SIXTH, I will lift the Obama-Clinton roadblocks that allow for this vital energy infrastructure projects to forward.",
+     "where": ""
+    },
+    {
+     "id": "d_65943d3eaf76",
+     "quote": "Environmental blocks, structural blocks, we're going to allow the Keystone Pipeline and so many other things to move forward.",
+     "where": ""
+    },
+    {
+     "id": "d_4e14f164f9fe",
+     "quote": "Additionally, on the first day, I will take the following five actions to restore security and the constitutional rule of law.",
+     "where": ""
+    },
+    {
+     "id": "d_c4de95e05f12",
+     "quote": "FIFTH, We're going to suspend immigration from terror-prone regions where vetting cannot safely occur.",
+     "where": ""
+    },
+    {
+     "id": "d_7a0726a48ae6",
+     "quote": "Next, I will work with Congress to introduce the following broader legislative measures and fight for their passage within the first 100 days of my Administration:",
+     "where": ""
+    },
+    {
+     "id": "d_2a08520eadde",
+     "quote": "The current number of brackets will be reduced from 7 to 3, and tax forms will likewise be greatly simplified.",
+     "where": ""
+    },
+    {
+     "id": "d_3f2ef0e22a8d",
+     "quote": "The business rate will be lowered from 35 to 15 percent, and the trillions of dollars of American corporate money overseas can now be brought back at a 10 percent rate.",
+     "where": ""
+    },
+    {
+     "id": "d_9ddf79a8df81",
+     "quote": "We're going to give them the power to go across the street to a local doctor, a private doctor, a public hospital, or private hospital, all looking to help and all looking to do business.",
+     "where": ""
+    },
+    {
+     "id": "d_fa47ee8811d3",
+     "quote": "And we will pay the bill.",
+     "where": ""
+    },
+    {
+     "id": "d_8f10a936ae67",
+     "quote": "And importantly we will Make America Great Again.",
+     "where": ""
+    }
+   ]
+  },
+  {
    "url": "https://www.govinfo.gov/content/pkg/DCPD-201700150/html/DCPD-201700150.htm",
    "title": "Address Before a Joint Session of the Congress, 28 February 2017",
    "country": "US",
@@ -161,18 +329,7 @@
    "why_not": "",
    "sentences": 300,
    "found": 7,
-   "candidates": [
-    {
-     "id": "d_200cf401827a",
-     "quote": "We're going to stop the regulations that threaten the future and livelihood of our great coal miners.",
-     "where": ""
-    },
-    {
-     "id": "d_75c46cd2c0e7",
-     "quote": "At the same time, we will provide massive tax relief for the middle class.",
-     "where": ""
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://www.govinfo.gov/content/pkg/DCPD-202000058/html/DCPD-202000058.htm",
@@ -210,34 +367,9 @@
    "found": 258,
    "candidates": [
     {
-     "id": "d_6e4a4009a630",
-     "quote": "We will recruit at least 100,000 contact tracers with support from trusted local organizations in the communities most at risk to help state and local health departments use culturally competent approaches to identify people at risk of contracting or spreading the coronavirus.",
-     "where": "PROTECTING AMERICANS AND RECOVERING FROM THE COVID-19…"
-    },
-    {
-     "id": "d_7934386a7bfe",
-     "quote": "Democrats will strengthen labor rights for the more than 20 million public-sector employees in the United States by passing the Public Service Freedom to Negotiate Act, which would provide a federal guarantee for public-sector employees to bargain for better pay and benefits and the working conditions they deserve.",
-     "where": "BUILDING A STRONGER, FAIRER ECONOMY"
-    },
-    {
-     "id": "d_dd3cd7826691",
-     "quote": "We will expand the Low-Income Housing Tax Credit to incentivize private-sector construction of affordable housing, and make sure urban, suburban, and rural areas all benefit.",
-     "where": "BUILDING A STRONGER, FAIRER ECONOMY"
-    },
-    {
-     "id": "d_a1354bb1e1e4",
-     "quote": "Democrats will enact a new Homeowner and Renter Bill of Rights to protect families from abusive lenders and landlords.",
-     "where": "BUILDING A STRONGER, FAIRER ECONOMY"
-    },
-    {
      "id": "d_4bb7f58e3fd2",
      "quote": "Democrats will provide substantially higher levels of support for programs and institutions that boost economic development in America's most impoverished communities, including by doubling funding for CDFIs, expanding the Community Development Block Grant, increasing the number of Rural Business Investment Companies, and expanding and making permanent the New Markets Tax Credit.",
      "where": "BUILDING A STRONGER, FAIRER ECONOMY"
-    },
-    {
-     "id": "d_1e068289edc6",
-     "quote": "And we will make mandatory and work toward full funding for the Indian Health Service as part of our commitment to pursuing strong nation-to-nation relationships and honoring the United States' trust obligations to Native American communities.",
-     "where": "ACHIEVING UNIVERSAL, AFFORDABLE, QUALITY HEALTH CARE"
     },
     {
      "id": "d_060cace589d5",
@@ -245,59 +377,14 @@
      "where": "HEALING THE SOUL OF AMERICA"
     },
     {
-     "id": "d_a06c3d15579d",
-     "quote": "Recognizing that LGBTQ+ youth and adults suffer from significant health disparities, including mental health and substance use disorders, Democrats will expand mental health and suicide prevention services, and ban harmful \"conversion therapy\" practices.",
-     "where": "HEALING THE SOUL OF AMERICA"
-    },
-    {
-     "id": "d_5ea763ce867e",
-     "quote": "Democrats will lower families' energy bills by making energy-saving upgrades to up to two million low-income households and affordable and public housing units within five years, creating hundreds of thousands of jobs and promoting safe, healthy, and efficient homes.",
-     "where": "COMBATING THE CLIMATE CRISIS AND PURSUING ENVIRONMENTAL…"
-    },
-    {
      "id": "d_ca3446715e0a",
      "quote": "We will set a bold, national goal of achieving net-zero greenhouse gas emissions for all new buildings by 2030, on the pathway to creating a 100 percent clean building sector.",
      "where": "COMBATING THE CLIMATE CRISIS AND PURSUING ENVIRONMENTAL…"
     },
     {
-     "id": "d_cda2508adaf4",
-     "quote": "We will bring an end to \"dark money\" by requiring full disclosure of contributors to any group that advocates for or against candidates, and bar 501(c)(4) organizations from spending money on elections.",
-     "where": "RESTORING AND STRENGTHENING OUR DEMOCRACY"
-    },
-    {
-     "id": "d_27a77e92d7c5",
-     "quote": "Democrats will ban corporate PACs from donating to candidates and bar lobbyists from donating, fundraising, or bundling for anyone they lobby.",
-     "where": "RESTORING AND STRENGTHENING OUR DEMOCRACY"
-    },
-    {
-     "id": "d_3716f1facbc6",
-     "quote": "Democrats are committed to closing the school funding gap by tripling Title I funding, which benefits schools that serve low-income students, and incentivizing states to adopt progressive funding formulas that direct resources to the schools that need it most.",
+     "id": "d_8674cb20f8f7",
+     "quote": "We will also make the program more generous by forgiving up to $10,000 in student debt per year for up to five years, and apply this action to people who have already dedicated 5 years or less of service to working in our schools, government agencies, and non-profit organizations.",
      "where": "PROVIDING A WORLD-CLASS EDUCATION IN EVERY ZIP CODE"
-    },
-    {
-     "id": "d_e1a8becdc541",
-     "quote": "We will double the maximum Pell Grant award for low-income students, and double federal support for TRIO programs that help first-generation college students, students with disabilities, veterans, and other underrepresented groups apply to and complete college.",
-     "where": "PROVIDING A WORLD-CLASS EDUCATION IN EVERY ZIP CODE"
-    },
-    {
-     "id": "d_b6e258748261",
-     "quote": "We will also increase time between deployments, improve educational outcomes for military children, and invest in career training, education, and entrepreneurship programs for military spouses, who face an unemployment rate twice the national average.",
-     "where": "RENEWING AMERICAN LEADERSHIP"
-    },
-    {
-     "id": "d_216276f7c370",
-     "quote": "We will expand tax credits to help family caregivers of our veterans, and ensure they receive the support they need from the VA and Department of Defense.",
-     "where": "RENEWING AMERICAN LEADERSHIP"
-    },
-    {
-     "id": "d_55dbdad195c5",
-     "quote": "We will close the detention center at Guantanamo Bay, enhance transparency, oversight, and accountability in counterterrorism programs and operations, and safeguard civil liberties and the rule of law.",
-     "where": "RENEWING AMERICAN LEADERSHIP"
-    },
-    {
-     "id": "d_4b8a9dcabe45",
-     "quote": "And we will bring the world together to condemn the internment of more than one million Uyghurs and other ethnic minorities in concentration camps in China, using the tools provided by the Uyghur Human Rights Policy Act.",
-     "where": "RENEWING AMERICAN LEADERSHIP"
     }
    ]
   },
@@ -329,11 +416,6 @@
      "where": ""
     },
     {
-     "id": "d_47d5b43f4f68",
-     "quote": "We're going to provide affordable high-speed internet for every American—rural, suburban, urban, and Tribal communities.",
-     "where": ""
-    },
-    {
      "id": "d_a7f9c171cc05",
      "quote": "We'll buy American to make sure everything from the deck of an aircraft carrier to the steel on highway guardrails is made in America from beginning to end.",
      "where": ""
@@ -358,16 +440,6 @@
    "found": 19,
    "candidates": [
     {
-     "id": "d_642766abd318",
-     "quote": "We’re also replacing poisonous lead pipes that go into 10 million homes and 400,000 schools and childcare centers, so every child in America can drink clean water.",
-     "where": ""
-    },
-    {
-     "id": "d_f5902361b753",
-     "quote": "We’ll ban surprise “resort fees” that hotels tack on to your bill.",
-     "where": ""
-    },
-    {
      "id": "d_b70cc7a0d317",
      "quote": "We’ll make cable internet and cellphone companies stop charging you up to $200 or more when you decide to switch to another provider.",
      "where": ""
@@ -378,18 +450,8 @@
      "where": ""
     },
     {
-     "id": "d_3986b85bb7aa",
-     "quote": "And we’ll prohibit airlines from charging up to $50 roundtrip for families just to sit together.",
-     "where": ""
-    },
-    {
      "id": "d_bdf66cf1173e",
      "quote": "And soon we’ll end the public health emergency.",
-     "where": ""
-    },
-    {
-     "id": "d_64c9aacc3744",
-     "quote": "And as we emerge from this crisis stronger, I’m also doubling down on prosecuting criminals who stole relief money meant to keep workers and small businesses afloat during the pandemic.",
      "where": ""
     }
    ]
@@ -434,73 +496,7 @@
    "why_not": "",
    "sentences": 418,
    "found": 53,
-   "candidates": [
-    {
-     "id": "d_2b99a5b3cbce",
-     "quote": "The Republican Party will reverse the worst Inflation crisis in four decades that has crushed the middle class, devastated family budgets, and pushed the dream of homeownership out of reach for millions.",
-     "where": "Table of Contents"
-    },
-    {
-     "id": "d_15fc38803c4d",
-     "quote": "Republicans will reinstate President Trump's Deregulation Policies, which saved Americans $11,000 per household, and end Democrats' regulatory onslaught that disproportionately harms low- and middle-income households.",
-     "where": "3. Cut Costly and Burdensome Regulations"
-    },
-    {
-     "id": "d_5b06d5d8ee4f",
-     "quote": "The Republican Party is committed to sending Illegal Aliens back home and removing those who have violated our Laws.",
-     "where": "3. Begin Largest Deportation Program in American History"
-    },
-    {
-     "id": "d_bbda4d2f5722",
-     "quote": "Republicans will cut federal Funding to sanctuary jurisdictions that release dangerous Illegal Alien criminals onto our streets, rather than handing them over to ICE.",
-     "where": "5. Stop Sanctuary Cities"
-    },
-    {
-     "id": "d_ea51e1d66b18",
-     "quote": "We will require local cooperation with Federal Immigration Enforcement.",
-     "where": "5. Stop Sanctuary Cities"
-    },
-    {
-     "id": "d_1d9910dedcc1",
-     "quote": "Republicans will end Democrats' unlawful and unAmerican Crypto crackdown and oppose the creation of a Central Bank Digital Currency.",
-     "where": "5. Champion Innovation"
-    },
-    {
-     "id": "d_de56cef381fc",
-     "quote": "To help new home buyers, Republicans will reduce mortgage rates by slashing Inflation, open limited portions of Federal Lands to allow for new home construction, promote homeownership through Tax Incentives and support for first-time buyers, and cut unnecessary Regulations that raise housing costs.",
-     "where": "1. Housing Affordability"
-    },
-    {
-     "id": "d_22e4f5ac92bb",
-     "quote": "By protecting American Workers from unfair Foreign Competition and unleashing American Energy, Republicans will restore American Manufacturing, creating Jobs, Wealth, and Investment.",
-     "where": "6. Become the Manufacturing Superpower"
-    },
-    {
-     "id": "d_2ab89495f511",
-     "quote": "We will expand 529 Education Savings Accounts and support Homeschooling Families equally.",
-     "where": "2. Universal School Choice"
-    },
-    {
-     "id": "d_105b7732715b",
-     "quote": "Republicans will restore Parental Rights in Education, and enforce our Civil Rights Laws to stop schools from discriminating on the basis of Race.",
-     "where": "5. Restore Parental Rights"
-    },
-    {
-     "id": "d_dc55b489f6ee",
-     "quote": "Republicans will reinstate the 1776 Commission, promote Fair and Patriotic Civics Education, and veto efforts to nationalize Civics Education.",
-     "where": "7. Promote Love of Country with Authentic Civics Education"
-    },
-    {
-     "id": "d_a849e108a45b",
-     "quote": "We will maintain the Supreme Court as it was always meant to be, at 9 Justices.",
-     "where": "CHAPTER NINE: GOVERNMENT OF, BY, AND FOR THE PEOPLE"
-    },
-    {
-     "id": "d_52f090fde2ce",
-     "quote": "We will ban the Federal Government from colluding with anyone to censor Lawful Speech, defund institutions engaged in censorship, and hold accountable all bureaucrats involved with illegal censoring.",
-     "where": "2. Republicans Will Dismantle Censorship & Protect Free…"
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://singjupost.com/full-transcript-trump-speaks-at-the-economic-club-of-new-york/?singlepage=1",
@@ -518,28 +514,7 @@
    "why_not": "",
    "sentences": 231,
    "found": 4,
-   "candidates": [
-    {
-     "id": "d_e373d1d76f4a",
-     "quote": "We’re going to reduce very substantially.",
-     "where": ""
-    },
-    {
-     "id": "d_d4d8604e671c",
-     "quote": "We’re going to make our money back on growth.",
-     "where": ""
-    },
-    {
-     "id": "d_fe7c50891ec1",
-     "quote": "But we’re going to bring tremendous growth back.",
-     "where": ""
-    },
-    {
-     "id": "d_58f367684e9d",
-     "quote": "And we will be bringing in billions and billions of dollars, which will directly reduce our deficits.",
-     "where": ""
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://www.govinfo.gov/content/pkg/DCPD-202500325/pdf/DCPD-202500325.pdf",
@@ -557,18 +532,7 @@
    "why_not": "",
    "sentences": 775,
    "found": 12,
-   "candidates": [
-    {
-     "id": "d_0e0bcb1f7a84",
-     "quote": "And later this week, I will also take historic action to dramatically expand production of critical minerals and rare earths here in the U.S.A.",
-     "where": "page 4 of the PDF"
-    },
-    {
-     "id": "d_61438fa2fc39",
-     "quote": "And just as we did before, we will provide 100-percent expensing.",
-     "where": "page 7 of the PDF"
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://www.govinfo.gov/content/pkg/DCPD-202600136/pdf/DCPD-202600136.pdf",
@@ -957,39 +921,9 @@
    "found": 192,
    "candidates": [
     {
-     "id": "d_a342884caa0c",
-     "quote": "We will restore the public finances and maintain economic stability.",
-     "where": "page 9 of the PDF"
-    },
-    {
-     "id": "d_d289d84644df",
-     "quote": "We will not only guarantee but enhance workers’ rights and protections.",
-     "where": "page 9 of the PDF"
-    },
-    {
-     "id": "d_1ae6baa5df46",
-     "quote": "Corporation Tax is due to fall to seventeen per cent by 2020 – the lowest rate of any developed economy – and we will stick to that plan, because it will help to bring huge investment and many thousands of jobs to the UK.",
-     "where": "page 16 of the PDF"
-    },
-    {
      "id": "d_ed3c54c2ff96",
      "quote": "We will introduce a Trade Bill in the next parliament.",
      "where": "page 17 of the PDF"
-    },
-    {
-     "id": "d_af207be9d797",
-     "quote": "A new Conservative government will continue to increase the National Living Wage to 60 per cent of median earnings by 2020 and then by the rate of median earnings, so that people who are on the lowest pay benefit from the same improvements in earnings as higher paid workers.",
-     "where": "page 18 of the PDF"
-    },
-    {
-     "id": "d_e96516b31d3e",
-     "quote": "So we will double the Immigration Skills Charge levied on companies employing migrant workers, to £2,000 a year by the end of the parliament, using the revenue generated to invest in higher level skills training for workers in the UK.",
-     "where": "page 22 of the PDF"
-    },
-    {
-     "id": "d_95b05af18664",
-     "quote": "Central government must play a role in supporting SMEs: across all government departments, we will ensure that 33 per cent of central government purchasing will come from SMEs by the end of the parliament.",
-     "where": "page 23 of the PDF"
     },
     {
      "id": "d_abc6fd15e749",
@@ -997,79 +931,9 @@
      "where": "page 26 of the PDF"
     },
     {
-     "id": "d_11f0323807b7",
-     "quote": "We will hold a Great Exhibition of the North in 2018, to celebrate amazing achievements in innovation, the arts and engineering.",
-     "where": "page 27 of the PDF"
-    },
-    {
-     "id": "d_bdbb67444163",
-     "quote": "That is why we shall produce a comprehensive 25 Year Environment Plan that will chart how we will improve our environment as we leave the European Union and take control of our environmental legislation again.",
-     "where": "page 28 of the PDF"
-    },
-    {
      "id": "d_c4ddb7d2a7ed",
      "quote": "In England, we will extend our successful Coastal Communities Fund to 2022, helping our seaside towns thrive.",
      "where": "page 28 of the PDF"
-    },
-    {
-     "id": "d_8feb3daca22e",
-     "quote": "We will enact a Great Repeal Bill.",
-     "where": "page 38 of the PDF"
-    },
-    {
-     "id": "d_a94e35f24bd6",
-     "quote": "As well as the Great Repeal Bill, we will bring forward a number of additional bills to ensure that when we have left the EU there is a clear statutory basis for United Kingdom authorities to exercise powers that are currently exercised through EU law and institutions.",
-     "where": "page 39 of the PDF"
-    },
-    {
-     "id": "d_2ed80c49546b",
-     "quote": "We will continue to meet the NATO commitment to spend at least 2 per cent of GDP on defence and we will increase the defence budget by at least 0.5 per cent above inflation in every year of the new parliament.",
-     "where": "page 43 of the PDF"
-    },
-    {
-     "id": "d_85f28e4a53d0",
-     "quote": "We will extend the scope of the Unduly Lenient Sentence Scheme so a wider range of sentences can be challenged.",
-     "where": "page 46 of the PDF"
-    },
-    {
-     "id": "d_cf2469b9230c",
-     "quote": "We will invest over £1 billion to modernise the prison estate, replacing the most dilapidated prisons and creating 10,000 modern prison places.",
-     "where": "page 47 of the PDF"
-    },
-    {
-     "id": "d_306fc8b29692",
-     "quote": "We will expect 75 per cent of pupils to have been entered for the EBacc combination of GCSEs by the end of the next parliament, with 90 per cent of pupils studying this combination of academic GCSEs by 2025.",
-     "where": "page 53 of the PDF"
-    },
-    {
-     "id": "d_e00d62cac150",
-     "quote": "We will increase the overall schools budget by £4 billion by 2022, representing more than a real terms increase for every year of the parliament.",
-     "where": "page 53 of the PDF"
-    },
-    {
-     "id": "d_a926c40ce1a4",
-     "quote": "We will deliver our commitment to create 3 million apprenticeships for young people by 2020 and in doing so we will drive up the quality of apprenticeships to ensure they deliver the skills employers need.",
-     "where": "page 55 of the PDF"
-    },
-    {
-     "id": "d_3b1978a6cfa6",
-     "quote": "We will get 1 million more people with disabilities into employment over the next ten years.",
-     "where": "page 59 of the PDF"
-    },
-    {
-     "id": "d_e7cd14b17bf0",
-     "quote": "First, we will ensure that smart meters will be offered to every household and business by the end of 2020, giving people control over their energy bills that they have not had before.",
-     "where": "page 62 of the PDF"
-    },
-    {
-     "id": "d_eafc23241ab7",
-     "quote": "Second, to ensure this is fair, we will introduce a single capital floor, set at £100,000, more than four times the current means test threshold.",
-     "where": "page 67 of the PDF"
-    },
-    {
-     "id": "d_a788e8d9c9c7",
-     "quote": "First, we will increase NHS spending by a minimum of £8 billion in real terms over the next five years, delivering an increase in real funding per head of the population for every year of the parliament.",
-     "where": "page 68 of the PDF"
     },
     {
      "id": "d_0eff2a222c5a",
@@ -1077,23 +941,8 @@
      "where": "page 68 of the PDF"
     },
     {
-     "id": "d_71887e693fbf",
-     "quote": "In cancer services, we will deliver the new promise to give patients a definitive diagnosis within 28 days by 2020, while expanded screening and a major radiotherapy equipment upgrade will help ensure many more people survive cancer.",
-     "where": "page 71 of the PDF"
-    },
-    {
      "id": "d_590ac538fbeb",
      "quote": "By the end of this year, 19 out of 20 premises will have access to superfast broadband and our Universal Service Obligation will ensure that by 2020 every home and every business in Britain has access to high speed broadband.",
-     "where": "page 80 of the PDF"
-    },
-    {
-     "id": "d_3f84afb0f3f0",
-     "quote": "We will introduce a full fibre connection voucher for companies across the country by 2018 and by 2022 we will have major fibre spines in over a hundred towns and cities, with ten million premises connected to full fibre and a clear path to national coverage over the next decade.",
-     "where": "page 80 of the PDF"
-    },
-    {
-     "id": "d_de29a068c83c",
-     "quote": "By 2022 we will extend mobile coverage further to 95 per cent geographic coverage of the UK.",
      "where": "page 80 of the PDF"
     }
    ]
@@ -1216,6 +1065,24 @@
    ]
   },
   {
+   "url": "https://www.gov.uk/government/speeches/pms-florence-speech-a-new-era-of-cooperation-and-partnership-between-the-uk-and-the-eu",
+   "title": "Speech in Florence on leaving the EU, 22 September 2017",
+   "country": "UK",
+   "gov": "uk-may",
+   "level": "national",
+   "area": "",
+   "office": "",
+   "made_by": "Theresa May",
+   "party": "Con",
+   "date": "2017-09-22",
+   "licence": "open",
+   "read": true,
+   "why_not": "",
+   "sentences": 236,
+   "found": 0,
+   "candidates": []
+  },
+  {
    "url": "https://www.gov.uk/government/speeches/queens-speech-2017",
    "title": "Queen's Speech 2017",
    "country": "UK",
@@ -1268,153 +1135,28 @@
    "licence": "party",
    "read": true,
    "why_not": "",
-   "sentences": 1100,
-   "found": 90,
+   "sentences": 1113,
+   "found": 159,
    "candidates": [
-    {
-     "id": "d_8748a864303f",
-     "quote": "We will not raise the rate of income tax, VAT or National Insurance.",
-     "where": "page 2 of the PDF"
-    },
-    {
-     "id": "d_233cef20cc3e",
-     "quote": "We Conservatives believe passionately that every child should have the same opportunity to express their talents and make the most of their lives – and that is why we are investing £14 billion over three years to increase funding for every primary and every secondary school pupil in the country.",
-     "where": "page 4 of the PDF"
-    },
-    {
-     "id": "d_94484de6acc1",
-     "quote": "Between 2018 and 2023, we will have raised funding for the NHS by 29 per cent.",
-     "where": "page 12 of the PDF"
-    },
-    {
-     "id": "d_f8965d46eab0",
-     "quote": "Within our first 30 days, we will hold an urgent review, working with the British Medical Association and Academy of Medical Royal Colleges to solve the problem. we have delivered the growth and prosperity to pay for world-class public services – and will continue to do so.",
-     "where": "page 12 of the PDF"
-    },
-    {
-     "id": "d_c4526e9668a8",
-     "quote": "We will roll out cancer diagnostic machines across 78 hospital trusts to boost early diagnosis.",
-     "where": "page 12 of the PDF"
-    },
-    {
-     "id": "d_f67d579fd437",
-     "quote": "We will extend the successful Cancer Drugs Fund into an Innovative Medicines Fund so that doctors can use the most advanced, life-saving treatments for conditions such as cancer or autoimmune disease, or for children with other rare diseases.",
-     "where": "page 13 of the PDF"
-    },
-    {
-     "id": "d_97ff6eefbcfc",
-     "quote": "We will also provide £74 million over three years for additional capacity in community care settings for those with learning disabilities and autism.",
-     "where": "page 14 of the PDF"
-    },
-    {
-     "id": "d_82785a201141",
-     "quote": "We will raise the National Insurance threshold to £9,500 next year – representing a tax cut for 31 million workers.",
-     "where": "page 17 of the PDF"
-    },
-    {
-     "id": "d_f8ff6427adb6",
-     "quote": "We will establish a new £1 billion fund to help create more high quality, affordable childcare, including before and after school and during the school holidays.",
-     "where": "page 17 of the PDF"
-    },
-    {
-     "id": "d_89e262433146",
-     "quote": "We will publish a National Strategy for Disabled People before the end of 2020.",
-     "where": "page 19 of the PDF"
-    },
     {
      "id": "d_40adfecd58db",
      "quote": "We will pass the Police Protection Bill and consult on doubling the maximum sentence for assaulting workers in emergency services such as police officers, firefighters and paramedics.",
      "where": "page 21 of the PDF"
     },
     {
-     "id": "d_048eea0be4b3",
-     "quote": "We will ban public bodies from imposing their own direct or indirect boycotts, disinvestment or sanctions campaigns against foreign countries.",
-     "where": "page 22 of the PDF"
+     "id": "d_f479e6d4d9e6",
+     "quote": "We will increase the Employment Allowance for small businesses – a tax cut for half a million small firms.",
+     "where": "page 34 of the PDF"
     },
     {
-     "id": "d_f535a7ebbb03",
-     "quote": "We will invest responsibly and prudently in the infrastructure that can make a difference, and ensure communities in every corner of the United Kingdom are pleasant, safe and prosperous.",
-     "where": "page 27 of the PDF"
+     "id": "d_024c4dbb1576",
+     "quote": "We will increase the annual quota for the Seasonal Agricultural Workers Scheme we are piloting from 2,500 to 10,000.",
+     "where": "page 44 of the PDF"
     },
     {
-     "id": "d_56fb00224fc0",
-     "quote": "As well as our investment in schools and technical education, we will invest £500 million in new youth clubs and services.",
-     "where": "page 28 of the PDF"
-    },
-    {
-     "id": "d_75714c334f88",
-     "quote": "We will establish a £150 million Community Ownership Fund to encourage local takeovers of civic organisations or community assets that are under threat – local football clubs, but also pubs or post offices.",
-     "where": "page 28 of the PDF"
-    },
-    {
-     "id": "d_75c6eee51dc9",
-     "quote": "We will create a new £350 million Cycling Infrastructure Fund with We remain committed to devolving power to people and places across the UK.",
-     "where": "page 30 of the PDF"
-    },
-    {
-     "id": "d_424224c4e391",
-     "quote": "We will also end the blight of rough sleeping by the end of the next Parliament by expanding successful pilots and programmes such as the Rough Sleeping Initiative and Housing First, and working to bring together local services to meet the health and housing needs of people sleeping on the streets.",
-     "where": "page 32 of the PDF"
-    },
-    {
-     "id": "d_f7411732d67d",
-     "quote": "Some of our work has been spectacularly successful – such as the Seed Enterprise Investment Scheme and Enterprise Investment Scheme, which we will continue in the next Parliament.",
-     "where": "page 36 of the PDF"
-    },
-    {
-     "id": "d_8793a1cb540f",
-     "quote": "We will increase the tax credit rate to 13 per cent and review the definition of R&D so that important investments in cloud computing and data, which boost productivity and innovation, are also incentivised.",
-     "where": "page 36 of the PDF"
-    },
-    {
-     "id": "d_6a2e7fea0017",
-     "quote": "So we will set out a new anti-tax avoidance and evasion law.",
-     "where": "page 37 of the PDF"
-    },
-    {
-     "id": "d_8d1e8ff0c5ae",
-     "quote": "As the centrepiece of our plan, we will create a new National Skills Fund worth £3 billion over the next Parliament.",
-     "where": "page 38 of the PDF"
-    },
-    {
-     "id": "d_0f384a72a1b9",
-     "quote": "To do this we will make an unprecedented investment in science so we can strengthen research and build the foundations for the new industries of tomorrow.",
-     "where": "page 42 of the PDF"
-    },
-    {
-     "id": "d_e2731fca454e",
-     "quote": "We are committing to the fastest ever increase in domestic public R&D spending, including in basic science research to meet our target of 2.4 per cent of GDP being spent on R&D across the economy.",
-     "where": "page 42 of the PDF"
-    },
-    {
-     "id": "d_fb9b66a9ed80",
-     "quote": "We will make the coast to coast path across the most beautiful areas of the North a National Trail.",
+     "id": "d_faf9f7f3fb92",
+     "quote": "We will invest in nature, helping us to reach our Net Zero target with a £640 million new Nature for Climate fund.",
      "where": "page 45 of the PDF"
-    },
-    {
-     "id": "d_4b45a96fad86",
-     "quote": "We will ban the export of plastic waste to non-OECD countries, consulting with industry, NGOs and local councils on the date by which this should be achieved.",
-     "where": "page 45 of the PDF"
-    },
-    {
-     "id": "d_44038d03baa4",
-     "quote": "We will support the ambition for one million people in Wales to be able to speak Welsh by 2050.",
-     "where": "page 49 of the PDF"
-    },
-    {
-     "id": "d_3a43d6757c91",
-     "quote": "In our first year we will set up a Constitution, Democracy & Rights Commission that will examine these issues in depth, and come up with proposals to restore trust in our institutions and in how our democracy operates.",
-     "where": "page 50 of the PDF"
-    },
-    {
-     "id": "d_b2ce1a0c0e41",
-     "quote": "We will establish a new £500 million Blue Planet Fund to help protect our oceans from plastic pollution, warming sea temperatures and overfishing, and extend the Blue Belt programme to preserve the maritime environment.",
-     "where": "page 57 of the PDF"
-    },
-    {
-     "id": "d_0fff44a0a817",
-     "quote": "In the next decade, we will work with the market to deliver two million new high quality jobs in clean growth.",
-     "where": "page 57 of the PDF"
     }
    ]
   },
@@ -1956,65 +1698,9 @@
    "licence": "party",
    "read": true,
    "why_not": "",
-   "sentences": 947,
-   "found": 116,
-   "candidates": [
-    {
-     "id": "d_5a2f7b8d2904",
-     "quote": "Labour will bring in ‘Martyn’s Law’ to strengthen the security of public events and venues.",
-     "where": "page 15 of the PDF"
-    },
-    {
-     "id": "d_7203687cd147",
-     "quote": "We will increase registration and reporting requirements, strengthen HMRC’s powers, invest in new technology and build capacity within HMRC.",
-     "where": "page 21 of the PDF"
-    },
-    {
-     "id": "d_213c29d6c34f",
-     "quote": "Capitalised with £7.3 billion over the course of the next Parliament, the National Wealth Fund will have a remit to support Labour’s growth and clean energy missions, making transformative investments across every part of the country.",
-     "where": "page 28 of the PDF"
-    },
-    {
-     "id": "d_e30c5b8611ea",
-     "quote": "Building on the work of Labour mayors, we will reform the broken system through new powers for local leaders to franchise local bus services, and we will lift the ban on municipal ownership.",
-     "where": "page 34 of the PDF"
-    },
-    {
-     "id": "d_8dfedfe1a41a",
-     "quote": "Drawing together existing funding and entitlements, Labour will establish a youth guarantee of access to training, an apprenticeship, or support to find work for all 18- to 21-year-olds, to bring down the number of young people who are not learning or earning.",
-     "where": "page 43 of the PDF"
-    },
-    {
-     "id": "d_644f11cecc00",
-     "quote": "Labour will therefore extend the sunset clause in the Energy Profits Levy until the end of the next parliament.",
-     "where": "page 53 of the PDF"
-    },
-    {
-     "id": "d_440df359e567",
-     "quote": "To support this, Labour will capitalise Great British Energy with £8.3 billion, over the next parliament.",
-     "where": "page 53 of the PDF"
-    },
-    {
-     "id": "d_d2f5b505c090",
-     "quote": "We will reward clean energy developers with a British Jobs Bonus, allocating up to £500 million per year from 2026, to incentivise firms who offer good jobs, terms and conditions and build their manufacturing supply chains in our industrial heartlands, coastal areas, and energy communities.",
-     "where": "page 55 of the PDF"
-    },
-    {
-     "id": "d_da3b67286dc3",
-     "quote": "We will set a target for half of all food purchased across the public sector to be locally produced or certified to higher environmental standards.",
-     "where": "page 59 of the PDF"
-    },
-    {
-     "id": "d_cdbf7f98c53c",
-     "quote": "To get knives off our streets Labour will ban ninja swords, lethal zombie-style blades and machetes, and strengthen rules to prevent online sales.",
-     "where": "page 66 of the PDF"
-    },
-    {
-     "id": "d_b162e2b113d7",
-     "quote": "Building on the success of the approach adopted by Labour Police and Crime Commissioners, we will introduce domestic abuse experts in 999 control rooms so that victims can talk directly to a specialist, and ensure there is a legal advocate in every police force area to advise victims from the moment of report to trial.",
-     "where": "page 67 of the PDF"
-    }
-   ]
+   "sentences": 1455,
+   "found": 210,
+   "candidates": []
   },
   {
    "url": "https://www.gov.uk/government/news/pm-sets-out-blueprint-for-decade-of-national-renewal",
@@ -2345,18 +2031,7 @@
    "why_not": "",
    "sentences": 195,
    "found": 2,
-   "candidates": [
-    {
-     "id": "d_c0ea8eca2d3d",
-     "quote": "In these next 12 months, we will also be celebrating our country’s 250th birthday.",
-     "where": "page 3 of the PDF"
-    },
-    {
-     "id": "d_f0a0e0eccfb3",
-     "quote": "For that reason, I am launching a statewide flood notification system that will be in place for this summer.",
-     "where": "page 5 of the PDF"
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://www.akleg.gov/pdf/34/J/Supp/ZSupp11%20State%20of%20the%20State.pdf",
@@ -2431,8 +2106,8 @@
    "candidates": []
   },
   {
-   "url": "https://www.colorado.gov/governor/news/governor-polis-delivers-2026-and-final-state-state-address-state-our-state-strong-resilient",
-   "title": "State of the State address, 15 January 2026",
+   "url": "https://content.leg.colorado.gov/sites/default/files/11-12-2025%20Governor%20Slides.pdf",
+   "title": "Governor’s budget request for 2026-27, slides of 12 November 2025",
    "country": "US",
    "gov": "",
    "level": "state",
@@ -2440,13 +2115,19 @@
    "office": "Governor of Colorado",
    "made_by": "Jared Polis",
    "party": "D",
-   "date": "2026-01-15",
+   "date": "2025-11-12",
    "licence": "open",
-   "read": false,
-   "why_not": "the site answered 403",
-   "sentences": 0,
-   "found": 0,
-   "candidates": []
+   "read": true,
+   "why_not": "",
+   "sentences": 92,
+   "found": 1,
+   "candidates": [
+    {
+     "id": "d_3aa688e50ac8",
+     "quote": "$15.0M CF will be transferred to the Peace Officer Training and Support fund in FY 2026-27 for grants to local law enforcement (Prop 130)",
+     "where": "page 13 of the PDF"
+    }
+   ]
   },
   {
    "url": "https://portal.ct.gov/governor/news/speeches/governor-lamont-2026-state-of-the-state-address?language=en_US",
@@ -2495,6 +2176,24 @@
    "made_by": "Ron DeSantis",
    "party": "R",
    "date": "2026-01-13",
+   "licence": "open",
+   "read": true,
+   "why_not": "",
+   "sentences": 175,
+   "found": 0,
+   "candidates": []
+  },
+  {
+   "url": "https://www.flgov.com/eog/news/press/2025/governor-ron-desantis-announces-floridians-first-2026-2027-budget",
+   "title": "Floridians First Budget 2026-27, release of 10 December 2025",
+   "country": "US",
+   "gov": "",
+   "level": "state",
+   "area": "FL",
+   "office": "Governor of Florida",
+   "made_by": "Ron DeSantis",
+   "party": "R",
+   "date": "2025-12-10",
    "licence": "open",
    "read": true,
    "why_not": "",
@@ -2611,6 +2310,24 @@
    "candidates": []
   },
   {
+   "url": "https://www.in.gov/gov/newsroom/2025-state-of-the-state-address",
+   "title": "State of the State address, 29 January 2025",
+   "country": "US",
+   "gov": "",
+   "level": "state",
+   "area": "IN",
+   "office": "Governor of Indiana",
+   "made_by": "Mike Braun",
+   "party": "R",
+   "date": "2025-01-29",
+   "licence": "open",
+   "read": true,
+   "why_not": "",
+   "sentences": 142,
+   "found": 0,
+   "candidates": []
+  },
+  {
    "url": "https://governor.iowa.gov/press-release/2026-01-13/gov-reynolds-delivers-2026-condition-state",
    "title": "Condition of the State address, 13 January 2026",
    "country": "US",
@@ -2629,8 +2346,8 @@
    "candidates": []
   },
   {
-   "url": "https://www.kslegislature.gov/li/b2025_26/chamber/documents/daily_journal_house_20260113112828.pdf",
-   "title": "Legislative journal containing the State of the State address, 13 January 2026",
+   "url": "https://content.govdelivery.com/attachments/KSOG/2025/01/15/file_attachments/3133603/Governor%20Kelly's%202025%20State%20of%20the%20State%20Address.pdf",
+   "title": "State of the State address, 15 January 2025",
    "country": "US",
    "gov": "",
    "level": "state",
@@ -2638,13 +2355,34 @@
    "office": "Governor of Kansas",
    "made_by": "Laura Kelly",
    "party": "D",
-   "date": "2026-01-13",
+   "date": "2025-01-15",
    "licence": "open",
-   "read": false,
-   "why_not": "the leader's own address could not be told apart from the other business in this journal",
-   "sentences": 0,
-   "found": 0,
-   "candidates": []
+   "read": true,
+   "why_not": "",
+   "sentences": 237,
+   "found": 4,
+   "candidates": [
+    {
+     "id": "d_23d07939a4d4",
+     "quote": "Not just next year or the year after, but in the decades ahead – the Kansas we’ll leave for our children and for our grandchildren.",
+     "where": "page 2 of the PDF"
+    },
+    {
+     "id": "d_9640042a22ed",
+     "quote": "As the CEO of the state, I am going to deliver what is, essentially, a quarterly report – outlining how we’ve reached key metrics over the past 25 years and what we must accomplish over the next 75 years for Kansas to prosper throughout the rest of the 21st century.",
+     "where": "page 2 of the PDF"
+    },
+    {
+     "id": "d_bdd870df2528",
+     "quote": "In my budget tomorrow, I will propose another additional $30 million above what the legislature added two years ago to safeguard our water supply – bringing our overall investment to $90 million every single year.",
+     "where": "page 8 of the PDF"
+    },
+    {
+     "id": "d_80b186fc1aa2",
+     "quote": "I’ll end on this tonight: So often, it’s easy to get lost in the day-to-day rough and tumble around here.",
+     "where": "page 11 of the PDF"
+    }
+   ]
   },
   {
    "url": "https://governor.ky.gov/attachments/20260107_State-of-the-Commonwealth-Address.pdf",
@@ -2694,11 +2432,17 @@
    "party": "D",
    "date": "2026-01-27",
    "licence": "open",
-   "read": false,
-   "why_not": "the leader's own address could not be told apart from the other business in this journal",
-   "sentences": 0,
-   "found": 0,
-   "candidates": []
+   "read": true,
+   "why_not": "",
+   "sentences": 359,
+   "found": 1,
+   "candidates": [
+    {
+     "id": "d_bbe034340593",
+     "quote": "And while Maine will receive $190 million through the Rural Health Transformation Program; and we’ll use those funds well, we’ll put them to good use; God, those funds pale in comparison to the estimated five billion dollars in health care funds that Maine will lose over the next 10 years.",
+     "where": "page 22 of the PDF"
+    }
+   ]
   },
   {
    "url": "https://governor.maryland.gov/news/press-releases/governor-moore-delivers-2026-state-state-address",
@@ -2758,23 +2502,7 @@
    "why_not": "",
    "sentences": 393,
    "found": 3,
-   "candidates": [
-    {
-     "id": "d_8604a4b4549b",
-     "quote": "2 decades and 3 administrations in the making, I’m proud that we’re finishing the job.",
-     "where": "page 5 of the PDF"
-    },
-    {
-     "id": "d_e61c43cb3df6",
-     "quote": "After this year’s budget, we’ll have paid down $26 billion of debt.",
-     "where": "page 5 of the PDF"
-    },
-    {
-     "id": "d_9c3481388f86",
-     "quote": "This year, I’ll instruct all state departments and agencies who’ve missed their deadlines to refund any permitting fees that we can under the law.",
-     "where": "page 8 of the PDF"
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://mn.gov/governor/newsroom/press-releases/?id=1055-744843",
@@ -2828,13 +2556,7 @@
    "why_not": "",
    "sentences": 327,
    "found": 1,
-   "candidates": [
-    {
-     "id": "d_d3f375648930",
-     "quote": "Together, we will continue to build on Safer Missouri this year.",
-     "where": "page 10 of the PDF"
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://news.mt.gov/Governors-Office/Governor_Gianforte_Outlines_Vision_To_Secure_Montanas_Future",
@@ -2906,11 +2628,34 @@
    "why_not": "",
    "sentences": 206,
    "found": 1,
+   "candidates": []
+  },
+  {
+   "url": "https://gc.nh.gov/LBA/Budget/operating_budgets/2026-2027/House_Finance/Governor_Executive_Summary_FY_2026-2027.pdf",
+   "title": "Governor’s budget for 2026 and 2027, executive summary",
+   "country": "US",
+   "gov": "",
+   "level": "state",
+   "area": "NH",
+   "office": "Governor of New Hampshire",
+   "made_by": "Kelly Ayotte",
+   "party": "R",
+   "date": "2025-02",
+   "licence": "open",
+   "read": true,
+   "why_not": "",
+   "sentences": 233,
+   "found": 3,
    "candidates": [
     {
-     "id": "d_fd668c022c5b",
-     "quote": "With this historic level of funding, we will invest in innovative technologies to make care easier to access and to improve patient outcomes.",
-     "where": ""
+     "id": "d_ffdcf40f6e4d",
+     "quote": "Working together, we will provide law enforcement officers with the resources and support they need to protect our communities and keep the deadly drugs that poison our people off our streets.",
+     "where": "page 6 of the PDF"
+    },
+    {
+     "id": "d_b6fbbb4054ac",
+     "quote": "Working together, we will also provide our law enforcement officers at every level with the resources and backing they need to protect our communities and keep deadly poison off our streets.",
+     "where": "page 7 of the PDF"
     }
    ]
   },
@@ -3028,28 +2773,7 @@
    "why_not": "",
    "sentences": 256,
    "found": 4,
-   "candidates": [
-    {
-     "id": "d_9da511600967",
-     "quote": "In addition, we will create a primary residence classification so this relief will become automatic and not require homeowners to file for a credit.",
-     "where": "page 4 of the PDF"
-    },
-    {
-     "id": "d_ff8570e440b7",
-     "quote": "----- This property tax plan will be the main difference in our executive budget we will deliver to you next week, but it won’t be the only one.",
-     "where": "page 5 of the PDF"
-    },
-    {
-     "id": "d_412735dd8324",
-     "quote": "That’s why we are going to robustly fund Free Through Recovery and Community Connect.",
-     "where": "page 7 of the PDF"
-    },
-    {
-     "id": "d_4e3660863c0c",
-     "quote": "For all of the advancements in energy production – we’re producing 1.2 million barrels per day – we are still leaving over 80% of oil in the ground.",
-     "where": "page 8 of the PDF"
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://content.govdelivery.com/attachments/OHIOGOVERNOR/2026/03/10/file_attachments/3579165/Final%20As%20Prepared%20Governor%20Mike%20DeWine%202026%20State%20of%20the%20State%20Address.pdf",
@@ -3175,48 +2899,7 @@
    "why_not": "",
    "sentences": 303,
    "found": 8,
-   "candidates": [
-    {
-     "id": "d_54527438b190",
-     "quote": "We are giving local 14 decision makers the flexibility to make the best decisions for their counties.",
-     "where": "page 21 of the PDF"
-    },
-    {
-     "id": "d_33ed3161bcc3",
-     "quote": "We will 20 meet face-to-face to discuss and refine these solutions.",
-     "where": "page 21 of the PDF"
-    },
-    {
-     "id": "d_74afb0944fb0",
-     "quote": "We will attract and retain health professionals, expand community health 18 workers, integrate behavioral health into primary care, improve chronic disease management, and 19 support rural facilities.",
-     "where": "page 22 of the PDF"
-    },
-    {
-     "id": "d_09891fbca527",
-     "quote": "I recently announced that we’re extending the State’s support for the Keep Farmers 29 Farming initiative.",
-     "where": "page 22 of the PDF"
-    },
-    {
-     "id": "d_690429fc50f7",
-     "quote": "South Dakota is competing with every other state, and in future 24 years, the federal government will reward states that move quickly.",
-     "where": "page 22 of the PDF"
-    },
-    {
-     "id": "d_a237b575fcec",
-     "quote": "We will continue the saturation patrols and add a trooper to the Sioux Falls Drug 10 Task Force later this year.",
-     "where": "page 23 of the PDF"
-    },
-    {
-     "id": "d_73ceab616c0b",
-     "quote": "And we will also keep 35 South Dakota free.",
-     "where": "page 24 of the PDF"
-    },
-    {
-     "id": "d_8e2500d8a0f0",
-     "quote": "Over the next year, we will be working with leaders from private schools, 44 public schools, and the homeschooling community, so that our state is ready to implement this 45 program on January 1, 2027.",
-     "where": "page 25 of the PDF"
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://www.tn.gov/governor/sots/2026-state-of-the-state-address",
@@ -3270,18 +2953,7 @@
    "why_not": "",
    "sentences": 237,
    "found": 2,
-   "candidates": [
-    {
-     "id": "d_09179f2d9416",
-     "quote": "And so I am making this call to all Utahns, whether you live near the red rocks of Saint George or the snow-capped peaks of the Uintas; whether you look out over the copper-crowned mountains of the west or the mirrored waters of Bear Lake; to all Utahns in every corner of this state and anywhere in between — in every one of our 255 cities and towns; to Utahns of every race, background, and creed",
-     "where": "page 3 of the PDF"
-    },
-    {
-     "id": "d_d06e0ca41528",
-     "quote": "Through the Utah First Homes program, we will build 35,000 starter homes in five years.",
-     "where": "page 7 of the PDF"
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://governor.vermont.gov/press-release/governor-phil-scott-delivers-2026-state-state-address",
@@ -3320,6 +2992,35 @@
    "candidates": []
   },
   {
+   "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/january-releases/name-1111414-en.html",
+   "title": "Address to the General Assembly, 19 January 2026",
+   "country": "US",
+   "gov": "",
+   "level": "state",
+   "area": "VA",
+   "office": "Governor of Virginia",
+   "made_by": "Abigail Spanberger",
+   "party": "D",
+   "date": "2026-01-19",
+   "licence": "open",
+   "read": true,
+   "why_not": "",
+   "sentences": 413,
+   "found": 4,
+   "candidates": [
+    {
+     "id": "d_b6af30e25936",
+     "quote": "We are going to expand energy storage across the Commonwealth.",
+     "where": ""
+    },
+    {
+     "id": "d_1552bfb8fcc2",
+     "quote": "Second, we are going to give communities more tools to build affordable housing.",
+     "where": ""
+    }
+   ]
+  },
+  {
    "url": "https://governor.wa.gov/news/speeches/state-state-2026",
    "title": "State of the State address, 13 January 2026",
    "country": "US",
@@ -3338,8 +3039,8 @@
    "candidates": []
   },
   {
-   "url": "http://www.wvlegislature.gov/Bulletin_Board/2026/RS/s_journal/sdj2026-01-14-01.pdf",
-   "title": "Legislative journal containing the State of the State address, 14 January 2026",
+   "url": "https://governor.wv.gov/article/governor-morrisey-highlights-major-victories-looks-ahead-cutting-taxes-improving-healthcare",
+   "title": "State of the State address, 14 January 2026, excerpts from his office",
    "country": "US",
    "gov": "",
    "level": "state",
@@ -3349,11 +3050,17 @@
    "party": "R",
    "date": "2026-01-14",
    "licence": "open",
-   "read": false,
-   "why_not": "the leader's own address could not be told apart from the other business in this journal",
-   "sentences": 0,
-   "found": 0,
-   "candidates": []
+   "read": true,
+   "why_not": "",
+   "sentences": 92,
+   "found": 1,
+   "candidates": [
+    {
+     "id": "d_1cc044976ac1",
+     "quote": "We will make West Virginia healthy again.",
+     "where": ""
+    }
+   ]
   },
   {
    "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/40a439e",
@@ -3374,8 +3081,8 @@
    "candidates": []
   },
   {
-   "url": "https://drive.google.com/file/d/1yK0Mv0gKQs0EHx2xJN-nFNBrJhuQaS8f/view",
-   "title": "State of the State address, 9 February 2026",
+   "url": "https://content.govdelivery.com/accounts/WYGOV/bulletins/3fbdece",
+   "title": "The Essentials Budget, letter to the Legislature, 18 November 2025",
    "country": "US",
    "gov": "",
    "level": "state",
@@ -3383,11 +3090,11 @@
    "office": "Governor of Wyoming",
    "made_by": "Mark Gordon",
    "party": "R",
-   "date": "2026-02-09",
+   "date": "2025-11-18",
    "licence": "open",
-   "read": false,
-   "why_not": "robots.txt does not allow it",
-   "sentences": 0,
+   "read": true,
+   "why_not": "",
+   "sentences": 55,
    "found": 0,
    "candidates": []
   },
@@ -3676,6 +3383,24 @@
      "where": "page 85 of the PDF"
     }
    ]
+  },
+  {
+   "url": "https://budget.illinois.gov/content/dam/soi/en/web/budget/documents/budget-book/fy2027-budget/Fiscal-Year-2027-Operating-Budget.pdf",
+   "title": "Budget for 2026-27, the governor’s letter to the General Assembly, 18 February 2026",
+   "country": "US",
+   "gov": "",
+   "level": "state",
+   "area": "IL",
+   "office": "Governor of Illinois",
+   "made_by": "J. B. Pritzker",
+   "party": "D",
+   "date": "2026-02-18",
+   "licence": "open",
+   "read": true,
+   "why_not": "",
+   "sentences": 79,
+   "found": 0,
+   "candidates": []
   }
  ]
 }
