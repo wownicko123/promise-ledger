@@ -70,7 +70,7 @@ Wrap each page script in a block `{ … }` as the other sites do; the only globa
 `STATUS`, `RATING`, `AIV` (ordered lists with `k`, `label`, `color`, `ink`) and `ST`, `RT`, `AV` (the same by key), `meta(kind, key)`;
 `findings(counts)` (how many fact-checks carry any finding), `falseShare(counts)` (the share of those rated false or mostly false, or `null` under `MIN_FINDINGS`);
 `CAT` (six series colours in fixed order), `OTHER`, `COUNTRY`, `SEQ`, `DIVERGE`, `PARTY`, `party(key)`, `dot(key)`;
-`chip`, `legend`, `share`; `LAY`, `AX`, `CFG`, `refline`, `draw(id, traces, layout)`;
+`chip`, `legend`, `plotLegend(plotId, kind, keys)` (gives `showlegend`, and writes the legend above the chart on a phone), `share`; `LAY`, `AX`, `CFG`, `refline`, `draw(id, traces, layout)`;
 `load(path)` (JSON under `data/`, resolves to `null` if missing), `empty`;
 `chrome`, `asOf`, `drawer`, `closeDrawer`, `promiseHtml`, `claimHtml`, `tableView`, `seg`, `reduced`.
 

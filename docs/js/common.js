@@ -82,6 +82,15 @@ window.PL = (() => {
   /* An AI finding is drawn as a ring, so it is never mistaken for the filled square of a fact-checker's rating. */
   const chip = (kind, k, text) => { const m = meta(kind, k); return `<span class="chip"><i style="${kind === 'ai' ? `background:transparent;border:2px solid ${m.color};border-radius:50%;box-sizing:border-box` : `background:${m.color}`}"></i>${esc(text || m.label)}</span>`; };
   const legend = (kind, keys) => `<div class="legend">${(kind === 'status' ? STATUS : kind === 'ai' ? AIV : RATING).filter(m => !keys || keys.includes(m.k)).map(m => chip(kind, m.k)).join('')}</div>`;
+  /* A chart's legend on a narrow screen. Plotly gives every entry the width of the longest label, so on a phone the ratings run one
+     to a line and leave the bars no room. There the legend is written above the chart as text that wraps, and Plotly's own is
+     switched off. Returns what to give Plotly as `showlegend`. */
+  function plotLegend(plotId, kind, keys) {
+    const plot = $(plotId), narrow = (plot.clientWidth || innerWidth) < 560; let box = $(plotId + '-lg');
+    if (!box) { box = document.createElement('div'); box.id = plotId + '-lg'; plot.before(box); }
+    box.hidden = !narrow; box.innerHTML = narrow ? legend(kind, keys) : '';
+    return !narrow;
+  }
   /* One whole split into parts: [{k, n}] in fixed order. Parts too narrow for their number print none. */
   function share(kind, parts, thin) {
     const total = parts.reduce((t, p) => t + p.n, 0); if (!total) return '';
@@ -214,5 +223,5 @@ window.PL = (() => {
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   return { $, esc, fmt, pct, day, param, short, safeUrl, link, host, STATUS, RATING, AIV, ST, RT, AV, meta, MIN_FINDINGS, findings, falseShare, CAT, OTHER, TONE, COUNTRY, SEQ, DIVERGE, PARTY, party, dot,
-    chip, legend, share, FONT, LAY, AX, CFG, refline, draw, load, empty, chrome, asOf, drawer, closeDrawer, aiTag, evidenceHtml, ratedBy, statusCell, statusSource, statusSummary, promiseRating, promiseHtml, claimHtml, tableView, seg, reduced };
+    chip, legend, plotLegend, share, FONT, LAY, AX, CFG, refline, draw, load, empty, chrome, asOf, drawer, closeDrawer, aiTag, evidenceHtml, ratedBy, statusCell, statusSource, statusSummary, promiseRating, promiseHtml, claimHtml, tableView, seg, reduced };
 })();

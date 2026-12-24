@@ -46,7 +46,7 @@ function blank(id, msg) {
   const el = $(id); if (!el) return;
   if (window.Plotly && (el.data || el._fullLayout)) { Plotly.purge(el); el._bound = false; }
   el._kind = ''; el.classList.add('is-empty'); PL.empty(el, msg);
-  const tv = $(id + '-tv'); if (tv) tv.hidden = true;
+  for (const x of ['-tv', '-lg']) { const part = $(id + x); if (part) part.hidden = true; }
   say(id, '');
 }
 const fill = (id, html) => { const el = $(id); el.classList.remove('is-empty'); el.innerHTML = html; };
@@ -469,7 +469,7 @@ function pClaims() {
   const traces = RATING.map(r => ({ type: 'bar', name: r.label, x: keys.map(xOf), y: keys.map((b, i) => shareMode ? 100 * B.get(b)[r.k] / tot[i] : B.get(b)[r.k]), customdata: keys.map((b, i) => [nameOf(b), fmt(B.get(b)[r.k]), pct(B.get(b)[r.k], tot[i]) || '0%', gran === 'year' ? b : yr(b)]),
     marker: { color: r.color, line: { color: SURFACE, width: gran === 'month' ? 1 : 2 } }, hovertemplate: `%{customdata[0]}<br>${r.label}: %{customdata[1]} (%{customdata[2]})<extra></extra>` }));
   const x0 = Math.max(START, S.from * 12), xr = gran === 'year' ? [yr(x0) - 0.6, Y1 + 0.6] : [im(x0 - 1) + '-15', im(END + 1) + '-15'];
-  const el = plot('pClaims', traces, LAY({ legend: LEG, barmode: 'stack', bargap: gran === 'year' ? 0.35 : 0.15, xaxis: AX(gran === 'year' ? { dtick: 1, tickformat: 'd', range: xr } : { type: 'date', range: xr }),
+  const el = plot('pClaims', traces, LAY({ showlegend: PL.plotLegend('pClaims', 'rating'), legend: LEG, barmode: 'stack', bargap: gran === 'year' ? 0.35 : 0.15, xaxis: AX(gran === 'year' ? { dtick: 1, tickformat: 'd', range: xr } : { type: 'date', range: xr }),
     yaxis: AX(shareMode ? { title: { text: 'Share of fact-checks' }, range: [0, 100], ticksuffix: '%' } : { title: { text: 'Fact-checks' }, rangemode: 'tozero', ...counts(Math.max(...tot)) }), shapes: gran === 'year' ? [] : cutLine() }), 'claims');
   onClick(el, pt => { const y = pt.customdata && +pt.customdata[3]; if (y >= Y0 && y <= Y1) pick({ from: y, to: y }); });
   twin('pClaims', [gran === 'year' ? 'Year' : gran === 'quarter' ? 'Quarter' : 'Month', ...RATING.map(r => r.label), 'All'], keys.map((b, i) => [nameOf(b), ...RK.map(k => B.get(b)[k]), tot[i]]).reverse(), [false, ...RK.map(() => true), true]);
