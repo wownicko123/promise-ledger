@@ -286,7 +286,7 @@ def test_derived_series_in_the_catalogue(tmp_path):
                             "us-federal-debt-total-millions", "uk-public-sector-net-borrowing-financial-year"])
     jobs, level = stored(tmp_path, "us-nonfarm-payroll-jobs-since-jan-2017"), dict(stored(tmp_path, "us-nonfarm-payroll-jobs")["points"])
     assert jobs["points"][0] == ["2017-01", 0] and jobs["points"][-1] == ["2026-11", level["2026-11"] - level["2017-01"]]
-    assert jobs["units"] == "thousands of jobs added since January 2017" and jobs["confirmed"] is False
+    assert jobs["units"] == "thousands of jobs added since January 2017" and jobs["confirmed"] is True
     rate = dict(stored(tmp_path, "us-cpi-inflation")["points"])
     assert rate["2026-11"] == 2.7 and "2025-10" not in rate and "2026-10" not in rate    # the October 2025 gap
     energy = stored(tmp_path, "us-cpi-energy-change-since-jan-2025")["points"]
@@ -406,12 +406,22 @@ def test_window_only_source_adds_to_what_is_stored_and_loose_rounding_drops_the_
 
 # ---------------------------------------------------------------- unconfirmed series are checked on arrival
 
+def unconfirmed(tmp_path, *keys):
+    """The real catalogue with these series marked unconfirmed, as a new entry is before its first live run."""
+    base = {SPECS[k]["derived"]["from"] for k in keys if SPECS[k]["family"] == "derived"} | set(keys)
+    entries = [{**e, "confirmed": False} if e["key"] in base or (e["family"] == "derived" and e["derived"]["from"] in base) else e for e in S.load_config()]
+    f = tmp_path / "series.yml"
+    f.write_text(json.dumps(entries), encoding="utf-8")                  # JSON is YAML
+    return f
+
+
 def rename(old: str, new: str):
     return lambda text: text.replace(old, new)
 
 
 def test_unconfirmed_series_is_stored_only_if_the_response_names_it(tmp_path):
-    report = dry_run(tmp_path, only=["us-unemployment-rate", "us-gasoline-price-bls"], edit={"bls.gov": rename("LNS14000000", "LNS14000001")})
+    both = ["us-unemployment-rate", "us-gasoline-price-bls"]
+    report = S.run(tmp_path, only=both, config=unconfirmed(tmp_path, *both), net=FakeNet(edit={"bls.gov": rename("LNS14000000", "LNS14000001")}))
     assert "does not name LNS14000000" in report["failed_why"]["us-unemployment-rate"]
     assert not (tmp_path / "series" / "us-unemployment-rate.json").exists()
     assert report["unconfirmed"]["us-gasoline-price-bls"].startswith("stored, id and range checks passed; 130 points, latest 2026-11 = ")
@@ -435,7 +445,8 @@ def test_unconfirmed_series_is_stored_only_if_every_value_is_plausible(tmp_path)
 def test_bls_key_allows_one_request_checks_titles_and_never_leaks(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("BLS_API_KEY", "s3cr3t-key-value")
     net = FakeNet()
-    report = S.run(tmp_path, only=["us-unemployment-rate", "us-nonfarm-payroll-jobs"], net=net)
+    both = ["us-unemployment-rate", "us-nonfarm-payroll-jobs"]
+    report = S.run(tmp_path, only=both, config=unconfirmed(tmp_path, *both), net=net)
     assert [(u, p["startyear"], p["catalog"], p["registrationkey"]) for u, p in net.posts] == [(S.BLS_V2, "2010", True, "s3cr3t-key-value")]
     assert "title '(Seas) Unemployment Rate'" in report["unconfirmed"]["us-unemployment-rate"]
     everything = json.dumps(report) + "".join(p.read_text() for p in (tmp_path / "series").iterdir()) + capsys.readouterr().out
@@ -470,14 +481,16 @@ def test_series_yml_is_complete_and_never_uses_fred():
             assert e["sanity"]["min"] < e["sanity"]["max"] and e["caveats"].startswith("UNCONFIRMED"), e["key"]
         if e["family"] == "derived":
             assert SPECS[e["derived"]["from"]]["confirmed"] or not e["confirmed"], e["key"]
-    assert sum(1 for e in entries if e["family"] == "bls") == 6 and not any(e["confirmed"] for e in entries if e["family"] == "bls")
+    # confirmed on 24 December 2026: the live figures matched, month by month, those BLS prints at https://www.bls.gov/eag/eag.us.htm
+    assert sum(1 for e in entries if e["family"] == "bls") == 6 and all(e["confirmed"] for e in entries if e["family"] == "bls")
+    assert all(e["page_url"].startswith("https://data.bls.gov/timeseries/") for e in entries if "Bureau of Labor" in e["publisher"])
 
 
 def test_check_config_catches_the_mistakes_that_matter():
     good = SPECS["us-unemployment-rate"]
     bad = [{**good, "key": "US_Unemployment"}, {**good, "confirmed": False, "sanity": None}, {**good, "key": "a", "units": ""},
            {**good, "key": "b", "caveats": "see fred.stlouisfed.org"}, {**good, "key": "b"},
-           {**SPECS["us-cpi-inflation"], "key": "c", "confirmed": True}, good, SPECS["us-cpi-index"]]
+           {**SPECS["us-cpi-inflation"], "key": "c", "confirmed": True}, good, {**SPECS["us-cpi-index"], "confirmed": False}]
     errs = " | ".join(S.check_config(bad))
     for message in ("key is not kebab-case", "needs sanity", "a: no units", "b: mentions FRED", "b: key used twice",
                     "c: cannot be confirmed while us-cpi-index is not"):

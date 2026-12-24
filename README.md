@@ -146,7 +146,7 @@ python tests/make_preview.py             # an invented data set for trying the p
 - A promise the AI pass finds in a document is published only after code has fetched that document and found the quote in it word for word. If the document cannot be read on a run, the promise waits.
 - Only interviews whose transcript is under an open licence (official government transcripts, for example) are checked, because the transcript has to be kept in this public repository to be checked.
 - Official figures are revised, and definitions differ (CPI is not CPIH; England is not the UK; a fiscal year is not a calendar year). The caveats are shown with each series.
-- Only some promises can be set against a number. The register has 27 promises with a stated target; 10 are joined to an official series so far, and the rest wait for a series that can be downloaded automatically. A few US series ids are marked unconfirmed in `series.yml` until the first live run has shown they answer.
+- Only some promises can be set against a number. The register has 27 promises with a stated target; 10 are joined to an official series so far, and the rest wait for a series that can be downloaded automatically.
 - County office-holders and UK councillors are not covered: no open, maintained data set exists. County pages show who represents the county in Congress and the state legislature.
 - Tone of social media posts is reaction, drawn from small and unrepresentative samples. It plays no part in any rating.
 - Coverage starts on 1 January 2016 and depends on what each source has published.

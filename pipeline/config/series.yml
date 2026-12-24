@@ -2007,7 +2007,7 @@
   source: BLS Public Data API
   family: bls
   series_id: CUUR0000SA0
-  page_url: "https://www.bls.gov/developers/"
+  page_url: "https://data.bls.gov/timeseries/CUUR0000SA0"
   data_url: "https://api.bls.gov/publicAPI/v1/timeseries/data/"
   units: index 1982-84=100
   frequency: monthly
@@ -2019,17 +2019,15 @@
     - price level
     - cumulative inflation
   caveats: >-
-    UNCONFIRMED: the series id was not confirmed on bls.gov when the catalogue was compiled; each download is
-    checked for the id and a plausible range before anything is stored. The index level, for cumulative price change
-    between two dates (ratio of index values). The twelve-month rate is in us-cpi-inflation. Headline '12-month
-    inflation' uses the NOT seasonally adjusted index; month-on-month uses the seasonally adjusted index. October
-    2025 has NO value (federal shutdown: BLS did not collect prices), which breaks 12-month changes for October 2026
-    and any code that assumes a complete series. PCE inflation (BEA) is the Fed's target measure and runs lower.
-    Core CPI excludes food and energy.
+    The index level, for cumulative price change between two dates (ratio of index values). The twelve-month rate is
+    in us-cpi-inflation. Headline '12-month inflation' uses the NOT seasonally adjusted index; month-on-month uses
+    the seasonally adjusted index. October 2025 has NO value (federal shutdown: BLS did not collect prices), which
+    breaks 12-month changes for October 2026 and any code that assumes a complete series. PCE inflation (BEA) is the
+    Fed's target measure and runs lower. Core CPI excludes food and energy.
   sanity: {min: 150, max: 600}
   title_must_contain:
     - all items
-  confirmed: false
+  confirmed: true
 
 - key: us-unemployment-rate
   country: US
@@ -2040,7 +2038,7 @@
   source: BLS Public Data API
   family: bls
   series_id: LNS14000000
-  page_url: "https://www.bls.gov/developers/"
+  page_url: "https://data.bls.gov/timeseries/LNS14000000"
   data_url: "https://api.bls.gov/publicAPI/v1/timeseries/data/"
   units: "% of the labor force"
   frequency: monthly
@@ -2056,16 +2054,15 @@
     - black unemployment
     - record low unemployment
   caveats: >-
-    UNCONFIRMED: the series id was not confirmed on bls.gov when the catalogue was compiled; each download is
-    checked for the id and a plausible range before anything is stored. U-3 is the headline; U-6 (including
-    discouraged and involuntary part-time) is much higher and sometimes quoted as 'real unemployment'. Household
-    survey; October 2025 is missing (shutdown). 'Lowest in N years' claims need the full history back to 1948.
+    U-3 is the headline; U-6 (including discouraged and involuntary part-time) is much higher and sometimes quoted
+    as 'real unemployment'. Household survey; October 2025 is missing (shutdown). 'Lowest in N years' claims need
+    the full history back to 1948.
   sanity: {min: 1, max: 30}
   title_must_contain:
     - unemployment rate
   tolerance: 0.05
   decimals: 1
-  confirmed: false
+  confirmed: true
 
 - key: us-nonfarm-payroll-jobs
   country: US
@@ -2076,7 +2073,7 @@
   source: BLS Public Data API
   family: bls
   series_id: CES0000000001
-  page_url: "https://www.bls.gov/developers/"
+  page_url: "https://data.bls.gov/timeseries/CES0000000001"
   data_url: "https://api.bls.gov/publicAPI/v1/timeseries/data/"
   units: thousands of jobs
   frequency: monthly
@@ -2093,16 +2090,15 @@
     - jobs lost
     - record job creation
   caveats: >-
-    UNCONFIRMED: the series id was not confirmed on bls.gov when the catalogue was compiled; each download is
-    checked for the id and a plausible range before anything is stored. Establishment survey: counts jobs, not
-    people. Monthly change = difference of levels; the two prior months are revised in each release and the whole
-    series is benchmarked every February (benchmark revisions have been several hundred thousand). 'Jobs created
-    under president X' depends on the start month. Not comparable with the household-survey employment level.
+    Establishment survey: counts jobs, not people. Monthly change = difference of levels; the two prior months are
+    revised in each release and the whole series is benchmarked every February (benchmark revisions have been
+    several hundred thousand). 'Jobs created under president X' depends on the start month. Not comparable with the
+    household-survey employment level.
   sanity: {min: 100000, max: 250000}
   title_must_contain:
     - all employees
     - total nonfarm
-  confirmed: false
+  confirmed: true
 
 - key: us-average-hourly-earnings
   country: US
@@ -2113,7 +2109,7 @@
   source: BLS Public Data API
   family: bls
   series_id: CES0500000003
-  page_url: "https://www.bls.gov/developers/"
+  page_url: "https://data.bls.gov/timeseries/CES0500000003"
   data_url: "https://api.bls.gov/publicAPI/v1/timeseries/data/"
   units: dollars per hour (nominal)
   frequency: monthly
@@ -2129,16 +2125,14 @@
     - paychecks
     - wages are outpacing inflation
   caveats: >-
-    UNCONFIRMED: the series id was not confirmed on bls.gov when the catalogue was compiled; each download is
-    checked for the id and a plausible range before anything is stored. Nominal mean hourly earnings; 'real wages'
-    needs deflating by CPI (BLS publishes Real Earnings separately). Composition effects distort it (it jumped in
-    2020 when low-paid workers lost jobs). Series for production and nonsupervisory workers and median weekly
-    earnings (household survey) tell different stories.
+    Nominal mean hourly earnings; 'real wages' needs deflating by CPI (BLS publishes Real Earnings separately).
+    Composition effects distort it (it jumped in 2020 when low-paid workers lost jobs). Series for production and
+    nonsupervisory workers and median weekly earnings (household survey) tell different stories.
   sanity: {min: 10, max: 100}
   title_must_contain:
     - average hourly earnings
     - total private
-  confirmed: false
+  confirmed: true
 
 - key: us-cpi-energy-index
   country: US
@@ -2149,7 +2143,7 @@
   source: BLS Public Data API
   family: bls
   series_id: CUSR0000SA0E
-  page_url: "https://www.bls.gov/developers/"
+  page_url: "https://data.bls.gov/timeseries/CUSR0000SA0E"
   data_url: "https://api.bls.gov/publicAPI/v1/timeseries/data/"
   units: index 1982-84=100
   frequency: monthly
@@ -2162,16 +2156,13 @@
     - energy prices
     - energy costs
   caveats: >-
-    UNCONFIRMED: this series is not in the research catalogue at all. Its id, title, units and index base are from
-    memory and were not confirmed on bls.gov; each download is checked for the id and a plausible range before
-    anything is stored, and the title is checked when a BLS key is set. An index, not a price: it shows how
-    household energy prices (motor fuel, electricity, piped gas and fuel oil) have moved, not what anyone pays.
-    Seasonally adjusted, so it is revised each year. Wholesale crude oil or natural gas prices are a different
-    measure. October 2025 may have no value (federal shutdown).
+    An index, not a price: it shows how household energy prices (motor fuel, electricity, piped gas and fuel oil)
+    have moved, not what anyone pays. Seasonally adjusted, so it is revised each year. Wholesale crude oil or
+    natural gas prices are a different measure. October 2025 may have no value (federal shutdown).
   sanity: {min: 100, max: 700}
   title_must_contain:
     - energy
-  confirmed: false
+  confirmed: true
 
 - key: us-gasoline-price-bls
   country: US
@@ -2182,7 +2173,7 @@
   source: BLS Public Data API
   family: bls
   series_id: APU000074714
-  page_url: "https://www.bls.gov/developers/"
+  page_url: "https://data.bls.gov/timeseries/APU000074714"
   data_url: "https://api.bls.gov/publicAPI/v1/timeseries/data/"
   units: dollars per gallon (including taxes)
   frequency: monthly
@@ -2197,15 +2188,13 @@
     - gas was 5 dollars a gallon
     - cost of a gallon of gas
   caveats: >-
-    UNCONFIRMED: the series id was not confirmed on bls.gov when the catalogue was compiled; each download is
-    checked for the id and a plausible range before anything is stored. Monthly city-average price from CPI
-    collection. The figure most often quoted day to day is AAA's (not official) or EIA's weekly retail price. State
-    prices differ by more than a dollar.
+    Monthly city-average price from CPI collection. The figure most often quoted day to day is AAA's (not official)
+    or EIA's weekly retail price. State prices differ by more than a dollar.
   sanity: {min: 0.5, max: 15}
   title_must_contain:
     - gasoline
     - unleaded regular
-  confirmed: false
+  confirmed: true
 
 - key: us-cpi-inflation
   country: US
@@ -2216,7 +2205,7 @@
   source: Calculated by Promise ledger from us-cpi-index
   family: derived
   derived: {from: us-cpi-index, op: pct_change_year, round: 1}
-  page_url: "https://www.bls.gov/developers/"
+  page_url: "https://data.bls.gov/timeseries/CUUR0000SA0"
   units: "% change on the same month a year earlier"
   frequency: monthly
   aliases:
@@ -2231,17 +2220,16 @@
     - bidenflation
     - "inflation was 9%"
   caveats: >-
-    UNCONFIRMED until us-cpi-index is confirmed. CALCULATED by Promise ledger from the not seasonally adjusted index
-    (us-cpi-index) and rounded to one decimal place, which is how BLS states the headline rate. A month has no value
-    when either it or the same month a year earlier is missing. Headline '12-month inflation' uses the NOT
-    seasonally adjusted index; month-on-month uses the seasonally adjusted index. October 2025 has NO value (federal
-    shutdown: BLS did not collect prices), which breaks 12-month changes for October 2026 and any code that assumes
-    a complete series. PCE inflation (BEA) is the Fed's target measure and runs lower. Core CPI excludes food and
-    energy.
+    CALCULATED by Promise ledger from the not seasonally adjusted index (us-cpi-index) and rounded to one decimal
+    place, which is how BLS states the headline rate. A month has no value when either it or the same month a year
+    earlier is missing. Headline '12-month inflation' uses the NOT seasonally adjusted index; month-on-month uses
+    the seasonally adjusted index. October 2025 has NO value (federal shutdown: BLS did not collect prices), which
+    breaks 12-month changes for October 2026 and any code that assumes a complete series. PCE inflation (BEA) is the
+    Fed's target measure and runs lower. Core CPI excludes food and energy.
   sanity: {min: -5, max: 20}
   tolerance: 0.05
   decimals: 1
-  confirmed: false
+  confirmed: true
 
 - key: us-nonfarm-payroll-jobs-since-jan-2017
   country: US
@@ -2252,21 +2240,21 @@
   source: Calculated by Promise ledger from us-nonfarm-payroll-jobs
   family: derived
   derived: {from: us-nonfarm-payroll-jobs, op: change_since, date: "2017-01"}
-  page_url: "https://www.bls.gov/developers/"
+  page_url: "https://data.bls.gov/timeseries/CES0000000001"
   units: thousands of jobs added since January 2017
   frequency: monthly
   aliases:
     - jobs added since january 2017
     - jobs created since january 2017
   caveats: >-
-    UNCONFIRMED until us-nonfarm-payroll-jobs is confirmed. CALCULATED by Promise ledger: each month's level minus
-    the January 2017 level, both from the same download, so every figure moves when BLS revises or benchmarks the
-    series. Not a figure BLS publishes. Establishment survey: counts jobs, not people. Monthly change = difference
-    of levels; the two prior months are revised in each release and the whole series is benchmarked every February
-    (benchmark revisions have been several hundred thousand). 'Jobs created under president X' depends on the start
-    month. Not comparable with the household-survey employment level.
+    CALCULATED by Promise ledger: each month's level minus the January 2017 level, both from the same download, so
+    every figure moves when BLS revises or benchmarks the series. Not a figure BLS publishes. Establishment survey:
+    counts jobs, not people. Monthly change = difference of levels; the two prior months are revised in each release
+    and the whole series is benchmarked every February (benchmark revisions have been several hundred thousand).
+    'Jobs created under president X' depends on the start month. Not comparable with the household-survey employment
+    level.
   sanity: {min: -30000, max: 60000}
-  confirmed: false
+  confirmed: true
 
 - key: us-cpi-energy-change-since-jan-2025
   country: US
@@ -2277,19 +2265,19 @@
   source: Calculated by Promise ledger from us-cpi-energy-index
   family: derived
   derived: {from: us-cpi-energy-index, op: pct_change_since, date: "2025-01", round: 1}
-  page_url: "https://www.bls.gov/developers/"
+  page_url: "https://data.bls.gov/timeseries/CUSR0000SA0E"
   units: "% change from the January 2025 level"
   frequency: monthly
   aliases:
     - energy prices since january 2025
     - energy prices cut in half
   caveats: >-
-    UNCONFIRMED until us-cpi-energy-index is confirmed. CALCULATED by Promise ledger: each month's index against the
-    January 2025 index, both from the same download, rounded to one decimal place. Not a figure BLS publishes. Minus
-    50 would mean the index had halved. The index covers household energy (motor fuel, electricity, piped gas and
-    fuel oil), seasonally adjusted; it is revised each year.
+    CALCULATED by Promise ledger: each month's index against the January 2025 index, both from the same download,
+    rounded to one decimal place. Not a figure BLS publishes. Minus 50 would mean the index had halved. The index
+    covers household energy (motor fuel, electricity, piped gas and fuel oil), seasonally adjusted; it is revised
+    each year.
   sanity: {min: -90, max: 300}
-  confirmed: false
+  confirmed: true
 
 - key: us-federal-debt-total-millions
   country: US

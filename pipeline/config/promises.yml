@@ -791,7 +791,7 @@
     target_direction: at_or_above
     baseline_date: '2024-07-09'
     deadline: ''
-    deadline_note: end of the term
+    deadline_note: end of the Parliament
     note: >-
       The chart shows cumulative net additional dwellings in England since July 2024 beside a line at 1.5 million,
       marking the end of the Parliament.
@@ -866,7 +866,7 @@
     target_direction: at_or_above
     baseline_date: '2025-03-31'
     deadline: ''
-    deadline_note: end of the term
+    deadline_note: end of the Parliament
     note: >-
       The chart shows the number of neighbourhood officers and PCSOs above the baseline at each release beside a
       line at 13,000.
@@ -903,7 +903,7 @@
     target_direction: at_or_above
     baseline_date: '2024-09-30'
     deadline: ''
-    deadline_note: end of the term
+    deadline_note: end of the Parliament
     note: >-
       The chart shows real household disposable income per head each quarter from the third quarter of 2024 beside
       a line at its starting level.
