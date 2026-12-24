@@ -48,7 +48,7 @@ from common import iso_date, read_json, read_jsonl, write_json  # noqa: E402
 REGISTER = "Promise ledger register"     # the same name as register.TRACKER
 MIN_PERSON, MIN_PLACE, MIN_GOVERNMENT = 5, 10, 5
 MAX_CLAIMS, MAX_PROMISES = 40, 20        # the newest records passed in full; the counts cover all of them
-DEFAULT_LIMITS = {"interviews": 3, "summaries": 60, "promises": 15, "new_promises": 20}
+DEFAULT_LIMITS = {"interviews": 3, "summaries": 60, "promises": 15, "new_promises": 60, "candidates": 600}
 UK_NATIONS = ["England", "Scotland", "Wales", "Northern Ireland"]
 SECTION = {"person": "people", "place": "places", "government": "governments"}
 

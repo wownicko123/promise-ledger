@@ -9,6 +9,7 @@ asked to do it:
   find_figures(text)                the figures in a statement, structured
   has_figure(text)                  whether there is one
   number_tokens(text)               every number in a piece of prose (used to check AI summaries)
+  number_spans(text)                the same, with where each stands and how it was written (evidence.py)
   load_series(ledger)               the stored official series
   find_series(text, ...)            series whose everyday names appear in a statement, with the
                                     published values around a date
@@ -350,19 +351,29 @@ def number_tokens(text: str) -> list[dict]:
       * numbers inside a code or name ("COVID-19", "HS2");
       * the word "one", which is far more often a pronoun than a count.
     """
+    return [{"value": t["value"], "text": t["text"]} for t in number_spans(text)]
+
+
+def number_spans(text: str) -> list[dict]:
+    """The same numbers with where they stand and how they were written: {value, text, start, end, number, scale}.
+
+    "£130,691 million" is value 130691000000.0, number 130691.0, scale 1000000.0. evidence.py needs both, because
+    a table headed "£ million" prints only the 130,691.
+    """
     text = text or ""
     work = list(text)
     out: list[dict] = []
 
-    def take(m, value):
+    def take(m, value, scale=1.0):
         for i in range(m.start(), m.end()):
             work[i] = " "
-        out.append({"value": float(value), "text": text[m.start():m.end()], "start": m.start()})
+        out.append({"value": float(value) * scale, "text": text[m.start():m.end()], "start": m.start(), "end": m.end(),
+                    "number": float(value), "scale": float(scale)})
 
     for m in list(_T_SCALED.finditer("".join(work))):
         n = _num(m["n"]) if m["n"] else _word_value(m["w"])
         if n is not None:
-            take(m, n * _scale(m["s"] or m["sl"] or m["ws"]))
+            take(m, n, _scale(m["s"] or m["sl"] or m["ws"]))
     for m in list(_T_HUNDRED.finditer("".join(work))):
         n = _word_value(m["w"])
         if n is not None:
@@ -382,7 +393,7 @@ def number_tokens(text: str) -> list[dict]:
         if v is not None:
             take(m, v)
     out.sort(key=lambda t: t["start"])
-    return [{"value": t["value"], "text": t["text"]} for t in out]
+    return out
 
 
 def same_number(a: float, b: float) -> bool:
