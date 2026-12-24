@@ -301,7 +301,7 @@ _NOT_WHEN_NEGATED = {"allow", "permit", "stop", "halt", "end", "finish", "start"
                      "fight", "make", "keep", "stand", "ask", "put", "work", "back", "bring", "set", "lift"}
 _ADVERB = (r"(?:(?:also|now|then|therefore|immediately|finally|further|today|tonight|again|instead|always|once|still|even|only|just|first|together|as\s+a\s+\w+|"
            r"\w{3,}ly)\s*,?\s+)*")
-_WILL = rf"(?:(?:\s+(?:will|shall)|['’]ll)(?P<no>\s+(?:not|never))?|\s+won['’]?t(?P<no2>)|(?:\s+(?:are|am|is)|['’](?:re|m))(?P<no3>\s+not)?\s+going\s+to)\s+{_ADVERB}(?:(?:not|never)\s+)?"
+_WILL = rf"(?:(?:\s+(?:will|shall):?|['’]ll)(?P<no>\s+(?:not|never))?|\s+won['’]?t(?P<no2>)|(?:\s+(?:are|am|is)|['’](?:re|m))(?P<no3>\s+not)?\s+going\s+to)\s+{_ADVERB}(?:(?:not|never)\s+)?"
 
 
 def _patterns(who: dict) -> list[tuple[str, re.Pattern]]:
@@ -318,16 +318,19 @@ def _patterns(who: dict) -> list[tuple[str, re.Pattern]]:
              r"reduces?|doubles?|dedicates?|devotes?|puts?|makes?|maintains?|holds?|fully\s+funds)")
     found = [
         ("self", rf"\b(?P<who>we|I){_WILL}(?P<verb>[\w-]+)"),
+        ("self", rf"\b(?P<who>we|I)\s+(?:are|am|have|want|believe|support|back)\b[^.;:]{{3,140}}?\s(?:and|but)\s+(?:will|shall)(?P<no>\s+(?:not|never))?\s+{_ADVERB}(?P<verb>[\w-]+)"),
         ("vow", rf"\b(?P<who>we|I)\s+(?:also\s+|hereby\s+|today\s+|\w+ly\s+)?{vow}(?:\s+(?:ourselves|myself))?\s+(?:that\s+(?:we|I)\s+will\s+|to\s+){_ADVERB}(?:(?P<no>not|never)\s+)?(?P<verb>[\w-]+)"),
         ("vow", rf"\b(?P<who>we|I)(?:\s+(?:are|am)|['’](?:re|m))\s+(?:\w+ly\s+|also\s+)?(?:committed|committing)\s+to\s+{_ADVERB}(?:(?P<no>not|never)\s+)?(?P<verb>[\w-]+)"),
         ("plan", rf"\b(?P<who>we|I)(?:(?:\s+(?:are|am)|['’](?:re|m))\s+{_ADVERB}proposing|\s+{_ADVERB}propose)\s+(?:(?:that\s+)?(?:we|the\s+state)\s+|to\s+)?(?P<verb>[\w$£-]+)"),
         ("doing", rf"\b(?P<who>we|I)(?:\s+(?:are|am)|['’](?:re|m))\s+{_ADVERB}(?P<verb>\w{{2,}}ing)\b"),
         ("government", rf"\b(?P<who>(?:my|our|this|the|a|your|(?:his|her)\s+majesty['’]s)\s+{ours}{body}|(?:my|our)\s+ministers){_WILL}(?P<verb>[\w-]+)"),
         ("government", rf"\b(?P<who>(?:my|our|this|the|a)\s+{ours}{body}|we|I)\s+(?:is\s+|are\s+)?(?:commits?|pledges?|committed)\s+to\s+{_ADVERB}(?P<verb>[\w-]+)"),
-        ("bill", rf"\b(?P<who>{thing})\s+will\s+{_ADVERB}be\s+(?:\w+ly\s+)?(?P<verb>{brought})\b"),
-        ("budget", rf"\b(?P<who>(?:my|our|this|the|his|her|the\s+president['’]s|the\s+governor['’]s)\s+(?:[\w-]+\s+){{0,3}}?budget)\s+{_ADVERB}(?P<verb>{money})\b"),
+        ("bill", rf"\b(?P<who>{thing})(?:\s+(?:to|for|on)\s+[^.;:]{{3,120}}?)?\s+will\s+{_ADVERB}be\s+(?:\w+ly\s+)?(?P<verb>{brought})\b"),
+        ("budget", rf"\b(?P<who>(?:my|our|this|the|his|her|the\s+president['’]s|the\s+governor['’]s)\s+(?:[\w-]+\s+){{0,3}}?budget(?:\s+(?:proposal|plan|request|recommendations?|submission))?)\s+{_ADVERB}(?P<verb>{money})\b"),
         ("passive", rf"(?P<who>\S+)\s+will\s+{_ADVERB}be\s+(?:\w+ly\s+)?(?P<verb>\w+(?:ed|en)|built|cut|set|made|paid|spent|put|given|frozen|shut|split|brought|held|laid)\b"),
-        ("effect", r"(?P<who>\S+)\s+will\s+(?:also\s+)?(?P<verb>rise|increase|fall|go\s+up|come\s+down|double|start|open|close|take\s+effect|come\s+into\s+force|receive|get|pay)\b"),
+        ("effect", r"(?P<who>\S+)\s+will\s+(?:also\s+)?(?P<verb>rise|increase|fall|go\s+up|come\s+down|double|start|open|close|take\s+effect|come\s+into\s+force|receive|get|pay|have|"
+                   r"be\s+(?:free|able|entitled|eligible))\b"),
+        ("there", r"\b(?P<who>there)\s+will\s+be\s+(?P<verb>no\s+(?:increase|rise|cut|return|new|change|reduction|further|more)|[\d£$€][\d,.]*|an?\s+(?:extra|additional|new|further))\b"),
     ]
     if who["party"] in _PARTY_NAMES and re.search(r"(?i)\bparty$", who["made_by"]):
         found.insert(1, ("party", rf"\b(?P<who>{own}){_WILL}(?P<verb>[\w-]+)"))
@@ -390,6 +393,10 @@ def _verb_weight(kind: str, m: re.Match, sentence: str) -> float | None:
         return 3.0
     if kind == "budget":
         return 2.0
+    if kind == "effect":
+        return None if negated else 1.0
+    if kind == "there":
+        return 3.0 if said.startswith("no") else 1.0
     if kind == "doing":                                   # a Budget's "I am extending the freeze until 2028": the figure or date is what makes it testable
         return 1.0 if _stem(said) in _STRONG and _stem(said) != said and not negated else None
     if kind == "plan" and _stem(said) not in _STRONG:
@@ -397,6 +404,8 @@ def _verb_weight(kind: str, m: re.Match, sentence: str) -> float | None:
     if said in ("be", "have"):                            # "will be investing", "will have built"
         nxt = re.match(r"\s+(?:also\s+|now\s+)?(\w+)", rest)
         word = nxt[1].casefold() if nxt else ""
+        if said == "have" and not negated and figures.has_figure(rest[:80]) and re.search(r"\b(?:20[1-6]\d|by\s+the\s+end)\b", sentence):
+            return 1.0                                    # "by 2030 we'll have 25,000 more homes"
         if not (word.endswith("ing") and said == "be" or said == "have" and _stem(word) in _STRONG and word not in _STRONG):
             return None
         said, rest = word, rest[nxt.end():]
@@ -407,6 +416,8 @@ def _verb_weight(kind: str, m: re.Match, sentence: str) -> float | None:
         return None
     if _REFERS_BACK.match(rest):
         return None                                       # "We will deliver it." says nothing on its own
+    if verb == "turn" and re.match(r"\s+(?:now\s+|first\s+)?to\b", rest, re.I) or verb in ("start", "begin", "close", "end", "finish") and re.match(r"\s+(?:today\s+|now\s+)?with\b", rest, re.I):
+        return None                                       # "I will now turn to the public finances": where the speech goes next
     if verb in ("make", "take", "keep", "put", "set", "start", "begin", "end", "finish", "close", "leave", "bring", "give", "turn", "open", "move", "hold", "stop", "call", "add"):
         if re.match(r"\s+(?:sure|clear|no\s+mistake|every|this|that|it|you|with|by\s+\w+ing|on\s+(?:a|the)|my\s+(?:remarks|speech)|our\s+(?:heads?|eyes?|faith|word)|"
                     r"(?:the\s+)?(?:case|time|moment|opportunity|fight|challenge)|going|fighting|working|moving|pushing|up\s+(?:on|the\s+fight)|"
@@ -453,9 +464,12 @@ def weigh(sentence: str, who: dict, patterns: list, implied: bool = False) -> fl
                 if kind in ("passive", "effect"):
                     if _BARE.match(m["who"].strip("“”\"'’(),")) or _FORECAST.search(before + " " + m["who"]):
                         continue
-                    if _stem(m["verb"].split()[0]) not in _STRONG and kind == "passive" or not (figure and dated if kind == "effect" else figure or dated):
+                    everyone = re.search(r"\b(?:every|all|each|no)\b[^,;]*$", before + m["who"], re.I)
+                    if kind == "passive" and _stem(m["verb"].split()[0]) not in _STRONG or not (figure and dated if kind == "effect" and not everyone else figure or dated):
                         continue
                     w = 2.0 if kind == "passive" else 1.0
+                if kind == "there" and w < 3 and not (figure or dated):
+                    continue
                 best = w if best is None else max(best, w)
     if best is None:
         return None

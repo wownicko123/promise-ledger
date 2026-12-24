@@ -1,4 +1,9 @@
-# Documents the scheduled AI pass may propose promises from: manifestos, platforms, official speeches.
+# Documents the scheduled AI pass may propose promises from: manifestos, platforms, official speeches,
+# governors' addresses and the programmes of the devolved governments.
+#
+# pipeline/documents.py reads every one of them each day, finds the sentences that commit their maker to
+# something, and offers the best to the AI pass (ledger/ai/work/documents.json). The run report on the site
+# ("official documents") says for each whether it could be read and whether its `date` is on the page.
 #
 # A proposed promise is accepted only if its `source_made` is exactly the `url` of an entry here AND
 # pipeline/ai_apply.py finds the quoted words in the document itself. Apply fetches the address
@@ -7,32 +12,101 @@
 # Who made the promise, the government and the country are taken from THIS file, never from the model.
 #
 # Each entry:
-#   url      the document's own address (https). Promises are tied to this exact address.
+#   url      the document's own address (https; one listed as http is asked for over https). Promises are tied
+#            to this exact address.
 #   country  US or UK
 #   gov      a key from governments.yml: the government the document's promises belong to
 #   title    what the document is called
-#   made_by  the person, party or office whose document it is (required)
-#   date     the day it was published, YYYY-MM-DD. Used as the date each promise was made.
+#   made_by  the person, party or office whose document it is (required). For a person, as the roster spells the name.
+#   date     the day it was published or given, YYYY-MM-DD. Used as the date each promise was made. Where only the
+#            month or the year is known, write "2026-09" or "2025": its first day is then used, and the record says so.
+#   licence  open: an official text anyone may reuse (Open Government Licence, US federal works, state and devolved
+#            governments' own texts). party: a party's or a candidate's own document, of which only a few short
+#            quotations are ever taken (config/ai.yml: candidates_per_document). Left out, it counts as party.
+#   format   html or pdf. A note for whoever keeps this list: the code goes by what the site sends.
+#   journal  true when the document is a legislature's journal that holds other business too. Only the leader's
+#            own address in it is read, and nothing at all if it cannot be told apart from the rest.
 #   text     for tests and private working copies only: a path to a plain-text copy, used instead of
 #            fetching. Do NOT commit a manifesto's text to this repository: that would republish it.
 #            Only the quote, a fingerprint of the document and the date it was checked are ever stored.
 #
-# Example:
+# A state's, a devolved government's or a mayor's document has these instead of `gov`:
+#   level    state, devolved or local
+#   area     a two-letter state code, or Scotland, Wales, Northern Ireland or England
+#   office   "Governor of Texas". The promise is then shown under "Governor of Texas, Greg Abbott", on the page
+#            of that state or nation, and is kept apart from the national governments' lists.
+#   party    the maker's party (D, R, I; SNP, PC, SF, DUP ...). Leave it out for a joint executive.
+#
+# Examples:
 # - url: https://example.org/manifesto-2024.pdf
 #   country: UK
 #   gov: uk-starmer
 #   title: Example manifesto 2024
 #   made_by: Example Party
 #   date: "2024-06-13"
+#   licence: party
+# - url: https://governor.example.gov/state-of-the-state-2026
+#   country: US
+#   level: state
+#   area: TX
+#   office: Governor of Texas
+#   title: Example address, 2 February 2026
+#   made_by: Example Governor
+#   party: R
+#   date: "2026-02-02"
+#   licence: open
 
-# United States. One platform per party per election where the party adopted one, plus the speeches the
-# first register entries came from. Platform texts are the American Presidency Project's copies.
+# ================================================================ United States, national
+# One platform per party per election where the party adopted one, the speeches the first register entries
+# came from, and official addresses. Platform texts are the American Presidency Project's copies.
+
+# ---- Barack Obama, his last year
+
+- url: https://www.govinfo.gov/content/pkg/DCPD-201600012/html/DCPD-201600012.htm
+  country: US
+  gov: us-obama
+  title: State of the Union Address 2016
+  made_by: Barack Obama
+  date: "2016-01-12"
+  licence: open
+  format: html
+
+- url: https://obamawhitehouse.archives.gov/the-press-office/2016/02/09/fact-sheet-presidents-fiscal-year-2017-budget-overview
+  country: US
+  gov: us-obama
+  title: "Fact sheet on the President's Fiscal Year 2017 Budget: overview"
+  made_by: White House
+  date: "2016-02-09"
+  licence: open
+  format: html
+
+- url: https://obamawhitehouse.archives.gov/the-press-office/2016/02/01/fact-sheet-investing-national-cancer-moonshot
+  country: US
+  gov: us-obama
+  title: "Fact sheet: Investing in the National Cancer Moonshot"
+  made_by: White House
+  date: "2016-02-01"
+  licence: open
+  format: html
+
+- url: https://obamawhitehouse.archives.gov/the-press-office/2016/09/20/fact-sheet-leaders-summit-refugees
+  country: US
+  gov: us-obama
+  title: Fact sheet on the Leaders' Summit on Refugees
+  made_by: White House
+  date: "2016-09-20"
+  licence: open
+  format: html
+
+# ---- Donald Trump, 2017 to 2021
+
 - url: https://www.presidency.ucsb.edu/documents/2016-republican-party-platform
   country: US
   gov: us-trump-1
-  title: 2016 Republican Party platform
+  title: "2016 Republican Party platform"
   made_by: Republican Party
   date: "2016-07-18"
+  licence: party
 
 - url: https://www.presidency.ucsb.edu/documents/remarks-the-economic-club-new-york-the-waldorf-astoria-new-york-city
   country: US
@@ -40,20 +114,72 @@
   title: Remarks to the Economic Club of New York, 15 September 2016
   made_by: Donald Trump
   date: "2016-09-15"
+  licence: party
+
+- url: https://www.govinfo.gov/content/pkg/DCPD-201700150/html/DCPD-201700150.htm
+  country: US
+  gov: us-trump-1
+  title: Address Before a Joint Session of the Congress, 28 February 2017
+  made_by: Donald Trump
+  date: "2017-02-28"
+  licence: open
+  format: html
+
+- url: https://www.govinfo.gov/content/pkg/DCPD-202000058/html/DCPD-202000058.htm
+  country: US
+  gov: us-trump-1
+  title: State of the Union Address 2020
+  made_by: Donald Trump
+  date: "2020-02-04"
+  licence: open
+  format: html
+
+# ---- Joe Biden
 
 - url: https://www.presidency.ucsb.edu/documents/2020-democratic-party-platform
   country: US
   gov: us-biden
-  title: 2020 Democratic Party platform
+  title: "2020 Democratic Party platform"
   made_by: Democratic Party
   date: "2020-08-17"
+  licence: party
+
+- url: https://www.govinfo.gov/content/pkg/DCPD-202200127/html/DCPD-202200127.htm
+  country: US
+  gov: us-biden
+  title: State of the Union Address 2022
+  made_by: Joe Biden
+  date: "2022-03-01"
+  licence: open
+  format: html
+
+- url: https://bidenwhitehouse.archives.gov/briefing-room/speeches-remarks/2023/02/07/remarks-of-president-joe-biden-state-of-the-union-address-as-prepared-for-delivery
+  country: US
+  gov: us-biden
+  title: State of the Union Address 2023, as prepared for delivery
+  made_by: Joe Biden
+  date: "2023-02-07"
+  licence: open
+  format: html
+
+- url: https://bidenwhitehouse.archives.gov/briefing-room/speeches-remarks/2024/03/07/remarks-of-president-joe-biden-state-of-the-union-address-as-prepared-for-delivery-2
+  country: US
+  gov: us-biden
+  title: State of the Union Address 2024, as prepared for delivery
+  made_by: Joe Biden
+  date: "2024-03-07"
+  licence: open
+  format: html
+
+# ---- Donald Trump, 2025 to now
 
 - url: https://www.presidency.ucsb.edu/documents/2024-republican-party-platform
   country: US
   gov: us-trump-2
-  title: 2024 Republican Party platform
+  title: "2024 Republican Party platform"
   made_by: Republican Party
   date: "2024-07-08"
+  licence: party
 
 - url: https://econclubny.org/documents/10184/109144/20240905_Trump_Transcript.pdf
   country: US
@@ -61,14 +187,106 @@
   title: Speech to the Economic Club of New York, 5 September 2024
   made_by: Donald Trump
   date: "2024-09-05"
+  licence: party
 
-# United Kingdom. The winning party's manifesto for each election, and the governing statements made between elections.
+- url: https://www.govinfo.gov/content/pkg/DCPD-202500325/pdf/DCPD-202500325.pdf
+  country: US
+  gov: us-trump-2
+  title: Address Before a Joint Session of the Congress, 4 March 2025
+  made_by: Donald Trump
+  date: "2025-03-04"
+  licence: open
+  format: pdf
+
+- url: https://www.govinfo.gov/content/pkg/DCPD-202600136/pdf/DCPD-202600136.pdf
+  country: US
+  gov: us-trump-2
+  title: State of the Union Address 2026
+  made_by: Donald Trump
+  date: "2026-02-24"
+  licence: open
+  format: pdf
+
+# ================================================================ United Kingdom, national
+# The winning party's manifesto for each election, and what the government said between elections: King's and
+# Queen's Speeches, Budgets, and a Prime Minister's first speech in office.
+
+# ---- David Cameron, his last months
+
+- url: https://www.gov.uk/government/speeches/queens-speech-2016
+  country: UK
+  gov: uk-cameron
+  title: Queen's Speech 2016
+  made_by: UK Government
+  date: "2016-05-18"
+  licence: open
+  format: html
+
+- url: https://www.gov.uk/government/speeches/budget-2016-george-osbornes-speech
+  country: UK
+  gov: uk-cameron
+  title: Budget 2016 speech
+  made_by: George Osborne
+  date: "2016-03-16"
+  licence: open
+  format: html
+
+- url: https://www.gov.uk/government/speeches/prime-ministers-speech-on-life-chances
+  country: UK
+  gov: uk-cameron
+  title: Prime Minister's speech on life chances
+  made_by: David Cameron
+  date: "2016-01-11"
+  licence: open
+  format: html
+
+- url: https://www.gov.uk/government/speeches/prison-reform-prime-ministers-speech
+  country: UK
+  gov: uk-cameron
+  title: "Prison reform: Prime Minister's speech"
+  made_by: David Cameron
+  date: "2016-02-08"
+  licence: open
+  format: html
+
+# ---- Theresa May
+
 - url: https://s3.eu-west-2.amazonaws.com/conservative-party-manifestos/Forward+Together+-+Our+Plan+for+a+Stronger+Britain+and+a+More+Prosperous....pdf
   country: UK
   gov: uk-may
   title: Conservative and Unionist Party manifesto 2017
   made_by: Conservative Party
   date: "2017-05-18"
+  licence: party
+
+- url: https://www.gov.uk/government/speeches/statement-from-the-new-prime-minister-theresa-may
+  country: UK
+  gov: uk-may
+  title: Statement from the new Prime Minister
+  made_by: Theresa May
+  date: "2016-07-13"
+  licence: open
+  format: html
+
+- url: https://www.gov.uk/government/speeches/autumn-statement-2016-philip-hammonds-speech
+  country: UK
+  gov: uk-may
+  title: Autumn Statement 2016 speech
+  made_by: Philip Hammond
+  date: "2016-11-23"
+  licence: open
+  format: html
+
+- url: https://www.gov.uk/government/speeches/queens-speech-2017
+  country: UK
+  gov: uk-may
+  title: Queen's Speech 2017
+  made_by: UK Government
+  date: "2017-06-21"
+  licence: open
+  format: html
+
+# ---- Boris Johnson
 
 - url: https://assets-global.website-files.com/5da42e2cae7ebd3f8bde353c/5dda924905da587992a064ba_Conservative%202019%20Manifesto.pdf
   country: UK
@@ -76,6 +294,56 @@
   title: Conservative and Unionist Party manifesto 2019
   made_by: Conservative Party
   date: "2019-11-24"
+  licence: party
+
+- url: https://www.gov.uk/government/speeches/boris-johnsons-first-speech-as-prime-minister-24-july-2019
+  country: UK
+  gov: uk-johnson
+  title: First speech as Prime Minister, 24 July 2019
+  made_by: Boris Johnson
+  date: "2019-07-24"
+  licence: open
+  format: html
+
+- url: https://www.gov.uk/government/speeches/queens-speech-december-2019
+  country: UK
+  gov: uk-johnson
+  title: Queen's Speech, December 2019
+  made_by: UK Government
+  date: "2019-12-19"
+  licence: open
+  format: html
+
+- url: https://www.gov.uk/government/speeches/budget-speech-2020
+  country: UK
+  gov: uk-johnson
+  title: Budget 2020 speech
+  made_by: Rishi Sunak
+  date: "2020-03-11"
+  licence: open
+  format: html
+
+# ---- Liz Truss
+
+- url: https://www.gov.uk/government/speeches/prime-minister-liz-trusss-statement-6-september-2022
+  country: UK
+  gov: uk-truss
+  title: Prime Minister's statement, 6 September 2022
+  made_by: Liz Truss
+  date: "2022-09-06"
+  licence: open
+  format: html
+
+- url: https://www.gov.uk/government/speeches/the-growth-plan-2022-speech
+  country: UK
+  gov: uk-truss
+  title: The Growth Plan 2022 speech
+  made_by: Kwasi Kwarteng
+  date: "2022-09-23"
+  licence: open
+  format: html
+
+# ---- Rishi Sunak
 
 - url: https://www.gov.uk/government/speeches/pm-speech-on-making-2023-the-first-year-of-a-new-and-better-future-4-january-2023
   country: UK
@@ -83,6 +351,36 @@
   title: Speech on building a better future, 4 January 2023
   made_by: Rishi Sunak
   date: "2023-01-04"
+  licence: open
+
+- url: https://www.gov.uk/government/speeches/prime-minister-rishi-sunaks-statement-25-october-2022
+  country: UK
+  gov: uk-sunak
+  title: Prime Minister's statement, 25 October 2022
+  made_by: Rishi Sunak
+  date: "2022-10-25"
+  licence: open
+  format: html
+
+- url: https://www.gov.uk/government/speeches/the-autumn-statement-2022-speech
+  country: UK
+  gov: uk-sunak
+  title: Autumn Statement 2022 speech
+  made_by: Jeremy Hunt
+  date: "2022-11-17"
+  licence: open
+  format: html
+
+- url: https://www.gov.uk/government/speeches/the-kings-speech-2023
+  country: UK
+  gov: uk-sunak
+  title: King's Speech 2023
+  made_by: UK Government
+  date: "2023-11-07"
+  licence: open
+  format: html
+
+# ---- Keir Starmer
 
 - url: https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf
   country: UK
@@ -90,6 +388,7 @@
   title: Labour Party manifesto 2024
   made_by: Labour Party
   date: "2024-06-13"
+  licence: party
 
 - url: https://www.gov.uk/government/news/pm-sets-out-blueprint-for-decade-of-national-renewal
   country: UK
@@ -97,6 +396,27 @@
   title: Press release on the Plan for Change, 5 December 2024
   made_by: Prime Minister's Office
   date: "2024-12-05"
+  licence: open
+
+- url: https://www.gov.uk/government/speeches/keir-starmers-first-speech-as-prime-minister-5-july-2024
+  country: UK
+  gov: uk-starmer
+  title: First speech as Prime Minister, 5 July 2024
+  made_by: Keir Starmer
+  date: "2024-07-05"
+  licence: open
+  format: html
+
+- url: https://www.gov.uk/government/speeches/the-kings-speech-2024
+  country: UK
+  gov: uk-starmer
+  title: King's Speech 2024
+  made_by: UK Government
+  date: "2024-07-17"
+  licence: open
+  format: html
+
+# ---- Andy Burnham
 
 - url: https://www.gov.uk/government/news/prime-minister-unveils-ten-year-plan-to-reset-britain-and-take-back-control-for-people-and-places
   country: UK
@@ -104,3 +424,671 @@
   title: Press release on the ten-year plan, 17 December 2026
   made_by: Prime Minister's Office
   date: "2026-12-17"
+  licence: open
+
+- url: https://www.gov.uk/government/speeches/andy-burnhams-first-speech-as-prime-minister-20-july-2026
+  country: UK
+  gov: uk-burnham
+  title: First speech as Prime Minister, 20 July 2026
+  made_by: Andy Burnham
+  date: "2026-07-20"
+  licence: open
+  format: html
+
+# GOV.UK marks some passages "[Political content redacted]".
+- url: https://www.gov.uk/government/speeches/pm-statement-to-the-house-of-commons-1-september-2026
+  country: UK
+  gov: uk-burnham
+  title: Prime Minister's statement to the House of Commons, 1 September 2026
+  made_by: Andy Burnham
+  date: "2026-09-01"
+  licence: open
+  format: html
+
+# GOV.UK marks some passages "[REDACTED POLITICAL CONTENT]".
+- url: https://www.gov.uk/government/speeches/budget-2026-speech
+  country: UK
+  gov: uk-burnham
+  title: Budget 2026 speech
+  made_by: John Healey
+  date: "2026-10-28"
+  licence: open
+  format: html
+
+# ================================================================ US states
+# The sitting governor's latest State of the State address, or a budget or inaugural address where that is what there
+# was. Mississippi, Montana, Nevada, North Carolina, Oregon and Texas are 2025 addresses. Illinois is missing: no
+# official full text was found. Several pages were seen only as links when this list was made on 24 December
+# 2026, so the run report's date check and character count are what show that each is the full address.
+
+- url: https://governor.alabama.gov/newsroom/2026/01/governor-iveys-2026-state-of-the-state-address/
+  country: US
+  level: state
+  area: AL
+  office: Governor of Alabama
+  title: State of the State address, 13 January 2026
+  made_by: Kay Ivey
+  party: R
+  date: "2026-01-13"
+  licence: open
+  format: html
+
+- url: https://www.akleg.gov/pdf/34/J/Supp/ZSupp11%20State%20of%20the%20State.pdf
+  country: US
+  level: state
+  area: AK
+  office: Governor of Alaska
+  title: State of the State address, 22 January 2026
+  made_by: Mike Dunleavy
+  party: R
+  date: "2026-01-22"
+  licence: open
+  format: pdf
+
+- url: https://azgovernor.gov/office-arizona-governor/news/2026/01/transcript-governor-hobbs-2026-state-state-address
+  country: US
+  level: state
+  area: AZ
+  office: Governor of Arizona
+  title: State of the State address, 12 January 2026
+  made_by: Katie Hobbs
+  party: D
+  date: "2026-01-12"
+  licence: open
+  format: html
+
+- url: https://governor.arkansas.gov/news_post/governor-sanders-delivers-state-of-the-state-address-3/
+  country: US
+  level: state
+  area: AR
+  office: Governor of Arkansas
+  title: State of the State address, 8 April 2026
+  made_by: Sarah Huckabee Sanders
+  party: R
+  date: "2026-04-08"
+  licence: open
+  format: html
+
+- url: https://www.gov.ca.gov/2026/01/08/governor-newsom-delivers-final-state-of-the-state-address-honoring-californias-past-and-reaffirming-a-brighter-future-for-all/
+  country: US
+  level: state
+  area: CA
+  office: Governor of California
+  title: State of the State address, 8 January 2026
+  made_by: Gavin Newsom
+  party: D
+  date: "2026-01-08"
+  licence: open
+  format: html
+
+- url: https://www.colorado.gov/governor/news/governor-polis-delivers-2026-and-final-state-state-address-state-our-state-strong-resilient
+  country: US
+  level: state
+  area: CO
+  office: Governor of Colorado
+  title: State of the State address, 15 January 2026
+  made_by: Jared Polis
+  party: D
+  date: "2026-01-15"
+  licence: open
+  format: html
+
+- url: https://portal.ct.gov/governor/news/speeches/governor-lamont-2026-state-of-the-state-address?language=en_US
+  country: US
+  level: state
+  area: CT
+  office: Governor of Connecticut
+  title: State of the State address, 4 February 2026
+  made_by: Ned Lamont
+  party: D
+  date: "2026-02-04"
+  licence: open
+  format: html
+
+- url: https://governor.delaware.gov/text-of-the-2025-state-of-the-state-speech/
+  country: US
+  level: state
+  area: DE
+  office: Governor of Delaware
+  title: State of the State address, 22 January 2026
+  made_by: Matt Meyer
+  party: D
+  date: "2026-01-22"
+  licence: open
+  format: html
+
+- url: https://flsenate.gov/Session/Journals/2026/1-13-2026/565_journal-011326.pdf
+  country: US
+  level: state
+  area: FL
+  office: Governor of Florida
+  title: Legislative journal containing the State of the State address, 13 January 2026
+  made_by: Ron DeSantis
+  party: R
+  date: "2026-01-13"
+  licence: open
+  format: pdf
+  journal: true
+
+- url: https://gov.georgia.gov/press-releases/2026-01-15/governor-kemps-2026-state-state-address
+  country: US
+  level: state
+  area: GA
+  office: Governor of Georgia
+  title: State of the State address, 15 January 2026
+  made_by: Brian Kemp
+  party: R
+  date: "2026-01-15"
+  licence: open
+  format: html
+
+- url: https://governor.hawaii.gov/wp-content/uploads/2026/01/COMMS-TEAM-VERSION-01-26-26-STATE-OF-THE-STATE-2026-.docx.pdf
+  country: US
+  level: state
+  area: HI
+  office: Governor of Hawaii
+  title: State of the State address, 26 January 2026
+  made_by: Josh Green
+  party: D
+  date: "2026-01-26"
+  licence: open
+  format: pdf
+
+- url: https://gov.idaho.gov/wp-content/uploads/2026/01/2026-sots.pdf
+  country: US
+  level: state
+  area: ID
+  office: Governor of Idaho
+  title: State of the State and budget address, 12 January 2026
+  made_by: Brad Little
+  party: R
+  date: "2026-01-12"
+  licence: open
+  format: pdf
+
+- url: https://image.subscription.in.gov/lib/fe2911747364047b721777/m/1/4a5c5448-7f1f-4ef0-85f9-6940f9bf5f97.pdf
+  country: US
+  level: state
+  area: IN
+  office: Governor of Indiana
+  title: Freedom and Opportunity Agenda, issued with the State of the State address, 14 January 2026
+  made_by: Mike Braun
+  party: R
+  date: "2026-01-14"
+  licence: open
+  format: pdf
+
+- url: https://governor.iowa.gov/press-release/2026-01-13/gov-reynolds-delivers-2026-condition-state
+  country: US
+  level: state
+  area: IA
+  office: Governor of Iowa
+  title: Condition of the State address, 13 January 2026
+  made_by: Kim Reynolds
+  party: R
+  date: "2026-01-13"
+  licence: open
+  format: html
+
+- url: https://www.kslegislature.gov/li/b2025_26/chamber/documents/daily_journal_house_20260113112828.pdf
+  country: US
+  level: state
+  area: KS
+  office: Governor of Kansas
+  title: Legislative journal containing the State of the State address, 13 January 2026
+  made_by: Laura Kelly
+  party: D
+  date: "2026-01-13"
+  licence: open
+  format: pdf
+  journal: true
+
+- url: https://governor.ky.gov/attachments/20260107_State-of-the-Commonwealth-Address.pdf
+  country: US
+  level: state
+  area: KY
+  office: Governor of Kentucky
+  title: State of the Commonwealth address, 7 January 2026
+  made_by: Andy Beshear
+  party: D
+  date: "2026-01-07"
+  licence: open
+  format: pdf
+
+- url: https://gov.louisiana.gov/news/governor-jeff-landry-opens-third-regular-session
+  country: US
+  level: state
+  area: LA
+  office: Governor of Louisiana
+  title: Address opening the regular session, 9 March 2026
+  made_by: Jeff Landry
+  party: R
+  date: "2026-03-09"
+  licence: open
+  format: html
+
+- url: https://www.maine.gov/governor/mills/sites/maine.gov.governor.mills/files/files/Governor%20Mills%20State%20of%20the%20State%20Address%20as%20Prepared%20for%20Delivery%202026.pdf
+  country: US
+  level: state
+  area: ME
+  office: Governor of Maine
+  title: State of the State address, 27 January 2026
+  made_by: Janet Mills
+  party: D
+  date: "2026-01-27"
+  licence: open
+  format: pdf
+
+- url: https://governor.maryland.gov/news/press-releases/governor-moore-delivers-2026-state-state-address
+  country: US
+  level: state
+  area: MD
+  office: Governor of Maryland
+  title: State of the State address, 11 February 2026
+  made_by: Wes Moore
+  party: D
+  date: "2026-02-11"
+  licence: open
+  format: html
+
+- url: https://www.mass.gov/doc/governor-healey-state-of-the-commonwealth-2026/download
+  country: US
+  level: state
+  area: MA
+  office: Governor of Massachusetts
+  title: State of the Commonwealth address, 22 January 2026
+  made_by: Maura Healey
+  party: D
+  date: "2026-01-22"
+  licence: open
+  format: pdf
+
+- url: https://www.michigan.gov/whitmer/news/press-releases/2026/02/25/whitmer-2026-state-of-the-state-address-as-prepared-for-delivery
+  country: US
+  level: state
+  area: MI
+  office: Governor of Michigan
+  title: State of the State address, 25 February 2026
+  made_by: Gretchen Whitmer
+  party: D
+  date: "2026-02-25"
+  licence: open
+  format: html
+
+- url: https://mn.gov/governor/newsroom/press-releases/?id=1055-744843
+  country: US
+  level: state
+  area: MN
+  office: Governor of Minnesota
+  title: State of the State address, 28 April 2026
+  made_by: Tim Walz
+  party: D
+  date: "2026-04-28"
+  licence: open
+  format: html
+
+- url: https://governorreeves.ms.gov/governor-reeves-gives-state-of-the-state-address-4/
+  country: US
+  level: state
+  area: MS
+  office: Governor of Mississippi
+  title: State of the State address, 29 January 2025
+  made_by: Tate Reeves
+  party: R
+  date: "2025-01-29"
+  licence: open
+  format: html
+
+- url: https://governor.mo.gov/press-releases/archive/foundation-growth-governor-kehoe-delivers-2026-state-state-address
+  country: US
+  level: state
+  area: MO
+  office: Governor of Missouri
+  title: State of the State address, 13 January 2026
+  made_by: Mike Kehoe
+  party: R
+  date: "2026-01-13"
+  licence: open
+  format: html
+
+- url: https://news.mt.gov/Governors-Office/Governor_Gianforte_Outlines_Vision_To_Secure_Montanas_Future
+  country: US
+  level: state
+  area: MT
+  office: Governor of Montana
+  title: State of the State address, 13 January 2025
+  made_by: Greg Gianforte
+  party: R
+  date: "2025-01-13"
+  licence: open
+  format: html
+
+- url: https://governor.nebraska.gov/gov-pillens-state-state-address-0
+  country: US
+  level: state
+  area: NE
+  office: Governor of Nebraska
+  title: State of the State address, 15 January 2026
+  made_by: Jim Pillen
+  party: R
+  date: "2026-01-15"
+  licence: open
+  format: html
+
+- url: https://www.leg.state.nv.us/Division/Research/Documents/SOTS_2025.pdf
+  country: US
+  level: state
+  area: NV
+  office: Governor of Nevada
+  title: State of the State address, 15 January 2025
+  made_by: Joe Lombardo
+  party: R
+  date: "2025-01-15"
+  licence: open
+  format: pdf
+
+- url: https://www.governor.nh.gov/news/governor-ayottes-state-state-address-prepared
+  country: US
+  level: state
+  area: NH
+  office: Governor of New Hampshire
+  title: State of the State address, 5 February 2026
+  made_by: Kelly Ayotte
+  party: R
+  date: "2026-02-05"
+  licence: open
+  format: html
+
+- url: https://www.nj.gov/governor/news/remarks/20260310a_budget.shtml
+  country: US
+  level: state
+  area: NJ
+  office: Governor of New Jersey
+  title: Budget address, 10 March 2026
+  made_by: Mikie Sherrill
+  party: D
+  date: "2026-03-10"
+  licence: open
+  format: html
+
+- url: https://www.governor.state.nm.us/2026/01/20/governor-delivers-2026-state-of-the-state-address/
+  country: US
+  level: state
+  area: NM
+  office: Governor of New Mexico
+  title: State of the State address, 20 January 2026
+  made_by: Michelle Lujan Grisham
+  party: D
+  date: "2026-01-20"
+  licence: open
+  format: html
+
+- url: https://www.governor.ny.gov/news/remarks-prepared-governor-hochul-delivers-2026-state-state-address
+  country: US
+  level: state
+  area: NY
+  office: Governor of New York
+  title: State of the State address, 13 January 2026
+  made_by: Kathy Hochul
+  party: D
+  date: "2026-01-13"
+  licence: open
+  format: html
+
+- url: https://governor.nc.gov/news/press-releases/2025/03/12/governor-steins-state-state-remarks-prepared
+  country: US
+  level: state
+  area: NC
+  office: Governor of North Carolina
+  title: State of the State address, 12 March 2025
+  made_by: Josh Stein
+  party: D
+  date: "2025-03-12"
+  licence: open
+  format: html
+
+- url: https://www.governor.nd.gov/sites/www/files/documents/2026%20State%20of%20the%20State%20transcript.pdf
+  country: US
+  level: state
+  area: ND
+  office: Governor of North Dakota
+  title: State of the State address, 21 January 2026
+  made_by: Kelly Armstrong
+  party: R
+  date: "2026-01-21"
+  licence: open
+  format: pdf
+
+- url: https://content.govdelivery.com/attachments/OHIOGOVERNOR/2026/03/10/file_attachments/3579165/Final%20As%20Prepared%20Governor%20Mike%20DeWine%202026%20State%20of%20the%20State%20Address.pdf
+  country: US
+  level: state
+  area: OH
+  office: Governor of Ohio
+  title: State of the State address, 10 March 2026
+  made_by: Mike DeWine
+  party: R
+  date: "2026-03-10"
+  licence: open
+  format: pdf
+
+- url: https://oklahoma.gov/governor/newsroom/newsroom/2026/governor-kevin-stitts-2026-state-of-the-state.html
+  country: US
+  level: state
+  area: OK
+  office: Governor of Oklahoma
+  title: State of the State address, 2 February 2026
+  made_by: Kevin Stitt
+  party: R
+  date: "2026-02-02"
+  licence: open
+  format: html
+
+- url: https://oregon.gov/gov/speeches/Pages/2025-1-13-state-of-the-state-remarks.aspx
+  country: US
+  level: state
+  area: OR
+  office: Governor of Oregon
+  title: State of the State address, 13 January 2025
+  made_by: Tina Kotek
+  party: D
+  date: "2025-01-13"
+  licence: open
+  format: html
+
+- url: https://www.pa.gov/governor/newsroom/2026-press-releases/governor-shapiro-s-2026-27-budget-address-as-prepared-for-delive
+  country: US
+  level: state
+  area: PA
+  office: Governor of Pennsylvania
+  title: Budget address, 3 February 2026
+  made_by: Josh Shapiro
+  party: D
+  date: "2026-02-03"
+  licence: open
+  format: html
+
+# The roster lists him as Dan McKee.
+- url: https://governor.ri.gov/press-releases/governor-daniel-j-mckees-2026-state-state-address
+  country: US
+  level: state
+  area: RI
+  office: Governor of Rhode Island
+  title: State of the State address, 13 January 2026
+  made_by: Dan McKee
+  party: D
+  date: "2026-01-13"
+  licence: open
+  format: html
+
+- url: https://governor.sc.gov/news/2026-01/2026-state-state-address-governor-henry-mcmaster
+  country: US
+  level: state
+  area: SC
+  office: Governor of South Carolina
+  title: State of the State address, 28 January 2026
+  made_by: Henry McMaster
+  party: R
+  date: "2026-01-28"
+  licence: open
+  format: html
+
+- url: https://news.sd.gov/news?id=news_kb_article_view&sys_id=c8c96d2f471a76d0701588ff336d43cf
+  country: US
+  level: state
+  area: SD
+  office: Governor of South Dakota
+  title: State of the State address, 13 January 2026
+  made_by: Larry Rhoden
+  party: R
+  date: "2026-01-13"
+  licence: open
+  format: html
+
+- url: https://www.tn.gov/governor/sots/2026-state-of-the-state-address
+  country: US
+  level: state
+  area: TN
+  office: Governor of Tennessee
+  title: State of the State address, 2 February 2026
+  made_by: Bill Lee
+  party: R
+  date: "2026-02-02"
+  licence: open
+  format: html
+
+- url: https://gov.texas.gov/news/post/governor-abbott-delivers-2025-state-of-the-state-address
+  country: US
+  level: state
+  area: TX
+  office: Governor of Texas
+  title: State of the State address, 2 February 2025
+  made_by: Greg Abbott
+  party: R
+  date: "2025-02-02"
+  licence: open
+  format: html
+
+- url: https://governor.utah.gov/press/gov-cox-calls-for-a-return-to-americas-founding-principles-in-2026-state-of-the-state/
+  country: US
+  level: state
+  area: UT
+  office: Governor of Utah
+  title: State of the State address, 22 January 2026
+  made_by: Spencer Cox
+  party: R
+  date: "2026-01-22"
+  licence: open
+  format: html
+
+- url: https://governor.vermont.gov/press-release/governor-phil-scott-delivers-2026-state-state-address
+  country: US
+  level: state
+  area: VT
+  office: Governor of Vermont
+  title: State of the State address, 7 January 2026
+  made_by: Phil Scott
+  party: R
+  date: "2026-01-07"
+  licence: open
+  format: html
+
+- url: https://www.governor.virginia.gov/newsroom/news-releases/2026/january-releases/name-1111196-en.html
+  country: US
+  level: state
+  area: VA
+  office: Governor of Virginia
+  title: Inaugural address, 17 January 2026
+  made_by: Abigail Spanberger
+  party: D
+  date: "2026-01-17"
+  licence: open
+  format: html
+
+- url: https://governor.wa.gov/news/speeches/state-state-2026
+  country: US
+  level: state
+  area: WA
+  office: Governor of Washington
+  title: State of the State address, 13 January 2026
+  made_by: Bob Ferguson
+  party: D
+  date: "2026-01-13"
+  licence: open
+  format: html
+
+- url: http://www.wvlegislature.gov/Bulletin_Board/2026/RS/s_journal/sdj2026-01-14-01.pdf
+  country: US
+  level: state
+  area: WV
+  office: Governor of West Virginia
+  title: Legislative journal containing the State of the State address, 14 January 2026
+  made_by: Patrick Morrisey
+  party: R
+  date: "2026-01-14"
+  licence: open
+  format: pdf
+  journal: true
+
+- url: https://content.govdelivery.com/accounts/WIGOV/bulletins/40a439e
+  country: US
+  level: state
+  area: WI
+  office: Governor of Wisconsin
+  title: State of the State address, 17 February 2026
+  made_by: Tony Evers
+  party: D
+  date: "2026-02-17"
+  licence: open
+  format: html
+
+# Linked from nga.org. A file on Google Drive: the code asks for the file, not for the page that shows it.
+- url: https://drive.google.com/file/d/1yK0Mv0gKQs0EHx2xJN-nFNBrJhuQaS8f/view
+  country: US
+  level: state
+  area: WY
+  office: Governor of Wyoming
+  title: State of the State address, 9 February 2026
+  made_by: Mark Gordon
+  party: R
+  date: "2026-02-09"
+  licence: open
+  format: pdf
+
+# ================================================================ Scotland, Wales, Northern Ireland
+# Each government's current programme. There is none for England, which has no government of its own, and none yet
+# for the Mayor of London: the document found was a budget, not his own statement of commitments.
+
+- url: https://www.gov.scot/binaries/content/documents/govscot/publications/strategy-plan/2026/09/programme-government-2026-2031/documents/programme-government-2026-2031/programme-government-2026-2031/govscot%3Adocument/programme-government-2026-2031.pdf
+  country: UK
+  level: devolved
+  area: Scotland
+  office: First Minister of Scotland
+  title: Programme for Government 2026 to 2031
+  made_by: John Swinney
+  party: SNP
+  date: "2026-09-01"
+  licence: open
+  format: pdf
+
+- url: https://www.gov.wales/sites/default/files/publications/2026-09/programme-for-government-2026-to-2030.pdf
+  country: UK
+  level: devolved
+  area: Wales
+  office: First Minister of Wales
+  title: "New Ambition for Wales: Programme for Government 2026 to 2030"
+  made_by: Rhun ap Iorwerth
+  party: PC
+  date: "2026-09"
+  licence: open
+  format: pdf
+
+- url: https://www.northernireland.gov.uk/sites/default/files/2025-03/pfg-2024-27-plain-text-version.PDF
+  country: UK
+  level: devolved
+  area: Northern Ireland
+  office: Northern Ireland Executive
+  title: "Our Plan: Doing What Matters Most. Programme for Government 2024-2027"
+  made_by: Northern Ireland Executive
+  date: "2025"
+  licence: open
+  format: pdf
