@@ -136,6 +136,31 @@ def test_a_sentence_repeated_with_another_figure_is_not_a_running_header():
     assert "Chapter" not in doc.text and all(f"by {f}% this year." in doc.text for f in (10, 3, 29, 12))
 
 
+def test_a_letter_the_file_does_not_explain_never_becomes_a_space():
+    """Some PDFs give a joined "fi" as a control character. "Within five years" must not be read as "within ve years"."""
+    import documents
+    doc = reading.from_pages(["We will repeal the invented levy within \x1cve years.\nWe will hire 300 invented teachers by 2027.\n" + FILL * 2])
+    assert "within ve years" not in doc.text and "within \ufffdve years" in doc.text
+    who, _ = documents.maker({"title": "x", "country": "US", "level": "state", "area": "TX", "office": "Governor of Texas", "made_by": "Pat Example", "date": "2026-01-13"}, {})
+    hits, _n = documents.commitments(doc, who, documents.Voice(who, {}))
+    assert [h["quote"] for h in hits] == ["We will hire 300 invented teachers by 2027."]
+
+
+def test_a_footnote_mark_that_stands_apart_is_a_doubt():
+    doc = reading.from_pages([f"We will cut the invented fee by 5% this session 1 , and we will do it here. 2 We will hire 300 invented teachers. We will act under Section 12, too. {FILL}"])
+    assert "session 1 ," not in doc.text and "here. 2 We" not in doc.text and doc.text.count(reading.DOUBT) == 2 and "Section 12, too" in doc.text
+
+
+def test_a_refrain_is_not_a_running_header():
+    pages = []
+    for n in range(6):
+        lines = [FILL.strip()] * 12
+        lines.insert([0, 2, 11, 1, 10, 3][n], "And we are not done yet, my friends.")
+        pages.append("\n".join(["Invented address 2026", *lines, "votes from both invented parties."]))
+    text = reading.from_pages(pages).text
+    assert text.count("we are not done yet") == 6 and text.count("votes from both invented parties.") == 6 and "Invented address 2026" not in text
+
+
 def test_a_figure_at_the_top_of_a_page_is_not_taken_for_its_number():
     a = "We will build every one of the new invented homes that this state needs and we will finish them all by"
     doc = reading.from_pages([a, "2028\nand not a day later than that, because the people of this invented state have waited long enough.", FILL])

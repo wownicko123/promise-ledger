@@ -263,8 +263,12 @@ _BRACKET_MARK = re.compile(r"(?<=[\w.,;:!?”’\")])\s?\[(?:footnote\s*)?\d{1,3
 # "services.12 We": a footnote mark. The letter, bracket, quotation mark or year before the stop tells it from a decimal.
 _STOP_MARK = re.compile(r"(?:(?<=[a-z)”’\"%][.!?,;:])|(?<=\b(?:19|20)\d\d[.,;]))\d{1,3}(?=\s+[\"“‘(]?[A-Z]|\s*$)")
 _WORD_MARK = re.compile(r"(?<=[a-z]{4})\d{1,3}(?=[\s,.;:)]|$)")       # "hospitals3 and": probably a mark, so the spot is in doubt
+_LONE_MARK = re.compile(r"(?<=[a-z)”’\"%])\s\d{1,3}\s(?=[.,;:])|(?<=[a-z)”’\"%][.!?])\s\d{1,3}(?=\s+[\"“‘(]?[A-Z]|\s*$)")     # "hospitals 3 , and", "hospitals. 3 We"
 
 
+# A character the file does not explain, most often a joined "fi" or "fl". It is no space, though Python takes some of these for one:
+# "within \x1cve years" must never become "within ve years". A sentence with U+FFFD in it is not offered.
+_CONTROL = re.compile(r"[\x00-\x08\x0e-\x1f\x7f-\x84\x86-\x9f]")
 _SOFT = "\u00ad"                # a soft hyphen: at the end of a line it says that a word was broken there
 
 
@@ -273,7 +277,7 @@ def tidy(text: str, line: bool = False) -> str:
 
     For a `line` that will be joined to the next, a soft hyphen at its end is kept.
     """
-    s = (text or "").translate(_LIGATURES)
+    s = _CONTROL.sub("\ufffd", (text or "").translate(_LIGATURES))
     broken = _SOFT if line and s.rstrip().endswith(_SOFT) else ""
     kinds = {c: unicodedata.category(c) for c in set(s)}
     s = "".join(" " if kinds[c] == "Cc" else c for c in s if c == DOUBT or kinds[c] != "Cf")
@@ -294,7 +298,7 @@ def unmark(line: str) -> str:
         word = re.search(r"([A-Za-z]+)[.!?,;:]$", before)
         return m[0] if word and word[1].lower() in _ABBR or re.search(r"[£$€]\d{4}[.,;]$", before) else ""       # "No.10" keeps its ten
     line = _STOP_MARK.sub(stop, line)
-    return _WORD_MARK.sub(DOUBT, line)
+    return _LONE_MARK.sub(DOUBT, _WORD_MARK.sub(DOUBT, line))
 
 
 # ---------------------------------------------------------------- broken lines -> paragraphs
@@ -458,7 +462,7 @@ def pdf_pages(data: bytes, seconds: int = 120) -> list[str]:
     from pypdf import PdfReader
     started, out = time.time(), []
     for page in PdfReader(io.BytesIO(data)).pages:
-        out.append(page.extract_text() or "")
+        out.append(re.sub(r"[\x0b\x0c]", "\ufffd", _CONTROL.sub("\ufffd", page.extract_text() or "")))      # here even a form feed is a letter gone wrong
         if time.time() - started > seconds:
             break
     return out
@@ -466,15 +470,16 @@ def pdf_pages(data: bytes, seconds: int = 120) -> list[str]:
 
 def from_pages(pages: list[str]) -> Doc:
     """The pages of a PDF, as pdf_pages() gives them."""
-    rows = [[t for t in (tidy(r, line=True) for r in p.splitlines()) if t] for p in pages]
+    rows = [[t for t in (tidy(r, line=True) for r in re.split(r"\r\n?|\n", p)) if t] for p in pages]
     # A line that stands at the top or foot of three pages or more, page number aside, is furniture.
     edge = lambda page: {i for i in range(len(page)) if i < 4 or i >= len(page) - 4}      # noqa: E731
     shape = lambda line: re.sub(r"\d+", "#", line.casefold())                             # noqa: E731
-    seen: dict[str, dict[int, list[int]]] = {}            # a line without its numbers -> {page: the numbers it has there}
+    spot = lambda page, i: i if i < 4 else i - len(page)                                   # noqa: E731 - lines from the top, or from the foot
+    seen: dict[tuple[str, int], dict[int, list[int]]] = {}      # (a line without its numbers, where it stands) -> {page: the numbers it has there}
     for number, page in enumerate(rows, 1):
         for i in edge(page):
-            seen.setdefault(shape(page[i]), {}).setdefault(number, [int(n[:9]) for n in re.findall(r"\d+", page[i])])
-    running = {s for s, at in seen.items() if _runs(at)}
+            seen.setdefault((shape(page[i]), spot(page, i)), {})[number] = [int(n[:9]) for n in re.findall(r"\d+", page[i])]
+    running = {(s, at + d) for (s, at), pages_ in seen.items() if _runs(pages_) for d in (-1, 0, 1)}
     # A bare number there is a page number only if it counts up with the pages. "2028" carried over from "by" does not.
     ahead = Counter(int(m[1]) - number for number, page in enumerate(rows, 1) for i in edge(page) if (m := _BARE_NUMBER.match(page[i])))
     offset, times = ahead.most_common(1)[0] if ahead else (0, 0)
@@ -482,13 +487,14 @@ def from_pages(pages: list[str]) -> Doc:
     for number, page in enumerate(rows, 1):
         at_edge = edge(page)
 
-        def furniture(i, line, number=number, at_edge=at_edge):
+        def furniture(i, line, page=page, number=number, at_edge=at_edge):
             if i not in at_edge:
                 return False
             bare = _BARE_NUMBER.match(line)
             if bare:
                 return times >= 2 and int(bare[1]) - number == offset
-            return bool(_PAGE_NUMBER.match(line)) or shape(line) in running and len(line) >= 4 and not re.search(r"[-‐,;:\u00ad]$", line)
+            return bool(_PAGE_NUMBER.match(line)) or (shape(line), spot(page, i)) in running and len(line) >= 4 and not (
+                line[:1].islower() or re.search(r"[-‐,;:\u00ad]$", line))
         kept = [line for i, line in enumerate(page) if not _LEADERS.search(line) and not furniture(i, line)]
         for i, line in enumerate(kept[:_footnotes(kept)]):
             if re.fullmatch(r"\d{1,3}", line) and lines:  # a footnote mark, a table cell, or part of the sentence?
