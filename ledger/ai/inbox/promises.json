@@ -1,0 +1,138 @@
+{
+ "model": "Claude session (Claude Opus 5.6)",
+ "items": [
+  {
+   "id": "p_af769bd624f1",
+   "status": "not-rated",
+   "why": "We found no such instruction, but one could have been given without being published. None of the governor's executive directives that we found from 2025 is about permit fees. An earlier directive had already told departments to waive or refund the full fee, as far as the law allows, when they miss set processing times.",
+   "evidence": [
+    {
+     "title": "Michigan Executive Directive 2023-4",
+     "url": "https://www.michigan.gov/whitmer/news/state-orders-and-directives/2023/08/03/executive-directive-20234-expediting-permits-and-adding-accountability-measures",
+     "kind": "official"
+    }
+   ],
+   "digest": "22d259abf93ff188f36fedb7becc5878c0016fc8"
+  },
+  {
+   "id": "p_c922a2c65100",
+   "status": "kept",
+   "why": "The state's 2025-27 budget added money to keep both programmes at existing levels, plus $4,016,908 to expand Free Through Recovery and $4,458,814 for Community Connect. The state's quarterly budget report shows money being spent on both.",
+   "evidence": [
+    {
+     "title": "ND Legislative Council: Health and Human Services budget 2025-27",
+     "url": "https://ndlegis.gov/sites/default/files/fiscal/2025-27/docs/325.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "ND Health and Human Services: budget to date, July to December 2025",
+     "url": "https://www.hhs.nd.gov/sites/default/files/documents/qtrly-budget-insight-july2025-december2025.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "cf0f153e0c33f2e41041cd89dc1dbc9489fca632"
+  },
+  {
+   "id": "p_ff9507d0b691",
+   "status": "in-progress",
+   "why": "The five years have not ended. The state counts from January 2024: its housing division reported 7,412 new starter homes delivered by April 2026, about half its goal for that period, and said production would need to double to reach 35,000 by the end of 2028.",
+   "evidence": [
+    {
+     "title": "Utah Division of Housing and Community Development: Annual Report 2026 (Utah State Legislature copy)",
+     "url": "https://le.utah.gov/interim/2026/pdf/00004027.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "4cc36ae42133ffbd1216f669b7cf136d2aabb648"
+  },
+  {
+   "id": "p_0284f3bc4900",
+   "status": "in-progress",
+   "why": "An executive order of 20 January 2025 bars federal officials from unconstitutionally abridging an American citizen's free speech. A federal judge has since found it likely that officials violated the First Amendment by pressing Facebook and Apple to remove tools for tracking immigration agents. We found no official record that the defunding and accountability pledges are complete.",
+   "evidence": [
+    {
+     "title": "Executive Order 14149: Restoring Freedom of Speech and Ending Federal Censorship",
+     "url": "https://www.govinfo.gov/content/pkg/DCPD-202500116/html/DCPD-202500116.htm",
+     "kind": "official"
+    },
+    {
+     "title": "US District Court, Northern District of Illinois: Rosado v. Bondi, opinion of 17 April 2026",
+     "url": "https://storage.courtlistener.com/recap/gov.uscourts.ilnd.494823/gov.uscourts.ilnd.494823.34.0_1.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "d010cf2164cbc84f7086b85fa6c1afd1322cc4f6"
+  },
+  {
+   "id": "p_7db2efe28400",
+   "status": "stalled",
+   "why": "A 2025 executive order told agencies to identify funds for sanctuary jurisdictions that could be suspended or ended. Courts have blocked this for the places that sued, and an appeals court has since upheld most of an injunction against housing and transport grant conditions, some on immigration. We found no official record of a cut that has stayed in force.",
+   "evidence": [
+    {
+     "title": "Executive Order 14287: Protecting American Communities From Criminal Aliens",
+     "url": "https://www.govinfo.gov/content/pkg/DCPD-202500533/html/DCPD-202500533.htm",
+     "kind": "official"
+    },
+    {
+     "title": "City and County of San Francisco v. Trump, district court order, 5 August 2025",
+     "url": "https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_25-cv-01350/pdf/USCOURTS-cand-3_25-cv-01350-3.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "County of King v. Turner, Ninth Circuit opinion, 25 August 2026 (copy published by San Francisco)",
+     "url": "https://media.api.sf.gov/documents/2026-08-25_King_County_Opinion.pdf",
+     "kind": "official"
+    }
+   ],
+   "digest": "53bc5714fe647415fde14593608b598d82ebab65"
+  },
+  {
+   "id": "p_300f44cbdf05",
+   "status": "not-rated",
+   "why": "Not rated: networks could not have reached every home within the term, and the government did not drop the aim, which its closing record lists for the next decade. A discount that reached 23 million households ended in 2024, when its money ran out. The next government approved the last network-building plans in August 2026.",
+   "evidence": [
+    {
+     "title": "White House fact sheet, 1 May 2024: the Affordable Connectivity Program enters its final month",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/05/01/fact-sheet-biden-harris-administration-continues-to-call-on-congressional-republicans-and-internet-service-providers-to-keep-americans-connected-as-the-affordable-connectivity-program-enters-final-mo",
+     "kind": "official"
+    },
+    {
+     "title": "White House: The Biden-Harris Administration Record (fact sheet, January 2025)",
+     "url": "https://bidenwhitehouse.archives.gov/wp-content/uploads/2025/01/The-Biden-Harris-Administration-Record.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "NTIA: all 56 network-building plans approved, August 25, 2026",
+     "url": "https://www.ntia.gov/press-release/2026/closing-digital-divide-once-and-all-ntia-announces-all-56-bead-final-proposals-now-approved",
+     "kind": "official"
+    }
+   ],
+   "digest": "b76432c744a87d51bd6f92262ba1d3021c1774a4"
+  },
+  {
+   "id": "p_eeb97401d6c0",
+   "status": "not-rated",
+   "why": "Not rated: this could not have been finished within the term, and the government did not drop it. By October 2024 the White House counted over 367,000 lead pipes replaced since the term began, benefiting 918,000 people. A rule of that month gives water systems 10 years to replace the rest. The next government has since announced $3 billion more.",
+   "evidence": [
+    {
+     "title": "White House fact sheet, 8 October 2024: final rule to replace lead pipes within a decade (The American Presidency Project)",
+     "url": "https://www.presidency.ucsb.edu/documents/fact-sheet-biden-harris-administration-issues-final-rule-replace-lead-pipes-within-decade",
+     "kind": "official"
+    },
+    {
+     "title": "EPA: final rule requiring replacement of lead pipes within 10 years, October 2024",
+     "url": "https://www.epa.gov/newsreleases/biden-harris-administration-issues-final-rule-requiring-replacement-lead-pipes-within",
+     "kind": "official"
+    },
+    {
+     "title": "EPA: $3 billion in new funding to reduce lead in drinking water, November 2025",
+     "url": "https://www.epa.gov/newsreleases/epa-announces-3-billion-new-funding-states-reduce-lead-drinking-water",
+     "kind": "official"
+    }
+   ],
+   "digest": "9f1a399664e16e07cba6bdce526e94c089b65437"
+  }
+ ],
+ "new": [],
+ "considered": []
+}

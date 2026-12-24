@@ -1,0 +1,304 @@
+{
+ "id": "iv_b8de4458b986",
+ "model": "Claude session (Claude Opus 5.6)",
+ "digest": "066c14c5d9eca53b05cfa7447a7eaba2fd28cf10",
+ "summary": "Theresa May at Prime Minister's Questions in the House of Commons, 6 September 2017. 16 statements were checked: 12 supported and 4 mixed.",
+ "statements": [
+  {
+   "i": 6,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.75,
+   "why": "The ONS estimated that 883,000 people were on zero-hours contracts in their main job in April to June 2017, which was 2.8% of all people in employment. Whether that is very small is a judgement. What those people think of their contracts was not tested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "ONS: Contracts that do not guarantee a minimum number of hours, September 2017",
+     "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/articles/contractsthatdonotguaranteeaminimumnumberofhours/september2017",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.85,
+   "why": "The ban on exclusivity clauses is in the Small Business, Enterprise and Employment Act. It received Royal Assent on 26 March 2015 under the Conservative and Liberal Democrat coalition and took effect on 26 May 2015, when the Conservatives governed alone. What Labour did in its 13 years in office was not tested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: Boost for firms as Small Business Act becomes law (26 March 2015)",
+     "url": "https://gov.uk/government/news/boost-for-firms-as-small-business-act-becomes-law",
+     "kind": "official"
+    },
+    {
+     "title": "Small Business, Enterprise and Employment Act 2015: exclusivity in zero hours contracts",
+     "url": "https://www.legislation.gov.uk/ukpga/2015/26/part/11/crossheading/exclusivity-in-zero-hours-contracts",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.75,
+   "why": "Shareholders have had a legally binding vote on pay policy since 1 October 2013. It came in under the Conservative and Liberal Democrat coalition, whose Business Secretary was Vince Cable, a Liberal Democrat. Disclosure is older: regulations made under the last Labour government already required quoted companies to prepare a yearly report on directors' pay for shareholders.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: Reforms to directors' pay and narrative reports come into force (30 September 2013)",
+     "url": "https://www.gov.uk/government/news/sweeping-reforms-to-directors-pay-and-narrative-reports-come-in-to-force",
+     "kind": "official"
+    },
+    {
+     "title": "The Directors' Remuneration Report Regulations 2002 (SI 2002/1986)",
+     "url": "https://www.legislation.gov.uk/uksi/2002/1986/body/made/data.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.9,
+   "why": "The Business Secretary, Greg Clark, wrote to the chief executive of Ofgem in June 2017. The letter asks for advice on protecting customers on the poorest-value tariffs, as the statement says. What Ofgem then did was not tested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Letter from the Business Secretary to Ofgem, June 2017",
+     "url": "https://assets.publishing.service.gov.uk/media/5a82b98b40f0b62305b9403e/greg-clark-ofgem-letter-21-06-17.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.65,
+   "why": "Treasury statistics put central government's gross debt interest at £48,380 million in 2016-17. The National Audit Office put staff costs that year at £50.6 billion in England's NHS trusts and £53.7 billion across the Department of Health group, both higher. The statement does not say which year or measure of pay it means; a narrower one could change the result.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "HM Treasury: Public Spending Statistics, July 2017",
+     "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/630896/Public_Spending_Statistics_July_2017.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "National Audit Office: Short Guide to the Department of Health and NHS England, 2017",
+     "url": "https://www.nao.org.uk/wp-content/uploads/2017/09/2017-Short-Guide-to-the-Department-of-Health-and-NHS-England.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.65,
+   "why": "The Treasury gives matching figures. The Autumn Statement speech of 23 November 2016 said 4 million people had been taken out of income tax altogether since 2010. A Treasury minister's article of 6 April 2017 said 31 million people were getting a tax cut. Both are the government's own estimates; how they were made was not tested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "HM Treasury: Autumn Statement 2016, the Chancellor's speech (23 November 2016)",
+     "url": "https://www.gov.uk/government/speeches/autumn-statement-2016-philip-hammonds-speech",
+     "kind": "official"
+    },
+    {
+     "title": "HM Treasury: article by the Financial Secretary on tax cuts (6 April 2017)",
+     "url": "https://www.gov.uk/government/speeches/our-tax-cuts-will-matter-to-millions-article-by-jane-ellison",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.85,
+   "why": "The ONS counted 32.07 million people in work in April to June 2017, with the employment rate the highest since comparable records began in 1971. Full-time pay at the fifth percentile grew 6.2% in the year to April 2016, the most since the series began in 1997. The ONS linked this to the National Living Wage.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "ONS: Annual Survey of Hours and Earnings, 2016 provisional results",
+     "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/bulletins/annualsurveyofhoursandearnings/2016provisionalresults",
+     "kind": "official"
+    },
+    {
+     "title": "ONS: Labour market economic commentary, August 2017",
+     "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/articles/labourmarketeconomiccommentary/august2017",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.7,
+   "why": "The Migration Advisory Committee's report of the following year points the same way, but more weakly. It found that lower-skilled workers face a negative effect on wages while higher-skilled workers gain, that the effects are generally small, and that the estimates for lower-skilled groups are imprecise. It did not find migration to be a major influence on UK-born workers' pay.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Migration Advisory Committee: EEA migration in the UK, final report",
+     "url": "https://assets.publishing.service.gov.uk/media/5ba26c1de5274a54d5c39be2/Final_EEA_report.PDF",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.75,
+   "why": "FactCheckNI looked at the same figure, in a later party manifesto, and rated it accurate with consideration. The index of deaths it used puts the paramilitaries' share a little under 90% and the security forces' at about a tenth, with a small remainder not attributed.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "FactCheckNI: Were 90% of those who died during the Troubles killed by paramilitaries?",
+     "url": "https://factcheckni.org/topics/peace/were-90-of-those-who-died-during-the-troubles-killed-by-paramilitaries/",
+     "kind": "fact-check"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.6,
+   "why": "A Department for Work and Pensions study of the years 2009 to 2012 found that 74% of poor workless families who found work left poverty. That covers any work, not only full-time work, and uses the relative measure of poverty.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Department for Work and Pensions: Child poverty transitions, 2009 to 2012",
+     "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/436482/rr900-child-poverty-transitions.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.6,
+   "why": "The ONS put unemployment at 4.4% in April to June 2017, the lowest since 1975, and described income inequality in 2015/16 as similar to the mid to late 1980s. The Department for Work and Pensions said 600,000 people had left absolute low income since 2010. Whether that left the number at a record low was not settled.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "ONS: Labour market economic commentary, August 2017",
+     "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/articles/labourmarketeconomiccommentary/august2017",
+     "kind": "official"
+    },
+    {
+     "title": "ONS: Household disposable income and inequality, financial year ending 2016",
+     "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/bulletins/householddisposableincomeandinequality/financialyearending2016",
+     "kind": "official"
+    },
+    {
+     "title": "Department for Work and Pensions: Household incomes remain highest on record (16 March 2017)",
+     "url": "https://www.gov.uk/government/news/household-incomes-remain-highest-on-record",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.9,
+   "why": "A government release dated 5 September 2017, the day before, announced £40 million for 86 youth organisations in disadvantaged areas, to build young people's skills and life chances. The money comes in equal parts from the Department for Digital, Culture, Media and Sport and the Big Lottery Fund.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: £40m cash injection to benefit lives of young people (5 September 2017)",
+     "url": "https://www.gov.uk/government/news/40m-cash-injection-to-benefit-lives-of-young-people",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.65,
+   "why": "The statement gives no starting year. A government release of 25 August 2015 said the use of police cells in England as places of safety had fallen by 55% since 2011/12. Another, of 11 December 2017, quoted a health minister giving a 90% reduction. The 80% stated falls between them.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: Use of police cells for those in mental health crisis (25 August 2015)",
+     "url": "https://www.gov.uk/government/news/use-of-police-cells-for-those-in-mental-health-crisis-halved",
+     "kind": "official"
+    },
+    {
+     "title": "Home Office: New rules on police cells as places of safety (11 December 2017)",
+     "url": "https://www.gov.uk/government/news/new-rules-restricting-the-use-of-police-cells-as-places-of-safety-come-into-effect",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.7,
+   "why": "A government release of 30 November 2017 gives the same aims: halving rough sleeping by 2022 and eliminating it by 2027. It puts spending until 2020 on homelessness and rough sleeping at over £1 billion, more than the £550 million stated. No page opened for this check gives the lower sum.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: Government to lead national effort to end rough sleeping (30 November 2017)",
+     "url": "https://www.gov.uk/government/news/government-to-lead-national-effort-to-end-rough-sleeping",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.75,
+   "why": "A Department for Education release of 31 August 2017 says an extra £1 billion a year will be going into free childcare by 2019-20, and over £300 million a year into a higher hourly rate for local authorities. So the £1 billion was a level still to be reached. The words attributed to the National Audit Office were not tested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Department for Education: 30 hours free childcare launches (31 August 2017)",
+     "url": "https://gov.uk/government/news/30-hours-free-childcare-launches",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.75,
+   "why": "The Department for Education's release of 31 August 2017 gives a national average rate of £4.94 an hour, against an average cost of £3.72 an hour in research by Frontier Economics. The £4.94 is what local authorities receive, which is not the same as what each provider is paid.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Department for Education: 30 hours free childcare launches (31 August 2017)",
+     "url": "https://gov.uk/government/news/30-hours-free-childcare-launches",
+     "kind": "official"
+    }
+   ]
+  }
+ ]
+}
