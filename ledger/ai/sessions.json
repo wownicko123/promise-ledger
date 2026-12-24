@@ -1,0 +1,40 @@
+{
+ "sessions": [
+  {
+   "title": "Prime Minister's Questions, 9 December 2026",
+   "date": "2026-12-09",
+   "outlet": "Hansard, House of Commons",
+   "url": "https://hansard.parliament.uk/Commons/2026-12-09/debates/C74E6174-DA48-47C6-9EC0-AA07ED7AE311/Engagements",
+   "speakers": [
+    "Andy Burnham"
+   ],
+   "licence": "open",
+   "transcript": "https://hansard.parliament.uk/Commons/2026-12-09/debates/C74E6174-DA48-47C6-9EC0-AA07ED7AE311/Engagements",
+   "format": "html",
+   "country": "UK",
+   "labels": {
+    "The Prime Minister": "Andy Burnham"
+   },
+   "added": "2026-12-24"
+  },
+  {
+   "title": "Remarks in an Exchange With Reporters Upon Arrival at Joint Base Andrews, Maryland, 26 October 2026",
+   "date": "2026-10-26",
+   "outlet": "Compilation of Presidential Documents",
+   "url": "https://www.govinfo.gov/content/pkg/DCPD-202600756/html/DCPD-202600756.htm",
+   "speakers": [
+    "Donald Trump"
+   ],
+   "licence": "open",
+   "transcript": "https://www.govinfo.gov/content/pkg/DCPD-202600756/html/DCPD-202600756.htm",
+   "format": "html",
+   "country": "US",
+   "labels": {
+    "The President": "Donald Trump",
+    "President Trump": "Donald Trump"
+   },
+   "added": "2026-12-24"
+  }
+ ],
+ "passed_over": {}
+}
