@@ -174,20 +174,46 @@ MAPPED = [
     # plain wording already in the file
     ("Correct", "true"), ("Mostly Correct", "mostly-true"), ("Mostly Accurate", "mostly-true"), ("Mixed", "mixed"),
     ("Half Right", "mixed"), ("Mostly Incorrect", "mostly-false"), ("Mostly Inaccurate", "mostly-false"), ("Incorrect", "false"),
+    ("Wrong", "false"), ("Falso", "false"), ("Partly False", "mixed"), ("Partly accurate", "mixed"),
+    # findings that are not a point between true and false
+    ("Misleading", "misleading"), ("Distorts the Facts", "misleading"), ("Not the Whole Story", "misleading"), ("Spins the facts", "misleading"),
+    ("Exaggerates", "misleading"), ("Exaggerated", "misleading"), ("Cherry Picks", "misleading"), ("Cherry-picked number", "misleading"),
+    ("Lacks context", "misleading"), ("Needs context", "misleading"), ("Missing context", "misleading"), ("Out of Context", "misleading"),
+    ("No Evidence", "unsupported"), ("No evidence.", "unsupported"), ("Unsupported", "unsupported"), ("Unproven", "unsupported"),
+    ("Unsubstantiated", "unsupported"), ("Baseless", "unsupported"), ("Disputed", "unsupported"), ("In dispute", "unsupported"),
+    ("Doubtful", "unsupported"), ("Not plausible", "unsupported"), ("Experts Disagree", "unsupported"),
+    # the BBC's sentences that would read the same about any claim
+    ("This is correct.", "true"), ("This is accurate", "true"), ("This is false.", "false"), ("That’s not right.", "false"),
+    ("This needs context.", "misleading"), ("There is no evidence to support this claim.", "unsupported"),
     # case and punctuation do not count
     ("FALSE", "false"), ("false.", "false"), ("mostly-true", "mostly-true"), ("Half-True", "mixed"),
+    # the label, a full stop, and then the explanation: FactCheckNI and the BBC
+    ("Incorrect. The published figures show a fall of a tenth.", "false"),
+    ("ACCURATE WITH CONSIDERATION. Statistics about the period differ.", "mostly-true"),
+    ("Mostly false. While the census shows a rise, the rate fell.", "mostly-false"),
+    ("This is misleading. It's true that the total rose.", "misleading"), ("Unproven. This claim relies on one report.", "unsupported"),
+    ("False.The space is missing.", "false"), ("False. Buttons were counted twice.", "false"),          # "but" inside a word holds nothing back
 ]
 
 NOT_ON_THE_SCALE = [
-    "Misleading", "Missing context", "Needs context", "Lacks context", "Unproven", "Satire", "Labeled Satire",
-    "Originated as Satire", "Outdated", "Unsupported", "Unsubstantiated", "It's complicated", "Unfounded",
+    "Satire", "Labeled Satire", "Originated as Satire", "Outdated", "It's complicated", "Unfounded",
     "No Flip", "Half Flip", "Full Flop", "Miscaptioned", "Misattributed", "Correct Attribution", "Scam", "Legend",
-    "Legit", "Fake", "Research In Progress", "Exaggerated", "Cherry picking", "No evidence", "Verdict Pending",
+    "Legit", "Fake", "Research In Progress",
+    # no finding yet, or none given
+    "Verdict Pending", "Unclear", "Not Yet Clear", "Too Soon to Tell", "Unknown. Travel is not affected so far.",
+    "We Explain the Science", "We Review the Facts", "Timeline", "It's 37 Percent",
+    # the evidence goes against the claim, but the wording does not say how far
+    "Not What Data Show", "Experts Say That's Wrong", "Not Quite", "This is not quite right. The figure rose in one year.",
+    # could sit in more than one place
+    "Depends on the math", "Technically correct", "Elements are false", "Conspiracy theory",
     # The Washington Post: a claim repeated many times, not a point on its scale
     "Bottomless Pinocchio",
-    # a sentence is not a label, even when it starts with one
-    "False, because the figures are for a different year.", "Incorrect. The published figures show a fall of a tenth.",
-    "True but misleading", "Not true", "2/5", "",
+    # a listed label followed by anything but a full stop, or taken back straight after it
+    "False, because the figures are for a different year.", "Accurate; however the true figure is closer to 56%.",
+    "Correct - this target had been achieved.", "Partly False: They do have a stockpile", "True but misleading", "Misleading... or is it?",
+    "The claim is accurate. However, the article leaves out the rate.", "True. But the rise began earlier.",
+    "Accurate. Although the trend is clear, the total is not.",
+    "Not true", "2/5", "",
 ]
 
 
@@ -209,13 +235,15 @@ def test_labels_off_the_scale_stay_unrated_with_the_wording_kept(checkers, label
 
 def test_label_file_keeps_its_shape():
     doc = yaml.safe_load((ROOT / "pipeline" / "config" / "labels.yml").read_text(encoding="utf-8"))
-    assert list(doc["ratings"]) == ["true", "mostly-true", "mixed", "mostly-false", "false"]
+    assert list(doc["ratings"]) == ["true", "mostly-true", "mixed", "misleading", "unsupported", "mostly-false", "false"]
+    assert list(doc["ratings"]) + ["unrated"] == schema.RATINGS          # nothing is ever listed as unrated: that is what "not listed" means
     assert set(doc["statuses"]) >= {"kept", "partly-kept", "in-progress", "stalled", "broken", "not-rated"}
     where: dict = {}
     for rating, words in doc["ratings"].items():
         for w in words:
             key = cr.label_key(w)
             assert where.setdefault(key, rating) == rating, f"{w!r} is listed under two ratings"
+            assert key and len(w) <= schema.LIMITS["label"], f"{w!r} could never match a stored label"
     assert (ROOT / "pipeline" / "config" / "labels.yml").read_text(encoding="utf-8").startswith("# How each source's own wording maps")
 
 
@@ -344,6 +372,56 @@ def test_both_reasons_for_dropping_on_date_are_counted_apart(checkers):
 def test_only_dates_with_one_meaning_are_read(value, want):
     assert cr.read_date(value)[0] == want
     assert (cr.read_date(value)[1] == "") is bool(want)
+
+
+FC, WAPO = "https://www.factcheck.org", "https://www.washingtonpost.com"
+
+
+@pytest.mark.parametrize("url, dated, stored, note", [
+    (f"{FC}/2021/10/a-check/", DROP, "2021-10", "review date missing: month taken from the address"),       # never a made-up day
+    (f"{FC}/2021/10/a-check/", "", "2021-10", "review date missing: month taken from the address"),
+    (f"{FC}/2021/10/a-check/", "07/10/2021", "2021-10", "review date not understood: month taken from the address"),
+    (f"{FC}/2021/10/a-check/", "2021-11-02", "2021-11-02", ""),                                             # the metadata's own date comes first
+    (f"{WAPO}/politics/2021/07/16/a-check/", DROP, "2021-07-16", "review date missing: day taken from the address"),
+    (f"{WAPO}/news/fact-checker/wp/2016/01/22/a-check/", None, "2016-01-22", "review date missing: day taken from the address"),
+    (f"{WAPO}/politics/2021/07/16/a-check/", "2021-07-17", "2021-07-17", ""),
+    (f"{WAPO}/politics/fact-checker/", DROP, "", ""),                                                       # no date in the address
+    (f"{WAPO}/politics/2021/02/30/a-check/", DROP, "", ""),                                                 # not a real day
+    (f"{FC}/2021/13/a-check/", DROP, "", ""), (f"{FC}/2999/01/a-check/", DROP, "", ""),                     # not a real month, not yet
+    ("https://www.usatoday.com/story/news/factcheck/2021/01/05/a-check/1234/", DROP, "", ""),               # only the two whose addresses are known
+])
+def test_a_review_with_no_date_takes_the_one_its_address_prints(real, url, dated, stored, note):
+    tally = cr.Tally()
+    (rec,) = cr.from_feed_review(review(url=url, datePublished=dated), real, tally)
+    assert rec["reviewed_on"] == stored and schema.check_claim(rec) == []
+    assert [k for k in tally.oddities if "address" in k] == ([note] if note else [])
+    assert not any(k.startswith("review date") and "left empty" in k for k in tally.oddities)
+
+
+@pytest.mark.parametrize("url, said, kept", [
+    (f"{FC}/2016/01/a-check/", None, True),                 # the ledger starts with January 2016, and a month alone is enough to tell
+    (f"{FC}/2015/12/a-check/", None, False),
+    (f"{FC}/2015/12/a-check/", "2016-01-02", True),
+    (f"{WAPO}/politics/2016/01/01/a-check/", None, True),
+    (f"{WAPO}/politics/2015/12/31/a-check/", None, False),
+])
+def test_the_2016_rule_reads_the_address_too(real, url, said, kept):
+    tally = cr.Tally()
+    out = cr.from_feed_review(review(url=url, datePublished=DROP, itemReviewed={"author": {"name": "Alex Sample"}, **({"datePublished": said} if said else {})}), real, tally)
+    assert bool(out) is kept and dict(tally.skipped) == ({} if kept else {"dated before 2016": 1})
+
+
+@pytest.mark.parametrize("url, kept", [
+    (f"{FC}/es/2021/10/una-verificacion/", False), ("http://factcheck.org/es/2021/10/una-verificacion/", False), (f"{FC}/ES/2021/10/x/", False),
+    (f"{FC}/2021/10/a-check/", True), (f"{FC}/2021/10/es/", True),
+    (f"{WAPO}/es/politics/2021/07/16/a-check/", True),       # the rule is about FactCheck.org's own Spanish pages
+])
+def test_spanish_translations_of_english_checks_are_left_out_and_counted(real, url, kept):
+    tally = cr.Tally()
+    api = cr.from_api_claim(api_claim(claimReview=[{"url": url, "reviewDate": "2021-10-05", "textualRating": "Falso"}]), real, tally)
+    feed = cr.from_feed_review(review(url=url), real, tally)
+    assert (bool(api), bool(feed)) == (kept, kept)
+    assert dict(tally.skipped) == ({} if kept else {cr.TRANSLATION: 2}) and tally.samples == []
 
 
 def test_a_date_is_stored_as_written_with_no_time_zone_shift(checkers):
@@ -667,8 +745,8 @@ def test_api_page_two(checkers):
     out = [r for c in load_api("api_example_org_page2.json") for r in cr.from_api_claim(c, checkers, tally)]
     got = {r["url"].rsplit("/checks/", 1)[-1]: r for r in out}
     assert list(got) == ["api-free-text-verdict", "api-number-rating"]
-    verdict = got["api-free-text-verdict"]                 # a verdict written as a sentence: kept as wording, not rated
-    assert verdict["rating"] == "unrated" and verdict["rating_label"].startswith("Incorrect. The published figures show")
+    verdict = got["api-free-text-verdict"]                 # the label comes first and is explained after: the label counts, the wording is kept
+    assert verdict["rating"] == "false" and verdict["rating_label"].startswith("Incorrect. The published figures show")
     assert len(verdict["rating_label"]) <= 80 and verdict["rating_label"].endswith("…")
     number = got["api-number-rating"]
     assert (number["rating"], number["rating_label"], number["speaker"], number["said_on"]) == ("unrated", "", "", "")
@@ -685,9 +763,9 @@ def test_api_record_from_a_uk_fact_checker(checkers):
 def test_summarise_counts_what_was_kept(checkers):
     tally = cr.Tally()
     records = [one(checkers, reviewRating={"alternateName": label}, url=f"https://example.org/checks/{i}")
-               for i, label in enumerate(["False", "Misleading", "Misleading", "Needs context", "", "True"])]
+               for i, label in enumerate(["False", "Misleading", "Unclear", "Unclear", "Not Quite", "", "True", "No Evidence"])]
     records.append(one(checkers, url="https://factcheck.example/reviews/9"))
     cr.summarise(records, tally)
-    assert dict(tally.by_checker) == {"Example Fact Check": 6, "Example Verify UK": 1}
-    assert dict(tally.ratings) == {"false": 1, "unrated": 4, "true": 1, "mostly-false": 1}
-    assert dict(tally.unmapped) == {"Misleading": 2, "Needs context": 1}        # an empty label is not a label to map
+    assert dict(tally.by_checker) == {"Example Fact Check": 8, "Example Verify UK": 1}
+    assert dict(tally.ratings) == {"false": 1, "misleading": 1, "unsupported": 1, "unrated": 4, "true": 1, "mostly-false": 1}
+    assert dict(tally.unmapped) == {"Unclear": 2, "Not Quite": 1}               # an empty label is not a label to map

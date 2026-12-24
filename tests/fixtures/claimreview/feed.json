@@ -217,7 +217,7 @@
 
   {"@type": "DataFeedItem", "dateCreated": "2023-07-01T10:00:00+00:00", "url": "https://www.wire.example/world/uk/fact-check-ferry",
    "item": [{"@type": "ClaimReview", "claimReviewed": "The ferry contract was signed without a vote.",
-             "datePublished": "2023-07-01", "reviewRating": {"@type": "Rating", "alternateName": "Missing context"},
+             "datePublished": "2023-07-01", "reviewRating": {"@type": "Rating", "alternateName": "Too early to say"},
              "url": "https://www.wire.example/world/uk/fact-check-ferry"}]},
 
   {"@type": "DataFeedItem", "dateCreated": "2023-07-02T10:00:00+00:00", "url": "https://www.wire.example/article/uk-factcheck-senate-vote",
