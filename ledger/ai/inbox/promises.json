@@ -1,0 +1,590 @@
+{
+ "model": "Claude session (Claude Opus 5.6)",
+ "items": [],
+ "new": [
+  {
+   "candidate": "d_1ae6baa5df46",
+   "title": "Cut Corporation Tax to 17 per cent by 2020",
+   "topic": "Tax and spending",
+   "deadline": "2020-12-31",
+   "deadline_note": "by 2020",
+   "quote": "Corporation Tax is due to fall to seventeen per cent by 2020 – the lowest rate of any developed economy – and we will stick to that plan, because it will help to bring huge investment and many thousands of jobs to the UK.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2017/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_af207be9d797",
+   "title": "National Living Wage at 60% of median earnings by 2020",
+   "topic": "Jobs and pay",
+   "deadline": "2020-12-31",
+   "deadline_note": "by 2020",
+   "quote": "A new Conservative government will continue to increase the National Living Wage to 60 per cent of median earnings by 2020 and then by the rate of median earnings, so that people who are on the lowest pay benefit from the same improvements in earnings as higher paid workers.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2017/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_e96516b31d3e",
+   "title": "Double the Immigration Skills Charge to £2,000 a year",
+   "topic": "Immigration and borders",
+   "quote": "So we will double the Immigration Skills Charge levied on companies employing migrant workers, to £2,000 a year by the end of the parliament, using the revenue generated to invest in higher level skills training for workers in the UK.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2017/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_95b05af18664",
+   "title": "33% of central government purchasing from SMEs",
+   "topic": "Economy",
+   "quote": "Central government must play a role in supporting SMEs: across all government departments, we will ensure that 33 per cent of central government purchasing will come from SMEs by the end of the parliament.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2017/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_cf2469b9230c",
+   "title": "Create 10,000 modern prison places",
+   "topic": "Crime and justice",
+   "quote": "We will invest over £1 billion to modernise the prison estate, replacing the most dilapidated prisons and creating 10,000 modern prison places.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2017/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_306fc8b29692",
+   "title": "75% of pupils entered for the EBacc subjects",
+   "topic": "Education",
+   "quote": "We will expect 75 per cent of pupils to have been entered for the EBacc combination of GCSEs by the end of the next parliament, with 90 per cent of pupils studying this combination of academic GCSEs by 2025.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2017/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_e00d62cac150",
+   "title": "Raise the schools budget by £4 billion by 2022",
+   "topic": "Education",
+   "deadline": "2022-12-31",
+   "deadline_note": "by 2022",
+   "quote": "We will increase the overall schools budget by £4 billion by 2022, representing more than a real terms increase for every year of the parliament.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2017/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_a926c40ce1a4",
+   "title": "Create 3 million apprenticeships by 2020",
+   "topic": "Jobs and pay",
+   "deadline": "2020-12-31",
+   "deadline_note": "by 2020",
+   "quote": "We will deliver our commitment to create 3 million apprenticeships for young people by 2020 and in doing so we will drive up the quality of apprenticeships to ensure they deliver the skills employers need.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2017/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_3b1978a6cfa6",
+   "title": "1 million more people with disabilities in employment",
+   "topic": "Jobs and pay",
+   "deadline": "2027-05-18",
+   "deadline_note": "over the next ten years",
+   "quote": "We will get 1 million more people with disabilities into employment over the next ten years.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2017/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_e7cd14b17bf0",
+   "title": "Smart meters offered to every home and business by 2020",
+   "topic": "Energy and environment",
+   "deadline": "2020-12-31",
+   "deadline_note": "by the end of 2020",
+   "quote": "First, we will ensure that smart meters will be offered to every household and business by the end of 2020, giving people control over their energy bills that they have not had before.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2017/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_a788e8d9c9c7",
+   "title": "Raise NHS spending by at least £8 billion in real terms",
+   "topic": "Health",
+   "deadline": "2022-05-18",
+   "deadline_note": "over the next five years",
+   "quote": "First, we will increase NHS spending by a minimum of £8 billion in real terms over the next five years, delivering an increase in real funding per head of the population for every year of the parliament.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2017/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_71887e693fbf",
+   "title": "Cancer diagnosis or all-clear within 28 days by 2020",
+   "topic": "Health",
+   "deadline": "2020-12-31",
+   "deadline_note": "by 2020",
+   "quote": "In cancer services, we will deliver the new promise to give patients a definitive diagnosis within 28 days by 2020, while expanded screening and a major radiotherapy equipment upgrade will help ensure many more people survive cancer.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2017/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_de29a068c83c",
+   "title": "Mobile coverage for 95% of the land area by 2022",
+   "topic": "Economy",
+   "deadline": "2022-12-31",
+   "deadline_note": "by 2022",
+   "quote": "By 2022 we will extend mobile coverage further to 95 per cent geographic coverage of the UK.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2017/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_3f84afb0f3f0",
+   "title": "Ten million premises connected to full fibre by 2022",
+   "topic": "Economy",
+   "deadline": "2022-12-31",
+   "deadline_note": "by 2022",
+   "quote": "We will introduce a full fibre connection voucher for companies across the country by 2018 and by 2022 we will have major fibre spines in over a hundred towns and cities, with ten million premises connected to full fibre and a clear path to national coverage over the next decade.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2017/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_eafc23241ab7",
+   "title": "Single capital floor of £100,000 in the care means test",
+   "topic": "Welfare and pensions",
+   "quote": "Second, to ensure this is fair, we will introduce a single capital floor, set at £100,000, more than four times the current means test threshold.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2017/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_2ed80c49546b",
+   "title": "Raise the defence budget by 0.5% above inflation yearly",
+   "topic": "Foreign affairs and defence",
+   "quote": "We will continue to meet the NATO commitment to spend at least 2 per cent of GDP on defence and we will increase the defence budget by at least 0.5 per cent above inflation in every year of the new parliament.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2017/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_8748a864303f",
+   "title": "No rise in rates of income tax, VAT or National Insurance",
+   "topic": "Tax and spending",
+   "quote": "We will not raise the rate of income tax, VAT or National Insurance.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_94484de6acc1",
+   "title": "Raise NHS funding by 29% between 2018 and 2023",
+   "topic": "Health",
+   "deadline": "2023-12-31",
+   "deadline_note": "between 2018 and 2023",
+   "quote": "Between 2018 and 2023, we will have raised funding for the NHS by 29 per cent.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_c4526e9668a8",
+   "title": "Cancer diagnostic machines across 78 hospital trusts",
+   "topic": "Health",
+   "quote": "We will roll out cancer diagnostic machines across 78 hospital trusts to boost early diagnosis.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_f67d579fd437",
+   "title": "Extend Cancer Drugs Fund into Innovative Medicines Fund",
+   "topic": "Health",
+   "quote": "We will extend the successful Cancer Drugs Fund into an Innovative Medicines Fund so that doctors can use the most advanced, life-saving treatments for conditions such as cancer or autoimmune disease, or for children with other rare diseases.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_f8ff6427adb6",
+   "title": "Set up a £1 billion childcare fund",
+   "topic": "Education",
+   "quote": "We will establish a new £1 billion fund to help create more high quality, affordable childcare, including before and after school and during the school holidays.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_89e262433146",
+   "title": "Publish a strategy for disabled people by the end of 2020",
+   "topic": "Welfare and pensions",
+   "deadline": "2020-12-31",
+   "deadline_note": "before the end of 2020",
+   "quote": "We will publish a National Strategy for Disabled People before the end of 2020.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_048eea0be4b3",
+   "title": "Ban boycotts of foreign countries by public bodies",
+   "topic": "Foreign affairs and defence",
+   "quote": "We will ban public bodies from imposing their own direct or indirect boycotts, disinvestment or sanctions campaigns against foreign countries.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_56fb00224fc0",
+   "title": "Invest £500 million in new youth clubs and services",
+   "topic": "Other",
+   "quote": "As well as our investment in schools and technical education, we will invest £500 million in new youth clubs and services.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_75714c334f88",
+   "title": "Set up a £150 million Community Ownership Fund",
+   "topic": "Other",
+   "quote": "We will establish a £150 million Community Ownership Fund to encourage local takeovers of civic organisations or community assets that are under threat – local football clubs, but also pubs or post offices.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_424224c4e391",
+   "title": "End rough sleeping by the end of the next Parliament",
+   "topic": "Housing",
+   "quote": "We will also end the blight of rough sleeping by the end of the next Parliament by expanding successful pilots and programmes such as the Rough Sleeping Initiative and Housing First, and working to bring together local services to meet the health and housing needs of people sleeping on the streets.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_8793a1cb540f",
+   "title": "Raise the R&D tax credit rate to 13 per cent",
+   "topic": "Economy",
+   "quote": "We will increase the tax credit rate to 13 per cent and review the definition of R&D so that important investments in cloud computing and data, which boost productivity and innovation, are also incentivised.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_8d1e8ff0c5ae",
+   "title": "Create a £3 billion National Skills Fund",
+   "topic": "Jobs and pay",
+   "quote": "As the centrepiece of our plan, we will create a new National Skills Fund worth £3 billion over the next Parliament.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_4b45a96fad86",
+   "title": "Ban exports of plastic waste to non-OECD countries",
+   "topic": "Energy and environment",
+   "quote": "We will ban the export of plastic waste to non-OECD countries, consulting with industry, NGOs and local councils on the date by which this should be achieved.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_3a43d6757c91",
+   "title": "Constitution, Democracy & Rights Commission in first year",
+   "topic": "Elections and democracy",
+   "deadline": "2020-12-31",
+   "deadline_note": "in our first year",
+   "quote": "In our first year we will set up a Constitution, Democracy & Rights Commission that will examine these issues in depth, and come up with proposals to restore trust in our institutions and in how our democracy operates.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_b2ce1a0c0e41",
+   "title": "Set up a £500 million Blue Planet Fund",
+   "topic": "Energy and environment",
+   "quote": "We will establish a new £500 million Blue Planet Fund to help protect our oceans from plastic pollution, warming sea temperatures and overfishing, and extend the Blue Belt programme to preserve the maritime environment.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_fb9b66a9ed80",
+   "title": "Make the coast to coast path a National Trail",
+   "topic": "Energy and environment",
+   "quote": "We will make the coast to coast path across the most beautiful areas of the North a National Trail.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_0fff44a0a817",
+   "title": "Two million new clean growth jobs in the next decade",
+   "topic": "Jobs and pay",
+   "deadline": "2029-11-24",
+   "deadline_note": "in the next decade",
+   "quote": "In the next decade, we will work with the market to deliver two million new high quality jobs in clean growth.",
+   "source_made": "https://ucrel.lancs.ac.uk/wmatrix/ukmanifestos2019/localpdf/Conservatives.pdf"
+  },
+  {
+   "candidate": "d_5a2f7b8d2904",
+   "title": "Bring in Martyn’s Law on security at public venues",
+   "topic": "Crime and justice",
+   "quote": "Labour will bring in ‘Martyn’s Law’ to strengthen the security of public events and venues.",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "candidate": "d_213c29d6c34f",
+   "title": "National Wealth Fund capitalised with £7.3 billion",
+   "topic": "Economy",
+   "quote": "Capitalised with £7.3 billion over the course of the next Parliament, the National Wealth Fund will have a remit to support Labour’s growth and clean energy missions, making transformative investments across every part of the country.",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "candidate": "d_e30c5b8611ea",
+   "title": "Let local leaders franchise buses; end municipal ban",
+   "topic": "Other",
+   "quote": "Building on the work of Labour mayors, we will reform the broken system through new powers for local leaders to franchise local bus services, and we will lift the ban on municipal ownership.",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "candidate": "d_8dfedfe1a41a",
+   "title": "Youth guarantee of training or work help at 18 to 21",
+   "topic": "Jobs and pay",
+   "quote": "Drawing together existing funding and entitlements, Labour will establish a youth guarantee of access to training, an apprenticeship, or support to find work for all 18- to 21-year-olds, to bring down the number of young people who are not learning or earning.",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "candidate": "d_644f11cecc00",
+   "title": "Extend the Energy Profits Levy to the end of Parliament",
+   "topic": "Energy and environment",
+   "quote": "Labour will therefore extend the sunset clause in the Energy Profits Levy until the end of the next parliament.",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "candidate": "d_440df359e567",
+   "title": "Capitalise Great British Energy with £8.3 billion",
+   "topic": "Energy and environment",
+   "quote": "To support this, Labour will capitalise Great British Energy with £8.3 billion, over the next parliament.",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "candidate": "d_d2f5b505c090",
+   "title": "British Jobs Bonus of up to £500 million a year from 2026",
+   "topic": "Energy and environment",
+   "deadline": "2026-12-31",
+   "deadline_note": "from 2026",
+   "quote": "We will reward clean energy developers with a British Jobs Bonus, allocating up to £500 million per year from 2026, to incentivise firms who offer good jobs, terms and conditions and build their manufacturing supply chains in our industrial heartlands, coastal areas, and energy communities.",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "candidate": "d_da3b67286dc3",
+   "title": "Target for half of public sector food: local or greener",
+   "topic": "Energy and environment",
+   "quote": "We will set a target for half of all food purchased across the public sector to be locally produced or certified to higher environmental standards.",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "candidate": "d_cdbf7f98c53c",
+   "title": "Ban ninja swords, zombie-style blades and machetes",
+   "topic": "Crime and justice",
+   "quote": "To get knives off our streets Labour will ban ninja swords, lethal zombie-style blades and machetes, and strengthen rules to prevent online sales.",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "candidate": "d_b162e2b113d7",
+   "title": "Domestic abuse experts in 999 control rooms",
+   "topic": "Crime and justice",
+   "quote": "Building on the success of the approach adopted by Labour Police and Crime Commissioners, we will introduce domestic abuse experts in 999 control rooms so that victims can talk directly to a specialist, and ensure there is a legal advocate in every police force area to advise victims from the moment of report to trial.",
+   "source_made": "https://labour.org.uk/wp-content/uploads/2024/06/Labour-Party-manifesto-2024.pdf"
+  },
+  {
+   "candidate": "d_6e4a4009a630",
+   "title": "Recruit at least 100,000 contact tracers",
+   "topic": "Health",
+   "quote": "We will recruit at least 100,000 contact tracers with support from trusted local organizations in the communities most at risk to help state and local health departments use culturally competent approaches to identify people at risk of contracting or spreading the coronavirus.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2020-democratic-party-platform"
+  },
+  {
+   "candidate": "d_5ea763ce867e",
+   "title": "Energy upgrades for two million homes within five years",
+   "topic": "Energy and environment",
+   "deadline": "2025-08-17",
+   "deadline_note": "within five years",
+   "quote": "Democrats will lower families' energy bills by making energy-saving upgrades to up to two million low-income households and affordable and public housing units within five years, creating hundreds of thousands of jobs and promoting safe, healthy, and efficient homes.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2020-democratic-party-platform"
+  },
+  {
+   "candidate": "d_cda2508adaf4",
+   "title": "End “dark money” by requiring disclosure of donors",
+   "topic": "Elections and democracy",
+   "quote": "We will bring an end to \"dark money\" by requiring full disclosure of contributors to any group that advocates for or against candidates, and bar 501(c)(4) organizations from spending money on elections.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2020-democratic-party-platform"
+  },
+  {
+   "candidate": "d_27a77e92d7c5",
+   "title": "Ban corporate PACs from donating to candidates",
+   "topic": "Elections and democracy",
+   "quote": "Democrats will ban corporate PACs from donating to candidates and bar lobbyists from donating, fundraising, or bundling for anyone they lobby.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2020-democratic-party-platform"
+  },
+  {
+   "candidate": "d_3716f1facbc6",
+   "title": "Triple Title I funding for schools",
+   "topic": "Education",
+   "quote": "Democrats are committed to closing the school funding gap by tripling Title I funding, which benefits schools that serve low-income students, and incentivizing states to adopt progressive funding formulas that direct resources to the schools that need it most.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2020-democratic-party-platform"
+  },
+  {
+   "candidate": "d_e1a8becdc541",
+   "title": "Double the maximum Pell Grant",
+   "topic": "Education",
+   "quote": "We will double the maximum Pell Grant award for low-income students, and double federal support for TRIO programs that help first-generation college students, students with disabilities, veterans, and other underrepresented groups apply to and complete college.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2020-democratic-party-platform"
+  },
+  {
+   "candidate": "d_55dbdad195c5",
+   "title": "Close the detention center at Guantanamo Bay",
+   "topic": "Foreign affairs and defence",
+   "quote": "We will close the detention center at Guantanamo Bay, enhance transparency, oversight, and accountability in counterterrorism programs and operations, and safeguard civil liberties and the rule of law.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2020-democratic-party-platform"
+  },
+  {
+   "candidate": "d_a06c3d15579d",
+   "title": "Ban “conversion therapy” practices",
+   "topic": "Health",
+   "quote": "Recognizing that LGBTQ+ youth and adults suffer from significant health disparities, including mental health and substance use disorders, Democrats will expand mental health and suicide prevention services, and ban harmful \"conversion therapy\" practices.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2020-democratic-party-platform"
+  },
+  {
+   "candidate": "d_642766abd318",
+   "title": "Replace poisonous lead pipes in 10 million homes",
+   "topic": "Energy and environment",
+   "quote": "We’re also replacing poisonous lead pipes that go into 10 million homes and 400,000 schools and childcare centers, so every child in America can drink clean water.",
+   "source_made": "https://bidenwhitehouse.archives.gov/briefing-room/speeches-remarks/2023/02/07/remarks-of-president-joe-biden-state-of-the-union-address-as-prepared-for-delivery"
+  },
+  {
+   "candidate": "d_f5902361b753",
+   "title": "Ban surprise “resort fees” on hotel bills",
+   "topic": "Economy",
+   "quote": "We’ll ban surprise “resort fees” that hotels tack on to your bill.",
+   "source_made": "https://bidenwhitehouse.archives.gov/briefing-room/speeches-remarks/2023/02/07/remarks-of-president-joe-biden-state-of-the-union-address-as-prepared-for-delivery"
+  },
+  {
+   "candidate": "d_3986b85bb7aa",
+   "title": "Stop airlines charging families to sit together",
+   "topic": "Economy",
+   "quote": "And we’ll prohibit airlines from charging up to $50 roundtrip for families just to sit together.",
+   "source_made": "https://bidenwhitehouse.archives.gov/briefing-room/speeches-remarks/2023/02/07/remarks-of-president-joe-biden-state-of-the-union-address-as-prepared-for-delivery"
+  },
+  {
+   "candidate": "d_47d5b43f4f68",
+   "title": "Affordable high-speed internet for every American",
+   "topic": "Economy",
+   "quote": "We're going to provide affordable high-speed internet for every American—rural, suburban, urban, and Tribal communities.",
+   "source_made": "https://www.govinfo.gov/content/pkg/DCPD-202200127/html/DCPD-202200127.htm"
+  },
+  {
+   "candidate": "d_bbda4d2f5722",
+   "title": "Cut federal funding to sanctuary jurisdictions",
+   "topic": "Immigration and borders",
+   "quote": "Republicans will cut federal Funding to sanctuary jurisdictions that release dangerous Illegal Alien criminals onto our streets, rather than handing them over to ICE.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+  },
+  {
+   "candidate": "d_1d9910dedcc1",
+   "title": "End the crypto crackdown; oppose a central bank currency",
+   "topic": "Economy",
+   "quote": "Republicans will end Democrats' unlawful and unAmerican Crypto crackdown and oppose the creation of a Central Bank Digital Currency.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+  },
+  {
+   "candidate": "d_2ab89495f511",
+   "title": "Expand 529 Education Savings Accounts",
+   "topic": "Education",
+   "quote": "We will expand 529 Education Savings Accounts and support Homeschooling Families equally.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+  },
+  {
+   "candidate": "d_dc55b489f6ee",
+   "title": "Reinstate the 1776 Commission",
+   "topic": "Education",
+   "quote": "Republicans will reinstate the 1776 Commission, promote Fair and Patriotic Civics Education, and veto efforts to nationalize Civics Education.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+  },
+  {
+   "candidate": "d_a849e108a45b",
+   "title": "Keep the Supreme Court at 9 Justices",
+   "topic": "Elections and democracy",
+   "quote": "We will maintain the Supreme Court as it was always meant to be, at 9 Justices.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+  },
+  {
+   "candidate": "d_52f090fde2ce",
+   "title": "Ban federal collusion to censor lawful speech",
+   "topic": "Elections and democracy",
+   "quote": "We will ban the Federal Government from colluding with anyone to censor Lawful Speech, defund institutions engaged in censorship, and hold accountable all bureaucrats involved with illegal censoring.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+  },
+  {
+   "candidate": "d_de56cef381fc",
+   "title": "Open limited Federal Lands to new home construction",
+   "topic": "Housing",
+   "quote": "To help new home buyers, Republicans will reduce mortgage rates by slashing Inflation, open limited portions of Federal Lands to allow for new home construction, promote homeownership through Tax Incentives and support for first-time buyers, and cut unnecessary Regulations that raise housing costs.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform"
+  },
+  {
+   "candidate": "d_61438fa2fc39",
+   "title": "Provide 100-percent expensing",
+   "topic": "Tax and spending",
+   "quote": "And just as we did before, we will provide 100-percent expensing.",
+   "source_made": "https://www.govinfo.gov/content/pkg/DCPD-202500325/pdf/DCPD-202500325.pdf"
+  },
+  {
+   "candidate": "d_0e0bcb1f7a84",
+   "title": "Act within the week to expand critical minerals output",
+   "topic": "Economy",
+   "quote": "And later this week, I will also take historic action to dramatically expand production of critical minerals and rare earths here in the U.S.A.",
+   "source_made": "https://www.govinfo.gov/content/pkg/DCPD-202500325/pdf/DCPD-202500325.pdf"
+  },
+  {
+   "candidate": "d_75c46cd2c0e7",
+   "title": "Provide massive tax relief for the middle class",
+   "topic": "Tax and spending",
+   "quote": "At the same time, we will provide massive tax relief for the middle class.",
+   "source_made": "https://www.govinfo.gov/content/pkg/DCPD-201700150/html/DCPD-201700150.htm"
+  },
+  {
+   "candidate": "d_200cf401827a",
+   "title": "Stop regulations that threaten coal miners",
+   "topic": "Energy and environment",
+   "quote": "We're going to stop the regulations that threaten the future and livelihood of our great coal miners.",
+   "source_made": "https://www.govinfo.gov/content/pkg/DCPD-201700150/html/DCPD-201700150.htm"
+  },
+  {
+   "candidate": "d_8279b6dd4cd2",
+   "title": "Halt denial of gun ownership to veterans with fiduciaries",
+   "topic": "Crime and justice",
+   "quote": "We will halt the current Administration's unconstitutional automatic denial of gun ownership to returning members of our Armed Forces who have had representatives appointed to manage their financial affairs.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2016-republican-party-platform"
+  },
+  {
+   "candidate": "d_407210bbb24c",
+   "title": "End use of disparate impact theory in lending rules",
+   "topic": "Housing",
+   "quote": "We will end the government's use of disparate impact theory in enforcing anti-discrimination laws with regard to lending.",
+   "source_made": "https://www.presidency.ucsb.edu/documents/2016-republican-party-platform"
+  },
+  {
+   "candidate": "d_f0a0e0eccfb3",
+   "title": "Statewide flood notification system in place by summer",
+   "topic": "Other",
+   "quote": "For that reason, I am launching a statewide flood notification system that will be in place for this summer.",
+   "source_made": "https://governor.alabama.gov/assets/2026/01/2026-State-of-the-State-Address.pdf"
+  },
+  {
+   "candidate": "d_9c3481388f86",
+   "title": "Refund permit fees when agencies miss their deadlines",
+   "topic": "Economy",
+   "quote": "This year, I’ll instruct all state departments and agencies who’ve missed their deadlines to refund any permitting fees that we can under the law.",
+   "source_made": "https://legislature.mi.gov/documents/2025-2026/journal/House/pdf/2025-HJ-02-26-021.pdf"
+  },
+  {
+   "candidate": "d_9da511600967",
+   "title": "Primary residence class to make tax relief automatic",
+   "topic": "Tax and spending",
+   "quote": "In addition, we will create a primary residence classification so this relief will become automatic and not require homeowners to file for a credit.",
+   "source_made": "https://www.governor.nd.gov/sites/www/files/documents/2025%20State%20of%20the%20State%20Address%20-for%20website.pdf"
+  },
+  {
+   "candidate": "d_412735dd8324",
+   "title": "Fund Free Through Recovery and Community Connect",
+   "topic": "Crime and justice",
+   "quote": "That’s why we are going to robustly fund Free Through Recovery and Community Connect.",
+   "source_made": "https://www.governor.nd.gov/sites/www/files/documents/2025%20State%20of%20the%20State%20Address%20-for%20website.pdf"
+  },
+  {
+   "candidate": "d_d06e0ca41528",
+   "title": "Build 35,000 starter homes in five years",
+   "topic": "Housing",
+   "deadline": "2030-01-23",
+   "deadline_note": "in five years",
+   "quote": "Through the Utah First Homes program, we will build 35,000 starter homes in five years.",
+   "source_made": "https://governor.utah.gov/wp-content/uploads/SJC-State-of-the-State-Address-Jan.-23-2025.pdf"
+  }
+ ],
+ "considered": [
+  "d_a342884caa0c",
+  "d_d289d84644df",
+  "d_8feb3daca22e",
+  "d_82785a201141",
+  "d_f8965d46eab0",
+  "d_75c6eee51dc9",
+  "d_f535a7ebbb03",
+  "d_0f384a72a1b9",
+  "d_7203687cd147",
+  "d_2b99a5b3cbce",
+  "d_15fc38803c4d",
+  "d_ea51e1d66b18",
+  "d_22e4f5ac92bb",
+  "d_105b7732715b",
+  "d_c0ea8eca2d3d",
+  "d_8604a4b4549b",
+  "d_e61c43cb3df6",
+  "d_d3f375648930",
+  "d_fd668c022c5b",
+  "d_ff8570e440b7",
+  "d_4e3660863c0c",
+  "d_54527438b190",
+  "d_33ed3161bcc3",
+  "d_74afb0944fb0",
+  "d_09891fbca527",
+  "d_690429fc50f7",
+  "d_a237b575fcec",
+  "d_73ceab616c0b",
+  "d_8e2500d8a0f0",
+  "d_09179f2d9416",
+  "d_e373d1d76f4a",
+  "d_d4d8604e671c",
+  "d_fe7c50891ec1",
+  "d_58f367684e9d",
+  "d_5b06d5d8ee4f",
+  "d_4b8a9dcabe45",
+  "d_64c9aacc3744"
+ ]
+}
