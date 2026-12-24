@@ -196,6 +196,15 @@ function wallBody(g) {
     const t = esc(`${p.title || 'Untitled promise'}: ${ST[p._now].label}, ${p._byNow === 'tracker' ? 'rated by ' + (p.tracker || 'a tracker') : WHO[p._byNow]}`);
     return `<button type="button" data-open data-id="${esc(p.id)}"${p._byNow === 'ai' ? ' class="ai-set"' : ''} style="background:${ST[p._now].color}" title="${t}" aria-label="${t}"></button>`; }).join('') + '</div>';
 }
+/* A government's AI summary describes its whole list as it stands now, so it shows only while nothing narrows the view (.whole on #walls).
+   It is open on a wide screen and one press away on a narrow one. */
+let SUMS = {};
+const WIDE = matchMedia('(min-width:861px)').matches;
+const wholeView = () => cutAt() == null && !S.topic && !S.by && !S.party && S.from === DEF.from;
+function wallSummary(g) {
+  const x = SUMS[g.key];
+  return x && x.text ? `<details class="gsum"${WIDE ? ' open' : ''}><summary><span class="ai">AI summary</span><small>${[x.model ? 'by ' + esc(x.model) : '', x.generated ? day(String(x.generated).slice(0, 10)) : ''].filter(Boolean).join(', ')}. ${x.reviewed === true ? 'Reviewed.' : 'Not reviewed by a person.'}</small></summary><p>${esc(x.text)}</p></details>` : '';
+}
 /* The governments in view that have no wall, in one line for each country. */
 function wallGaps(gaps, c) {
   const line = (list, lead) => list.length ? `<p class="none">${lead} ${list.map(x => `${esc(x.gov.label || x.gov.key)} (${esc(govDates(x.gov))})`).join('; ')}.</p>` : '';
@@ -220,6 +229,7 @@ function pWalls(level) {
   pPlaces();
   const v = view(), { groups, gaps } = wallGroups(v), el = $('walls');
   if (!groups.length || !PROM.length) { wallKeys = null; blank('walls', nonePromises()); return; }
+  el.classList.toggle('whole', wholeView());
   const keys = groups.map(g => g.key).concat(gaps.map(x => '-' + x.gov.key)).join('\n'), cs = [...new Set(groups.map(g => g.country))];
   if (level && keys === wallKeys) {                // a player step: only the rows that changed are rebuilt
     const rows = el.querySelectorAll('.wallrow');
@@ -228,7 +238,7 @@ function pWalls(level) {
   } else {
     let html = '';
     for (const c of cs) { if (cs.length > 1) html += `<h3 class="ctry">${esc(CNAME[c] || c || 'Country not recorded')}</h3>`;
-      for (const g of groups) if (g.country === c) { html += `<div class="wallrow">${wallSide(g)}<div class="body">${wallBody(g)}</div></div>`; wallSigs.set(g.key, wallSig(g)); }
+      for (const g of groups) if (g.country === c) { html += `<div class="wallrow">${wallSide(g)}<div class="body">${wallBody(g)}</div>${wallSummary(g)}</div>`; wallSigs.set(g.key, wallSig(g)); }
       html += wallGaps(gaps, c); }
     fill('walls', html); wallKeys = keys;
   }
@@ -789,6 +799,8 @@ Promise.all(['meta.json', 'promises.json', 'claims/index.json', 'pairs.json', 'p
   /* Governments are always listed the same way: UK then US, newest first. */
   [...GOV.values()].sort((a, b) => (COUNTRIES.indexOf(a.country) + 9) % 9 - (COUNTRIES.indexOf(b.country) + 9) % 9 || String(b.start || '').localeCompare(String(a.start || ''))).forEach((g, i) => GOVRANK.set(g.key, i));
   PROM = raw; PROM.forEach(p => { prep(p); PID.set(p.id, p); });
+  /* Optional: asked for unless meta.json lists the optional files that exist and leaves it out. The walls are drawn without waiting for it. */
+  if (!Array.isArray(META.optional) || META.optional.includes('summaries.json')) load('summaries.json').then(x => { SUMS = obj(obj(x).governments); if (Object.keys(SUMS).length) { wallKeys = null; run('walls'); } });
   PAIRS = arr(pairs && pairs.pairs).filter(q => q && q.id).map(prepPair).filter(q => q._pts.length);
 
   $('asof').innerHTML = meta ? PL.asOf(META) + (obj(META.coverage).claims_from ? `. Fact-checks from ${esc(day(META.coverage.claims_from))} to ${esc(day(META.coverage.claims_to))}` : '') + (obj(META.coverage).promises_updated_to ? `. Promise ratings updated to ${esc(day(META.coverage.promises_updated_to))}` : '') + '.' : PROM.length || HASC || PEOPLE || US.length ? 'The date of the last refresh has not been recorded.' : 'No data has been loaded yet. The first refresh fills the ledger in.';
