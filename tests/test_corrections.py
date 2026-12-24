@@ -506,3 +506,83 @@ def test_the_command_line_refuses_nonsense():
 def test_a_broken_state_file_is_treated_as_nothing_read(ledger):
     write_json(ledger / "corrections" / "state.json", ["not", "an", "object"])
     assert go(ledger, Api(new_sections()), "--max-days", "31")["records"] == 2
+
+
+# ---------------------------------------------------------------- through the real build and the gate
+
+@pytest.fixture
+def site(tmp_path, monkeypatch):
+    """The tests' small ledger with four corrections in it, built: (ledger folder, data folder)."""
+    import validate
+    monkeypatch.setattr(common, "today", lambda: "2026-12-24")
+    monkeypatch.setattr(validate, "AI_CONFIG", tmp_path / "no-ai.yml")
+    root = sample.tiny_ledger(tmp_path)
+    write_jsonl(root / "people" / "uk-commons.jsonl", [MP, sample.MP, sample.NEAR_MISS])
+    go(root, Api(new_sections() + old_section()), "--max-days", "4000")
+    out = tmp_path / "out"
+    sample.run_build(root, out)
+    return root, out
+
+
+def gate(site, capsys, *flags):
+    import validate
+    capsys.readouterr()
+    return validate.main(["--ledger", str(site[0]), "--data", str(site[1]), *flags]), capsys.readouterr().out
+
+
+def test_the_build_files_corrections_under_the_person_and_passes_the_gate(site, capsys):
+    _root, out = site
+    people = {p["id"]: p for p in read_json(out / "people" / "uk-commons.json")["people"]}
+    assert people["uk:201"]["corrections"] == {"n": 3} and "corrections" not in people["uk:101"]          # only those who have any
+    assert read_json(out / "corrections.json")["n"] == 4 and len(read_json(out / "corrections" / "uk-201.json")["corrections"]) == 3
+    code, said = gate(site, capsys)
+    assert code == 0, said
+    assert "corrections are sound and add up" in said and "corrections pass the schema check" in said
+
+
+def test_a_build_with_no_corrections_still_writes_the_file(tmp_path, capsys, monkeypatch):
+    import validate
+    monkeypatch.setattr(validate, "AI_CONFIG", tmp_path / "no-ai.yml")
+    root, out = sample.tiny_ledger(tmp_path), tmp_path / "out"
+    (out / "corrections").mkdir(parents=True)
+    (out / "corrections" / "uk-999.json").write_text("{}")                                                # left by an earlier build
+    sample.run_build(root, out)
+    assert read_json(out / "corrections.json")["newest"] == [] and not (out / "corrections" / "uk-999.json").exists()
+    assert gate((root, out), capsys)[0] == 0
+
+
+@pytest.mark.parametrize("where, change, words", [
+    ("out/corrections.json", lambda d: d.update(n=9), "do not add up to n"),
+    ("out/corrections.json", lambda d: next(r for r in d["newest"] if r["person_id"]).update(url="https://example.org/x"), "two files hold different copies"),
+    ("out/corrections.json", lambda d: d["newest"].reverse(), "not newest first"),
+    ("out/corrections/uk-201.json", lambda d: d["corrections"].pop(), "the people files count 3 for 1 people"),
+    ("out/corrections/uk-201.json", lambda d: d["corrections"][0].update(person_id="uk:404"), "is not in the people files"),
+    ("out/corrections/uk-201.json", lambda d: d["corrections"][0]["marks"].update(said=[[5, 9999]]), "marks for said do not fit"),
+])
+def test_the_gate_catches_a_damaged_file(site, capsys, where, change, words):
+    path = site[1].parent / where
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    change(doc)
+    write_json(path, doc)
+    code, said = gate(site, capsys)
+    assert code == 1 and words in said, said
+
+
+@pytest.mark.parametrize("change, words", [
+    (dict(corrected=""), "no text in corrected"), (dict(url="hansard"), "no source url"), (dict(said="x" * 401), "said is too long"),
+    (dict(said_on="2026-12-02"), "bad date in said_on"), (dict(date="2025-12-01"), "filed under the wrong year"), (dict(member_id="9001"), "member_id '9001'"),
+])
+def test_the_gate_catches_a_damaged_ledger_line(site, capsys, change, words):
+    path = site[0] / "corrections" / "2026.jsonl"
+    rows = read_jsonl(path)
+    write_jsonl(path, [{**rows[0], **change}] + rows[1:])
+    code, said = gate(site, capsys)
+    assert code == 1 and words in said, said
+
+
+def test_strict_wants_every_link_to_go_to_hansard(site, capsys):
+    path = site[0] / "corrections" / "2026.jsonl"
+    write_jsonl(path, [{**r, "url": "https://example.org/page"} for r in read_jsonl(path)])
+    sample.run_build(*site)
+    assert gate(site, capsys)[0] == 0
+    assert "the link is not to Hansard" in gate(site, capsys, "--strict")[1]

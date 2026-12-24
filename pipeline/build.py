@@ -35,6 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # lets tests and other
 import yaml  # noqa: E402
 
 import common  # noqa: E402
+import corrections  # noqa: E402
 import ledger as ledger_store  # noqa: E402
 import schema  # noqa: E402
 from common import clean, iso_date, now_iso, read_json, read_jsonl, write_json  # noqa: E402
@@ -325,6 +326,7 @@ class Build:
 
         self._claims()
         self._promises()
+        self._corrections()
         self._people()
         self._places_us()
         self._places_uk()
@@ -552,6 +554,13 @@ class Build:
         self.stats["promises_linked"] = sum(len(v) for v in self.promises_of.values())
         self.stats["rated_by"] = Counter(p["rated_by"] for p in self.promises.values())
 
+    # ---- the House of Commons' own record of corrections (corrections.py)
+
+    def _corrections(self) -> None:
+        """corrections.json, always there, and a file for each person who has any."""
+        files, self.corrections_of = corrections.site_files(self.ledger, self.by_id, lambda r: self._not_withdrawn(r, "correction"))
+        self.files.update(files)
+
     # ---- step 4: people
 
     def _counts(self, pid: str) -> tuple[dict, dict]:
@@ -578,6 +587,8 @@ class Build:
             for k in sorted(p):                      # anything extra the roster carries, except the alias list
                 if k not in rec and k != "aliases":
                     rec[k] = p[k]
+            if self.corrections_of[p["id"]]:
+                rec["corrections"] = {"n": self.corrections_of[p["id"]]}
             by_shard[self.shard_of[p["id"]]].append(rec)
             if self.claims_of.get(p["id"]) or self.promises_of.get(p["id"]):
                 mine = newest_first([self.claims[c] for c in self.claims_of.get(p["id"], ())], lambda r: self.claim_date[r["id"]])
@@ -994,7 +1005,7 @@ class Build:
     # ---- writing
 
     # Folders this step owns outright: any file in them that this run did not produce is out of date.
-    OWNED = ["claims", "people", "people/records", "places", "places/us", "interviews", "search"]
+    OWNED = ["claims", "people", "people/records", "places", "places/us", "interviews", "search", "corrections"]
     OPTIONAL = ["summaries.json", "series.json", "reaction.json"]
 
     def write(self) -> dict:
@@ -1043,6 +1054,7 @@ class Build:
             f"promises    {n_promises:,} from {len(self.meta['trackers'])} tracker(s); linked to a person: {share(self.stats['promises_linked'], n_promises)}",
             f"            rated by a tracker: {self.stats['rated_by']['tracker']:,}, by the AI pass: {self.stats['rated_by']['ai']:,}, not yet rated: {self.stats['rated_by']['none']:,}",
             f"interviews  {c['interviews']:,}   pairs {c['pairs']:,}   series {len(self.series):,}   governments {len(self.governments):,}",
+            f"corrections {self.files['corrections.json']['n']:,} printed by the House of Commons; linked to a person: {share(sum(self.corrections_of.values()), self.files['corrections.json']['n'])}",
             f"places      {len(self.states)} US state(s), {sum(len(v) for v in self.counties.values()):,} counties, {len(self.seats)} UK constituencies",
         ]
         matched, seats, mps = self.stats["seats"]
