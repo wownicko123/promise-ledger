@@ -1,4 +1,4 @@
-"""Checks people.html, the wide tables on a phone and the public reaction blocks in headless Chrome.
+"""Checks people.html, the wide tables on a phone and the public reaction blocks in headless Chrome, on invented data.
 
     python tests/test_people_page.py
 

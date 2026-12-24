@@ -45,7 +45,7 @@ function fitBars() {
 function plot(id, traces, layout, onClick, cfg) {
   const el = $(id); if (!el || !window.Plotly) return;
   if (el.classList.contains('is-empty')) { el.classList.remove('is-empty'); el.innerHTML = ''; }
-  PL.draw(el, traces, layout, { displayModeBar: PHONE ? false : 'hover', ...(cfg || {}) });      /* on a phone the toolbar would sit on the legend */
+  PL.draw(el, traces, layout, cfg);
   if (onClick && !el._bound) { el._bound = true; el.on('plotly_click', e => e && e.points && e.points[0] && onClick(e.points[0])); }
 }
 function noPlot(id, msg) { const el = $(id); if (!el) return; if (window.Plotly) Plotly.purge(el); el._bound = false; el.classList.add('is-empty'); PL.empty(el, msg); for (const x of ['-tv', '-lg']) { const part = $(id + x); if (part) part.remove(); } }

@@ -4,7 +4,7 @@
 {
 const { $, esc, fmt, pct, day, short, link, STATUS, RATING, ST, RT, CAT, OTHER, SEQ, LAY, AX, chip, share, party, dot, refline, load, tableView } = PL;
 
-PL.chrome('index', [['#promises', 'Promises'], ['#journeys', 'Journeys'], ['#numbers', 'Numbers'], ['#claims', 'Claims'], ['#speakers', 'Speakers'], ['#map', 'Map'], ['#search', 'Search'], ['#method', 'Method']]);
+PL.chrome('index', [['#promises', 'Promises'], ['#journeys', 'Over time'], ['#numbers', 'Numbers'], ['#claims', 'Claims'], ['#speakers', 'Speakers'], ['#map', 'Map'], ['#search', 'Search'], ['#method', 'Method']]);
 
 const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const mi = s => { s = String(s || ''); const y = +s.slice(0, 4), m = +s.slice(5, 7); return y > 0 && m >= 1 && m <= 12 ? y * 12 + m - 1 : NaN; };   // "2024-03-09" -> month number
@@ -93,6 +93,10 @@ function prep(p) {
     if (last.status !== p.status || last.by !== by) ev.push(now(ok ? ran : '', ok ? mi(ran) : END)); }
   /* A promise on the ledger's own register counts from the day it was made: until someone assesses it, it is awaiting assessment. */
   if (by !== 'tracker' && isM(p.made_on) && (!ev[0].date || p.made_on < ev[0].date)) ev.unshift({ date: p.made_on, m: mi(p.made_on), status: 'not-rated', by: 'none', label: '', url: p.source_made || p.url || '', title: 'Promise made' });
+  /* This ledger's own assessments began in December 2026. For the months before a promise was first assessed, it is shown with the status that
+     assessment gave it, from the month it was made: the mark says how the promise turned out, not how it stood then. The page says so. */
+  const k = by === 'tracker' ? -1 : ev.findIndex(e => e.by === 'ai');
+  if (k > 0) ev.splice(0, k + 1, { ...ev[k], m: ev[0].m });
   ev.forEach(e => { e.m = Math.min(END, e.m); });
   p._ev = ev; p._m0 = Math.max(START, ev[0].m); p._y0 = yr(p._m0); p._first = ev[0].status; p._now = p.status; p._byNow = by;
   p._moves = [];
@@ -230,7 +234,7 @@ function pWalls(level) {
   }
   twin('walls', ['Government or list', 'Country', 'Promises', ...STATUS.map(s => s.label), 'AI-assessed', 'Rated by a tracker', 'Awaiting assessment'], groups.map(g => [g.label, g.country, g.list.length, ...SK.map(k => g.n[k]), ...['ai', 'tracker', 'none'].map(w => g.list.filter(p => p._byNow === w).length)]), [false, false, true, ...SK.map(() => true), true, true, true]);
   const N = v.R.length, n = v.n;
-  say('walls', `${cutAt() == null ? 'The ledger holds' : `In ${monthName(P.m)} the ledger held`} ${plural(N, v.places.R.length ? 'national promise' : 'promise')} in view across ${plural(groups.length, 'government or list', 'governments and lists')}: ${fmt(n.kept)} kept (${pct(n.kept, N)}), ${fmt(n['partly-kept'])} partly kept (${pct(n['partly-kept'], N)}), ${fmt(n['in-progress'])} in progress (${pct(n['in-progress'], N)}), ${fmt(n.stalled)} stalled (${pct(n.stalled, N)}), ${fmt(n.broken)} broken (${pct(n.broken, N)}) and ${fmt(n['not-rated'])} not yet rated (${pct(n['not-rated'], N)}). ${whoRated(v)}`);
+  say('walls', `${cutAt() == null ? 'The ledger holds' : `Of the promises made by ${monthName(P.m)}, the ledger holds`} ${plural(N, v.places.R.length ? 'national promise' : 'promise')} in view across ${plural(groups.length, 'government or list', 'governments and lists')}: ${fmt(n.kept)} kept (${pct(n.kept, N)}), ${fmt(n['partly-kept'])} partly kept (${pct(n['partly-kept'], N)}), ${fmt(n['in-progress'])} in progress (${pct(n['in-progress'], N)}), ${fmt(n.stalled)} stalled (${pct(n.stalled, N)}), ${fmt(n.broken)} broken (${pct(n.broken, N)}) and ${fmt(n['not-rated'])} not yet rated (${pct(n['not-rated'], N)}). ${whoRated(v)}`);
 }
 
 /* ---------- how the ratings moved ---------- */
@@ -259,16 +263,18 @@ function pFlow() {
   const traces = STATUS.map((s, i) => ({ type: 'scatter', mode: 'lines', name: s.label, x: f.x.slice(0, k), y: f.y[i].slice(0, k), stackgroup: 'all', line: { width: 1, color: SURFACE, shape: 'hv' }, fillcolor: s.color, hovertemplate: '%{y:,}' }));
   plot('pFlow', traces, LAY({ legend: LEG, hovermode: 'x unified', xaxis: AX({ type: 'date', range: [im(f.a) + '-01', im(END + 1) + '-01'], hoverformat: '%b %Y' }), yaxis: AX({ title: { text: 'Promises' }, range: [0, f.max * 1.06 || 1], ...counts(f.max) }), shapes: cutLine() }), 'flow');
   twin('pFlow', ['Month', ...STATUS.map(s => s.label), 'All', 'AI-assessed', 'Rated by a tracker', 'Awaiting assessment'], f.total.slice(0, k).map((t, i) => [monthName(f.a + i), ...f.y.map(row => row[i]), t, f.who.ai[i], f.who.tracker[i], f.who.none[i]]).reverse());
-  const now = k - 1, was = now - 12, at = i => SK.map((s, j) => f.y[j][i]);
-  const c = at(now), b = was >= 0 && f.total[was] ? at(was) : null, who = [];
-  if (f.who.ai[now]) who.push(`${fmt(f.who.ai[now])} of the statuses were AI assessments`);
-  if (f.who.tracker[now]) who.push(`${fmt(f.who.tracker[now])} were ratings by a named tracker`);
-  if (f.who.none[now]) who.push(`${fmt(f.who.none[now])} promises were awaiting assessment`);
-  say('pFlow', `In ${monthName(f.a + now)} the ledger held ${plural(f.total[now], view().places.R.length ? 'national promise' : 'promise')} in view${b ? `, against ${fmt(f.total[was])} twelve months earlier` : ''}. ${fmt(c[SI.kept])} stood as kept and ${fmt(c[SI.broken])} as broken${b ? `, against ${fmt(b[SI.kept])} and ${fmt(b[SI.broken])}` : ''}; ${fmt(c[SI['in-progress']] + c[SI.stalled])} were in progress or stalled. ${who.length ? listing(who).replace(/^./, x => x.toUpperCase()) + '.' : ''}`);
+  const now = k - 1, was = now - 12, c = SK.map((s, j) => f.y[j][now]), N = f.total[now], who = [];
+  if (f.who.ai[now]) who.push(`${fmt(f.who.ai[now])} of the statuses ${f.who.ai[now] === 1 ? 'is an AI assessment' : 'are AI assessments'}`);
+  if (f.who.tracker[now]) who.push(`${fmt(f.who.tracker[now])} ${f.who.tracker[now] === 1 ? 'is a rating' : 'are ratings'} by a named tracker`);
+  if (f.who.none[now]) who.push(`${fmt(f.who.none[now])} ${f.who.none[now] === 1 ? 'promise awaits' : 'promises await'} assessment`);
+  say('pFlow', `${plural(N, view().places.R.length ? 'national promise' : 'promise')} in view ${N === 1 ? 'was' : 'were'} made by ${monthName(f.a + now)}${was >= 0 && f.total[was] ? `, ${fmt(N - f.total[was])} of them in the last twelve months` : ''}: ${fmt(c[SI.kept])} kept, ${fmt(c[SI['partly-kept']])} partly kept, ${fmt(c[SI.broken])} broken, ${fmt(c[SI['in-progress']] + c[SI.stalled])} in progress or stalled and ${fmt(c[SI['not-rated']])} not yet rated. ${who.length ? listing(who).replace(/^./, x => x.toUpperCase()) + '.' : ''}`);
 }
 
 function pSankey() {
   const v = view(), N = v.R.length, now = cutAt() == null;
+  /* With nothing moved there is nothing to draw: one line says so in place of an empty chart. */
+  const still = N > 0 && !v.R.some(p => p._moves.some(x => x.m <= P.m));
+  $('sankeybox').hidden = still; $('nomoves').hidden = !still; if (still) return;
   $('sankeytitle').textContent = now ? 'From first status to the status now' : `From first status to the status in ${monthName(P.m)}`;
   if (!N) { blank('pSankey', nonePromises()); return; }
   const M = SK.map(() => SK.map(() => 0));
@@ -281,11 +287,11 @@ function pSankey() {
     tot.forEach((n, i) => { if (!n) return; (right ? ri : li)[i] = node.label.length; const s = ST[SK[i]];
       node.label.push(`${s.label} ${fmt(n)}`); node.color.push(s.color); node.x.push(right ? 0.999 : 0.001);
       node.y.push(Math.min(0.999, Math.max(0.001, (cum + n / 2) / N * room + seen * pad))); cum += n; seen++;
-      node.customdata.push(`${plural(n, 'promise')} ${right ? (now ? 'now' : 'then') : 'first recorded as'} ${px(lower(s.label))}`); }); };
+      node.customdata.push(`${plural(n, 'promise')} ${right ? (now ? 'now' : 'then') : 'first given as'} ${px(lower(s.label))}`); }); };
   place(L, false); place(R, true);
   const lk = { source: [], target: [], value: [], customdata: [] }, rows = [];
   M.forEach((row, i) => row.forEach((n, j) => { if (!n) return; lk.source.push(li[i]); lk.target.push(ri[j]); lk.value.push(n);
-    lk.customdata.push(i === j ? `${plural(n, 'promise')} first recorded as ${lower(ST[SK[i]].label)} and ${now ? 'still so' : 'still so then'}` : `${plural(n, 'promise')} first recorded as ${lower(ST[SK[i]].label)}, ${now ? 'now' : 'by then'} ${lower(ST[SK[j]].label)}`);
+    lk.customdata.push(i === j ? `${plural(n, 'promise')} first given as ${lower(ST[SK[i]].label)} and ${now ? 'still so' : 'still so then'}` : `${plural(n, 'promise')} first given as ${lower(ST[SK[i]].label)}, ${now ? 'now' : 'by then'} ${lower(ST[SK[j]].label)}`);
     rows.push([ST[SK[i]].label, ST[SK[j]].label, n]); }));
   plot('pSankey', [{ type: 'sankey', arrangement: 'fixed', valueformat: ',d',
     node: { ...node, pad: GAP, thickness: 16, line: { width: 0 }, hovertemplate: '%{customdata}<extra></extra>' },
@@ -296,18 +302,19 @@ function pSankey() {
   twin('pSankey', ['First status', now ? 'Status now' : 'Status in ' + monthName(P.m), 'Promises'], rows, [false, false, true]);
   const moves = v.R.flatMap(p => p._moves.filter(x => x.m <= P.m)), moved = new Set(moves.map(x => x.p)).size, byAI = moves.filter(x => x.b.by === 'ai').length, rest = moves.filter(x => x.b.by === 'tracker').length, back = moves.length - byAI - rest;
   let best = null; M.forEach((row, i) => row.forEach((n, j) => { if (i !== j && n && (!best || n > best[0])) best = [n, i, j]; }));
-  say('pSankey', `${fmt(moved)} of ${plural(N, 'promise')} in view (${pct(moved, N) || '0%'}) ${moved === 1 ? 'has' : 'have'} changed status at least once since ${N === 1 ? 'it was' : 'they were'} first recorded.${moves.length ? ` Of the ${plural(moves.length, 'change')}, ${fmt(byAI)} ${byAI === 1 ? 'is an AI assessment' : 'are AI assessments'} and ${fmt(rest)} ${rest === 1 ? 'is a rating by a named tracker' : 'are ratings by named trackers'}${back ? `; ${fmt(back)} went back to awaiting assessment` : ''}.` : ''}${best ? ` The commonest path is from ${lower(ST[SK[best[1]]].label)} at first to ${lower(ST[SK[best[2]]].label)} ${now ? 'now' : 'in ' + monthName(P.m)}: ${plural(best[0], 'promise')}.` : ''}`);
+  say('pSankey', `${fmt(moved)} of ${plural(N, 'promise')} in view (${pct(moved, N) || '0%'}) ${moved === 1 ? 'has' : 'have'} changed status since ${N === 1 ? 'it was' : 'they were'} first given one.${moves.length ? ` Of the ${plural(moves.length, 'change')}, ${fmt(byAI)} ${byAI === 1 ? 'is an AI assessment' : 'are AI assessments'} and ${fmt(rest)} ${rest === 1 ? 'is a rating by a named tracker' : 'are ratings by named trackers'}${back ? `; ${fmt(back)} went back to awaiting assessment` : ''}.` : ''}${best ? ` The commonest path is from ${lower(ST[SK[best[1]]].label)} at first to ${lower(ST[SK[best[2]]].label)} ${now ? 'now' : 'in ' + monthName(P.m)}: ${plural(best[0], 'promise')}.` : ''}`);
 }
 function pChanges() {
   const v = view(), all = [];
-  for (const p of v.R) for (const x of p._moves) if (x.m <= P.m && x.date) all.push(x);
-  if (!all.length) return blank('changes', !v.R.length ? nonePromises() : 'No change of status has been recorded for the promises in view.');
-  all.sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
+  for (const p of v.R) p._ev.forEach((e, i) => { const a = i ? p._ev[i - 1] : null; if (e.by !== 'none' && isM(e.date) && mi(e.date) <= P.m && (!a || a.status !== e.status || a.by !== e.by)) all.push({ p, date: e.date, a, b: e }); });
+  if (!all.length) return blank('changes', !v.R.length ? nonePromises() : cutAt() != null ? `None of the promises in view had been given a status by ${monthName(P.m)}.` : 'None of the promises in view has been given a status yet.');
+  /* Newest first; on one day, the promise made last. */
+  all.sort((a, b) => a.date !== b.date ? (a.date < b.date ? 1 : -1) : String(b.p.made_on || '').localeCompare(String(a.p.made_on || '')) || String(a.p.title || '').localeCompare(String(b.p.title || '')));
   /* A tracker's rating is shown in the tracker's words; an AI assessment is shown on the common scale with its label. */
   const cell = (e, p) => e.by === 'ai' ? chip('status', e.status) + ' ' + PL.aiTag(e === p._ev[p._ev.length - 1] ? p.ai : null) : e.by === 'none' ? chip('status', 'not-rated', 'Awaiting assessment') : chip('status', e.status, e.label || ST[e.status].label);
-  fill('changes', `<div class="scroll"><table class="changes"><thead><tr><th>Date</th><th>Promise</th><th>From</th><th>To</th><th>Source</th></tr></thead><tbody>${all.slice(0, 12).map(x => `<tr><td class="d">${esc(day(x.date))}</td>
+  fill('changes', `<div class="scroll"><table class="changes"><thead><tr><th>Date</th><th>Promise</th><th>Before</th><th>Status</th><th>Source</th></tr></thead><tbody>${all.slice(0, 12).map(x => `<tr><td class="d">${esc(day(x.date))}</td>
     <td><button type="button" class="linkish" data-open data-id="${esc(x.p.id)}">${esc(short(x.p.title || 'Untitled promise', 110))}</button><small>${esc(x.p.government || x.p.tracker || '')}</small></td>
-    <td>${cell(x.a, x.p)}</td><td>${cell(x.b, x.p)}</td>
+    <td>${x.a ? cell(x.a, x.p) : '<span class="src">First status</span>'}</td><td>${cell(x.b, x.p)}</td>
     <td>${x.b.by === 'tracker' ? link(x.b.url || x.p.url, x.p.tracker || PL.host(x.b.url || x.p.url) || 'Source') : link(x.p.source_made || x.p.url, 'Where it was promised')}</td></tr>`).join('')}</tbody></table></div>`);
 }
 

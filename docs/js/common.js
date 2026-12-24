@@ -105,7 +105,8 @@ window.PL = (() => {
     hoverlabel: { bgcolor: '#11162c', bordercolor: 'rgba(160,175,255,.3)', font: { family: FONT, color: '#e4e8ff', size: 13 } },
     legend: { orientation: 'h', x: 0, y: 1.02, yanchor: 'bottom', font: { color: '#c3c9e6' } }, barcornerradius: 4, ...x });
   const AX = (x = {}) => ({ gridcolor: '#171d36', linecolor: '#2f3759', zerolinecolor: '#2f3759', automargin: true, ...x });
-  const CFG = { responsive: true, displaylogo: false, topojsonURL: new URL('topojson/', location.href).href, modeBarButtonsToRemove: ['lasso2d', 'select2d', 'autoScale2d', 'toImage'] };
+  const CFG = { responsive: true, displaylogo: false, topojsonURL: new URL('topojson/', location.href).href, modeBarButtonsToRemove: ['lasso2d', 'select2d', 'autoScale2d', 'toImage'],
+    displayModeBar: matchMedia('(max-width:640px)').matches ? false : 'hover' };      /* on a phone there is no hover: the toolbar would always sit on the legend */
   /* A dashed reference line (a target or a limit) with its name and number at the end. */
   const refline = (y, text) => ({ shape: { type: 'line', xref: 'paper', x0: 0, x1: 1, yref: 'y', y0: y, y1: y, line: { color: '#969fc4', width: 1.5, dash: '6px,4px' } },
     note: { xref: 'paper', x: 1, xanchor: 'right', yref: 'y', y, yanchor: 'bottom', text, showarrow: false, font: { color: '#c3c9e6', size: 12 } } });
