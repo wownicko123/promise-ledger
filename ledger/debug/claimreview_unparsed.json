@@ -1,20 +1,20 @@
 {
  "about": "Records the fact-check pipeline could not read, shortened, with what each channel saw. Written by pipeline/factchecks.py for debugging. Nothing on the site reads this file.",
  "datacommons-feed": {
-  "ran": "2026-12-24T18:18:57Z",
+  "ran": "2026-12-24T19:12:18Z",
   "seen": {
    "records": 3987,
    "warning": "",
    "source": {
     "url": "https://storage.googleapis.com/datacommons-feeds/factcheck/latest/data.json",
-    "bytes": 209561679,
-    "last_modified": "Thu, 24 Dec 2026 18:10:27 GMT"
+    "bytes": 242983582,
+    "last_modified": "Thu, 24 Dec 2026 19:10:51 GMT"
    },
-   "read_seconds": 12.6,
-   "entries": 94722,
-   "reviews": 107615,
+   "read_seconds": 19.0,
+   "entries": 143514,
+   "reviews": 156407,
    "skipped": {
-    "site is not in checkers.yml": 96959,
+    "site is not in checkers.yml": 145751,
     "not a ClaimReview (other @type, no claimReviewed)": 6544,
     "Spanish translation of an English check": 108,
     "feed entry has no item (null)": 15,
@@ -84,6 +84,7 @@
     "ACCURATE: Data from annual reports from the…": 1
    },
    "unlisted_sites": {
+    "ferferdok.in": 48798,
     "factly.in": 12560,
     "politifact.com": 8165,
     "dpa-factchecking.com": 5534,
@@ -94,13 +95,12 @@
     "en.youturn.in": 3118,
     "factnameh.com": 3038,
     "factcrescendo.com": 3025,
-    "srilanka.factcrescendo.com": 2936,
-    "pesacheck.org": 2883
+    "srilanka.factcrescendo.com": 2936
    },
    "oddities": {
-    "review has no datePublished; the feed entry has dateCreated (not used)": 10833,
+    "review has no datePublished; the feed entry has dateCreated (not used)": 52338,
+    "no reviewRating": 49423,
     "review date missing: month taken from the address": 1610,
-    "no reviewRating": 631,
     "rating given only as a number: no label kept": 541,
     "review date missing: day taken from the address": 392,
     "reviewRating has no label": 147,
@@ -111,37 +111,37 @@
    "top_keys": {
     "@context": "text 'http://schema.org'",
     "@type": "text 'DataFeed'",
-    "dataFeedElement": "list of 94722",
-    "dateModified": "text '2026-12-24T18:10:14.094942551+00:00'",
+    "dataFeedElement": "list of 143514",
+    "dateModified": "text '2026-12-24T19:10:22.775014364+00:00'",
     "name": "text ''"
    },
    "element_keys": {
-    "@type": 94722,
-    "item": 94722,
-    "url": 94722,
-    "dateCreated": 86137,
-    "dateModified": 8585
+    "@type": 143514,
+    "item": 143514,
+    "url": 143514,
+    "dateCreated": 127642,
+    "dateModified": 15872
    },
    "item_shapes": {
-    "list of 1": 86207,
+    "list of 1": 134999,
     "list of 2": 7131,
     "list of 4 or more": 889,
     "list of 3": 480,
     "null": 15
    },
    "review_types": {
-    "ClaimReview": 101071,
+    "ClaimReview": 149863,
     "MediaReview": 6544
    },
    "key_paths": {
-    "@context:text": 107615,
-    "@type:text": 107615,
-    "author.@type:text": 107614,
-    "author.url:text": 107614,
-    "url:text": 107614,
-    "sdPublisher.@type:text": 107595,
-    "sdPublisher.name:text": 107595,
-    "sdPublisher.url:text": 107595,
+    "@context:text": 156407,
+    "@type:text": 156407,
+    "author.@type:text": 156406,
+    "author.url:text": 156406,
+    "url:text": 156406,
+    "sdPublisher.@type:text": 156387,
+    "sdPublisher.name:text": 156387,
+    "sdPublisher.url:text": 156387,
     "author.name:text": 105848,
     "itemReviewed.@type:text": 102318,
     "reviewRating.@type:text": 100440,

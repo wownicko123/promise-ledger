@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T18:40:37Z",
+ "generated": "2026-12-24T19:26:24Z",
  "sources": {
   "Interview transcripts": {
    "ok": true,
@@ -34,8 +34,8 @@
   },
   "Search index (claim matcher)": {
    "ok": true,
-   "ran": "2026-12-24T18:19:54Z",
-   "last_success": "2026-12-24T18:19:54Z",
+   "ran": "2026-12-24T19:13:14Z",
+   "last_success": "2026-12-24T19:13:14Z",
    "error": "",
    "records": 1967,
    "new": 0,
@@ -47,8 +47,8 @@
   },
   "corrections: House of Commons Hansard": {
    "ok": true,
-   "ran": "2026-12-24T18:19:52Z",
-   "last_success": "2026-12-24T18:19:52Z",
+   "ran": "2026-12-24T19:13:12Z",
+   "last_success": "2026-12-24T19:13:12Z",
    "error": "",
    "records": 1123,
    "new": 0,
@@ -122,8 +122,8 @@
   },
   "fact-checks: Data Commons feed": {
    "ok": true,
-   "ran": "2026-12-24T18:18:42Z",
-   "last_success": "2026-12-24T18:18:42Z",
+   "ran": "2026-12-24T19:11:54Z",
+   "last_success": "2026-12-24T19:11:54Z",
    "error": "",
    "fetched": 1967,
    "new": 0,
@@ -136,14 +136,14 @@
    "warning": "",
    "source": {
     "url": "https://storage.googleapis.com/datacommons-feeds/factcheck/latest/data.json",
-    "bytes": 209561679,
-    "last_modified": "Thu, 24 Dec 2026 18:10:27 GMT"
+    "bytes": 242983582,
+    "last_modified": "Thu, 24 Dec 2026 19:10:51 GMT"
    },
-   "read_seconds": 12.6,
-   "entries": 94722,
-   "reviews": 107615,
+   "read_seconds": 19.0,
+   "entries": 143514,
+   "reviews": 156407,
    "skipped": {
-    "site is not in checkers.yml": 96959,
+    "site is not in checkers.yml": 145751,
     "not a ClaimReview (other @type, no claimReviewed)": 6544,
     "Spanish translation of an English check": 108,
     "feed entry has no item (null)": 15,
@@ -212,6 +212,7 @@
     "ACCURATE: Data from annual reports from the…": 1
    },
    "unlisted_sites": {
+    "ferferdok.in": 48798,
     "factly.in": 12560,
     "politifact.com": 8165,
     "dpa-factchecking.com": 5534,
@@ -222,13 +223,12 @@
     "en.youturn.in": 3118,
     "factnameh.com": 3038,
     "factcrescendo.com": 3025,
-    "srilanka.factcrescendo.com": 2936,
-    "pesacheck.org": 2883
+    "srilanka.factcrescendo.com": 2936
    },
    "oddities": {
-    "review has no datePublished; the feed entry has dateCreated (not used)": 10833,
+    "review has no datePublished; the feed entry has dateCreated (not used)": 52338,
+    "no reviewRating": 49423,
     "review date missing: month taken from the address": 1610,
-    "no reviewRating": 631,
     "rating given only as a number: no label kept": 541,
     "review date missing: day taken from the address": 392,
     "reviewRating has no label": 147,
@@ -239,37 +239,37 @@
    "top_keys": {
     "@context": "text 'http://schema.org'",
     "@type": "text 'DataFeed'",
-    "dataFeedElement": "list of 94722",
-    "dateModified": "text '2026-12-24T18:10:14.094942551+00:00'",
+    "dataFeedElement": "list of 143514",
+    "dateModified": "text '2026-12-24T19:10:22.775014364+00:00'",
     "name": "text ''"
    },
    "element_keys": {
-    "@type": 94722,
-    "item": 94722,
-    "url": 94722,
-    "dateCreated": 86137,
-    "dateModified": 8585
+    "@type": 143514,
+    "item": 143514,
+    "url": 143514,
+    "dateCreated": 127642,
+    "dateModified": 15872
    },
    "item_shapes": {
-    "list of 1": 86207,
+    "list of 1": 134999,
     "list of 2": 7131,
     "list of 4 or more": 889,
     "list of 3": 480,
     "null": 15
    },
    "review_types": {
-    "ClaimReview": 101071,
+    "ClaimReview": 149863,
     "MediaReview": 6544
    },
    "key_paths": {
-    "@context:text": 107615,
-    "@type:text": 107615,
-    "author.@type:text": 107614,
-    "author.url:text": 107614,
-    "url:text": 107614,
-    "sdPublisher.@type:text": 107595,
-    "sdPublisher.name:text": 107595,
-    "sdPublisher.url:text": 107595,
+    "@context:text": 156407,
+    "@type:text": 156407,
+    "author.@type:text": 156406,
+    "author.url:text": 156406,
+    "url:text": 156406,
+    "sdPublisher.@type:text": 156387,
+    "sdPublisher.name:text": 156387,
+    "sdPublisher.url:text": 156387,
     "author.name:text": 105848,
     "itemReviewed.@type:text": 102318,
     "reviewRating.@type:text": 100440,
@@ -308,7 +308,7 @@
   },
   "fact-checks: Google API": {
    "ok": false,
-   "ran": "2026-12-24T18:18:57Z",
+   "ran": "2026-12-24T19:12:19Z",
    "error": "skipped: no key",
    "skipped": true
   },
@@ -456,8 +456,8 @@
   },
   "official statistics": {
    "ok": true,
-   "ran": "2026-12-24T18:18:57Z",
-   "last_success": "2026-12-24T18:18:57Z",
+   "ran": "2026-12-24T19:12:19Z",
+   "last_success": "2026-12-24T19:12:19Z",
    "error": "",
    "series": 69,
    "stored": 69,
@@ -476,8 +476,8 @@
   },
   "promise register": {
    "ok": true,
-   "ran": "2026-12-24T18:19:53Z",
-   "last_success": "2026-12-24T18:19:53Z",
+   "ran": "2026-12-24T19:13:14Z",
+   "last_success": "2026-12-24T19:13:14Z",
    "error": "",
    "fetched": 27,
    "new": 0,
@@ -504,52 +504,52 @@
    ]
   },
   "reaction: Bluesky": {
-   "ok": false,
-   "ran": "2026-12-24T18:19:56Z",
-   "last_success": "2026-12-24T13:12:41Z",
-   "error": "SourceFailed: request budget of 800 used up; 200 of 218 name-days stored, 18 left as gaps",
+   "ok": true,
+   "ran": "2026-12-24T19:13:16Z",
+   "last_success": "2026-12-24T19:13:16Z",
+   "error": "",
    "skipped": false,
-   "names": 200,
+   "names": 180,
    "days": [
     "2026-12-23"
    ],
-   "name_days_stored": 182,
-   "gaps": 18,
-   "requests": 800,
-   "classified": 6107,
-   "hits_reported": 26604,
+   "name_days_stored": 180,
+   "gaps": 0,
+   "requests": 720,
+   "classified": 3330,
+   "hits_reported": 9284,
    "signed_in": "no",
-   "stopped": "request budget of 800 used up",
+   "stopped": "",
    "http": {
-    "200": 800
+    "200": 720
    },
    "counts": {
-    "missing_text": 106,
-    "not_sampled": 139,
-    "posts_received": 9980,
-    "skipped_duplicate_text": 1098,
-    "skipped_opted_out": 1659,
-    "skipped_same_author": 871
+    "missing_text": 72,
+    "not_sampled": 60,
+    "posts_received": 5154,
+    "skipped_duplicate_text": 484,
+    "skipped_opted_out": 876,
+    "skipped_same_author": 332
    },
-   "interview_days_due": 18,
-   "interview_days_stored": 18
+   "interview_days_due": 0,
+   "interview_days_stored": 0
   },
   "reaction: Wikipedia pageviews": {
    "ok": true,
-   "ran": "2026-12-24T18:33:33Z",
-   "last_success": "2026-12-24T18:33:33Z",
+   "ran": "2026-12-24T19:25:17Z",
+   "last_success": "2026-12-24T19:25:17Z",
    "error": "",
    "skipped": false,
-   "names": 200,
+   "names": 180,
    "no_article_title_on_record": 47,
-   "asked": 153,
-   "with_data": 153,
+   "asked": 133,
+   "with_data": 133,
    "not_found": 0,
-   "days_received": 4590,
-   "requests": 154,
+   "days_received": 3990,
+   "requests": 134,
    "stopped": "",
    "http": {
-    "200": 154
+    "200": 134
    },
    "counts": {},
    "contact_in_user_agent": false,
@@ -558,14 +558,14 @@
   },
   "reaction: YouTube comments": {
    "ok": false,
-   "ran": "2026-12-24T18:33:33Z",
+   "ran": "2026-12-24T19:25:17Z",
    "error": "no YOUTUBE_API_KEY is set",
    "skipped": true
   },
   "reaction: tone model": {
    "ok": true,
-   "ran": "2026-12-24T18:19:54Z",
-   "last_success": "2026-12-24T18:19:54Z",
+   "ran": "2026-12-24T19:13:15Z",
+   "last_success": "2026-12-24T19:13:15Z",
    "error": "",
    "skipped": false,
    "fake": false,
@@ -587,14 +587,14 @@
   },
   "reaction: totals file": {
    "ok": true,
-   "ran": "2026-12-24T18:34:50Z",
-   "last_success": "2026-12-24T18:34:50Z",
+   "ran": "2026-12-24T19:26:24Z",
+   "last_success": "2026-12-24T19:26:24Z",
    "error": "",
    "skipped": false,
    "people": 202,
    "interviews": 9,
    "attention": 155,
-   "labelled_this_run": 6107,
+   "labelled_this_run": 3330,
    "label_cap": 40000,
    "rules_applied": {
     "thin_days_not_stored_by_tone": 74,
@@ -602,20 +602,18 @@
     "entries": 211
    },
    "who": {
-    "tracked": 200,
+    "tracked": 180,
     "by_reason": {
      "office": 3,
-     "most-linked": 197
+     "most-linked": 177
     },
     "left_out": {
      "name made of common words": 3,
-     "over the limit on names": 38
+     "over the limit on names": 58
     },
     "not_matched": []
    },
-   "notes": [
-    "37 series started again because the search phrase changed"
-   ]
+   "notes": []
   }
  }
 }
