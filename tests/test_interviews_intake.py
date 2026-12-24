@@ -275,6 +275,35 @@ def repo(tmp_path, monkeypatch):
     return Repo
 
 
+def test_candidates_are_looked_up_again_when_more_fact_checks_are_held_until_the_session_is_checked(repo, monkeypatch):
+    """The first live run (24 December 2026) prepared eight sessions before there was a search index: their candidates have to come later."""
+    folder = repo.ledger / "search"
+    hidden = repo.ledger / "hidden"
+    folder.rename(hidden)
+    info = repo.run(repo.entry())
+    assert info["prepared"] == 1 and info["problems"] == [interviews.NO_INDEX]
+    work, script = repo.files("https://invented.example/interview-1")
+    assert all(st["candidates"] == [] for st in work["statements"]) and work["source"]["fact_checks"] == 0
+    assert repo.run(repo.entry())["unchanged"] == 1 and repo.files("https://invented.example/interview-1")[0] == work          # still no index: nothing changes
+
+    hidden.rename(folder)
+    info = repo.run(repo.entry())
+    assert (info["unchanged"], info["looked_again"], info["problems"]) == (1, 1, [])
+    again, same_script = repo.files("https://invented.example/interview-1")
+    st = next(s for s in again["statements"] if "4.2 per cent" in s["text"])
+    assert st["candidates"][0]["rating"] == "false" and again["source"]["fact_checks"] == 2
+    assert again["digest"] == work["digest"] and same_script == script                                                          # the statements are the same
+    assert "looked_again" not in repo.run(repo.entry())                                                                         # as many as last time
+
+    ledger_store.upsert_claims([schema.claim(text="Invented schools got 500 new invented teachers", speaker="Invented Other", rating_label="False", checker="Invented Checker",
+                                             url="https://checker.invented.example/3", reviewed_on="2026-12-01", country="UK")], via="test", root=repo.ledger, complete=False)
+    embed.build_index(repo.ledger)
+    common.write_json(repo.ledger / "interviews" / f"{again['id']}.json", {"id": again["id"]})                                  # it has been checked: left as it is
+    assert "looked_again" not in repo.run(repo.entry())
+    (repo.ledger / "interviews" / f"{again['id']}.json").unlink()
+    assert repo.run(repo.entry())["looked_again"] == 1 and repo.files("https://invented.example/interview-1")[0]["source"]["fact_checks"] == 3
+
+
 def test_prepare_writes_the_work_file_and_the_transcript(repo):
     info = repo.run(repo.entry())
     assert info["prepared"] == 1 and info["needs_transcript"] == info["refused"] == info["problems"] == []

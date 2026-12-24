@@ -1444,6 +1444,43 @@ def forget(ledger: Path, iid: str) -> str:
     return " What an earlier run had prepared was removed." if old else ""
 
 
+NO_INDEX = "no search index yet: statements were prepared without candidate fact-checks"
+
+
+def fact_checks_held(ledger: Path) -> int:
+    """How many fact-checks the search index holds: what candidates are looked up among. 0 when there is no index yet."""
+    years = (read_json(Path(ledger) / "search" / "index.json") or {}).get("years")
+    return sum(y["n"] for y in years or [] if isinstance(y, dict) and isinstance(y.get("n"), int))
+
+
+def look_up(ledger: Path, texts: list[str], k: int, floor: float, info: dict) -> list[list[dict]]:
+    """The stored fact-checks closest in wording to each text, or none at all while there is no search index."""
+    if not (ledger / "search" / "index.json").exists():
+        if NO_INDEX not in info["problems"]:
+            info["problems"].append(NO_INDEX)
+        return [[] for _ in texts]
+    import match                                       # numpy and the model are only needed from here on
+    return match.candidates(texts, k=k, floor=floor, ledger=ledger)
+
+
+def look_again(ledger: Path, work_path: Path, k: int, floor: float, info: dict) -> None:
+    """Fact-checks are often published days after an interview: until it has been checked, its candidates are looked up again whenever more are held."""
+    work = read_json(work_path) or {}
+    held = fact_checks_held(ledger)
+    if not work.get("statements") or not held or held == (work.get("source") or {}).get("fact_checks") or (ledger / "interviews" / work_path.name).exists():
+        return
+    try:
+        found = look_up(ledger, [s["text"] for s in work["statements"]], k, floor, info)
+    except Exception as err:  # noqa: BLE001 - the candidates it has still stand; try again next run
+        info["problems"].append(f"{work.get('title', '')} ({work_path.stem}): similar fact-checks could not be looked up again ({type(err).__name__}: {str(err)[:120]})")
+        return
+    for st, cands in zip(work["statements"], found):
+        st["candidates"] = cands
+    work["source"]["fact_checks"] = held
+    write_json(work_path, work)
+    info["looked_again"] = info.get("looked_again", 0) + 1
+
+
 def prepare(ledger: Path = common.LEDGER, queue: Path | None = None, config: Path = common.CONFIG, http=None) -> dict:
     ledger = Path(ledger)
     queue = Path(queue) if queue else common.CONFIG / "interviews.yml"
@@ -1472,6 +1509,7 @@ def prepare(ledger: Path = common.LEDGER, queue: Path | None = None, config: Pat
         # A page already fetched is not fetched again every day; a file in the repository is cheap to re-read.
         if old.get("entry") == entry_sha and is_address(str(e.get("transcript") or "")):
             info["unchanged"] += 1
+            look_again(ledger, work_path, k, floor, info)
             continue
 
         people = people or People(ledger)
@@ -1497,8 +1535,9 @@ def prepare(ledger: Path = common.LEDGER, queue: Path | None = None, config: Pat
                                    + (f" Note: {checked.note}." if checked.note else "") + forget(ledger, iid))
             continue
         raw_sha = hashlib.sha1(raw.encode("utf-8")).hexdigest()
-        if old == {"entry": entry_sha, "transcript": raw_sha}:
+        if (old.get("entry"), old.get("transcript")) == (entry_sha, raw_sha):
             info["unchanged"] += 1
+            look_again(ledger, work_path, k, floor, info)
             continue
         statements = statements_from(checked.turns)
 
@@ -1507,13 +1546,7 @@ def prepare(ledger: Path = common.LEDGER, queue: Path | None = None, config: Pat
             country = found.pop() if len(found) == 1 else ""
         series = figures.load_series(ledger) if series is None else series
         try:
-            if (ledger / "search" / "index.json").exists():
-                import match                           # numpy and the model are only needed from here on
-                cands = match.candidates([s["text"] for s in statements], k=k, floor=floor, ledger=ledger)
-            else:
-                cands = [[] for _ in statements]
-                if "no search index yet: statements were prepared without candidate fact-checks" not in info["problems"]:
-                    info["problems"].append("no search index yet: statements were prepared without candidate fact-checks")
+            cands = look_up(ledger, [s["text"] for s in statements], k, floor, info)
         except Exception as err:  # noqa: BLE001 - try again next run rather than queue an interview with no candidates
             info["problems"].append(f"{name} ({iid}): similar fact-checks could not be looked up ({type(err).__name__}: {str(err)[:120]})")
             continue
@@ -1526,7 +1559,7 @@ def prepare(ledger: Path = common.LEDGER, queue: Path | None = None, config: Pat
         digest = _sha([[s["i"], s["speaker"], s["text"]] for s in statements])
         work = {"id": iid, "title": clean(e["title"], 220), "date": date, "outlet": clean(e["outlet"], 120), "source_url": e["url"],
                 "licence": e["licence"], "country": country, "digest": digest, "order": place,
-                "source": {"entry": entry_sha, "transcript": raw_sha},
+                "source": {"entry": entry_sha, "transcript": raw_sha, "fact_checks": fact_checks_held(ledger)},
                 "speakers": [{"name": s, "person_id": ids[s]} for s in speakers], "statements": statements}
         write_json(ledger / "transcripts" / f"{iid}.json", {"id": iid, "digest": digest, "source_url": e["url"],
                                                               "licence": e["licence"], "statements": bare})
