@@ -585,6 +585,9 @@ def check_data(t: Checks, root: Path, strict: bool) -> None:
                 continue
             t.test(k_keys, "aliases" not in p, where, "aliases must not be published")
             t.test(k_person, p["id"] in person_ids and index_row[p["id"]][11] == m[1], where, "not in people/index.json under this shard")
+            if p.get("also"):              # links to another record of what is probably the same person
+                t.test(k_person, isinstance(p["also"], list) and all(isinstance(a, dict) and a.get("id") in person_ids and a["id"] != p["id"] for a in p["also"]),
+                       where, "`also` names someone who is not in people/index.json, or the person themselves")
             t.test(k_scale, p.get("country") in schema.COUNTRIES and p.get("level") in schema.LEVELS, where,
                    f"country {p.get('country')!r} / level {p.get('level')!r}")
             rating_keys((p.get("claims") or {}).get("ratings"), where)

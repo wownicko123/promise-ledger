@@ -21,6 +21,7 @@ Three promises this step keeps:
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import re
 import sys
@@ -38,7 +39,7 @@ import common  # noqa: E402
 import corrections  # noqa: E402
 import ledger as ledger_store  # noqa: E402
 import schema  # noqa: E402
-from common import clean, iso_date, now_iso, read_json, read_jsonl, write_json  # noqa: E402
+from common import clean, gen_suffix, iso_date, name_key, now_iso, read_json, read_jsonl, write_json  # noqa: E402
 from link import Linker  # noqa: E402
 
 # ---------------------------------------------------------------- fixed facts
@@ -575,7 +576,71 @@ class Build:
         return [p["id"], p.get("name", ""), p.get("country", ""), p.get("level", ""), p.get("body", ""), p.get("party", ""),
                 p.get("area", ""), p.get("district", ""), 1 if p.get("current") else 0, c["n"], pr["n"], self.shard_of[p["id"]]]
 
+    def _also_listed(self) -> dict[str, list[dict]]:
+        """People the roster lists twice because they moved from one office to another (a congressman who became governor).
+
+        The sources keep federal and state office-holders apart, so one person can have two records. They are not
+        merged, because the same name, state and party can also be a father and son or two strangers. A link from one
+        page to the other is given only when the terms do not overlap and one follows the other closely.
+        """
+        # by every form of the name the roster records: "Kristi L. Noem" is also "Kristi Noem"
+        groups: dict[tuple, dict[str, dict]] = defaultdict(dict)
+        for p in self.people:
+            for n in [p.get("name", "")] + list(p.get("aliases") or []):
+                key = name_key(n)
+                if len(key.split()) >= 2 and len(key.split()[0]) > 1:        # "D. Linthicum" is both a husband and a wife
+                    groups[(p.get("country"), key, gen_suffix(n))][p["id"]] = p
+
+        def widely_known(p):
+            return p.get("level") == "national" or p.get("body") == "Governor"
+
+        def terms(p):
+            return [(r.get("start") or "0000-00-00", r.get("end") or "9999-99-99") for r in p.get("roles") or []]
+
+        def day(s):
+            try:
+                return dt.date.fromisoformat(s)
+            except ValueError:
+                return dt.date.min if s < "1900" else dt.date.max
+
+        def follows(a, b):
+            """Every pair of terms apart (62 days of overlap allowed for a handover), and the nearest two at most two years apart."""
+            gaps = []
+            for s1, e1 in terms(a):
+                for s2, e2 in terms(b):
+                    first, second = ((s1, e1), (s2, e2)) if (e1, s1) <= (e2, s2) else ((s2, e2), (s1, e1))
+                    end, start = day(first[1]), day(second[0])
+                    if start == dt.date.min or end == dt.date.max:
+                        return False                       # one term has no known limit: cannot tell them apart
+                    gaps.append((start - end).days)
+            return bool(gaps) and min(gaps) >= -62 and min(gaps) <= 731
+
+        def areas(p):
+            return {r.get("area") for r in p.get("roles") or [] if r.get("area")} | ({p["area"]} if p.get("area") else set())
+
+        out: dict[str, list[dict]] = defaultdict(list)
+        seen: set[tuple] = set()
+        for group in groups.values():
+            if len(group) < 2:
+                continue
+            for a in group.values():
+                for b in group.values():
+                    if a["id"] == b["id"] or (a["id"], b["id"]) in seen or not (areas(a) & areas(b)):
+                        continue
+                    if not (widely_known(a) or widely_known(b)):              # two state seats can be a father's and then his son's
+                        continue
+                    seen.add((a["id"], b["id"]))
+                    if a.get("party") and b.get("party") and a["party"] != b["party"]:
+                        continue
+                    if follows(a, b):
+                        last = max(b["roles"], key=lambda r: (r.get("end") or "9999", r.get("start") or ""))
+                        out[a["id"]].append({"id": b["id"], "body": b.get("body", ""), "area": b.get("area", ""), "area_name": b.get("area_name", ""),
+                                             "start": min((r.get("start") or "" for r in b["roles"]), default=""), "end": last.get("end") or "",
+                                             "current": bool(b.get("current"))})
+        return out
+
     def _people(self) -> None:
+        also = self._also_listed()
         blank = {"current": False, "roles": [], "links": [], "ids": {}}
         ordered = sorted(self.people, key=lambda p: (self.shard_of[p["id"]], (p.get("sort") or p.get("name") or "").casefold(), p["id"]))
         self.files["people/index.json"] = {"cols": PERSON_COLS, "rows": [self._row(p) for p in ordered]}
@@ -588,6 +653,8 @@ class Build:
             for k in sorted(p):                      # anything extra the roster carries, except the alias list
                 if k not in rec and k != "aliases":
                     rec[k] = p[k]
+            if also.get(p["id"]):
+                rec["also"] = sorted(also[p["id"]], key=lambda x: (x["start"], x["id"]))
             if self.corrections_of[p["id"]]:
                 rec["corrections"] = {"n": self.corrections_of[p["id"]]}
             by_shard[self.shard_of[p["id"]]].append(rec)

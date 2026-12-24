@@ -211,7 +211,9 @@ async function profile(id) {
   $('pcrumbs').hidden = false;
   $('pcrumbs').innerHTML = `<a href="people.html">People</a><span aria-hidden="true">›</span>${p.country ? `<a href="people.html?country=${encodeURIComponent(p.country)}">${esc(COUNTRY[p.country] || p.country)}</a><span aria-hidden="true">›</span>` : ''}<span aria-current="page">${esc(p.name)}</span>`;
   const gone = p.current ? '' : p.end ? `Left office on ${day(p.end)}` : 'No longer in office';
-  $('lede').innerHTML = `<span class="pline">${dot(pk)} ${esc(p.party_name || party(pk)[0])}</span> · ${esc(roleLine(p))}<br><span class="status">${p.current ? 'In office now' : esc(gone)}</span>${place ? ` · <a href="${place}">${esc(p.area_name || areaName(p.country, p.area))} on the Places page</a>` : ''}`;
+  $('lede').innerHTML = `<span class="pline">${dot(pk)} ${esc(p.party_name || party(pk)[0])}</span> · ${esc(roleLine(p))}<br><span class="status">${p.current ? 'In office now' : esc(gone)}</span>${place ? ` · <a href="${place}">${esc(p.area_name || areaName(p.country, p.area))} on the Places page</a>` : ''}`
+    /* The roster lists some people twice, once for each office. The pages point to each other; nothing is claimed beyond the name, the place and the dates. */
+    + ((Array.isArray(p.also) ? p.also : []).length ? `<br><span class="status">The roster also lists ${p.also.map(a => `<a href="people.html?id=${encodeURIComponent(a.id)}">${esc([p.name, a.body, a.area_name || a.area].filter(Boolean).join(', '))}${a.start || a.end ? `, ${esc(a.start ? a.start.slice(0, 4) : 'until')}${a.start ? ' to ' : ' '}${esc(a.current ? 'now' : a.end ? a.end.slice(0, 4) : 'date not recorded')}` : ''}</a>`).join(' and ')} (probably the same person: the sources keep each office apart)</span>` : '');
 
   /* on record */
   const roles = Array.isArray(p.roles) ? p.roles : [];

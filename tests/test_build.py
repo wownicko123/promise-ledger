@@ -682,3 +682,39 @@ def test_new_ledger_fields_pass_through_but_bookkeeping_does_not(tmp_path):
     for record in claims + b.files["promises.json"]["promises"]:
         assert not {"via", "last_seen", "retrieved"} & set(record)
     assert all("first_seen" not in c for c in claims) and all("first_seen" in p for p in b.files["promises.json"]["promises"])
+
+
+# ---------------------------------------------------------------- two records of one career point to each other
+
+def also_of(tmp_path, *people):
+    b = build_step.Build.__new__(build_step.Build)
+    b.people = list(people)
+    return {k: [x["id"] for x in v] for k, v in b._also_listed().items()}
+
+
+def test_two_offices_held_one_after_the_other_point_to_each_other(tmp_path):
+    house = sample.person("us:H1", "Robin L. Invented", "US House", area="TX", start="2013-01-03", end="2018-09-10", aliases=["Robin Invented"])
+    governor = sample.person("usst:g1", "Robin Invented", "Governor", level="state", area="TX", start="2019-01-08")
+    assert also_of(tmp_path, house, governor) == {"us:H1": ["usst:g1"], "usst:g1": ["us:H1"]}
+
+
+def test_people_who_only_share_a_name_are_not_joined(tmp_path):
+    p = sample.person
+    father = p("us:S1", "Bo Invented", "US Senate", area="TX", start="2006-01-18", end="2024-08-20")
+    son = p("us:H2", "Bo Invented", "US House", area="TX", start="2023-01-03")
+    assert also_of(tmp_path, father, son) == {}                                                          # terms overlap
+    speaker = p("us:H3", "Mel Invented", "US House", area="CA", start="2017-01-03")
+    namesake = p("usst:c3", "Mel Invented", "California Assembly", level="state", area="CA", start="2019-01-14")
+    assert also_of(tmp_path, speaker, namesake) == {}
+    much_later = p("usst:c4", "Mel Invented", "California Assembly", level="state", area="CA", start="2009-01-14", end="2012-01-01")
+    assert also_of(tmp_path, speaker, much_later) == {}                                                  # five years between them
+    other_party = p("usst:c5", "Mel Invented", "California Assembly", level="state", area="CA", party="D", start="2012-01-14", end="2016-12-01")
+    assert also_of(tmp_path, speaker, other_party) == {}
+    elsewhere = p("usst:t5", "Mel Invented", "Texas House", level="state", area="TX", start="2012-01-14", end="2016-12-01")
+    assert also_of(tmp_path, speaker, elsewhere) == {}
+    father_seat = p("usst:i1", "Earl Invented", "California Assembly", level="state", area="CA", start="2011-01-01", end="2016-01-01")
+    son_seat = p("usst:i2", "Earl Invented", "California Assembly", level="state", area="CA", start="2016-02-01")
+    assert also_of(tmp_path, father_seat, son_seat) == {}                                                # two state seats: could be father and son
+    d1 = p("us:H8", "Dana Invented", "US House", area="TX", start="2013-01-03", end="2017-01-03", aliases=["D. Invented"])
+    d2 = p("usst:t8", "Dennis Invented", "Texas House", level="state", area="TX", start="2017-02-01", aliases=["D. Invented"])
+    assert also_of(tmp_path, d1, d2) == {}                                                               # an initial is not a name

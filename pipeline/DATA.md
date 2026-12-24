@@ -131,6 +131,9 @@ Each shard is `{"shard": "us-federal", "people": [ … ]}` with full records:
 (it is no seat, and it is on no map) and every such role has a `title`: `Secretary of State`, `Acting Secretary of Labor`. No downloaded roster lists these offices, so they are kept by hand in
 `pipeline/config/cabinet.yml`, with the address each date was read on; those addresses are among the person's `links`. A Cabinet member who has also sat in Congress or been a governor or mayor has
 one record, under the id and in the shard they already had, with the Cabinet role added to it. `party` is empty when no source read states one.
+`also` (optional) points to another record that is probably the same person in an earlier or later office, because the sources keep federal and state office-holders apart:
+`[{"id": "usst:…", "body": "Governor", "area": "FL", "area_name": "Florida", "start": "2019-01-08", "end": "", "current": true}]`. It is given only when the name, the state and the party agree,
+the terms do not overlap, one follows the other within two years, and one of the two is a national office or a governorship. The records are never merged: father and son can share all of that.
 `people/records/<safe-id>.json` exists only for people with at least one linked claim or promise (`safe-id` is the id with `:` replaced by `-`):
 
 ```json

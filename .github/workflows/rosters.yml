@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["pipeline/people.py", "pipeline/places.py", ".github/workflows/rosters.yml"]
+    paths: ["pipeline/people.py", "pipeline/places.py", "pipeline/config/cabinet.yml", "pipeline/config/governors.yml", ".github/workflows/rosters.yml"]
 
 permissions:
   contents: write
