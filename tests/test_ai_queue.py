@@ -92,7 +92,8 @@ def test_who_gets_a_summary_and_what_the_item_holds(site):
     assert p["claims"][0]["date"] >= p["claims"][-1]["date"]
     assert set(p["claims"][0]) == {"date", "text", "rating", "rating_label", "checker", "speaker", "url"}
     assert p["counts"]["claims"]["by_rating"] == {"true": 11, "false": 33} and p["counts"]["claims"]["by_checker"] == {"Invented Checker": 44}
-    assert p["counts"]["promises"] == {"by_status": {"kept": 1}, "by_label": {"Kept": 1}, "by_tracker": {"Invented Tracker": 1}}
+    assert {k: v for k, v in p["counts"]["promises"].items() if k != "by_year"} == {"by_status": {"kept": 1}, "by_label": {"Kept": 1}, "by_tracker": {"Invented Tracker": 1}}
+    assert sum(p["counts"]["promises"]["by_year"].values()) == 1
     assert len(p["digest"]) == 40
     g = got[("government", "uk-invented")]
     assert g["name"] == "Invented 2024 to now" and g["basis"] == {"claims": 0, "promises": 5} and g["claims"] == []

@@ -346,8 +346,8 @@ def allowed_numbers(item: dict) -> set[float]:
 
     (a) counts the code can derive: the basis counts, how many records each checker, rating label,
         rating, status, tracker and year has, and any sum of those within one grouping;
-    (b) the year of every date in the records (not the day or the month: "17" and "25" must not
-        become available as counts because a record is dated the 17th);
+    (b) the year of every date in the records, those counted by year and not listed included (not the day or
+        the month: "17" and "25" must not become available as counts because a record is dated the 17th);
     (c) every figure written in a record's text or title, or in the item's own name.
     """
     claims = [c for c in item.get("claims") or [] if isinstance(c, dict)]
@@ -361,6 +361,8 @@ def allowed_numbers(item: dict) -> set[float]:
     if isinstance(counts, dict):                       # code-made counts over every record, when the queue supplied them
         for side in counts.values():
             groupings += [g for g in side.values() if isinstance(g, dict)] if isinstance(side, dict) else []
+            for y in (side.get("by_year") or {}) if isinstance(side, dict) else ():
+                nums |= _year(f"{y}-01-01")
     else:                                              # otherwise count the records the item lists
         groupings += _tally(claims, "rating", "rating_label", "checker", "date")
         groupings += _tally(promises, "status", "status_label", "tracker", "made_on")

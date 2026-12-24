@@ -554,6 +554,9 @@ def test_allowed_numbers_follow_the_three_part_rule():
     assert 17 not in allowed and 5 not in allowed and 6 not in allowed      # ...but not their days or months
     assert {1.5e9, 40000, 300, 2019, 2024} <= allowed  # (c) figures in the text, title and name
     assert 7 not in allowed and 1.5 not in allowed and 67 not in allowed
+    # with counts made by code, the years they are split by count too, whether or not a record of that year is listed
+    item["counts"] = {"claims": {"by_year": {"2017": 9, "2023": 3}}, "promises": {"by_year": {"2016": 2}}}
+    assert {2017, 2016, 9, 3, 12} <= ai_apply.allowed_numbers(item) and 2018 not in ai_apply.allowed_numbers(item)
 
 
 # ---------------------------------------------------------------- promises
