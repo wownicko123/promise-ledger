@@ -37,6 +37,19 @@ topics:
       - stock market
       - manufacturing
       - productivity
+      - trade
+      - bank
+      - banks
+      - bankruptcy
+      - factory
+      - factories
+      - auto plants
+      - car plants
+      - steel
+      - supply chain
+      - small business
+      - small businesses
+      - stock buybacks
 
   - name: Jobs and pay
     keywords:
@@ -61,6 +74,11 @@ topics:
       - trade unions
       - apprenticeship
       - apprenticeships
+      - union
+      - unions
+      - hiring
+      - layoffs
+      - overtime
 
   - name: Tax and spending
     keywords:
@@ -81,6 +99,14 @@ topics:
       - debt ceiling
       - borrowing
       - austerity
+      - irs
+      - debt
+      - deficits
+      - council tax
+      - tax break
+      - tax breaks
+      - government shutdown
+      - stimulus
 
   - name: Health
     keywords:
@@ -108,6 +134,50 @@ topics:
       - waiting list
       - waiting lists
       - social care
+      - vaccinate
+      - vaccinated
+      - jab
+      - jabs
+      - ventilator
+      - ventilators
+      - preexisting conditions
+      - pre-existing conditions
+      - mortality
+      - fatality rate
+      - fatality rates
+      - death rate
+      - cdc
+      - fda
+      - measles
+      - autism
+      - cancer
+      - medical
+      - medicine
+      - medicines
+      - drug prices
+      - prescription drug
+      - prescription drugs
+      - pharmaceutical
+      - hydroxychloroquine
+      - chloroquine
+      - ivermectin
+      - mask
+      - masks
+      - virus
+      - flu
+      - obesity
+      - patient
+      - patients
+      - disease
+      - diseases
+      - insulin
+      - lockdown
+      - lockdowns
+      - epidemic
+      - infections
+      - abortions
+      - contraception
+      - fluoride
 
   - name: Immigration and borders
     keywords:
@@ -131,6 +201,11 @@ topics:
       - small boats
       - citizenship
       - undocumented
+      - illegal aliens
+      - aliens
+      - sanctuary cities
+      - green card
+      - green cards
 
   - name: Crime and justice
     keywords:
@@ -159,6 +234,29 @@ topics:
       - sentencing
       - death penalty
       - law enforcement
+      - fbi
+      - justice department
+      - department of justice
+      - prosecutor
+      - prosecutors
+      - indictment
+      - indicted
+      - special counsel
+      - classified documents
+      - riot
+      - riots
+      - rioters
+      - looting
+      - gang
+      - gangs
+      - cop
+      - cops
+      - arrested
+      - arrests
+      - judge
+      - judges
+      - mass shooting
+      - mass shootings
 
   - name: Education
     keywords:
@@ -182,6 +280,11 @@ topics:
       - classroom
       - classrooms
       - curriculum
+      - head start
+      - critical race theory
+      - nursery
+      - childcare
+      - child care
 
   - name: Housing
     keywords:
@@ -233,6 +336,17 @@ topics:
       - wildfire
       - wildfires
       - flooding
+      - gasoline
+      - petrol
+      - oil prices
+      - pipeline
+      - paris agreement
+      - gas stoves
+      - electric vehicles
+      - electric cars
+      - windmill
+      - windmills
+      - drilling
 
   - name: Foreign affairs and defence
     keywords:
@@ -267,6 +381,33 @@ topics:
       - terrorism
       - terrorist
       - terrorists
+      - ukrainian
+      - ukrainians
+      - iranian
+      - chinese
+      - russian
+      - russians
+      - taliban
+      - hamas
+      - hostages
+      - missile
+      - missiles
+      - nuclear
+      - allies
+      - isis
+      - national guard
+      - soldier
+      - soldiers
+      - treaty
+      - ceasefire
+      - drone
+      - drones
+      - embassy
+      - venezuela
+      - cuba
+      - greenland
+      - panama canal
+      - bombing
 
   - name: Elections and democracy
     keywords:
@@ -293,6 +434,19 @@ topics:
       - impeachment
       - filibuster
       - campaign finance
+      - january 6
+      - january 6th
+      - jan 6
+      - capitol
+      - recount
+      - voting machines
+      - electors
+      - articles of impeachment
+      - whistleblower
+      - inauguration
+      - inspector general
+      - poll
+      - polls
 
   - name: Welfare and pensions
     keywords:

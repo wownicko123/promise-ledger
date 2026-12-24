@@ -77,7 +77,9 @@ tr[data-open]:hover td{background:rgba(125,146,255,.06)}
 /* promise against the numbers */
 .quote{margin:0;padding:10px 14px;border-left:2px solid var(--gold);background:rgba(217,178,95,.05);color:var(--ice);font-size:16px;max-width:54em}
 #pairfacts .src{font-size:14px;max-width:none}
-#pairgrid .card{gap:8px}
+/* outlines instead of a coloured backing, so an unfinished last row leaves no lighter block */
+#pairgrid{background:none;border:0}
+#pairgrid .card{gap:8px;outline:1px solid var(--line)}
 #pairgrid .card b{display:block;font-size:14px;line-height:1.35}
 #pairgrid .card span{font-size:13px;line-height:1.35}
 .spark{display:block;width:100%;height:46px;overflow:visible}

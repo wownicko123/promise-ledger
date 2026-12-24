@@ -423,11 +423,13 @@ function pPair() {
   twin('pPair', ['Period', obj(q.series).name || 'Official figure'], pts.map(p => [p.label, withUnit(p.v, u)]).reverse(), [false, true]);
   /* The key message states figures and nothing else. */
   const base = isM(q.baseline_date) ? pointAt(all, q.baseline_date) : null, made = !base && isM(q.date_made) ? pointAt(all, q.date_made) : null, latest = pts[pts.length - 1];
-  const due = /^\d{4}-\d{2}-\d{2}$/.test(q.deadline || '') ? pts.find(p => p.a <= q.deadline && q.deadline <= p.b) : null, s = [];
+  const isDay = /^\d{4}-\d{2}-\d{2}$/.test(q.deadline || ''), before = isDay ? pts.filter(p => p.b < q.deadline).pop() : null;
+  /* A daily or weekly series may have no figure for the day itself (a public holiday): then the last one before it, if it is no more than ten days old. */
+  const due = !isDay ? null : pts.find(p => p.a <= q.deadline && q.deadline <= p.b) || (before && before.a === before.b && pts[pts.length - 1].b > q.deadline && Date.parse(q.deadline) - Date.parse(before.b) <= 864e6 ? before : null), s = [];
   if (base) s.push(`The baseline figure was ${withUnit(base.v, u)} (${base.label})${isM(q.date_made) ? `; the promise was made on ${day(q.date_made)}` : ''}.`);
   else if (made) s.push(`Around the time the promise was made, on ${day(q.date_made)}, the figure was ${withUnit(made.v, u)} (${made.label}).`);
   if (q._tv != null) s.push(`The target is ${targetText(q)}${q.deadline ? ' by ' + day(q.deadline) : q.deadline_note ? ` (no date was given: ${q.deadline_note})` : ''}.`);
-  if (due && due !== latest) s.push(`The figure for ${due.label}, the period of the deadline, was ${withUnit(due.v, u)}.`);
+  if (due && due !== latest) s.push(`The figure for ${due.label}, ${due === before ? 'the last before the deadline' : 'the period of the deadline'}, was ${withUnit(due.v, u)}.`);
   s.push(latest ? `The latest figure${cutAt() == null ? '' : ' in ' + monthName(P.m)} is ${withUnit(latest.v, u)} (${latest.label}).` : `No figure had been published by ${monthName(P.m)}.`);
   say('pPair', s.join(' '));
   const sr = obj(q.series);
