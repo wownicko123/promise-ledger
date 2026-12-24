@@ -188,14 +188,16 @@ function sigAi(s) {
     ${a.why ? `<p class="why">${esc(a.why)}</p>` : ''}
     <p class="src">${esc(a.model || S.iv.model || 'Model not named')}${a.run ? ', run ' + day(a.run) : ''}. ${ev.length ? 'Drawn from: ' + ev.map(e => link(e.url, short(e.title || host(e.url), 48))).join(' · ') : 'No evidence links were stored.'}</p>`;
 }
+const OPEN_SEARCH = ['2024-02-06', 'February 2024'];       /* interviews_from in pipeline/config/reaction.yml */
 function reaction() {
-  const R = S.reaction, list = R && R.interviews && R.interviews[S.id];
-  if (!R || !Array.isArray(list) || !list.length) return '<span class="quiet">not collected</span>';
+  const R = S.reaction, list = R && R.interviews && R.interviews[S.id], made = String((S.iv && S.iv.date) || '').slice(0, 10);
+  if (!R || !Array.isArray(list) || !list.length) return `<span class="quiet">${!made || made >= OPEN_SEARCH[0] ? 'not collected yet' : 'not collected: the post search used here begins in ' + OPEN_SEARCH[1]}</span>`;
   const min = num(R.min_sample) ? R.min_sample : 50;
   return list.filter(x => x && typeof x === 'object').map(x => {
     const tot = [0, 0, 0]; (Array.isArray(x.days) ? x.days : []).forEach(d => { if (Array.isArray(d)) for (let k = 0; k < 3; k++) tot[k] += +d[k + 1] || 0; });
-    const sum = tot[0] + tot[1] + tot[2], n = num(x.n) ? x.n : sum, span = x.from && x.to ? `, ${day(x.from)} to ${day(x.to)}` : '';
-    const headline = `<div><b>${esc(x.source || 'Source not named')}</b> <span class="quiet">${plural(n, 'post or comment', 'posts and comments')}${span}</span></div>`;
+    const sum = tot[0] + tot[1] + tot[2], n = num(x.n) ? x.n : sum, span = x.from && x.to ? `, ${day(x.from)}${x.to !== x.from ? ' to ' + day(x.to) : ''}` : '';
+    const headline = `<div><b>${esc(x.source || 'Source not named')}</b> <span class="quiet">${x.query ? plural(n, 'post') : plural(n, 'comment')} read${span}</span></div>`
+      + (x.query ? `<p class="how">Posts that mention ${esc(String(x.query).replace(/^"|"$/g, ''))} by name, on the day of the interview and the day after. Not all of them are about the interview. At most 200 a day are read.</p>` : '');
     if (n < min) return `<div class="rx">${headline}<span class="quiet">too few posts to chart (fewer than ${fmt(min)})</span></div>`;
     if (!sum) return `<div class="rx">${headline}<span class="quiet">no breakdown by tone was stored</span></div>`;
     const name = TONE.map(([w], k) => `${w} ${pct(tot[k], sum)}`).join(', ');

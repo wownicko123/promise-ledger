@@ -279,11 +279,14 @@ Always present; `{"people": {}, "interviews": {}}` until something has been coll
  "people": {"us:T000000": [{"source": "Bluesky", "query": "…", "n": 1234, "from": "2026-12-01", "to": "2026-12-23",
                            "days": [["2026-12-01", 40, 30, 55]]},
                           {"source": "Bluesky", "query": "…", "n": 12, "from": "…", "to": "…", "days": [], "too_few": true}]},
- "interviews": {"iv_…": [{"source": "YouTube comments", "n": 300, "from": "…", "to": "…", "days": [["2026-12-01", 10, 5, 20]]}]},
+ "interviews": {"iv_…": [{"source": "Bluesky", "query": "…", "n": 380, "from": "2026-12-09", "to": "2026-12-10", "days": [["2026-12-09", 20, 80, 100], ["2026-12-10", 10, 70, 100]]},
+                         {"source": "YouTube comments", "n": 300, "from": "…", "to": "…", "days": [["2026-12-01", 10, 5, 20]]}]},
  "attention": {"us:T000000": {"source": "Wikipedia pageviews", "article": "…", "days": [["2026-12-01", 51234]]}}}
 ```
 
 Each `days` row is `[date, positive, neutral, negative]` counts. Only totals are stored: no post text, no usernames.
+`n` is how many posts were read, not how many there were: a day is a sample of at most 200 for one name, one per author.
+An interview's `Bluesky` entry holds the posts that mention its speaker (`query`) on the day of the interview and the day after, so not all of them are about the interview. `YouTube comments` are the comments under its video and carry no `query`.
 A source with fewer than `min_sample` posts for a person keeps its total `n`, has `days` emptied and carries `too_few: true`: pages say "too few posts to chart".
 `attention` (optional) is how often the person's Wikipedia article was read, as `[date, views]`: interest, not tone.
 Reaction is shown on its own and never changes a rating or an AI verdict.

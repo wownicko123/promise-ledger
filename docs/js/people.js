@@ -45,7 +45,7 @@ function fitBars() {
 function plot(id, traces, layout, onClick, cfg) {
   const el = $(id); if (!el || !window.Plotly) return;
   if (el.classList.contains('is-empty')) { el.classList.remove('is-empty'); el.innerHTML = ''; }
-  PL.draw(el, traces, layout, cfg);
+  PL.draw(el, traces, layout, { displayModeBar: PHONE ? false : 'hover', ...(cfg || {}) });      /* on a phone the toolbar would sit on the legend */
   if (onClick && !el._bound) { el._bound = true; el.on('plotly_click', e => e && e.points && e.points[0] && onClick(e.points[0])); }
 }
 function noPlot(id, msg) { const el = $(id); if (!el) return; if (window.Plotly) Plotly.purge(el); el._bound = false; el.classList.add('is-empty'); PL.empty(el, msg); for (const x of ['-tv', '-lg']) { const part = $(id + x); if (part) part.remove(); } }
@@ -233,9 +233,10 @@ async function profile(id) {
   $('claims').hidden = !nC; if (nC) claimsBlock(claims, p, nC);
   $('promises').hidden = !nP && !nG; if (nP || nG) promisesBlock(pids, p, all, led);
   const nK = cnt(p.corrections); $('corrections').hidden = !nK; if (nK) PL.corrections.person(id);
-  const rx = react && react.people && Array.isArray(react.people[id]) ? react.people[id] : [];
-  $('reaction').hidden = !rx.length; if (rx.length) reactionBlock(rx, react);
-  PL.chrome('people', [['#about', 'On record'], ['#roles', 'Roles'], nC ? ['#claims', 'Claims'] : null, nP || nG ? ['#promises', 'Promises'] : null, nK ? ['#corrections', 'Corrections'] : null, rx.length ? ['#reaction', 'Reaction'] : null].filter(Boolean));
+  const rx = react && react.people && Array.isArray(react.people[id]) ? react.people[id] : [], seen = react && react.attention && react.attention[id];
+  const nV = seen && Array.isArray(seen.days) ? seen.days.length : 0;
+  $('reaction').hidden = !rx.length && !nV; if (rx.length || nV) { reactionBlock(rx, react); viewsBlock(nV ? seen : null); }
+  PL.chrome('people', [['#about', 'On record'], ['#roles', 'Roles'], nC ? ['#claims', 'Claims'] : null, nP || nG ? ['#promises', 'Promises'] : null, nK ? ['#corrections', 'Corrections'] : null, rx.length || nV ? ['#reaction', 'Reaction'] : null].filter(Boolean));
   fitBars();
 }
 
@@ -336,18 +337,37 @@ function promisesBlock(ids, p, all, led) {
 /* ---------- public reaction: shown apart from every rating ---------- */
 function reactionBlock(list, R) {
   const min = num(R.min_sample) || 0, TONE = PL.TONE.map(([k, c]) => [k[0].toUpperCase() + k.slice(1), c]);
-  $('rcaveat').hidden = !R.caveat; $('rcaveat').textContent = R.caveat || '';
-  $('rmodel').textContent = [R.model ? `Tone was labelled by ${R.model}` : '', R.updated ? `last updated ${day(String(R.updated).slice(0, 10))}` : '', 'Only daily totals are kept: no post text and no usernames.'].filter(Boolean).join(' · ');
-  $('rlist').innerHTML = list.map((s, i) => `<div class="sub"><h3>${esc(s.source || 'Source')} <small>${plural(num(s.n), 'post')}${s.from ? `, ${day(s.from)} to ${day(s.to)}` : ''}</small></h3>${s.query ? `<p class="src">Posts were found with this search: <span class="query">${esc(s.query)}</span></p>` : ''}<div class="plot" id="pReact${i}" style="height:260px"></div><p class="msg" id="reactmsg${i}" hidden></p></div>`).join('');
+  $('rcaveat').hidden = !R.caveat || !list.length; $('rcaveat').textContent = R.caveat || '';
+  $('rmodel').textContent = [R.model && list.length ? `Tone was labelled by ${R.model}` : '', R.updated ? `last updated ${day(String(R.updated).slice(0, 10))}` : '', 'Only daily totals are kept: no post text and no usernames.'].filter(Boolean).join(' · ');
+  $('rlist').innerHTML = list.map((s, i) => `<div class="sub"><h3>${esc(s.source || 'Source')} <small>${plural(num(s.n), 'post')} read${s.from ? `, ${day(s.from)}${s.to !== s.from ? ' to ' + day(s.to) : ''}` : ''}</small></h3>${s.query ? `<p class="src">Posts were found with this search: <span class="query">${esc(s.query)}</span>. At most 200 a day are read, one per author, so a bar does not show how much was posted.</p>` : ''}<div class="plot" id="pReact${i}" style="height:260px"></div><p class="msg" id="reactmsg${i}" hidden></p></div>`).join('');
   list.forEach((s, i) => {
     const days = (Array.isArray(s.days) ? s.days : []).filter(d => Array.isArray(d) && d[0]).sort((a, b) => a[0].localeCompare(b[0])), n = num(s.n) || days.reduce((t, d) => t + num(d[1]) + num(d[2]) + num(d[3]), 0);
     if (n < min || !days.length) return noPlot('pReact' + i, n < min ? `Too few posts to chart: ${fmt(n) || 0} found, and at least ${fmt(min)} are needed before tone is shown.` : 'No daily counts were stored for this source.');
-    plot('pReact' + i, TONE.map(([name, color], j) => ({ type: 'bar', name, x: days.map(d => d[0]), y: days.map(d => num(d[j + 1])), marker: { color, line: { color: SURFACE, width: days.length > 45 ? 0 : 2 } }, hovertemplate: `%{x|%-d %b %Y}: %{y:,} ${name.toLowerCase()}<extra></extra>` })),
-      PL.LAY({ barmode: 'stack', bargap: .3, legend: LEG, margin: { l: 44, r: 10, t: 34, b: 30 }, xaxis: PL.AX({ type: 'date', tickformat: '%-d %b', showgrid: false, ...(days.length <= 10 ? { dtick: 864e5, tick0: days[0][0], range: [Date.parse(days[0][0]) - 432e5 * (days.length < 4 ? 3 : 1), Date.parse(days[days.length - 1][0]) + 432e5 * (days.length < 4 ? 3 : 1)] } : {}) }), yaxis: PL.AX({ rangemode: 'tozero', tickformat: ',d', title: { text: 'Posts a day', font: { size: 12 } } }) }));
-    PL.tableView('pReact' + i, ['Day', 'Positive', 'Neutral', 'Negative'], days.map(d => [day(d[0]), num(d[1]), num(d[2]), num(d[3])]));
     const sum = j => days.reduce((t, d) => t + num(d[j]), 0), tot = sum(1) + sum(2) + sum(3);
+    if (days.length < 4) {                                                            /* two or three days are no trend: one bar says it better */
+      const box = $('pReact' + i), parts = TONE.map(([name, color], j) => [name, color, sum(j + 1)]).filter(x => x[2]), says = parts.map(x => `${x[0]} ${fmt(x[2])} (${pct(x[2], tot)})`).join(', ');
+      box.className = ''; box.style.height = 'auto';
+      box.innerHTML = `<div class="share" role="img" aria-label="${esc(says)}" title="${esc(says)}">${parts.map(([, color, v]) => `<span style="flex:${v} 0 0;background:${color};color:${ink(color)}">${v / tot >= .09 ? pct(v, tot) : ''}</span>`).join('')}</div><p class="tones">${parts.map(([name, color, v]) => `<span class="chip"><i style="background:${color}"></i>${name} ${fmt(v)}</span>`).join('')}</p>`;
+    } else {
+    plot('pReact' + i, TONE.map(([name, color], j) => ({ type: 'bar', name, x: days.map(d => d[0]), y: days.map(d => num(d[j + 1])), width: 864e5 * .7, marker: { color, line: { color: SURFACE, width: days.length > 45 ? 0 : 2 } }, hovertemplate: `%{x|%-d %b %Y}: %{y:,} ${name.toLowerCase()}<extra></extra>` })),
+      PL.LAY({ barmode: 'stack', bargap: .3, legend: LEG, margin: { l: 44, r: 10, t: 34, b: 30 }, xaxis: PL.AX({ type: 'date', tickformat: '%-d %b', showgrid: false, ...(days.length <= 10 ? { dtick: 864e5, tick0: days[0][0], range: [Date.parse(days[0][0]) - 432e5, Date.parse(days[days.length - 1][0]) + 432e5] } : {}) }), yaxis: PL.AX({ rangemode: 'tozero', tickformat: ',d', title: { text: 'Posts read a day', font: { size: 12 } } }) }));
+    PL.tableView('pReact' + i, ['Day', 'Positive', 'Neutral', 'Negative'], days.map(d => [day(d[0]), num(d[1]), num(d[2]), num(d[3])]));
+    }
     say('reactmsg' + i, tot ? `Of ${plural(tot, 'post')} counted on ${s.source || 'this source'}, ${fmt(sum(1)) || 0} were labelled positive (${pct(sum(1), tot)}), ${fmt(sum(2)) || 0} neutral (${pct(sum(2), tot)}) and ${fmt(sum(3)) || 0} negative (${pct(sum(3), tot)}). This describes the posts, not whether anything the person said is true.` : '');
   });
+}
+
+/* How often the person's English Wikipedia article was opened, day by day. Interest, for good or bad reasons: never tone. */
+function viewsBlock(a) {
+  const box = $('rviews'); box.hidden = !a; if (!a) return;
+  const days = a.days.filter(d => Array.isArray(d) && /^\d{4}-\d{2}-\d{2}$/.test(d[0] || '')).map(d => [d[0], num(d[1]) || 0]).sort((x, y) => x[0].localeCompare(y[0]));
+  const n = days.length, sum = days.reduce((t, d) => t + d[1], 0), top = days.reduce((m, d) => d[1] > m[1] ? d : m, ['', -1]);
+  box.innerHTML = `<h3>Wikipedia <small>${n ? `${day(days[0][0])}${n > 1 ? ' to ' + day(days[n - 1][0]) : ''}` : ''}</small></h3><p class="src">How often the English article ${link('https://en.wikipedia.org/wiki/' + encodeURIComponent(String(a.article || '').replace(/ /g, '_')), a.article || 'about them')} was opened. It shows interest, for good or bad reasons, not approval.</p><div class="plot" id="pViews" style="height:240px"></div><p class="msg" id="viewsmsg" hidden></p>`;
+  if (n < 3) return noPlot('pViews', 'Fewer than three days are on record, so there is nothing to draw yet.');
+  plot('pViews', [{ type: 'scatter', mode: n > 45 ? 'lines' : 'lines+markers', x: days.map(d => d[0]), y: days.map(d => d[1]), line: { color: PL.CAT[1], width: 2 }, marker: { size: 6, color: PL.CAT[1] }, fill: 'tozeroy', fillcolor: 'rgba(183,143,47,.12)', hovertemplate: '%{x|%-d %b %Y}<br><b>%{y:,}</b> views<extra></extra>' }],
+    PL.LAY({ showlegend: false, hovermode: 'x', margin: { l: 58, r: 12, t: 10, b: 30 }, xaxis: PL.AX({ type: 'date', tickformat: '%-d %b', showgrid: false }), yaxis: PL.AX({ rangemode: 'tozero', tickformat: '~s', title: { text: 'Views a day', font: { size: 12 } } }) }));
+  PL.tableView('pViews', ['Day', 'Views'], days.map(d => [day(d[0]), d[1]]).reverse(), [false, true]);
+  say('viewsmsg', `The article was opened ${plural(sum, 'time')} in ${plural(n, 'day')}, about ${fmt(Math.round(sum / n))} a day. The busiest day was ${day(top[0])}, with ${plural(top[1], 'view')}.`);
 }
 
 /* ---------- start ---------- */

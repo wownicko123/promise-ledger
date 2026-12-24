@@ -487,6 +487,74 @@ def test_retention_400_days_and_the_youtube_cap(w, monkeypatch):
     assert R.months_back(TODAY, 36) == dt.date(2023, 12, 24) and R.months_back(dt.date(2028, 2, 29), 36) == dt.date(2025, 2, 28)
 
 
+# ================================================================ Bluesky: the two days of an interview
+
+IV = "iv_aaaaaaaaaaaa"
+
+
+def asked_for(w, name):
+    """The windows asked for about one name, as (day, hour) in the order they were asked."""
+    return [(c.query["since"][:10], int(c.query["since"][11:13])) for c in w.net.hits("api.bsky.app") if c.query["q"] == f'"{name}"']
+
+
+def test_the_two_days_of_an_interview_are_read_once_and_kept(w, capsys):
+    w.interview(IV, "2026-11-10", "https://hansard.example/x", speakers=["uk:90002"])
+    w.net.set_posts("Testa Elmstead", "2026-11-10", {12: mix("2026-11-10", 12, 5, 10, 15)})
+    w.net.set_posts("Testa Elmstead", "2026-11-11", {6: mix("2026-11-11", 6, 2, 8, 10, start=100)})
+    w.run()
+    e = w.entry(IV, section="interviews")
+    assert e == {"source": "Bluesky", "query": '"Testa Elmstead"', "n": 50, "from": "2026-11-10", "to": "2026-11-11",
+                 "days": [["2026-11-10", 5, 10, 15], ["2026-11-11", 2, 8, 10]]}
+    assert asked_for(w, "Testa Elmstead") == [(d, h) for d in ("2026-11-10", "2026-11-11") for h in (0, 6, 12, 18)]
+    assert w.net.hits("api.bsky.app")[0].query["q"] == '"Testa Elmstead"'          # interviews come first: they are read only once
+    s = w.status["reaction: Bluesky"]
+    assert (s["interview_days_due"], s["interview_days_stored"], s["gaps"]) == (2, 2, 0)
+    assert "uk:90002" not in w.out["people"]                       # an interview of six weeks ago does not make its speaker a tracked name
+    nothing_invented(w, capsys)
+    before = len(w.net.calls)
+    w.run(today=dt.date(2026, 12, 25))
+    assert not [c for c in w.net.calls[before:] if c.host == "api.bsky.app" and c.query["q"] == '"Testa Elmstead"']
+    assert w.entry(IV, section="interviews") == e and w.status["reaction: Bluesky"]["interview_days_due"] == 0
+    w.run(today=dt.date(2029, 1, 1))                               # older than the limit on daily totals: an interview's days stay
+    assert w.entry(IV, section="interviews") == e
+
+
+def test_an_interview_of_yesterday_gets_its_second_day_tomorrow_and_no_day_is_asked_for_twice(w):
+    w.interview(IV, DAY, "https://hansard.example/x", speakers=[C])                # the Prime Minister, who is tracked anyway
+    w.net.set_posts("Testa Corriedale", DAY, {0: mix(DAY, 0, 10, 10, 11)})
+    w.run()
+    assert asked_for(w, "Testa Corriedale") == [(DAY, h) for h in (0, 6, 12, 18)]                       # once for both uses
+    assert w.entry(IV, section="interviews")["days"] == w.entry(C)["days"] == [[DAY, 10, 10, 11]]
+    w.net.set_posts("Testa Corriedale", "2026-12-24", {0: mix("2026-12-24", 0, 0, 0, 12)})
+    w.run(today=dt.date(2026, 12, 25))
+    assert w.entry(IV, section="interviews")["days"] == [[DAY, 10, 10, 11], ["2026-12-24", 0, 0, 12]]
+    assert len(asked_for(w, "Testa Corriedale")) == 8
+    # An interview added later, on days the person's own totals already hold: they are copied, and nothing is asked for.
+    w.interview("iv_bbbbbbbbbbbb", DAY, "https://hansard.example/y", speakers=[C])
+    w.run(today=dt.date(2026, 12, 25))
+    assert w.entry("iv_bbbbbbbbbbbb", section="interviews") == w.entry(IV, section="interviews")
+    assert len(asked_for(w, "Testa Corriedale")) == 8
+
+
+def test_interviews_that_cannot_be_searched_for_are_left_alone(w):
+    w.interview("iv_cccccccccccc", "2024-02-05", "https://hansard.example/a", speakers=["uk:90002"])   # before the network opened to everyone
+    w.interview("iv_dddddddddddd", "2026-12-01", "https://hansard.example/b", speakers=["us:T000005"])   # a one-word name
+    w.interview("iv_eeeeeeeeeeee", "2026-12-01", "https://hansard.example/c", speakers=[])               # nobody on the roster
+    w.interview("iv_ffffffffffff", "2026-12-24", "https://hansard.example/d", speakers=["uk:90002"])     # today: the day is not over
+    w.run()
+    assert w.out["interviews"] == {} and w.status["reaction: Bluesky"]["interview_days_due"] == 0
+    for k in range(5):
+        w.interview(f"iv_{k:012d}", f"2026-10-0{k + 1}", "https://hansard.example/e", speakers=["uk:90002"])
+    w.set("sources.bluesky.interviews_per_run", 2)
+    w.run()
+    assert sorted(w.out["interviews"]) == ["iv_000000000003", "iv_000000000004"]    # the newest two; the others on later runs
+    w.run()
+    assert sorted(w.out["interviews"]) == [f"iv_{k:012d}" for k in (1, 2, 3, 4)]
+    w.config({"sources": {"bluesky": {"interviews_per_run": 9999, "interview_days_after": 99, "interviews_from": "soon"}}})
+    b = R.load_config(w.cfg_dir / "reaction.yml")["sources"]["bluesky"]
+    assert (b["interviews_per_run"], b["interview_days_after"], b["interviews_from"]) == (40, 3, "2024-02-06")
+
+
 # ================================================================ YouTube: the double gate, quota, per-video counts
 
 def test_youtube_double_gate(w):
@@ -530,7 +598,8 @@ def test_youtube_request_shape_schedule_and_counts(w, capsys):
     e = w.entry("iv_aaaaaaaaaaaa", R.YOUTUBE, "interviews")
     assert e == {"source": "YouTube comments", "n": 40, "from": d1, "to": d2, "days": [[d1, 0, 5, 15], [d2, 20, 0, 0]]}     # per video, no query
     assert w.entry("iv_cccccccccccc", R.YOUTUBE, "interviews") == {"source": "YouTube comments", "n": 3, "from": DAY, "to": DAY, "days": [], "too_few": True}
-    assert w.out["volume"]["iv_aaaaaaaaaaaa"] == {"YouTube comments": [[d1, 20, None], [d2, 20, None]]}
+    assert w.out["volume"]["iv_aaaaaaaaaaaa"] == {"Bluesky": [["2026-12-20", 0, 0], ["2026-12-21", 0, 0]],
+                                                  "YouTube comments": [[d1, 20, None], [d2, 20, None]]}
     s = w.status["reaction: YouTube comments"]
     assert (s["due_today"], s["videos_stored"], s["requests"], s["classified"]) == (2, 2, 3, 43)
     assert s["counts"]["skipped_not_english_or_too_short_to_tell"] == 2 and s["counts"]["skipped_duplicate_or_same_author"] == 1
@@ -711,6 +780,18 @@ def test_only_documented_totals_can_be_written(w):
     bad(lambda d: d["volume"][A]["Bluesky"][0].append("x"))
     bad(lambda d: d["attention"][A].update(article="Some Other Article"))
     bad(lambda d: d["attention"][A].update(views_by=["invented"]))
+    talk = {"source": "Bluesky", "query": '"Testa Elmstead"', "n": 42, "from": DAY, "to": DAY, "days": [[DAY, 12, 14, 16]]}
+
+    def with_talk(d, **change):
+        d["interviews"][IV] = [{**talk, **change}]
+        d["volume"][IV] = {d["interviews"][IV][0]["source"]: [[DAY, 42, 42]]}
+    ok = copy.deepcopy(doc)
+    with_talk(ok)
+    R.assert_totals_only(ok, people, cfg)
+    bad(lambda d: with_talk(d, query="Testa Elmstead"))                            # not a quoted name
+    bad(lambda d: with_talk(d, query='"@invented-handle-1.example"'))
+    bad(lambda d: with_talk(d, source="YouTube comments"))                         # comments carry no search phrase
+    bad(lambda d: with_talk(d, title="invented"))
     bad(lambda d: d.update(caveat="a different caveat"))
     bad(lambda d: d.update(model="https://invented.example/model"))
 

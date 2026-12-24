@@ -42,7 +42,7 @@ files so browsers fetch the new ones.
 | Fact-checks | ClaimReview records that fact-checkers publish for reuse: the [Data Commons feed](https://datacommons.org/factcheck/download) and, with a key, Google's Fact Check Tools API | Feed compilation CC BY; each record is its publisher's |
 | Official statistics | ONS, Bank of England, GOV.UK; BLS, BEA, US Treasury and other publishing agencies (see `pipeline/config/series.yml`) | Open Government Licence (UK); public domain (US federal) |
 | Promises | The documents they were made in: manifestos, platforms, official speeches (see `pipeline/config/promises.yml` and `documents.yml`) | Quoted briefly, linked |
-| Public reaction | Totals of post tone from Bluesky's public search, optional YouTube comments; Wikipedia pageviews are stored but not yet shown on a page | Counts only: no post text or usernames are stored |
+| Public reaction | Totals of post tone from Bluesky's public search, for people and for the two days around an interview; optional YouTube comments; Wikipedia pageviews | Counts only: no post text or usernames are stored |
 
 **Corrections to the official record.** When something said in the House of Commons was inaccurate, the member corrects it and
 Hansard prints both versions. The ledger reads that list from Parliament's Hansard data service and ties each correction to the

@@ -65,3 +65,5 @@ abbr{text-decoration:none}
 #rlist{gap:26px}
 .stats:empty{display:none}
 #prgov{gap:28px}
+/* The three tones under a single bar, while there are too few days for a chart. */
+.tones{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0}

@@ -5,7 +5,8 @@
 
 What it does, once a day:
 
-    Bluesky             posts that mention a tracked person by full name (public search, no key needed)
+    Bluesky             posts that mention a tracked person by full name (public search, no key needed), and for each
+                        interview on the site the posts that mention its speaker on that day and the day after
     YouTube comments    comments on interviews whose source is a YouTube video (off unless the owner has both
                         set YOUTUBE_API_KEY and confirmed YouTube's derived-metrics amendment)
     Wikipedia pageviews how often the person's English Wikipedia article was read: attention, not tone
@@ -102,6 +103,8 @@ CEILING = {
     "bluesky_requests": 800,              # 200 names x 4 windows
     "bluesky_sample": 200,                # posts labelled per name per day
     "bluesky_pages": 5,                   # pages per window when signed in
+    "bluesky_interviews": 40,             # interviews whose days are read in one run
+    "bluesky_days_after": 3,              # days after an interview that are read with it
     "youtube_requests": 250,              # 50 videos x 5 pages
     "youtube_pages": 5,
     "youtube_videos": 50,
@@ -117,7 +120,8 @@ DEFAULTS = {
                 "allow": [], "articles": {}},
     "sources": {
         "bluesky": {"enabled": True, "windows_per_day": 4, "limit": 100, "delay_seconds": 0.4, "max_requests": 800,
-                    "max_minutes": 14, "sample_per_name_day": 200, "signed_in_pages": 3},
+                    "max_minutes": 14, "sample_per_name_day": 200, "signed_in_pages": 3,
+                    "interviews_per_run": 20, "interview_days_after": 1, "interviews_from": "2024-02-06"},
         "youtube": {"enabled": True, "pages_per_video": 5, "max_videos": 50, "daily_for_days": 14, "weekly_until_days": 56,
                     "max_requests": 250, "delay_seconds": 0.2, "retention_months": 36},
         "wikipedia": {"enabled": True, "window_days": 30, "max_requests": 200, "delay_seconds": 0.5},
@@ -177,6 +181,9 @@ def load_config(path: Path) -> dict:
     b["sample_per_name_day"] = _num(b["sample_per_name_day"], 200, 1, CEILING["bluesky_sample"])
     b["signed_in_pages"] = _num(b["signed_in_pages"], 3, 1, CEILING["bluesky_pages"])
     b["max_minutes"] = _num(b["max_minutes"], 14, 1, 30)
+    b["interviews_per_run"] = _num(b["interviews_per_run"], 20, 0, CEILING["bluesky_interviews"])
+    b["interview_days_after"] = _num(b["interview_days_after"], 1, 0, CEILING["bluesky_days_after"])
+    b["interviews_from"] = iso_date(b["interviews_from"]) or "2024-02-06"
 
     y = c["sources"]["youtube"]
     y["pages_per_video"] = _num(y["pages_per_video"], 5, 1, CEILING["youtube_pages"])
@@ -277,6 +284,25 @@ def article_for(person: dict, cfg: dict) -> str:
     return _title(cfg["tracked"]["articles"].get(person["id"])) or _title(person["ids"].get("wikipedia"))
 
 
+def unsuitable(person: dict, phrase: str, cfg: dict) -> str:
+    """Why this name is not searched for ('' if it may be): the owner said no, or the phrase would collect posts about other things."""
+    t = cfg["tracked"]
+    words = re.findall(r"[a-z']+", phrase.lower())
+    allowed = person["id"] in t["allow"] or person["name"] in t["allow"]
+    if person["id"] in t["deny"] or person["name"] in t["deny"]:
+        return "denied in config"
+    if len(words) < 2 and not allowed:
+        return "one-word name"
+    if all(w in t["common_words"] for w in words) and not allowed:
+        return "name made of common words"
+    return ""
+
+
+def as_tracked(person: dict, why: str, cfg: dict) -> Tracked:
+    own = str(person["ids"].get("bluesky") or "").strip().lower().lstrip("@")
+    return Tracked(person["id"], person["name"], phrase_for(person, cfg), why, article_for(person, cfg), own)
+
+
 def choose_tracked(cfg: dict, people: dict[str, dict], interviews: list[dict], config_dir: Path, data_dir: Path,
                    today: dt.date, max_names: int | None = None) -> tuple[list[Tracked], dict]:
     """Who is searched for this run, most important first, and a note of who was left out and why."""
@@ -343,26 +369,17 @@ def choose_tracked(cfg: dict, people: dict[str, dict], interviews: list[dict], c
                     break
                 add(pid, "most-linked")
 
-    deny, allow = set(t["deny"]), set(t["allow"])
     cap = t["max_names"] if max_names is None else max(0, min(t["max_names"], max_names))
     chosen: list[Tracked] = []
     left_out: Counter = Counter()
     for pid, why in picked.items():
-        p = people[pid]
-        phrase = phrase_for(p, cfg)
-        words = re.findall(r"[a-z']+", phrase.lower())
-        allowed = pid in allow or p["name"] in allow
-        if pid in deny or p["name"] in deny:
-            left_out["denied in config"] += 1
-        elif len(words) < 2 and not allowed:
-            left_out["one-word name"] += 1
-        elif all(w in t["common_words"] for w in words) and not allowed:
-            left_out["name made of common words"] += 1
+        no = unsuitable(people[pid], phrase_for(people[pid], cfg), cfg)
+        if no:
+            left_out[no] += 1
         elif len(chosen) >= cap:
             left_out["over the limit on names"] += 1
         else:
-            own = str(p["ids"].get("bluesky") or "").strip().lower().lstrip("@")
-            chosen.append(Tracked(pid, p["name"], phrase, why, article_for(p, cfg), own))
+            chosen.append(as_tracked(people[pid], why, cfg))
     note = {"tracked": len(chosen), "by_reason": dict(Counter(x.why for x in chosen)), "left_out": dict(left_out),
             "not_matched": unmatched[:20]}
     return chosen, note
@@ -682,6 +699,11 @@ def months_back(day: dt.date, months: int) -> dt.date:
     return dt.date(year, month + 1, min(day.day, calendar.monthrange(year, month + 1)[1]))
 
 
+def has_query(section: str, source: str) -> bool:
+    """Entries found by searching for a name carry the phrase; comments under a video do not."""
+    return section == "people" or source == BLUESKY
+
+
 class Store:
     """The totals in memory, by (section, id, source): tone counts by day, and how many posts were read each day."""
 
@@ -724,7 +746,7 @@ class Store:
                     for d, c in tone.items():                     # a tone row is the truth about its own day
                         vol[d] = [sum(c), vol.get(d, [0, None])[1]]
                     s.tone[k], s.volume[k] = tone, vol
-                    if section == "people" and isinstance(e.get("query"), str) and QUERY.fullmatch(e["query"]):
+                    if has_query(section, e["source"]) and isinstance(e.get("query"), str) and QUERY.fullmatch(e["query"]):
                         s.query[k] = e["query"]
         attention = doc.get("attention") if isinstance(doc.get("attention"), dict) else {}
         for pid, a in attention.items():
@@ -771,7 +793,8 @@ class Store:
                "people": {}, "interviews": {}, "attention": {}, "volume": {}}
         note = Counter()
         for (section, key, source) in sorted(self.volume, key=lambda k: (k[0], k[1], TONE_SOURCES.index(k[2]))):
-            first = yt_from if source == YOUTUBE else keep_from
+            # An interview's own days on Bluesky are read once and never again, so their totals stay as long as the interview does.
+            first = yt_from if source == YOUTUBE else "" if section == "interviews" else keep_from
             vol = {d: v for d, v in self.volume[(section, key, source)].items() if d >= first}
             note["days_dropped_as_too_old"] += len(self.volume[(section, key, source)]) - len(vol)
             if not vol:
@@ -786,9 +809,11 @@ class Store:
                 # The phrase always comes from the roster. If the roster has lost the person (a broken shard, say),
                 # the totals are kept with the phrase as stored rather than thrown away.
                 entry["query"] = f'"{phrase_for(people[key], cfg)}"' if key in people else self.query.get((section, key, source))
-                if entry["query"] is None:
-                    note["entries_dropped_no_search_phrase"] += 1
-                    continue
+            elif has_query(section, source):
+                entry["query"] = self.query.get((section, key, source))      # as searched for on the days themselves
+            if "query" in entry and entry["query"] is None:
+                note["entries_dropped_no_search_phrase"] += 1
+                continue
             entry.update({"n": sum(v[0] for v in vol.values()), "from": min(vol), "to": max(vol), "days": days})
             if too_few:
                 entry["too_few"] = True
@@ -846,14 +871,15 @@ def assert_totals_only(doc: dict, people: dict[str, dict], cfg: dict) -> None:
             for e in entries:
                 where = f"{section} {key}"
                 need(isinstance(e, dict), f"{where} entry is not an object")
-                allowed = {"source", "n", "from", "to", "days", "too_few"} | ({"query"} if section == "people" else set())
+                phrased = has_query(section, e.get("source"))
+                allowed = {"source", "n", "from", "to", "days", "too_few"} | ({"query"} if phrased else set())
                 need(set(e) <= allowed, f"{where} has unexpected keys {sorted(set(e) - allowed)}")
                 need({"source", "n", "from", "to", "days"} <= set(e), f"{where} is missing a required key")
                 need(e["source"] in TONE_SOURCES, f"{where} has an unknown source")
-                if section == "people":
+                if phrased:
                     q = e.get("query")
                     need(isinstance(q, str) and QUERY.fullmatch(q) is not None, f"{where} query is not a quoted name")
-                    need(key not in people or q == f'"{phrase_for(people[key], cfg)}"', f"{where} query is not the roster's search phrase")
+                    need(section != "people" or key not in people or q == f'"{phrase_for(people[key], cfg)}"', f"{where} query is not the roster's search phrase")
                 need(_count(e["n"]), f"{where} n is not a count")
                 need(_is_day(e["from"]) and _is_day(e["to"]) and e["from"] <= e["to"], f"{where} from/to are not dates in order")
                 day_rows(e["days"], 4, f"{where} days")
@@ -987,13 +1013,39 @@ def starting_at(day: str, names: int) -> int:
     return dt.date.fromisoformat(day).toordinal() * 37 % names if names else 0
 
 
-def fetch_bluesky(info: dict, cfg: dict, tracked: list[Tracked], days: list[str], store: Store, tally: Tally, env) -> str:
-    """Read each tracked name's posts for each day, label them and keep the counts. Returns '' or why the source failed."""
+def interview_days(interviews: list[dict], people: dict[str, dict], cfg: dict, today: dt.date, store: Store) -> list[tuple[str, str, Tracked]]:
+    """The interview days still to be read, newest interview first: (interview id, day, who was interviewed).
+
+    An interview gets the posts that mention its speaker on the day itself and the day after. Each of those days is read
+    once, when it is over, and never again. An interview older than the open search (`interviews_from`) has none.
+    """
+    c = cfg["sources"]["bluesky"]
+    due: list[tuple[str, str, Tracked]] = []
+    taken = 0
+    for iv in sorted(interviews, key=lambda v: (v["date"], v["id"]), reverse=True):
+        who = next((people[pid] for pid in iv["speakers"] if pid in people), None)
+        if not iv["date"] or iv["date"] < c["interviews_from"] or not who or unsuitable(who, phrase_for(who, cfg), cfg):
+            continue
+        first, have = dt.date.fromisoformat(iv["date"]), store.stored("interviews", iv["id"], BLUESKY)
+        days = [first + dt.timedelta(days=k) for k in range(c["interview_days_after"] + 1)]
+        todo = [d.isoformat() for d in days if d < today and d.isoformat() not in have]
+        if todo and taken < c["interviews_per_run"]:
+            taken += 1
+            due += [(iv["id"], day, as_tracked(who, "interview", cfg)) for day in todo]
+    return due
+
+
+def fetch_bluesky(info: dict, cfg: dict, tracked: list[Tracked], days: list[str], store: Store, tally: Tally, env,
+                  talks: list[tuple[str, str, Tracked]] = ()) -> str:
+    """Read each tracked name's posts for each day, label them and keep the counts. Returns '' or why the source failed.
+
+    `talks` are the interview days still to be read (see interview_days). They come first: there are few of them, and each is read only once.
+    """
     c = cfg["sources"]["bluesky"]
     n = Counter()
-    info.update({"names": len(tracked), "days": days, "name_days_stored": 0, "gaps": 0, "requests": 0, "classified": 0,
-                 "hits_reported": 0, "signed_in": "no", "stopped": "", "http": {}, "counts": {}})
-    if not tracked:
+    info.update({"names": len(tracked), "days": days, "name_days_stored": 0, "interview_days_due": len(talks), "interview_days_stored": 0,
+                 "gaps": 0, "requests": 0, "classified": 0, "hits_reported": 0, "signed_in": "no", "stopped": "", "http": {}, "counts": {}})
+    if not tracked and not talks:
         return "no tracked people: check ledger/people and pipeline/config/governments.yml"
     api = Api(make_http(c["delay_seconds"], c["max_requests"]))
     host, headers = BSKY_SEARCH_HOST, None
@@ -1007,7 +1059,8 @@ def fetch_bluesky(info: dict, cfg: dict, tracked: list[Tracked], days: list[str]
     windows = c["windows_per_day"]
     salt = secrets.token_bytes(16)                                # a new secret each run, so author fingerprints mean nothing afterwards
     turn = starting_at(days[0], len(tracked)) if days else 0
-    todo = [(day, p) for day in days for p in tracked[turn:] + tracked[:turn]]
+    todo = [("interviews", iid, day, p) for iid, day, p in talks] + [("people", p.id, day, p) for day in days for p in tracked[turn:] + tracked[:turn]]
+    known: dict[tuple[str, str], tuple] = {}                      # (person, day) -> what was counted, so that no day is asked for twice in a run
     started = time.monotonic()
     stop, failed_in_a_row, used_before = "", 0, 0
 
@@ -1044,7 +1097,20 @@ def fetch_bluesky(info: dict, cfg: dict, tracked: list[Tracked], days: list[str]
                     break
         return texts, hits, None
 
-    for i, (day, p) in enumerate(todo):
+    def keep(section: str, key: str, day: str, p: Tracked, counts, hits) -> None:
+        store.set_day(section, key, BLUESKY, day, counts, hits)
+        if section == "interviews":
+            store.query[(section, key, BLUESKY)] = f'"{p.phrase}"'
+        info["name_days_stored" if section == "people" else "interview_days_stored"] += 1
+
+    for i, (section, key, day, p) in enumerate(todo):
+        if section == "interviews" and (p.id, day) not in known:  # the person's own totals may already hold that day
+            k = ("people", p.id, BLUESKY)
+            if day in store.tone.get(k, {}) and store.query.get(k, f'"{p.phrase}"') == f'"{p.phrase}"':
+                known[(p.id, day)] = (store.tone[k][day], store.volume[k][day][1])
+        if (p.id, day) in known:
+            keep(section, key, day, p, *known[(p.id, day)])
+            continue
         if stop:
             info["gaps"] += 1
             continue
@@ -1082,15 +1148,16 @@ def fetch_bluesky(info: dict, cfg: dict, tracked: list[Tracked], days: list[str]
             stop = f"the run's cap of {tally.cap} labelled posts was reached"
             info["gaps"] += 1
             continue
-        store.set_day("people", p.id, BLUESKY, day, counts, hits)
-        info["name_days_stored"] += 1
+        known[(p.id, day)] = (counts, hits)
+        keep(section, key, day, p, counts, hits)
         info["classified"] += len(texts)
         info["hits_reported"] += hits or 0
         del texts
     info.update({"requests": api.http.count, "stopped": stop, "http": dict(api.seen), "counts": dict(sorted(n.items()))})
+    kept = info["name_days_stored"] + info["interview_days_stored"]
     if stop:
-        return f"{stop}; {info['name_days_stored']} of {len(todo)} name-days stored, {info['gaps']} left as gaps"
-    if todo and not info["name_days_stored"]:
+        return f"{stop}; {kept} of {len(todo)} name-days stored, {info['gaps']} left as gaps"
+    if todo and not kept:
         return f"nothing could be read: {info['gaps']} name-days left as gaps (answers: {dict(api.seen)})"
     return ""
 
@@ -1394,7 +1461,8 @@ def run(ledger: Path, days: int = 1, max_names: int | None = None, today: dt.dat
     elif tally is None:
         report.skip(names[BLUESKY], "not run: the tone model could not be loaded, so no posts were read")
     else:
-        run_source(report, names[BLUESKY], lambda info: fetch_bluesky(info, cfg, tracked, day_list, store, tally, env))
+        talks = interview_days(interviews, people, cfg, today, store)
+        run_source(report, names[BLUESKY], lambda info: fetch_bluesky(info, cfg, tracked, day_list, store, tally, env, talks))
 
     if yt_gate:
         report.skip(names[YOUTUBE], yt_gate)

@@ -9,7 +9,7 @@
 
 # ---------------------------------------------------------------- what is kept
 
-keep_days: 400            # daily totals older than this are dropped
+keep_days: 400            # daily totals older than this are dropped (an interview's own two days on Bluesky stay with the interview)
 min_sample: 30            # fewer chartable posts than this for one person and source: no daily counts are kept, only the total
 min_day: 10               # a day with fewer posts than this is never stored by tone (small numbers could point at individual authors)
 max_classified_per_run: 40000   # posts and comments labelled in one run, all sources together (200 names x 200 posts)
@@ -68,9 +68,13 @@ sources:
     limit: 100            # posts per call, the most the search allows
     delay_seconds: 0.4    # between requests; the public search allows several a second
     max_requests: 800     # per run: 200 names x 4 windows
-    max_minutes: 14       # then stop and keep what was read: names not reached are gaps, and each day starts at a different name
+    max_minutes: 16       # then stop and keep what was read: names not reached are gaps, and each day starts at a different name
     sample_per_name_day: 200   # after duplicates are removed, a random 200 posts per name per day are labelled
     signed_in_pages: 3    # with BLUESKY_HANDLE and BLUESKY_APP_PASSWORD set: pages read per window, while requests remain
+    # Interviews: the posts that mention the person interviewed, on the day itself and the day after. Each day is read once.
+    interview_days_after: 1
+    interviews_per_run: 20         # newest first; the rest wait for the next run
+    interviews_from: "2024-02-06"  # the day Bluesky opened to everyone: older interviews get no reaction from it
 
   youtube:                # comments on interviews whose source is a YouTube video
     enabled: true         # runs only when YOUTUBE_API_KEY is set AND the variable YOUTUBE_DERIVED_METRICS_ACCEPTED is "yes"

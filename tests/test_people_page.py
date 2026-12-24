@@ -1,4 +1,4 @@
-"""Checks people.html and the wide tables on a phone in headless Chrome, on invented data.
+"""Checks people.html, the wide tables on a phone and the public reaction blocks in headless Chrome.
 
     python tests/test_people_page.py
 
@@ -17,8 +17,8 @@ def load(site, name):
     return json.loads((site.root / "data" / name).read_text())
 
 
-def open_page(site, address, ready, phone=False):
-    page, errors, _outside = site.page(hook=False)
+def open_page(site, address, ready, phone=False, routes=None):
+    page, errors, _outside = site.page(hook=False, routes=routes)
     if phone:
         page.set_viewport_size({"width": 390, "height": 800})
     page.goto(f"http://127.0.0.1:{site.port}/{address}", wait_until="networkidle")
@@ -63,7 +63,47 @@ def check_tables_on_a_phone(site):
         page.context.close()
 
 
-CHECKS = [check_a_leaders_page, check_somebody_who_led_nothing, check_tables_on_a_phone]
+def check_public_reaction(site):
+    """Tone: one bar while there are only a few days, columns you can see after that. Page views: interest, shown apart from tone."""
+    leader = load(site, "meta.json")["governments"][-1]["leader_id"]
+    talk = load(site, "interviews/index.json")["interviews"][0]["id"]
+    few = {"source": "Bluesky", "query": '"Test Name"', "n": 134, "from": "2026-12-23", "to": "2026-12-23", "days": [["2026-12-23", 14, 67, 53]]}
+    many = {**few, "n": 1000, "from": "2026-12-01", "to": "2026-12-10", "days": [[f"2026-12-{d:02d}", 10, 40, 50] for d in range(1, 11)]}
+    views = {"source": "Wikipedia pageviews", "article": "Test Name (politician)", "days": [[f"2026-12-{d:02d}", 1000 + d] for d in range(1, 11)]}
+    both = {**few, "n": 391, "from": "2026-12-09", "to": "2026-12-10", "days": [["2026-12-09", 22, 88, 90], ["2026-12-10", 17, 79, 95]]}
+
+    def served(**parts):
+        body = {"model": "m", "updated": "2026-12-24T00:00:00Z", "min_sample": 30, "caveat": "Tone is not opinion.", "people": {}, "interviews": {}, "attention": {}, **parts}
+        return {"**/data/reaction.json": lambda route: route.fulfill(json=body)}
+
+    page, errors = open_page(site, f"people.html?id={leader}", "#rlist .share", routes=served(people={leader: [few]}, attention={leader: views}))
+    said = page.inner_text("#reaction")
+    assert "134 posts read, 23 Dec 2026" in said and "Neutral 67" in said and "At most 200 a day are read" in said and page.locator("#rlist .bars").count() == 0, said
+    page.wait_for_selector("#pViews .scatterlayer .trace")
+    assert "opened 10,055 times in 10 days, about 1,006 a day" in said and "10 Dec 2026, with 1,010 views" in said, said
+    assert page.get_attribute("#rviews h3 + p a", "href") == "https://en.wikipedia.org/wiki/Test_Name_(politician)" and not errors, errors
+    page.context.close()
+
+    page, errors = open_page(site, f"people.html?id={leader}", "#rlist .barlayer .point path", routes=served(people={leader: [many]}))
+    width = page.evaluate("[...document.querySelectorAll('#rlist .barlayer .point path')].map(p => p.getBoundingClientRect().width)")
+    assert len(width) == 30 and min(width) > 20 and page.locator("#rlist .share").count() == 0 and page.locator("#rviews").is_hidden(), width
+    page.context.close()
+
+    page, errors = open_page(site, f"people.html?id={leader}", "#pViews .scatterlayer .trace", routes=served(attention={leader: views}))
+    assert page.locator("#rcaveat").is_hidden() and "Tone was labelled" not in page.inner_text("#reaction") and not errors, errors
+    page.context.close()
+
+    page, errors = open_page(site, f"interviews.html?id={talk}", "#readout .rx .share", routes=served(interviews={talk: [both]}))
+    said = page.inner_text("#readout .r-rx")
+    assert "391 posts read, 9 Dec 2026 to 10 Dec 2026" in said and "mention Test Name by name, on the day of the interview and the day after" in said and "47%" in said, said
+    assert not errors, errors
+    page.context.close()
+    page, errors = open_page(site, f"interviews.html?id={talk}", "#readout .r-rx", routes=served())
+    assert "not collected" in page.inner_text("#readout .r-rx") and not errors, errors
+    page.context.close()
+
+
+CHECKS = [check_a_leaders_page, check_somebody_who_led_nothing, check_tables_on_a_phone, check_public_reaction]
 
 
 def test_people_page():
