@@ -1,0 +1,123 @@
+name: Daily refresh
+
+# Fetches every source, updates the ledger, rebuilds the site data and publishes it.
+# Each source runs on its own: if one fails, the others carry on and the site's status table says which failed.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # every day, 03:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["pipeline/**", "transcripts/**", ".github/workflows/refresh.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ledger
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PL_CONTACT: ${{ secrets.PL_CONTACT }}
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main        # the tip of the branch, not the commit that queued this run: an earlier run may have pushed since
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pipeline/requirements*.txt
+      - run: pip install -r pipeline/requirements.txt -r pipeline/requirements-ai.txt -r pipeline/requirements-reaction.txt
+      - name: Keep the downloaded language models between runs
+        uses: actions/cache@v4
+        with:
+          path: .cache/huggingface
+          key: models-${{ hashFiles('pipeline/embed.py', 'pipeline/reaction.py') }}
+
+      # The fetching steps may fail without stopping the run: the site is still rebuilt from what the ledger holds,
+      # the status table on the site says what failed, and the last step turns the run red so it is noticed.
+      - name: Fact-checks (ClaimReview feed, and Google's API when a key is set)
+        id: factchecks
+        continue-on-error: true
+        run: python pipeline/factchecks.py --google
+        env:
+          GOOGLE_FACTCHECK_KEY: ${{ secrets.GOOGLE_FACTCHECK_KEY }}
+      - name: Official statistics
+        id: series
+        continue-on-error: true
+        run: python pipeline/series.py
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          BEA_API_KEY: ${{ secrets.BEA_API_KEY }}
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+      - name: Promise register and promise-against-the-numbers pairs
+        run: python pipeline/register.py
+      - name: Take in anything the AI pass left in its inbox
+        id: ai_apply
+        continue-on-error: true   # a malformed inbox file is set aside and reported; it must not stop the refresh
+        run: python pipeline/ai_apply.py
+      - name: Keep ratings in step with the label map
+        run: python pipeline/ledger.py remap
+      - name: Search index for the in-browser matcher
+        id: embed
+        continue-on-error: true
+        run: python pipeline/embed.py --minutes 12   # a long first fill is spread over several days
+      - name: Prepare queued interviews
+        id: interviews
+        continue-on-error: true
+        run: python pipeline/interviews.py
+      - name: Public reaction (totals only)
+        id: reaction
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python pipeline/reaction.py
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_DERIVED_METRICS_ACCEPTED: ${{ vars.YOUTUBE_DERIVED_METRICS_ACCEPTED }}
+
+      - name: Build the site data
+        run: python pipeline/build.py
+      - name: Queue work for the AI pass
+        id: ai_queue
+        continue-on-error: true
+        run: python pipeline/ai_queue.py
+      - name: Check everything before it is published
+        run: python pipeline/validate.py --strict
+
+      - name: Publish if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ledger docs/data
+          if git diff --cached --quiet; then
+            echo "No changes today."
+          else
+            git commit -m "Refresh $(date -u +%F)"
+            git pull --rebase --autostash
+            git push
+          fi
+
+      - name: Say so if a fetching step failed
+        if: always()
+        run: |
+          failed=""
+          [ "${{ steps.factchecks.outcome }}" = "failure" ] && failed="$failed fact-checks"
+          [ "${{ steps.series.outcome }}" = "failure" ] && failed="$failed official-statistics"
+          [ "${{ steps.ai_apply.outcome }}" = "failure" ] && failed="$failed ai-inbox"
+          [ "${{ steps.embed.outcome }}" = "failure" ] && failed="$failed search-index"
+          [ "${{ steps.interviews.outcome }}" = "failure" ] && failed="$failed interviews"
+          [ "${{ steps.reaction.outcome }}" = "failure" ] && failed="$failed reaction"
+          [ "${{ steps.ai_queue.outcome }}" = "failure" ] && failed="$failed ai-queue"
+          if [ -n "$failed" ]; then
+            echo "::error::These steps failed (the rest was still published):$failed"
+            exit 1
+          fi
