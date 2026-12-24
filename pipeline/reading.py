@@ -60,6 +60,11 @@ class Block(NamedTuple):
 class Normed(str):
     """Text already through quote_norm(), so a long document is not normalised again for every quote."""
 
+    @functools.cached_property
+    def tight(self) -> str:
+        """The same text without its spaces."""
+        return self.replace(" ", "")
+
 
 class Doc:
     """A document as read: its blocks, the same words as one text, and everything the page shows (`raw`)."""
@@ -107,17 +112,27 @@ def quote_problem(quote: str, document: str) -> str:
     must be at least five words, the fragments must come in the document's order, and from the start
     of the first to the end of the last may be at most 1,500 characters: enough to trim a long
     sentence, not enough to stitch a promise together from different parts of a manifesto.
+
+    Spaces do not count. Text taken off a PDF page often has one inside a word ("Securit y") or after the
+    hyphen that ended a line ("gigabit- capable"). Every letter, figure and mark must still be there, in order.
     """
-    doc = document if isinstance(document, Normed) else quote_norm(document)
+    doc = document if isinstance(document, Normed) else Normed(quote_norm(document))
     parts = [quote_norm(p) for p in re.split(r"\[\s*(?:…|\.\.\.)\s*\]|…|\.\s?\.\s?\.", quote or "")]
     parts = [p for p in parts if p]
     if not parts:
         return "the quote is empty"
     if len(parts) == 1:
-        return "" if parts[0] in doc else "the quote is not in the document"
+        return "" if parts[0] in doc or parts[0].replace(" ", "") in doc.tight else "the quote is not in the document"
     short = [p for p in parts if len(p.split()) < FRAGMENT_WORDS]
     if short:
         return f"a part of the quote between ellipses is under {FRAGMENT_WORDS} words (“{short[0][:40]}”)"
+    if _in_order(parts, doc) or _in_order([p.replace(" ", "") for p in parts], doc.tight):
+        return ""
+    return f"the parts of the quote are not found in the document in this order within {QUOTE_SPAN:,} characters"
+
+
+def _in_order(parts: list[str], doc: str) -> bool:
+    """Every part is in the text, one after another, from first to last within QUOTE_SPAN characters."""
     start = doc.find(parts[0])
     while start != -1:
         at, ok = start + len(parts[0]), True
@@ -128,9 +143,9 @@ def quote_problem(quote: str, document: str) -> str:
                 break
             at = nxt + len(p)
         if ok and at - start <= QUOTE_SPAN:
-            return ""
+            return True
         start = doc.find(parts[0], start + 1)
-    return f"the parts of the quote are not found in the document in this order within {QUOTE_SPAN:,} characters"
+    return False
 
 
 # ---------------------------------------------------------------- dates as documents write them

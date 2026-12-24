@@ -279,3 +279,17 @@ def test_bytes_are_read_as_utf8_whatever_the_header_says_and_else_as_sent():
     for body, sent in ((page.encode(), "text/html; charset=iso-8859-1"), (page.encode("cp1252"), "text/html; charset=windows-1252")):
         assert "£9 — for good" in reading.page(body, sent).text
     assert reading.page(b"\x89PNG....", "image/png") is None
+
+
+@pytest.mark.parametrize("quote, found", [
+    ("Labour will create a new Border Security Command", True),                  # the PDF gives "Securit y"
+    ("full fibre and gigabit-capable broadband to every home", True),            # ... and "gigabit- capable"
+    ("we will create a new Border Security Command", False),                     # other words
+    ("a new Border Security Command with 100 officers", False),
+    ("Labour will create a new Border … broadband to every home and business", True),
+    ("broadband to every home and … Labour will create a new Border", False),    # the wrong way round
+])
+def test_a_space_inside_a_word_of_a_pdf_does_not_hide_a_quote(quote, found):
+    text = "Labour will create a new Border Securit y Command, with hundreds of officers. We will bring full fibre and gigabit- capable broadband to every home and business."
+    assert (reading.quote_problem(quote, text) == "") is found
+    assert (reading.quote_problem(quote, reading.Normed(reading.quote_norm(text))) == "") is found

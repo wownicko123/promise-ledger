@@ -185,7 +185,7 @@ A candidate in neither list is offered again next time.
 
 **Proposed promises (`new`).**
 - `source_made` must be the address of a document in `config/documents.yml`.
-- The quote (12 to 400 characters) is verified in code against the document's own text, which Apply fetches from that address when it runs (robots.txt applies; HTML or PDF). Whitespace, quotation marks and dashes are normalised. Without an ellipsis the whole quote must appear in one piece. With ellipses every fragment must be at least five words, the fragments must appear in document order, and from the first fragment's start to the last one's end may be at most 1,500 characters.
+- The quote (12 to 400 characters) is verified in code against the document's own text, which Apply fetches from that address when it runs (robots.txt applies; HTML or PDF). Quotation marks and dashes are normalised, and spaces are ignored, because text taken off a PDF page often has one inside a word; every letter, figure and mark must be there, in order. Without an ellipsis the whole quote must appear in one piece. With ellipses every fragment must be at least five words, the fragments must appear in document order, and from the first fragment's start to the last one's end may be at most 1,500 characters.
 - A `candidate` must be in the current `documents.json`, and its id must be the one its words give. The quote is then checked against the document like any other.
 - If the document cannot be read on that run the proposal is refused ("document could not be read on this run") and can be made again.
 - Only the quote, a fingerprint of the document text and the date checked are stored (`added_by.quote_checked` is always true). The document itself is cached only under `pipeline/cache/`, which git ignores.
