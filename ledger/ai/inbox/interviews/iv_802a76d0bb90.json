@@ -1,0 +1,351 @@
+{
+ "id": "iv_802a76d0bb90",
+ "model": "Claude session (Claude Opus 5.6)",
+ "digest": "509e977dd4132a7dcafeeede1c28bfb4aa0c3fed",
+ "summary": "Keir Starmer gave evidence to the House of Commons Liaison Committee on 19 December 2024. 18 statements were checked: 11 supported and 7 mixed. None was contradicted or left without evidence.",
+ "statements": [
+  {
+   "i": 11,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.85,
+   "why": "The National Living Wage goes up from £11.44 to £12.21 an hour, and the government expected over 3 million workers to gain. But the new rate starts in April 2025, so it was not yet in force at the time of this session.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Pay boost for millions of workers next year (GOV.UK, October 2024)",
+     "url": "https://www.gov.uk/government/news/pay-boost-for-millions-of-workers-next-year",
+     "kind": "official"
+    },
+    {
+     "title": "Autumn Budget 2024 (HM Treasury)",
+     "url": "https://www.gov.uk/government/publications/autumn-budget-2024/autumn-budget-2024-html",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.85,
+   "why": "Each was forecasting growth for 2025. The Office for Budget Responsibility expected 2.0%, and its October 2024 outlook shows 1.0% from the Bank of England. A Treasury comparison of December 2024 shows 1.5% from the IMF and 1.7% from the OECD.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Economic and fiscal outlook, October 2024 (Office for Budget Responsibility)",
+     "url": "https://obr.uk/efo/economic-and-fiscal-outlook-october-2024/",
+     "kind": "official"
+    },
+    {
+     "title": "Forecasts for the UK economy, December 2024 (HM Treasury)",
+     "url": "https://assets.publishing.service.gov.uk/media/676296c2e6ff7c8a1fde9a66/Forecasts_for_the_UK_economy_December_2024.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.8,
+   "why": "The £63 billion is the government's own count of private investment committed around the October 2024 summit. That is more than double the £29.5 billion of the summit before. These are commitments, some of them spread over several years.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "International Investment Summit release, October 2024 (GOV.UK)",
+     "url": "https://www.gov.uk/government/news/record-breaking-international-investment-summit-secures-63-billion-and-nearly-38000-jobs-for-the-uk",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.65,
+   "why": "Some of the total was known before the summit. The government's release dates Amazon Web Services' £8 billion to the month before, and lists deals from the run-up beside those of the day. Neither it nor the Prime Minister's later letter to the committee shows how much of the £63 billion was new.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "International Investment Summit release, October 2024 (GOV.UK)",
+     "url": "https://www.gov.uk/government/news/record-breaking-international-investment-summit-secures-63-billion-and-nearly-38000-jobs-for-the-uk",
+     "kind": "official"
+    },
+    {
+     "title": "The Prime Minister's follow-up letter to the Liaison Committee, February 2025",
+     "url": "https://committees.parliament.uk/publications/46594/documents/238311/default/",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.8,
+   "why": "The Treasury's answer to a parliamentary question that month gives 0.2% a year as the average rise in real household disposable income per head in the last Parliament, the weakest on record. So it is a yearly average, not the whole rise. The Institute for Fiscal Studies also shows that Parliament behind the weak growth forecast for this one.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Treasury written answer on household income, December 2024 (UK Parliament)",
+     "url": "https://questions-statements.parliament.uk/written-questions/detail/2024-11-25/15913/",
+     "kind": "official"
+    },
+    {
+     "title": "Average annual growth in real household disposable income per capita, by parliament (Institute for Fiscal Studies)",
+     "url": "https://ifs.org.uk/data-items/average-annual-growth-real-household-disposable-income-capita-parliament",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.85,
+   "why": "The Autumn Budget puts GDP per capita below its level at the start of the last Parliament. ONS's first estimate for July to September 2024 shows real GDP per head down 0.1% on the quarter and unchanged on the year. GDP per head is related to productivity but is not the same measure.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Autumn Budget 2024 (HM Treasury)",
+     "url": "https://www.gov.uk/government/publications/autumn-budget-2024/autumn-budget-2024-html",
+     "kind": "official"
+    },
+    {
+     "title": "GDP first quarterly estimate, UK: July to September 2024 (Office for National Statistics)",
+     "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpfirstquarterlyestimateuk/julytoseptember2024/pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.7,
+   "why": "The audit of July 2024 came to £21.9 billion of unfunded pressures on that year's departmental budgets. The Office for Budget Responsibility later reported that the Treasury had known of £9.5 billion of pressures in February 2024 without passing them on. Its review does not reconcile that sum with the audit's total.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Review of the March 2024 forecast for departmental expenditure limits (Office for Budget Responsibility)",
+     "url": "https://obr.uk/docs/Review_of_the_March_2024_forecast_for_DELs.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "Autumn Budget 2024 (HM Treasury)",
+     "url": "https://www.gov.uk/government/publications/autumn-budget-2024/autumn-budget-2024-html",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.7,
+   "why": "Rates of income tax, employee National Insurance and VAT were left alone in the Budget. Employers' National Insurance was not: it goes up to 15% from April 2025. The Office for Budget Responsibility expects employees to bear around 60 per cent of that cost at first and 76 per cent from 2026-27, through lower real wages.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Autumn Budget 2024 (HM Treasury)",
+     "url": "https://www.gov.uk/government/publications/autumn-budget-2024/autumn-budget-2024-html",
+     "kind": "official"
+    },
+    {
+     "title": "Economic and fiscal outlook, October 2024 (Office for Budget Responsibility)",
+     "url": "https://obr.uk/efo/economic-and-fiscal-outlook-october-2024/",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.7,
+   "why": "The money is in the Autumn Budget: over £250 million in 2025-26 for the British Business Bank's small business loan schemes. The strategy was not yet published, though. The same document promises a Small Business Strategy paper for the following year.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Autumn Budget 2024 (HM Treasury)",
+     "url": "https://www.gov.uk/government/publications/autumn-budget-2024/autumn-budget-2024-html",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.9,
+   "why": "Homelessness had reached a record level, the National Audit Office said in July 2024. In England 123,100 households were living in temporary accommodation on 30 June 2024, 16.3% more than a year before, by official statistics published in November 2024.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "The effectiveness of government in tackling homelessness (National Audit Office, July 2024)",
+     "url": "https://www.nao.org.uk/reports/the-effectiveness-of-government-in-tackling-homelessness/",
+     "kind": "official"
+    },
+    {
+     "title": "Statutory homelessness in England: April to June 2024 (GOV.UK)",
+     "url": "https://www.gov.uk/government/statistics/statutory-homelessness-in-england-april-to-june-2024/statutory-homelessness-in-england-april-to-june-2024",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.9,
+   "why": "Councils were given new mandatory housing targets on 12 December 2024, adding up to 370,000 homes a year across England. Ministers also said they would use their powers to step in where councils do not commit to a timetable for a new local plan.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Planning overhaul to reach 1.5 million new homes (GOV.UK, December 2024)",
+     "url": "https://www.gov.uk/government/news/planning-overhaul-to-reach-15-million-new-homes",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.65,
+   "why": "If this means first-time buyers, the English Housing Survey puts their average age in England at 34 in 2023-24, and at 35 in London. That is a little below the age stated. The direction is right outside London, where the average was 32 in 2019-20 and had reached 34.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "English Housing Survey headline report 2023-24 (GOV.UK)",
+     "url": "https://assets.publishing.service.gov.uk/media/6746f3242cdbaeed4c527f5f/Annex_A_-_2023-24_EHS_Headline_Report_on_household_demographics_and_resilience.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 125,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.8,
+   "why": "Farm assets above the allowance get 50% relief, so the effective rate is up to 20% rather than 40%, and the bill can be spread over 10 years without interest. The government's policy paper gives the same instalment terms to property eligible for business relief, so farms are not the only case. The allowance was raised later.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "What are the changes to agricultural property relief? (GOV.UK)",
+     "url": "https://www.gov.uk/government/news/what-are-the-changes-to-agricultural-property-relief",
+     "kind": "official"
+    },
+    {
+     "title": "Agricultural property relief and business property relief reforms: policy paper (GOV.UK, July 2025)",
+     "url": "https://www.gov.uk/government/publications/reforms-to-agricultural-property-relief-and-business-property-relief/agricultural-property-relief-and-business-property-relief-reforms",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 130,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.9,
+   "why": "Both shares are in the government's policy paper: 73% of estates claiming the relief in 2021 to 2022 claimed less than £1 million, and the top 7% of claims took 40% of its cost. The paper expects up to 520 claiming estates to pay more, and counts estates using only business property relief separately.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Agricultural property relief and business property relief reforms: policy paper (GOV.UK, July 2025)",
+     "url": "https://www.gov.uk/government/publications/reforms-to-agricultural-property-relief-and-business-property-relief/agricultural-property-relief-and-business-property-relief-reforms",
+     "kind": "official"
+    },
+    {
+     "title": "What are the changes to agricultural property relief? (GOV.UK)",
+     "url": "https://www.gov.uk/government/news/what-are-the-changes-to-agricultural-property-relief",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 141,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.95,
+   "why": "The ONS figure for August to October 2024, the latest period published before the session, is 2,798,000 people aged 16 to 64. It counts those whose main reason for being out of the labour market is long-term sickness.",
+   "matches": [],
+   "data": [
+    {
+     "series": "uk-inactivity-long-term-sick",
+     "claimed": 2.8,
+     "period": "2024-10"
+    }
+   ],
+   "evidence": []
+  },
+  {
+   "i": 149,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.85,
+   "why": "The 4.1% rise in the basic and new State Pension for 2025-26 is worth up to £470 a year, and the Autumn Budget says over 12 million pensioners gain from it. So £470 is the most a pensioner would get, and some would get less.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Autumn Budget 2024 (HM Treasury)",
+     "url": "https://www.gov.uk/government/publications/autumn-budget-2024/autumn-budget-2024-html",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 244,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.7,
+   "why": "The government's 2025 immigration white paper shows a fourfold rise in net migration, from 224,000 in the year to June 2019 to a peak of 906,000 in the year to June 2023. But the latest estimate at the time of the session, 728,000 for the year to June 2024, was less than four times the 2019 level.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Restoring control over the immigration system: white paper (GOV.UK, 2025)",
+     "url": "https://www.gov.uk/government/publications/restoring-control-over-the-immigration-system-white-paper/restoring-control-over-the-immigration-system-accessible",
+     "kind": "official"
+    },
+    {
+     "title": "Long-term international migration, provisional: year ending June 2024 (Office for National Statistics)",
+     "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/internationalmigration/bulletins/longterminternationalmigrationprovisional/yearendingjune2024",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 251,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.85,
+   "why": "This is about the prisons; the £22 billion is judged at the earlier statement on the audit. The adult male estate ran at 98.0% to 99.7% occupancy from October 2022 to August 2024, a period that takes in the summer disorder, the National Audit Office reported.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Increasing the capacity of the prison estate to meet demand: summary (National Audit Office, December 2024)",
+     "url": "https://www.nao.org.uk/wp-content/uploads/2024/12/increasing-the-capacity-of-the-prison-estate-to-meet-demand-summary.pdf",
+     "kind": "official"
+    }
+   ]
+  }
+ ]
+}

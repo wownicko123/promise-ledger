@@ -1,0 +1,291 @@
+{
+ "id": "iv_a9b3727b2fdd",
+ "model": "Claude session (Claude Opus 5.6)",
+ "digest": "09491eae8dc59464f208bdac19c6f2326ae33738",
+ "summary": "Donald Trump's press conference at the White House, 7 September 2020. Sixteen statements were checked against official records and published fact-checks: 2 supported, 5 contradicted and 9 mixed.",
+ "statements": [
+  {
+   "i": 42,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.7,
+   "why": "The question was about people travelling to riots. Later that month the Justice Department's own count of everyone charged federally over crimes at demonstrations was in the hundreds, not over 1,000. A separate crime operation had passed 1,000 arrests in August, but the department said that total included state and local cases.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Justice Department, 24 September 2020: over 300 people facing federal charges for crimes during nationwide demonstrations",
+     "url": "https://www.justice.gov/archives/opa/pr/over-300-people-facing-federal-charges-crimes-committed-during-nationwide-demonstrations",
+     "kind": "official"
+    },
+    {
+     "title": "Justice Department, 19 August 2020: updates on Operation Legend",
+     "url": "https://www.justice.gov/archives/opa/pr/attorney-general-william-p-barr-announces-updates-operation-legend-press-conference-kansas",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.8,
+   "why": "The order of 26 June 2020 set no new or fixed sentence. It told prosecutors to enforce an existing law that allows up to 10 years' imprisonment. Nor was it the end of statues coming down: President Trump's own Columbus Day proclamation of October 2026 says rioters tore one down in Baltimore on 4 July 2020.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Executive Order 13933, protecting monuments, signed 26 June 2020 (Federal Register)",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2020-07-02/html/2020-14509.htm",
+     "kind": "official"
+    },
+    {
+     "title": "Proclamation 11073, Columbus Day, 2026 (Federal Register)",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-13/html/2026-20972.htm",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "The Heroes Act, drawn up by House Democrats, offered $500 billion to states and $375 billion to local governments, close to the sum given. But its summary gives every state and the District of Columbia a share, worked out from equal parts, population, coronavirus cases and unemployment. It sets no test of which party runs a place.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "House Appropriations Committee Democrats: the Heroes Act, state and local relief funds",
+     "url": "https://democrats-appropriations.house.gov/sites/evo-subsites/democrats-appropriations.house.gov/files/documents/Heroes%20Act%20State%20and%20Local%20Relief%20Funds.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.75,
+   "why": "Clinton's campaign and her party's national committee paid for the research, election commission records show. The Justice Department's Inspector General found serious errors in surveillance applications relying on Steele's reports. But he found no evidence that political bias influenced the inquiry's opening or that informants were placed in the campaign. His testimony describes no role for Obama or Biden.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Federal Election Commission: closed cases on the Democratic National Committee and Hillary for America, April 2022",
+     "url": "https://www.fec.gov/updates/week-of-april-25-29-2022/",
+     "kind": "official"
+    },
+    {
+     "title": "Justice Department Inspector General: testimony on the review of surveillance applications, 11 December 2019",
+     "url": "https://oig.justice.gov/sites/default/files/2019-12/12.11.19.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "A former FBI lawyer, not an agent, had pleaded guilty the month before to making a false statement. He had altered an email, and an FBI agent then relied on it in a surveillance application. The plea concerned that one email, not documents more widely.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Justice Department, 19 August 2020: FBI attorney admits altering email used in FISA application",
+     "url": "https://www.justice.gov/usao-ct/pr/fbi-attorney-admits-altering-email-used-fisa-application-during-crossfire-hurricane",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.9,
+   "why": "A Republican staff report by the House Judiciary and Oversight committees, dated 23 September 2020, said nine states and the District of Columbia would mail ballots to all registered voters, whether or not they had asked. It put the total at as many as 44 million, not 80 million.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "House Judiciary and Oversight committees, Republican staff report on the 2020 election, 23 September 2020",
+     "url": "https://judiciary.house.gov/sites/evo-subsites/republicans-judiciary.house.gov/files/2020-09/2020-09-23-How-Democrats-Are-Attempting-to-Sow-Uncertainty-Inaccuracy-and-Delay-in-the-2020-Election.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.85,
+   "why": "Federal law has the Postal Service's Governors appoint the Postmaster General. The President appoints those Governors with the Senate's consent, and not more than 5 of them may belong to the same political party.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "39 U.S.C. 202, Board of Governors of the Postal Service",
+     "url": "https://www.govinfo.gov/content/pkg/USCODE-2022-title39/pdf/USCODE-2022-title39-partI-chap2-sec202.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.85,
+   "why": "Robert Mueller told the House Judiciary Committee on 24 July 2019 that his investigation did not establish a conspiracy between the Trump campaign and the Russian Government. He also said the President was not exculpated for the acts he allegedly committed, and that more than 30 defendants had been charged with federal crimes.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "House Judiciary Committee: hearing with former Special Counsel Robert Mueller, 24 July 2019",
+     "url": "https://www.govinfo.gov/content/pkg/CHRG-116hhrg38243/html/CHRG-116hhrg38243.htm",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 100,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "The Justice Department's final statement of expenditures shows the Special Counsel's own spending and other departmental costs coming, together, to well under $48 million, though still many millions. At a House hearing Robert Mueller agreed that his report describes a team of 19 lawyers and approximately 40 FBI agents, analysts and accountants.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Justice Department: Special Counsel's Office, final statement of expenditures",
+     "url": "https://www.justice.gov/sco/page/file/1266756/download",
+     "kind": "official"
+    },
+    {
+     "title": "House Judiciary Committee: hearing with former Special Counsel Robert Mueller, 24 July 2019",
+     "url": "https://www.govinfo.gov/content/pkg/CHRG-116hhrg38243/html/CHRG-116hhrg38243.htm",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 108,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.9,
+   "why": "On 8 September 2016, before the election, the State Department's energy envoy spoke about Nord Stream 2 at a House hearing. He described it as part of Russia's effort to keep a monopoly, and called such projects a national security threat to Europe.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "House hearing on Eastern Mediterranean energy, 8 September 2016",
+     "url": "https://www.govinfo.gov/content/pkg/CHRG-114hhrg21461/html/CHRG-114hhrg21461.htm",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 109,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.75,
+   "why": "NATO's latest figures at the time put Germany's defence spending at a little more than 1% of GDP, as stated. But the 2% is a guideline for a country's own defence budget, which NATO said most Allies had plans to reach at a later date. It is not a payment owed, so “delinquent” overstates the position.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "NATO: Defence Expenditure of NATO Countries (2013-2019), 29 November 2019",
+     "url": "https://www.nato.int/content/dam/nato/legacy-wcm/media_pdf/pdf_2019_11/20191129_pr-2019-123-en.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "NATO Secretary General announces increased defence spending by Allies, 29 November 2019",
+     "url": "https://www.nato.int/cps/en/natohq/news_171458.htm",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 110,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.85,
+   "why": "NATO gives both sums, but as running totals over several years: the extra that European Allies and Canada will have invested, first $130 billion and later $400 billion. Neither is a yearly amount. The Washington Post rated a near-identical claim False, and the BBC called another one misleading.",
+   "matches": [
+    "c_b0c88a0a625f"
+   ],
+   "data": [],
+   "evidence": [
+    {
+     "title": "NATO Secretary General announces increased defence spending by Allies, 29 November 2019",
+     "url": "https://www.nato.int/cps/en/natohq/news_171458.htm",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 114,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.8,
+   "why": "The U.S. Energy Information Administration reported in May 2019 a proposed pathway to phase out all of Germany's coal-fired electricity by 2038, after earlier action to phase out nuclear generation. It also noted one new coal plant, due to be completed in 2020.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "U.S. Energy Information Administration: Germany's proposal to phase out coal by 2038",
+     "url": "https://www.eia.gov/todayinenergy/detail.php?id=39652",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 118,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.6,
+   "why": "On the Friday before, the White House budget office told agencies to begin identifying contracts for such training, and lawful ways to cancel them. It promised more detailed guidance on carrying out the President's directive. The memo does not say that any trainer had been dismissed or any contract ended.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Office of Management and Budget memo M-20-34: training in the federal government",
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2020/09/M-20-34.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 132,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.75,
+   "why": "The White House transcript for 4 September 2020 has him saying a vaccine was on track before the end of the year, maybe even before November 1st, and would probably come during October. So he had given the end of the year, without saying “will”, but had also called October probable.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "White House transcript: press briefing, 4 September 2020",
+     "url": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-press-briefing-september-4-2020/",
+     "kind": "earlier-statement"
+    }
+   ]
+  },
+  {
+   "i": 134,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "In a letter to a US senator on 17 September 2020, Moderna said it was on track to finish enrolling 30,000 people in its final-stage trial that month. So a trial of that size was under way, but its places had not all been filled by the day of this press conference.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Moderna's letter to Senator Durbin, 17 September 2020",
+     "url": "https://www.durbin.senate.gov/imo/media/doc/091720%20Moderna%20Response%20to%20Senator%20Durbin.pdf",
+     "kind": "official"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "id": "iv_9564a0924138",
+ "model": "Claude session (Claude Opus 5.6)",
+ "digest": "99cff8f85bafb7060cd485aa532c1fee8815e5fb",
+ "summary": "Kamala Harris's press gaggle in Battle Creek, Michigan, 26 October 2024. 3 statements were checked: 2 supported and 1 mixed.",
+ "statements": [
+  {
+   "i": 3,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.75,
+   "why": "In a 2016 debate Donald Trump said that Roe would be overturned automatically, because he was putting pro-life justices on the court. As president he nominated Justices Gorsuch, Kavanaugh and Barrett. All three joined the 24 June 2022 opinion that overruled Roe. How harsh the Texas law is remains a matter of opinion.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Presidential debate in Las Vegas, 19 October 2016: transcript (The American Presidency Project)",
+     "url": "https://www.presidency.ucsb.edu/documents/presidential-debate-the-university-nevada-las-vegas",
+     "kind": "official"
+    },
+    {
+     "title": "Supreme Court of the United States: Current members",
+     "url": "https://www.supremecourt.gov/about/biographies.aspx",
+     "kind": "official"
+    },
+    {
+     "title": "Supreme Court: Dobbs v. Jackson Women's Health Organization",
+     "url": "https://www.supremecourt.gov/opinions/21pdf/19-1392_6j37.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.65,
+   "why": "A review of published studies reports that applications to train in obstetrics and gynaecology fell in states with restrictive abortion laws after the ruling, while applicant numbers overall stayed stable. In a survey it cites, most respondents said abortion access would influence their choice of specialty. It does not measure fear of prosecution.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Review article, National Library of Medicine: The impact of restrictive abortion laws on medical residency applications and healthcare access",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13315824/",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.6,
+   "why": "At least 66 clinics in 15 states had stopped offering abortion care 100 days after the ruling, by a Guttmacher Institute count cited in a report by Democratic senators. In a later Guttmacher study, one provider in a restrictive state said it had closed all its abortion health centres. Neither page counts clinics that shut altogether, or screening lost.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Report by Democratic senators, October 2022: Post-Roe Abortion Bans Threaten Women's Lives",
+     "url": "https://www.warren.senate.gov/wp-content/uploads/media/doc/Abortion%20Care%20Oversight%20Report1.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "Guttmacher Institute study, National Library of Medicine: Effects of the Dobbs decision on services at sexual and reproductive health clinics",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12462416/",
+     "kind": "official"
+    }
+   ]
+  }
+ ]
+}

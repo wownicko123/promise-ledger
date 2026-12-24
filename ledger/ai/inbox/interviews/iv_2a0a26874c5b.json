@@ -1,0 +1,329 @@
+{
+ "id": "iv_2a0a26874c5b",
+ "model": "Claude session (Claude Opus 5.6)",
+ "digest": "0bda1e8b79eecad1b2ce739eb4cd2e83aa20bce9",
+ "summary": "Donald Trump's White House press briefing of 10 August 2020. 18 statements were checked: 1 supported, 6 contradicted and 11 mixed.",
+ "statements": [
+  {
+   "i": 0,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.65,
+   "why": "FactCheck.org confirms that a nonprofit group mailed more than half a million faulty ballot applications, mostly to people in Fairfax County. Virginia's elections department said the return envelopes carried the wrong registrar's address and that misdirected forms would go on to the right office. Its notice says nothing about people who had died, and we found no official count.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "FactCheck.org: Trump Misleads on Ballots Again",
+     "url": "https://www.factcheck.org/2020/10/trump-misleads-on-ballots-again/",
+     "kind": "fact-check"
+    },
+    {
+     "title": "Virginia Department of Elections: statement concerning third party mailings",
+     "url": "https://www.elections.virginia.gov/news-releases/archive/2020/newsmailings08062020.html",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "The total is right and was a record. The BBC, on near-identical words said later that month, accepted the nine million but rated the claim misleading. FactCheck.org, using figures for the same three months, said it left out a much larger record loss just before: the jobs regained were less than half of those lost.",
+   "matches": [
+    "c_de4dc9b6783c"
+   ],
+   "data": [],
+   "evidence": [
+    {
+     "title": "FactCheck.org: Final Night of the Republican Convention",
+     "url": "https://www.factcheck.org/2020/08/final-night-of-the-republican-convention/",
+     "kind": "fact-check"
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.7,
+   "why": "The US total is about right as a count of tests. But FactCheck.org's review of the briefings held the weekend before cites a Worldometer count for China that is well above the US figure, while noting that such totals are uncertain. On those counts another country had done more testing, not far less.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "FactCheck.org: FactChecking Trump's Weekend Press Briefings",
+     "url": "https://www.factcheck.org/2020/08/factchecking-trumps-weekend-press-briefings/",
+     "kind": "fact-check"
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.75,
+   "why": "The total is about right. On 18 August 2020 the general leading the Army Corps of Engineers said he hoped to reach 300 miles by the end of that week. But border agency data cited by FactCheck.org show that nearly all of it was replacement or secondary barrier. Only a few miles were new fencing where none had stood.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Remarks in a briefing on border wall construction in Yuma, Arizona, 18 August 2020",
+     "url": "https://www.govinfo.gov/content/pkg/DCPD-202000617/pdf/DCPD-202000617.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "FactCheck.org: Final Night of the Republican Convention",
+     "url": "https://www.factcheck.org/2020/08/final-night-of-the-republican-convention/",
+     "kind": "fact-check"
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.6,
+   "why": "The federal nursing home commission put the share of US COVID-19 deaths among nursing home residents and staff at 41%, on data reported by 13 August 2020. That is a very large share, but short of nearly half. Its wording covers nursing homes only, so a count that added other long-term care facilities could be higher.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Coronavirus Commission for Safety and Quality in Nursing Homes: final report",
+     "url": "https://www.cms.gov/files/document/covid-final-nh-commission-report.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.85,
+   "why": "Right on the UK, not on most of the rest. World Health Organization figures for mid-August 2020 show more US deaths per million than in France, Germany, the Netherlands, Ireland, Switzerland, Austria, Portugal, Denmark, Norway and Finland. The UK, Belgium, Spain, Italy and Sweden had more than the US. FactCheck.org, checking this same briefing, rated the Western Europe claim False.",
+   "matches": [
+    "c_14ae9bed5ed2"
+   ],
+   "data": [],
+   "evidence": [
+    {
+     "title": "World Health Organization: weekly epidemiological update, 17 August 2020",
+     "url": "https://www.who.int/docs/default-source/coronaviruse/situation-reports/20200817-weekly-epi-update-1.pdf?sfvrsn=b6d49a76_4",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.85,
+   "why": "FactCheck.org checked these figures from this briefing. The falls in cases and in hospital patients were close to those stated. Deaths had barely fallen on its main measure, and it found no source that showed a drop of 9 percent.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "FactCheck.org: Trump's Missteps on COVID-19 Mortality",
+     "url": "https://www.factcheck.org/2020/08/trumps-missteps-on-covid-19-mortality/",
+     "kind": "fact-check"
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.6,
+   "why": "The count holds if trials abroad are included. FactCheck.org's September 2020 review describes large final-stage trials of the Pfizer and Moderna vaccines. AstraZeneca's US trial opened after this briefing, but the NIH says its vaccine was already in late-stage trials in the UK and Brazil. FactCheck.org found no support for the idea that no other administration could have managed this.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "FactCheck.org: Trump Exaggerates Progress, Credit on Future COVID-19 Vaccine",
+     "url": "https://www.factcheck.org/2020/09/trump-exaggerates-progress-credit-on-future-covid-19-vaccine/",
+     "kind": "fact-check"
+    },
+    {
+     "title": "NIH: Phase 3 clinical testing in the US of AstraZeneca COVID-19 vaccine candidate begins",
+     "url": "https://www.nih.gov/news-events/news-releases/phase-3-clinical-testing-us-astrazeneca-covid-19-vaccine-candidate-begins",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "On the payroll tax: the memorandum of 8 August 2020 put the tax off and did not cancel it. It covers pay from 1 September to 31 December 2020, for workers generally paid less than $4,000 per bi-weekly period, without penalties or interest. The Treasury was told to explore ways, including legislation, to remove the duty to pay it later.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Memorandum on deferring payroll tax obligations in light of the ongoing COVID-19 disaster",
+     "url": "https://trumpwhitehouse.archives.gov/presidential-actions/memorandum-deferring-payroll-tax-obligations-light-ongoing-covid-19-disaster/",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 133,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.75,
+   "why": "The Washington Post gave Four Pinocchios to a near-identical claim from July 2020. A CDC report on a Georgia overnight camp, released on 31 July 2020, found that 51% of attendees aged 6 to 10 tested positive. It said children of all ages can catch the virus and might play an important role in passing it on.",
+   "matches": [
+    "c_14d760a6b595"
+   ],
+   "data": [],
+   "evidence": [
+    {
+     "title": "CDC: SARS-CoV-2 transmission and infection among attendees of an overnight camp, Georgia, June 2020",
+     "url": "https://www.cdc.gov/mmwr/volumes/69/wr/mm6931e1.htm",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 187,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.7,
+   "why": "China claims developing-country status at the World Trade Organization, where members declare it for themselves. A bulletin of the US-China Economic and Security Review Commission says the status can bring preferential market access, exceptions to commitments and technical help. The terms depend on what each country agreed when it joined, and the bulletin does not say how much China gains.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "US-China Economic and Security Review Commission: Economics and Trade Bulletin, 5 August 2019",
+     "url": "https://uscc.gov/sites/default/files/Research/August%202019%20Trade%20Bulletin.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "Memorandum on reforming developing-country status in the World Trade Organization",
+     "url": "https://www.govinfo.gov/content/pkg/DCPD-201900511/pdf/DCPD-201900511.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 195,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.85,
+   "why": "The sums are NATO's own, but they are not yearly. NATO described both as extra spending by European allies and Canada added up over several years. The Washington Post rated a near-identical claim False, and the BBC also noted that the first sum is a total, not an annual figure. The remark about energy exports is not covered here.",
+   "matches": [
+    "c_b0c88a0a625f",
+    "c_393f0ebfa619"
+   ],
+   "data": [],
+   "evidence": [
+    {
+     "title": "NATO Secretary General announces increased defence spending by Allies, 29 November 2019",
+     "url": "https://www.nato.int/en/news-and-events/articles/news/2019/11/29/nato-secretary-general-announces-increased-defence-spending-by-allies",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 196,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.65,
+   "why": "It depends on the meaning. The Energy Information Administration reported that in 2019 the US exported more energy than it imported, for the first time in 67 years, which is one common test of energy independence. But the country was still a net importer of crude oil. The remark about military strength is not covered here.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "EIA: US total energy exports exceed imports in 2019 for the first time in 67 years",
+     "url": "https://www.eia.gov/todayinenergy/detail.php?id=43395",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 200,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.85,
+   "why": "In context, this is about who wanted the president to lose the election. A US intelligence statement issued days earlier, quoted by FactCheck.org, said China preferred that he not win. On Russia it pointed the other way: Russia was working mainly to undermine Joe Biden, and some Kremlin-linked actors were trying to boost the president's candidacy.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "FactCheck.org: Trump's Baseless Claim of Russian Support for Biden",
+     "url": "https://www.factcheck.org/2020/09/trumps-baseless-claim-of-russian-support-for-biden/",
+     "kind": "fact-check"
+    }
+   ]
+  },
+  {
+   "i": 201,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.9,
+   "why": "The Washington Post rated False the claim that the US had never collected 10 cents from China. FactCheck.org says the US had collected billions in customs duties on Chinese goods for years, though the amount rose greatly during the trade dispute. It also notes that these duties are paid by US importers, not by China.",
+   "matches": [
+    "c_afca123051d1"
+   ],
+   "data": [],
+   "evidence": [
+    {
+     "title": "FactCheck.org: Closing Arguments of the Presidential Campaign",
+     "url": "https://www.factcheck.org/2020/11/closing-arguments-of-the-presidential-campaign/",
+     "kind": "fact-check"
+    }
+   ]
+  },
+  {
+   "i": 202,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.75,
+   "why": "Farmers did receive large payments for trade losses. But a Government Accountability Office total cited by FactCheck.org was several billion dollars lower than this. Nor did China pay for them: FactCheck.org notes that tariffs are taxes paid by US importers, and partly by consumers through higher prices.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "FactCheck.org: Closing Arguments of the Presidential Campaign",
+     "url": "https://www.factcheck.org/2020/11/closing-arguments-of-the-presidential-campaign/",
+     "kind": "fact-check"
+    }
+   ]
+  },
+  {
+   "i": 210,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.85,
+   "why": "The Washington Post rated a near-identical claim from the September 2020 debate False. FactCheck.org, on the same claim, says Joe Biden did not support ending private insurance. He proposed larger subsidies for buying it and a public plan similar to Medicare as an extra choice. The forecast of a crash is not covered here.",
+   "matches": [
+    "c_8aff9ef20f4e"
+   ],
+   "data": [],
+   "evidence": [
+    {
+     "title": "FactCheck.org: Closing Arguments of the Presidential Campaign",
+     "url": "https://www.factcheck.org/2020/11/closing-arguments-of-the-presidential-campaign/",
+     "kind": "fact-check"
+    }
+   ]
+  },
+  {
+   "i": 249,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.8,
+   "why": "FactCheck.org calls the claim that the Obama administration spied on this campaign false. The inquiry was the FBI's. The Justice Department's inspector general reported no evidence of illegal spying, and none that the FBI tried to place informants inside the campaign. We found no official finding that any Obama campaign was involved.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "FactCheck.org: FactChecking Trump's Town Hall",
+     "url": "https://www.factcheck.org/2020/10/factchecking-trumps-town-hall/",
+     "kind": "fact-check"
+    }
+   ]
+  }
+ ]
+}

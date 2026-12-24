@@ -1,0 +1,34 @@
+{
+ "id": "iv_cd9d583e49c6",
+ "model": "Claude session (Claude Opus 5.6)",
+ "digest": "ae8848d6ebc3b45f635279de7dc695a03e2c9e6c",
+ "summary": "Donald Trump's exchange with reporters at Joint Base Andrews, 26 October 2026. Most of it is opinion or comment on others. One statement could be checked against the record, and it was contradicted.",
+ "statements": [
+  {
+   "i": 4,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.9,
+   "why": "Ronald Reagan won Mississippi in 1984 by 61.9% to 37.4%, and Richard Nixon in 1972 by 78.2% to 19.6%. Both leads are wider than any of Donald Trump's there. His widest, in 2024, was 60.89% to 38.00%.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Presidential election of 1984, results by state (The American Presidency Project)",
+     "url": "https://www.presidency.ucsb.edu/statistics/elections/1984",
+     "kind": "official"
+    },
+    {
+     "title": "Presidential election of 1972, results by state (The American Presidency Project)",
+     "url": "https://presidency.ucsb.edu/statistics/elections/1972",
+     "kind": "official"
+    },
+    {
+     "title": "Presidential election of 2024, results by state (The American Presidency Project)",
+     "url": "https://www.presidency.ucsb.edu/statistics/elections/2024",
+     "kind": "official"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,331 @@
+{
+ "id": "iv_082a47bbcc6f",
+ "model": "Claude session (Claude Opus 5.6)",
+ "digest": "305132b711d550c6b7d4a33d5b03bc872fe33538",
+ "summary": "Andy Burnham gave evidence to the House of Commons Liaison Committee on 30 November 2026. 18 statements were checked: 12 supported, 5 mixed, 0 contradicted and 1 with no evidence settling it.",
+ "statements": [
+  {
+   "i": 3,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.9,
+   "why": "The department's own page, last updated on 18 December 2026, still reports no evidence that customers' data was lost. A joint investigation found no sign that customer data or passwords had been reached, although some back-end digital credentials were. This is the department's own account, and the page describes inquiries as continuing.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Department for Work and Pensions: Temporary disruption to some DWP online services",
+     "url": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "checkworthy": true,
+   "verdict": "no-evidence",
+   "confidence": 0.2,
+   "why": "No official page was found with month-by-month numbers of AI-assisted attacks reported to the National Cyber Security Centre. Its 2026 review covers the year to the end of August, and the threat chapter gives no such count. Nor does the Prime Minister's letter to the Committee. The comparison could not be tested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "National Cyber Security Centre: Annual Review 2026, understanding the threat",
+     "url": "https://www.ncsc.gov.uk/collection/annual-review-2026/understanding-threat",
+     "kind": "official"
+    },
+    {
+     "title": "GOV.UK: Prime Minister's letter on AI to the Liaison Committee, 30 November 2026",
+     "url": "https://assets.publishing.service.gov.uk/media/6b0dd181dd1c746a6c9dc182/AI_Letter_-_Liaison_Committee.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.85,
+   "why": "A government release of 12 November 2026 announces measures that bring all ten of Russia's major oil producers under UK sanctions, and says no other country had done so before. Being first is the government's own claim. The effect on the shadow fleet was not tested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: UK sanctions Russia's top ten oil producers",
+     "url": "https://www.gov.uk/government/news/ukraine-set-to-be-focus-of-epc-summit-as-uk-sanctions-russias-top-ten-oil-producers",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.7,
+   "why": "A government factsheet puts the money denied to Russia at almost $500 billion since February 2022, but credits British, American and EU sanctions together. The Channel claim could not be confirmed. The official pages read for this check do not say whether shadow fleet ships still pass through it.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: UK support to Ukraine factsheet",
+     "url": "https://www.gov.uk/government/publications/uk-support-to-ukraine-factsheet/uk-support-to-ukraine-factsheet",
+     "kind": "official"
+    },
+    {
+     "title": "GOV.UK: Ministerial conference on combatting the shadow fleet, 4 December 2026",
+     "url": "https://www.gov.uk/government/news/ministerial-conference-on-combatting-the-shadow-fleet-and-the-circumvention-of-sanctions",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.95,
+   "why": "Home Office figures published on 16 December 2026 count 23,983 small boat arrivals from January to November 2026. That is 39% fewer than in the same months of 2025.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Home Office: small boat arrivals and crossing conditions, to November 2026",
+     "url": "https://www.gov.uk/government/publications/small-boat-arrivals-and-the-impact-of-crossing-conditions-to-november-2026/small-boat-arrivals-and-the-impact-of-crossing-conditions-to-november-2026",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.85,
+   "why": "The joint statement from the UK-EU summit of 20 November 2026 welcomes the European Commission's Channel Action Plan, which it presents as covering work with the UK. Both sides promise to cooperate on joint activities under it. The word participation is not used.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: UK-EU Summit 2026, joint statement",
+     "url": "https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-joint-statement-html",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 96,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.9,
+   "why": "A letter from the telecoms minister dated 30 November 2026 gives the share moved as more than 96% of 35.2 million landlines. Government estimates show 1,437,619 lines still to move at the end of September 2026. The 35.2 million is the network's peak, reached in 2001.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: Letter from the telecoms minister to providers on the landline switchover, 30 November 2026",
+     "url": "https://assets.publishing.service.gov.uk/media/6b0e9a367d0626d474c3111b/20261130_Minister_Murray_Letter_to_CEOs_on_PSTN_Migration.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "GOV.UK: Estimate of remaining Public Switched Telephone Network lines",
+     "url": "https://www.gov.uk/government/publications/estimate-of-remaining-public-switched-telephone-networks-ptsn-lines/estimate-of-public-switched-telephone-networks-ptsn-lines",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 102,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.85,
+   "why": "The sum matches a government release of 24 June 2026, but there it is private investment announced since July 2024. Projects count whether or not a final investment decision has been taken, so it is not a measure of money already invested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: Government has secured £100 billion of clean energy investment",
+     "url": "https://www.gov.uk/government/news/government-has-secured-100-billion-of-clean-energy-investment",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 117,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.9,
+   "why": "A government release of 22 October 2026 announces money to fit out military helicopters and planes for firefighting. It calls this the first such capability to be based permanently in the UK, which fits the statement that there is no national one yet. The comparison with other European countries was not tested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: Military planes and helicopters to fight wildfires from the sky",
+     "url": "https://www.gov.uk/government/news/military-planes-and-helicopters-to-fight-wildfires-from-the-sky",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 119,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.9,
+   "why": "Official figures for England count 30,444 full-time equivalent firefighters at 31 March 2026. That is 11% below the 34,128 of ten years earlier and 0.5% below the year before. Budgets were not tested here, nor the numbers in Scotland, Wales and Northern Ireland.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: Fire and rescue workforce and pensions statistics, England, year ending March 2026",
+     "url": "https://www.gov.uk/government/statistics/fire-workforce-and-pension-statistics-year-ending-march-2026/fire-and-rescue-workforce-and-pensions-statistics-england-year-ending-march-2026--2",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 120,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.85,
+   "why": "This holds for England, where fire services may respond to floods but have no statutory duty to, the House of Commons Library says. It does not hold across the UK. An Order in force since 1 April 2017 requires authorities in Wales to provide for flood rescues, and services in Scotland and Northern Ireland have a duty too.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "House of Commons Library: Should fire and rescue services have a statutory duty to deal with flooding?",
+     "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-7605/",
+     "kind": "official"
+    },
+    {
+     "title": "legislation.gov.uk: The Fire and Rescue Services (Emergencies) (Wales) (Amendment) Order 2017",
+     "url": "https://www.legislation.gov.uk/wsi/2017/168/made",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 129,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.75,
+   "why": "Wigan Council's flood report says Platt Bridge got no flood warning because no warning area covers it, though a flood alert went out for the wider area. Large flows bypass a gauge upstream, and the report wants local gauges reviewed or a new one added so that warnings can be given. Properties there had flooded in December 2015.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Wigan Council: Platt Bridge flood investigation report, May 2025",
+     "url": "https://www.wigan.gov.uk/Docs/PDF/Resident/Crime-Emergencies/Floods/Platt-Bridge-Report-2025.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 140,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.95,
+   "why": "Civil Service headcount was 557,825 at 31 March 2026, up from 510,080 at 31 March 2022, the government's statistics show. The Institute for Government says staff numbers rose especially fast during the pandemic. They have fallen in only a few quarters since.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: Civil Service Statistics 2026, statistical bulletin",
+     "url": "https://www.gov.uk/government/statistics/civil-service-statistics-2026/statistical-bulletin-civil-service-statistics-2026",
+     "kind": "official"
+    },
+    {
+     "title": "GOV.UK: Civil Service Statistics 2022, statistical bulletin",
+     "url": "https://www.gov.uk/government/statistics/civil-service-statistics-2022/statistical-bulletin-civil-service-statistics-2022",
+     "kind": "official"
+    },
+    {
+     "title": "Institute for Government: Civil service staff numbers",
+     "url": "https://www.instituteforgovernment.org.uk/explainers/civil-service-staff-numbers",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 147,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.95,
+   "why": "A government release of 28 August 2026 moved the deadline for specialist rape and sexual offence teams in every police force in England and Wales to December 2027. It had been summer 2029.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: PM accelerates roll out of police rape and sexual offence teams",
+     "url": "https://www.gov.uk/government/news/pm-accelerates-roll-out-of-police-rape-and-sexual-offence-teams",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 148,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.9,
+   "why": "The government's timeline says contract terms that stop workers speaking out about workplace harassment or discrimination will be void from 31 January 2027. A release of 24 November 2026 gives the same month for ending the use of such agreements against victims of crime. Neither page states the date planned before.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: Prime Minister calls time on abusers hiding in plain sight",
+     "url": "https://www.gov.uk/government/news/prime-minister-calls-time-on-abusers-hiding-in-plain-sight",
+     "kind": "official"
+    },
+    {
+     "title": "GOV.UK: Plan to Make Work Pay and Employment Rights Act, timeline update",
+     "url": "https://www.gov.uk/government/publications/implementing-the-plan-to-make-work-pay-and-employment-rights-act/plan-to-make-work-pay-and-employment-rights-act-timeline-update",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 161,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.85,
+   "why": "Greater Manchester Combined Authority reported that police had stopped strip-searching for welfare reasons, as Dame Vera Baird's inquiry had recommended. Strip searches for concealed items did not end. They became a last resort, with a presumption against them.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Greater Manchester Combined Authority, 18 November 2024: End to 'welfare' strip-searches following inquiry into police custody",
+     "url": "https://www.greatermanchester-ca.gov.uk/news/end-to-welfare-strip-searches-in-greater-manchester-following-major-inquiry-into-police-custody/",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 192,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.85,
+   "why": "Department for Education figures published on 22 October 2026 show 72.3% of children in England with a good level of development in 2025/26, up from 68.3% a year earlier. That is lower than the around 75% stated.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Explore education statistics: Early years foundation stage profile results, 2025/26",
+     "url": "https://explore-education-statistics.service.gov.uk/find-statistics/early-years-foundation-stage-profile-results/2025-26",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 208,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.7,
+   "why": "On 24 September 2026 the government offered the Northern Ireland Executive a package worth more than £1.5 billion and described it as extra funding. It included £1.25bn over three years. The release does not say what had been offered before, or who asked for more.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: UK Government offers over £1.5bn to the Northern Ireland Executive",
+     "url": "https://www.gov.uk/government/news/uk-government-offers-over-15bn-to-the-northern-ireland-executive",
+     "kind": "official"
+    }
+   ]
+  }
+ ]
+}

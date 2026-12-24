@@ -1,0 +1,351 @@
+{
+ "id": "iv_06b40c63820e",
+ "model": "Claude session (Claude Opus 5.6)",
+ "digest": "29d2712b04716361f6c0567938af1bcec202bc26",
+ "summary": "Rishi Sunak gave evidence to the House of Commons Liaison Committee on 26 March 2024. 18 statements were checked: 9 supported and 9 mixed.",
+ "statements": [
+  {
+   "i": 1,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.75,
+   "why": "Inflation peaked at 11.1% in October 2022, a 41-year high, and was 3.4% in February 2024. In November 2022 the OBR forecast a recession lasting just over a year; in March 2024 it put growth in 2023 at 0.1%. That beat the earlier forecast, but fell 0.4 percentage points short of the one it made in November 2023.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "OBR: Economic and fiscal outlook, March 2024",
+     "url": "https://obr.uk/efo/economic-and-fiscal-outlook-march-2024/",
+     "kind": "official"
+    },
+    {
+     "title": "OBR: Overview of the November 2022 Economic and fiscal outlook",
+     "url": "https://obr.uk/overview-of-the-november-2022-economic-and-fiscal-outlook/",
+     "kind": "official"
+    },
+    {
+     "title": "ONS: CPI annual rate, all items",
+     "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "The Spring Budget 2024 document says headline debt falls every year from 2024-25, but its figures make that year the peak: 97.6% of GDP in 2023-24, 98.8% in 2024-25, then lower each year. Debt without the Bank of England, the measure the question was about, was forecast to fall only in the final year, 2028-29.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "HM Treasury: Spring Budget 2024",
+     "url": "https://www.gov.uk/government/publications/spring-budget-2024/spring-budget-2024-html",
+     "kind": "official"
+    },
+    {
+     "title": "OBR: Economic and fiscal outlook, March 2024",
+     "url": "https://obr.uk/efo/economic-and-fiscal-outlook-march-2024/",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.85,
+   "why": "The Spring Budget 2024 document says headline debt was forecast, before the Prime Minister took office, to reach 99.6% of GDP by 2027-28, and gives 95.1% in the new forecast: 4.5 percentage points lower. The OBR described the new path of debt without the Bank of England as very similar to its previous forecast.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "HM Treasury: Spring Budget 2024",
+     "url": "https://www.gov.uk/government/publications/spring-budget-2024/spring-budget-2024-html",
+     "kind": "official"
+    },
+    {
+     "title": "OBR: Economic and fiscal outlook, March 2024",
+     "url": "https://obr.uk/efo/economic-and-fiscal-outlook-march-2024/",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.65,
+   "why": "The government's note on the 2024-25 settlement shows the Social Care Grant rising from £410 million in 2019-20 to £3,852 million in 2023-24, and the improved Better Care Fund from £1,837 million to £2,140 million, while the New Homes Bonus fell. Together, the grants it gives figures for more than doubled. It does not cover every payment to councils.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: Explanatory note on Core Spending Power, 2024 to 2025",
+     "url": "https://www.gov.uk/government/publications/explanatory-note-on-core-spending-power-final-local-government-finance-settlement-2024-to-2025/explanatory-note-on-core-spending-power-final-local-government-finance-settlement-2024-to-2025",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.75,
+   "why": "The Spring Budget 2024 document has day-to-day departmental spending growing by 1% a year on average in real terms after 2024-25. The OBR said existing commitments imply a real cut of 2.3% a year from 2025-26 in all other departments' budgets. The cash figure was not checked.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "HM Treasury: Spring Budget 2024",
+     "url": "https://www.gov.uk/government/publications/spring-budget-2024/spring-budget-2024-html",
+     "kind": "official"
+    },
+    {
+     "title": "OBR: Economic and fiscal outlook, March 2024",
+     "url": "https://obr.uk/efo/economic-and-fiscal-outlook-march-2024/",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.75,
+   "why": "The Department for Work and Pensions says the share of assessments that put someone in the group with no work requirements rose from 21% in 2011 to 65% in 2022, about three times as high. That is a share of those assessed, not a count of people. It also says the criteria had not changed in substance for a decade.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "DWP: Work Capability Assessment, activities and descriptors (consultation, 2023)",
+     "url": "https://www.gov.uk/government/consultations/work-capability-assessment-activities-and-descriptors/work-capability-assessment-activities-and-descriptors",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.75,
+   "why": "The full new State Pension rose by £900 a year in April 2024. Official figures on poverty point both ways. After housing costs, 14% of pensioners were in relative low income in 2010-11 and 16% in 2022-23. A government release says over 200,000 pensioners have been lifted out of poverty since 2010.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "DWP: £900 rise to State Pension (9 April 2024)",
+     "url": "https://www.gov.uk/government/news/government-reaffirms-commitment-to-backing-pensioners-with-900-rise-to-state-pension",
+     "kind": "official"
+    },
+    {
+     "title": "ONS: Pension Trends, inequalities and poverty in retirement (2012 edition)",
+     "url": "https://www.ons.gov.uk/economy/investmentspensionsandtrusts/compendium/pensiontrends/2014-11-28/chapter13inequalitiesandpovertyinretirement2012edition",
+     "kind": "official"
+    },
+    {
+     "title": "DWP: Households Below Average Income, 1995 to 2023",
+     "url": "https://gov.uk/government/statistics/households-below-average-income-for-financial-years-ending-1995-to-2023/households-below-average-income-an-analysis-of-the-uk-income-distribution-fye-1995-to-fye-2023",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "The Spring Budget 2024 document cites an ONS estimate that public service productivity was 5.9% below its pre-pandemic level, a larger gap than stated. It says getting back to that level would be worth up to £20 billion a year, and cites OBR analysis that a 5% improvement would bring about that sum.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "HM Treasury: Spring Budget 2024",
+     "url": "https://www.gov.uk/government/publications/spring-budget-2024/spring-budget-2024-html",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.95,
+   "why": "The Spring Budget 2024 document cuts the main employee National Insurance rate from 10% to 8% from 6 April 2024, after a 2p cut in the Autumn Statement 2023. It says that, between them, the cuts save the average worker on £35,400 over £900 a year. People who earn more or less save different amounts.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "HM Treasury: Spring Budget 2024",
+     "url": "https://www.gov.uk/government/publications/spring-budget-2024/spring-budget-2024-html",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "Ministry of Justice figures show 10,043 people on remand on 31 March 2020 and 16,005 on 31 December 2023, a larger rise than the 50% or so stated. The other point holds: the whole prison population grew from 82,990 to 87,489 over that time, by less than the number on remand did.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Ministry of Justice: Offender management statistics, July to September 2023",
+     "url": "https://www.gov.uk/government/statistics/offender-management-statistics-quarterly-july-to-september-2023/offender-management-statistics-quarterly-july-to-september-2023",
+     "kind": "official"
+    },
+    {
+     "title": "Ministry of Justice: Offender management statistics, October to December 2019",
+     "url": "https://gov.uk/government/statistics/offender-management-statistics-quarterly-october-to-december-2019/offender-management-statistics-quarterly-october-to-december-2019-and-annual-2019",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 122,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.75,
+   "why": "A Home Office report of January 2024 says the UK had offered over half a million people safe and legal routes since 2015: 555,630 by September 2023. That counts offers. Home Office statistics note that not everyone granted permission had arrived.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Home Office: Report on safe and legal routes (12 January 2024)",
+     "url": "https://www.gov.uk/government/publications/safe-and-legal-routes/report-on-safe-and-legal-routes-section-61-illegal-migration-act-2023-accessible",
+     "kind": "official"
+    },
+    {
+     "title": "Home Office: Safe and legal routes, year ending December 2023",
+     "url": "https://gov.uk/government/statistics/immigration-system-statistics-year-ending-december-2023/safe-and-legal-humanitarian-routes-to-the-uk",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 141,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "The government's policy statement says the High Court found people would be generally safe in Rwanda itself, and that neither higher court ruled on that point. But a Court of Appeal majority found that asylum seekers sent there faced a real risk of being returned to danger. On 15 November 2023 the Supreme Court upheld that finding.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Home Office: Safety of Rwanda Bill, policy statement",
+     "url": "https://www.gov.uk/government/publications/safety-of-rwanda-asylum-and-immigration-bill-policy-statement/safety-of-rwanda-asylum-and-immigration-bill-policy-statement-accessible",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 147,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.9,
+   "why": "Home Office statistics show 924 Albanians arrived by small boat in 2023, compared with 12,658 in 2022, a 93% reduction. They do not say how much of the fall was due to the returns agreement.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Home Office: Irregular migration to the UK, year ending December 2023",
+     "url": "https://www.gov.uk/government/statistics/irregular-migration-to-the-uk-year-ending-december-2023/irregular-migration-to-the-uk-year-ending-december-2023",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 161,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.85,
+   "why": "Days before the session UN News, citing the UN agency for Palestinian refugees, gave the average number of aid trucks entering Gaza each day in March 2024 so far. It falls within the range stated. The agency said it was well below the needs.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "UN News: Aid missions to northern Gaza (20 March 2024)",
+     "url": "https://news.un.org/en/story/2024/03/1147756",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 203,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.75,
+   "why": "The announcement of 19 November 2020 gave an overall cash increase of £24.1 billion over four years, compared with the previous year's budget. It described this as the biggest investment in British defence since the Cold War ended. That ranking is the government's own.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: Military investment announced (19 November 2020)",
+     "url": "https://www.gov.uk/government/news/pm-to-announce-largest-military-investment-in-30-years",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 217,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "The United States announced a package of Javelin missiles and other “defensive lethal” aid in September 2021, before the full-scale invasion. The UK's own claim in January 2023 was to be first with Western main battle tanks; the same statement lists 45 refurbished T-72B tanks from the United States. No official page read here settles the claim on long-range weapons.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "White House: Joint statement on the U.S.-Ukraine Strategic Partnership (1 September 2021)",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/09/01/joint-statement-on-the-u-s-ukraine-strategic-partnership",
+     "kind": "official"
+    },
+    {
+     "title": "Ministry of Defence: Defence Secretary's statement on Ukraine (16 January 2023)",
+     "url": "https://www.gov.uk/government/speeches/defence-secretary-oral-statement-on-war-in-ukraine--2",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 261,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.75,
+   "why": "The energy department's release of 6 February 2024 says the UK was the first major economy, among the top 20, to halve its emissions, and has cut them faster than any other major economy since 1990. It calls the UK's 2030 target more stretching than most countries'. Both are narrower claims than “any other country”.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: UK first major economy to halve emissions (6 February 2024)",
+     "url": "https://www.gov.uk/government/news/uk-first-major-economy-to-halve-emissions",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 267,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.85,
+   "why": "Hansard shows the House of Commons committee on the carbon budget order sat for 17 minutes before agreeing to it. Parliament's own record also lists a separate debate on the order in the House of Lords, in Grand Committee, so the figure covers the Commons only.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Hansard: House of Commons committee on the draft Carbon Budget Order 2021",
+     "url": "https://hansard.parliament.uk/html/Commons/2021-06-21/GeneralCommittees",
+     "kind": "official"
+    },
+    {
+     "title": "UK Parliament: House of Lords business on the Carbon Budget Order 2021",
+     "url": "https://api.parliament.uk/procedure-browser/business-items/YoIdQKFb",
+     "kind": "official"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "id": "iv_f7b42b2f5aa0",
+ "model": "Claude session (Claude Opus 5.6)",
+ "digest": "15b9c0f3b224efb59141fafdf0321b249822169c",
+ "summary": "Andy Burnham at Prime Minister's Questions in the House of Commons, 2 December 2026. 12 statements were checked: 6 supported, 2 contradicted and 4 mixed.",
+ "statements": [
+  {
+   "i": 12,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.85,
+   "why": "The English Baccalaureate guidance, withdrawn on 20 October 2026, lists English, maths, sciences, geography or history, and a language: no engineering, drama, music or art. A release of 20 December 2010 said the department would fund school sport partnerships until the end of the summer term 2011; after that they could go on if schools wished.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Department for Education: English Baccalaureate (withdrawn guidance)",
+     "url": "https://www.gov.uk/government/publications/english-baccalaureate-ebacc/english-baccalaureate-ebacc",
+     "kind": "official"
+    },
+    {
+     "title": "Department for Education: New approach for school sports (20 December 2010)",
+     "url": "https://www.gov.uk/government/news/new-approach-for-school-sports-decentralising-power-incentivising-competition-trusting-teachers",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "The finding exists, but for the UK rather than England alone: a government report on young people cites a 2024 Children's Society study in which 15-year-olds in the UK were the least happy with life among 27 European countries. Persistent absence was higher than stated: 1.49 million pupils in England, or 20.0%, in 2023/24.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Department for Culture, Media and Sport: Youth Matters, state of the nation",
+     "url": "https://www.gov.uk/government/publications/youth-matters-state-of-the-nation/youth-matters-state-of-the-nation",
+     "kind": "official"
+    },
+    {
+     "title": "Department for Education: Pupil absence in schools in England, 2023/24",
+     "url": "https://explore-education-statistics.service.gov.uk/find-statistics/pupil-absence-in-schools-in-england/2023-24",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.85,
+   "why": "Department for Education figures show suspensions rising from 331,380 in 2009/10 to 954,952 in 2023/24, nearly treble. Permanent exclusions rose from 5,740 to 10,885, which is less than double. The ONS counted 959,000 people aged 16 to 24 not in education, employment or training in July to September 2026, close to the million stated.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Department for Education: Exclusions from schools in England, 2009/10",
+     "url": "https://assets.publishing.service.gov.uk/media/5a7c8872e5274a0bb7cb7a9e/sfr17-2011.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "Department for Education: Suspensions and permanent exclusions in England, 2023/24",
+     "url": "https://explore-education-statistics.service.gov.uk/find-statistics/suspensions-and-permanent-exclusions-in-england/2023-24",
+     "kind": "official"
+    },
+    {
+     "title": "ONS: Young people not in education, employment or training, UK, November 2026",
+     "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/bulletins/youngpeoplenotineducationemploymentortrainingneet/november2026",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "Department funding for school sport partnerships did end: a release of 20 December 2010 said it would run until the summer term 2011. But art and design and music are compulsory national curriculum subjects at key stage 3, and schools must offer an arts subject at key stage 4. How much sport pupils did was not tested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Department for Education: New approach for school sports (20 December 2010)",
+     "url": "https://www.gov.uk/government/news/new-approach-for-school-sports-decentralising-power-incentivising-competition-trusting-teachers",
+     "kind": "official"
+    },
+    {
+     "title": "GOV.UK: The national curriculum, key stages 3 and 4",
+     "url": "https://gov.uk/national-curriculum/key-stage-3-and-4",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.9,
+   "why": "The ONS comparison published on 12 November 2026 has the UK growing 0.7% in July to September 2026 and the United States 0.8%, with the US level or ahead in every quarter of 2026 so far. The US figure was revised to 1.1% on 25 November, before this session. The UK figure was later revised to 0.6%.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "ONS: GDP first quarterly estimate, UK, July to September 2026",
+     "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpfirstquarterlyestimateuk/julytoseptember2026",
+     "kind": "official"
+    },
+    {
+     "title": "US Bureau of Economic Analysis: GDP (second estimate), third quarter of 2026",
+     "url": "https://bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
+     "kind": "official"
+    },
+    {
+     "title": "ONS: GDP quarterly national accounts, UK, July to September 2026",
+     "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/quarterlynationalaccounts/latest",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.9,
+   "why": "The ONS provisional estimate of long-term net migration was 77,000 in the year ending June 2026, down from an updated 204,000 a year earlier. It had peaked at 944,000 in the year ending March 2023, before the change of government. What caused the fall was not tested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "ONS: Long-term international migration, provisional, year ending June 2026",
+     "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/internationalmigration/bulletins/longterminternationalmigrationprovisional/yearendingjune2026",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.8,
+   "why": "The National Audit Office compares legal aid spending, after inflation, of £2,584 million in 2012-13 with £1,856 million in 2022-23. That is 28% lower, in years when the Conservatives led the government. Whether more is being invested now was not tested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "National Audit Office: Government's management of legal aid",
+     "url": "https://nao.org.uk/press-releases/governments-management-of-legal-aid",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.9,
+   "why": "A government release of 30 November 2026, the Monday of that week, covers his appearance before the Liaison Committee. It sets out four guardrails for AI, all resting on human control, and looks ahead to the UK's G20 presidency next year.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: Prime Minister on human control of AI (30 November 2026)",
+     "url": "https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.8,
+   "why": "The 90% is an upper limit, from analysis quoted in a government release of 27 November 2026. It covers food, animal and plant checks on vehicles taking goods from Great Britain to Northern Ireland, and assumes the new arrangements are fully working. Other checks on vehicles are not part of it.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: UK-EU trade deal and checks on goods from Great Britain (27 November 2026)",
+     "url": "https://www.gov.uk/government/news/huge-trade-boost-for-northern-ireland-as-uk-eu-trade-deal-tears-down-90-of-checks-on-goods-from-great-britain",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.85,
+   "why": "Sajid Javid was the Communities Secretary taking forward £28 million Housing First pilots in Greater Manchester, Liverpool and the West Midlands, a government release of 30 November 2017 shows. The final evaluation found most people still in the programme were in stable housing years later, but it had no comparison group to show how much was due to the scheme.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: Government to lead national effort to end rough sleeping (30 November 2017)",
+     "url": "https://www.gov.uk/government/news/government-to-lead-national-effort-to-end-rough-sleeping",
+     "kind": "official"
+    },
+    {
+     "title": "Housing First pilots: final synthesis report (October 2024)",
+     "url": "https://assets.publishing.service.gov.uk/media/671a70221898d9be93f75db4/Housing_First_Final_Synthesis_Report.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.85,
+   "why": "Scotland's version of the £100, announced on 30 November 2026, is mainly a credit on council tax accounts; councils may pay it directly where appropriate or on request. Bank payments from January 2027 are the design for England, in council tax bands A to D. The VAT cut does reach Scotland: household electricity is at 0% until 30 June 2027.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: Budget 2026 measures for Scottish families and businesses",
+     "url": "https://www.gov.uk/government/news/breathing-space-for-scottish-families-and-businesses-at-budget",
+     "kind": "official"
+    },
+    {
+     "title": "HM Treasury: Budget 2026",
+     "url": "https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html",
+     "kind": "official"
+    },
+    {
+     "title": "Scottish Government: £100 energy payment, guidance for local authorities",
+     "url": "https://www.gov.scot/publications/local-government-finance-circular-11-2026-gbp100-energy-payment-guidance-for-local-authorities/",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.9,
+   "why": "The 400 belongs to 2023, when the number of asylum hotels peaked under the previous government. By the 2024 election it was down to 213, and a government release of 19 November 2026 puts it at around 140. So the number open has dropped by less than half since Labour took office.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: More asylum hotels closed (19 November 2026)",
+     "url": "https://www.gov.uk/government/news/more-asylum-hotels-closed-as-reforms-ease-pressure-on-communities",
+     "kind": "official"
+    }
+   ]
+  }
+ ]
+}

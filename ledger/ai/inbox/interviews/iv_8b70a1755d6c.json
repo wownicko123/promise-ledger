@@ -1,0 +1,232 @@
+{
+ "id": "iv_8b70a1755d6c",
+ "model": "Claude session (Claude Opus 5.6)",
+ "digest": "cb2916c49c24ffaeb6a081e3f98e1bacd4059db0",
+ "summary": "David Cameron at Prime Minister's Questions in the House of Commons, 11 May 2016. 13 statements were checked: 7 supported, 1 contradicted and 5 mixed.",
+ "statements": [
+  {
+   "i": 4,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "Affordable homes provided in England peaked at 66,600 in 2014-15, the last full year with published figures at the time. Statistics of 17 November 2016 show 32,110 for 2015-16, the year just ended: 52% lower. They add that supply is normally lower in the first year of a new programme. Total house-building was not tested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Department for Communities and Local Government: Affordable housing supply, England, 2015-16",
+     "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/569979/Affordable_Housing_Supply_2015-16.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.7,
+   "why": "Exchange of tax information had been agreed, and a later government factsheet says HMRC was already receiving data. But the Common Reporting Standard covers taxpayers' financial accounts, not multinational companies. And the arrangements signed in April 2016 allow a central electronic register or a similarly effective system, so a central registry was not required everywhere.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Home Office: Criminal Finances Bill factsheet 10, company ownership transparency",
+     "url": "https://assets.publishing.service.gov.uk/media/5a75a86d40f0b67f59fce986/CF_Bill_-_Factsheet_10_-_company_ownership_transparency.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.8,
+   "why": "The UK register was made law by the Small Business, Enterprise and Employment Act, which received Royal Assent on 26 March 2015 under the Conservative and Liberal Democrat coalition that David Cameron led. A later government factsheet calls the UK the first G20 country with a public register of beneficial ownership. What Labour had done was not tested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "GOV.UK: Boost for firms as Small Business Act becomes law (26 March 2015)",
+     "url": "https://gov.uk/government/news/boost-for-firms-as-small-business-act-becomes-law",
+     "kind": "official"
+    },
+    {
+     "title": "Home Office: Criminal Finances Bill factsheet 10, company ownership transparency",
+     "url": "https://assets.publishing.service.gov.uk/media/5a75a86d40f0b67f59fce986/CF_Bill_-_Factsheet_10_-_company_ownership_transparency.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.85,
+   "why": "The Immigration Act 2016 is dated 12 May 2016, the day after this session, so the amendment was not yet law. On the substance the statement is right: section 67 has the Government set the number of children in consultation with local authorities.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Immigration Act 2016, introductory text",
+     "url": "https://legislation.gov.uk/ukpga/2016/19/introduction/2016-07-12?view=plain",
+     "kind": "official"
+    },
+    {
+     "title": "Immigration Act 2016, section 67 (as enacted)",
+     "url": "https://www.legislation.gov.uk/ukpga/2016/19/section/67/enacted",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.9,
+   "why": "Home Office statistics record 3,043 asylum applications from unaccompanied children in 2015, which rounds to the 3,000 stated.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Home Office: Immigration statistics, October to December 2015, asylum",
+     "url": "https://www.gov.uk/government/publications/immigration-statistics-october-to-december-2015/asylum",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.75,
+   "why": "The Business Secretary told the House of Commons on 11 April 2016 that imports of steel reinforcing bar from China were down 99% after the EU's anti-dumping measures. That is one product, which fits the words about some categories. It is the government's own figure.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Business Secretary: statement on the UK steel industry (11 April 2016)",
+     "url": "https://www.gov.uk/government/speeches/uk-steel-industry-update",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.85,
+   "why": "A government release of 9 December 2015 on the new northern rail franchises promises more than 500 brand-new carriages and the complete removal of the Pacer trains by the end of 2019. These were commitments for the years ahead, not trains already in service.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Department for Transport: rail services across Yorkshire and the Humber (9 December 2015)",
+     "url": "https://www.gov.uk/government/news/massive-boost-to-rail-services-across-yorkshire-and-the-humber-brings-northern-powerhouse-to-life",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.75,
+   "why": "The government's release of 9 December 2015 on the new northern rail franchises lists £1.4 million of improvements to Hull station, due in time for the city's year as UK City of Culture in 2017. It does not mention electrifying the line between Selby and Hull, so that part was not settled.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Department for Transport: rail services across Yorkshire and the Humber (9 December 2015)",
+     "url": "https://www.gov.uk/government/news/massive-boost-to-rail-services-across-yorkshire-and-the-humber-brings-northern-powerhouse-to-life",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.75,
+   "why": "Public Health England counted 6,151 new HIV diagnoses in 2014, slightly more than in 2013 and in line with recent years. Among men who have sex with men they rose from 2,860 in 2010 to 3,360; among heterosexual people they fell from 3,440 to 2,490. The rise was in one group, not across the board.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Public Health England: Health Protection Report, 23 October 2015",
+     "url": "https://gov.uk/government/publications/health-protection-report-volume-9-2015/hpr-volume-9-issue-38-news-23-october",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.75,
+   "why": "Regeneration did take place under Labour. The official evaluation of the New Deal for Communities, announced in 1998, covers 39 areas, with £1.56 billion spent from the programme between 1999/2000 and 2007/08. Housing and the physical environment was one of its aims. The deposit figures in the statement were not tested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Department for Communities and Local Government: New Deal for Communities evaluation, phase 2",
+     "url": "https://assets.publishing.service.gov.uk/media/5a7f220aed915d74e622896a/NDCevaluationphase2_0315.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.8,
+   "why": "Section 20 of the Wales Act 2014 lets the Welsh Ministers borrow for capital spending up to £500 million outstanding at any one time. The section came into force on 1 January 2017, after this session. Whether the delay to the M4 was damaging business was not tested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Wales Act 2014, section 20",
+     "url": "https://www.legislation.gov.uk/ukpga/2014/29/section/20",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.7,
+   "why": "The Act this Bill became requires at least two new affordable homes in London for each old dwelling, but only where a council has an agreement with the Government under section 74. It also lets regulations make exceptions. So the law itself does not promise two homes for every sale.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Housing and Planning Act 2016, Part 4, Chapter 2",
+     "url": "https://www.legislation.gov.uk/ukpga/2016/22/part/4/chapter/2/data.html",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.8,
+   "why": "Provisional official figures put aid in 2015 at 0.67% or 0.71% of national income, depending on the accounting basis; both round to 0.7%. The SIPRI measure of military spending, which is not the NATO one that ministers use, was close to 2% of GDP that year.",
+   "matches": [],
+   "data": [
+    {
+     "series": "uk-defence-spending-pct-gdp-sipri",
+     "claimed": 2,
+     "period": "2015"
+    }
+   ],
+   "evidence": [
+    {
+     "title": "Department for International Development: provisional aid as a share of national income, 2015",
+     "url": "https://assets.publishing.service.gov.uk/media/5a7576a7e5274a1622e21fca/Provisional-UK-Official-Dev-Ass-Proportion-Gross-Nat-Income2015a.pdf",
+     "kind": "official"
+    }
+   ]
+  }
+ ]
+}

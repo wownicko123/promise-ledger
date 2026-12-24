@@ -1,0 +1,321 @@
+{
+ "id": "iv_7266dc4d72ff",
+ "model": "Claude session (Claude Opus 5.6)",
+ "digest": "9b4b452ed8defcc0b7ee3e87d540f7c016d5e1d4",
+ "summary": "Boris Johnson, then Prime Minister, answered questions from the House of Commons Liaison Committee on 7 July 2021. Of 18 statements checked, 7 were supported by the evidence cited, 2 were contradicted and 9 were mixed.",
+ "statements": [
+  {
+   "i": 9,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.8,
+   "why": "A House of Commons committee report of April 2021 says the scheme's trustees agree that a typical pension is around 33% higher in real terms than it would have been without the government's guarantee. The same report says the government had not paid into the scheme since that arrangement began, and had received billions of pounds from it.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "BEIS Committee report: Mineworkers' Pension Scheme, April 2021",
+     "url": "https://committees.parliament.uk/publications/5683/documents/56224/default/",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.7,
+   "why": "Lord Geidt's report of May 2021 says the interests in the Downing Street refurbishment were “properly declared to me” and that no conflict arose. That backs the statement for the ministerial list. The report covers only that list. It does not mention the Commons register of Members' interests, which the question asked about, or say that everything due was registered.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Annual report by the Independent Adviser on Ministers' Interests, May 2021",
+     "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/990394/Report_by_the_Independent_Adviser_May_2021__1_.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.75,
+   "why": "The weekly sum on the campaign bus was the UK's gross contribution for 2014, before its rebate. Treasury tables give £18,778 million for 2014 and an estimated £22,244 million for 2020, with lower sums in some years between. But the Treasury and the UK Statistics Authority say the UK paid only the amount left after the rebate.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "HM Treasury: European Union Finances 2020",
+     "url": "https://assets.publishing.service.gov.uk/media/60fed6ed8fa8f50431ca810e/210706_FINAL_European_Union_Finances_Statement_2020.pdf",
+     "kind": "official"
+    },
+    {
+     "title": "UK Statistics Authority: letter to Keir Starmer MP on contributions to the EU, 19 January 2018",
+     "url": "https://uksa.statisticsauthority.gov.uk/wp-content/uploads/sites/2/2018/01/2018-01-19-Letter-to-Keir-Starmer-.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.85,
+   "why": "The government's Net Zero Strategy, published after the session, says emissions fell by 44% between 1990 and 2019 while the economy grew by 78%. That is close to the figures stated. The strategy counts all greenhouse gases, not only CO2, and leaves out international aviation and shipping.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Net Zero Strategy: why net zero",
+     "url": "https://www.gov.uk/government/publications/net-zero-strategy/1-why-net-zero",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.8,
+   "why": "In a speech in May 2021 the government's own COP26 President, Alok Sharma, said Norway was set for a 2025 phase-out of petrol and diesel cars. That is earlier than the UK's date of 2030 for new petrol and diesel cars. The same speech spoke of matching the ambition of Sweden, Iceland, Denmark and the Netherlands.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Speech by the COP26 President: a zero emissions future for road transport, May 2021",
+     "url": "https://www.gov.uk/government/speeches/a-zero-emissions-future-for-road-transport",
+     "kind": "official"
+    },
+    {
+     "title": "Government response: ending the sale of new petrol, diesel and hybrid cars and vans",
+     "url": "https://www.gov.uk/government/consultations/consulting-on-ending-the-sale-of-new-petrol-diesel-and-hybrid-cars-and-vans/outcome/ending-the-sale-of-new-petrol-diesel-and-hybrid-cars-and-vans-government-response",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.8,
+   "why": "The government's Net Zero Strategy says the UK was the first major economy to legislate for net zero by 2050. In a May 2021 speech the COP26 President said net zero targets covered around 70% of the world economy, up from under 30% when the UK took on the presidency. That share is for net zero targets in general.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Net Zero Strategy: why net zero",
+     "url": "https://www.gov.uk/government/publications/net-zero-strategy/1-why-net-zero",
+     "kind": "official"
+    },
+    {
+     "title": "Speech by the COP26 President: Pick the planet, May 2021",
+     "url": "https://www.gov.uk/government/speeches/pick-the-planet",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "The English Housing Survey says homes in energy efficiency bands A to C rose from 12% in 2009 to 40% in 2019, so the shares are right. That means band C or better, not above band C. The survey puts all homes in England at 24.4 million, and 40% of that is fewer than the 10.8 million stated.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "English Housing Survey 2019 to 2020: headline report",
+     "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/945013/2019-20_EHS_Headline_Report.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.75,
+   "why": "The G7 communiqué of June 2021 records a combined total pledge of at least $2¾ billion to the Global Partnership for Education over the next 5 years. That is in dollars, so a smaller sum than £2.5 billion. The text calls it a total, not an addition, and does not say that most of it is for girls.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Carbis Bay G7 Summit communiqué, June 2021",
+     "url": "https://assets.publishing.service.gov.uk/media/60ec1a17d3bf7f568ffe86df/Carbis_Bay_G7_Summit_Communique__PDF__430KB__25_pages_.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.7,
+   "why": "The UK pledged £430 million, not £453 million, to the Global Partnership for Education in June 2021. The government called it the largest pledge by any government so far. But official statistics published later show that UK bilateral aid for education fell by £87 million, 16.1%, between 2020 and 2021. That covers all education, not only girls'.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Prime Minister's Office: Global Education Summit release, July 2021",
+     "url": "https://www.gov.uk/government/news/pm-urges-leaders-to-prevent-covid-19-legacy-of-wasted-talent-at-global-education-summit",
+     "kind": "official"
+    },
+    {
+     "title": "Statistics on International Development: final UK aid spend 2021",
+     "url": "https://www.gov.uk/government/statistics/statistics-on-international-development-final-uk-aid-spend-2021/statistics-on-international-development-final-uk-aid-spend-2021",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 90,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "A government release of June 2021 puts the UK's pledge to COVAX at £548 million. A release of June 2020 puts its pledge to Gavi at £1.65 billion over five years. So the larger sum was for Gavi and the smaller for COVAX, the reverse of what was stated. Together the official figures come to more than the stated ones.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "UK to donate 100 million coronavirus vaccine doses, June 2021",
+     "url": "https://www.gov.uk/government/news/uk-to-donate-100-million-coronavirus-vaccine-doses",
+     "kind": "official"
+    },
+    {
+     "title": "UK hosts Global summit on vaccines, June 2020",
+     "url": "https://www.gov.uk/government/news/uk-hosts-global-summit-on-vaccines",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.7,
+   "why": "The Budget speech of March 2021 put total fiscal support at £407 billion over that financial year and the next. The Covid support package was £352 billion of it. The rest came from the previous year's Budget, including more capital investment. So the total is wider than help for families, and part of it was still to be spent.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Budget Speech 2021",
+     "url": "https://www.gov.uk/government/speeches/budget-speech-2021",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 138,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.8,
+   "why": "In the Budget speech of March 2021 the Chancellor said the Office for Budget Responsibility now expected unemployment to peak at 6.5%, not the 11.9% it had expected the previous July. He said that meant 1.8 million fewer people out of work than had been thought. That rounds to the 2 million stated.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Budget Speech 2021",
+     "url": "https://www.gov.uk/government/speeches/budget-speech-2021",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 139,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.75,
+   "why": "OECD figures published on the day of the session put the UK's unemployment rate for the year before below those of the United States, Canada, France and Italy, but above those of Japan and Germany. So it was lower than most of the G7, not virtually all. The points on vacancies, payrolls and furlough were not tested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "OECD Employment Outlook 2021: statistical annex",
+     "url": "https://www.oecd.org/en/publications/2021/07/oecd-employment-outlook-2021_e81ed73a/full-report/statistical-annex_fdc39a26.html",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 143,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.85,
+   "why": "The government's release of May 2021 says the draft Bill covers fraud in content posted by users, such as romance scams and fake investment offers. It also says that fraud through advertising, emails or cloned websites “will not be in scope”. The question was about scams that the Bill leaves out.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Draft Online Safety Bill published: government release, May 2021",
+     "url": "https://www.gov.uk/government/news/landmark-laws-to-keep-children-safe-stop-racial-hate-and-protect-democracy-online-published",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 162,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.85,
+   "why": "A government release of August 2019 announced over £14 billion for schools in England up to 2022/23, adding together yearly rises of £2.6 billion, £4.8 billion and £7.1 billion over 2019/20. It set minimum funding of £5,000 for each secondary pupil from 2020/21 and £4,000 for each primary pupil from 2021/22.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Prime Minister boosts schools with £14 billion package, August 2019",
+     "url": "https://www.gov.uk/government/news/prime-minister-boosts-schools-with-14-billion-package",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 196,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.75,
+   "why": "Official figures for England, as published in March 2022, show 129,700 new homes started in the year to December 2020. That was down 15% on the year before and far below the 183,600 of the year to December 2007. So 2020 was not a record on this measure. The claims about London and council homes were not tested.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Housing supply: indicators of new supply, England: October to December 2021",
+     "url": "https://assets.publishing.service.gov.uk/media/622881e8d3bf7f1581a6eae2/Housing_Supply_Indicators_Dec_2021.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 234,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.7,
+   "why": "A ministerial written answer later in July 2021 said musicians and performers needed no visa or work permit for some short tours in slightly more member states than the 17 stated, and named Germany among them. It added that how long artists may stay varies, and that ministers were pressing states that require visas to be more flexible.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Written answer on touring artists, UIN 34582, July 2021",
+     "url": "https://questions-statements.parliament.uk/written-questions/detail/2021-07-16/34582/",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 246,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "A government paper published later in July 2021 gives the same share: the Northern Ireland Executive estimated the volume of checks from January to March at about 20% of the EU total. But the paper gives 0.5% as Northern Ireland's share of the EU's population, not the whole island's. It does not say which checks were counted.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Northern Ireland Protocol: the way forward (CP 502), July 2021",
+     "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1008451/CCS207_CCS0721914902-005_Northern_Ireland_Protocol_Web_Accessible__1_.pdf",
+     "kind": "official"
+    }
+   ]
+  }
+ ]
+}

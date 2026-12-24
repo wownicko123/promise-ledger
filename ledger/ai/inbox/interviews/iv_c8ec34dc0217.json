@@ -1,0 +1,344 @@
+{
+ "id": "iv_c8ec34dc0217",
+ "model": "Claude session (Claude Opus 5.6)",
+ "digest": "93447b9310ea9731f977c7def4beae674d5cecd2",
+ "summary": "President Joe Biden's news conference in Washington on 11 July 2024, at the end of the NATO summit. 19 statements were checked against official records and published fact-checks: 10 supported, 1 contradicted, 7 mixed and 1 with no evidence either way.",
+ "statements": [
+  {
+   "i": 3,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.75,
+   "why": "FactCheck.org asked the White House for its examples. Only one was a sitting President who trailed by more and went on to win. Most of the others, such as John Kennedy and Bill Clinton, trailed by more while running for the office for the first time. So the count works for future Presidents, not for incumbents.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "FactCheck.org: Biden's NATO press conference",
+     "url": "https://www.factcheck.org/2024/07/bidens-nato-press-conference",
+     "kind": "fact-check"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.7,
+   "why": "The White House's own count in May 2024 was nearly 800,000 manufacturing jobs, and the June jobs report showed little change in manufacturing, so “over” is slightly too high. The statement does not say what the 1.5 million jobs are, so that figure was not judged.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "White House fact sheet on tariffs on goods from China, 14 May 2024",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/05/14/fact-sheet-president-biden-takes-action-to-protect-american-workers-and-businesses-from-chinas-unfair-trade-practices",
+     "kind": "official"
+    },
+    {
+     "title": "Bureau of Labor Statistics: The Employment Situation, June 2024",
+     "url": "https://dol.gov/newsroom/economicdata/empsit_07052024.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.7,
+   "why": "Economists did warn of this. The answer goes on to suggest that they were wrong. FactCheck.org, checking this news conference, reports that economists name the American Rescue Plan as one contributor to inflation, though estimates of how much vary, and that it added to the deficit. One of them said its effect on inflation had largely faded.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "FactCheck.org: Biden's NATO press conference",
+     "url": "https://www.factcheck.org/2024/07/bidens-nato-press-conference",
+     "kind": "fact-check"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.75,
+   "why": "FactCheck.org quotes the letter that 16 Nobel-winning economists released in late June 2024. It credited his spending with enabling a strong recovery in jobs, and called his economic agenda “vastly superior” to Donald Trump's. The warmer wording here is his own paraphrase.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "FactCheck.org: Biden's NATO press conference",
+     "url": "https://www.factcheck.org/2024/07/bidens-nato-press-conference",
+     "kind": "fact-check"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "checkworthy": true,
+   "verdict": "contradicted",
+   "confidence": 0.8,
+   "why": "Official figures put corporate profits at $2,470.3 billion in 2019, $2,383.3 billion in 2020 and $3,367.1 billion, at an annual rate, in the first quarter of 2024. After tax they rose from $2,077.6 billion in 2019 to $3,168.2 billion. Large rises, but not double. The worst quarter of 2020, a lower starting point, is not in this table.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Economic Indicators, August 2024 (Council of Economic Advisers for Congress)",
+     "url": "https://www.govinfo.gov/content/pkg/ECONI-2024-08/pdf/ECONI-2024-08.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.8,
+   "why": "A Senate Republican Policy Committee paper says the United States had 37% of the world's chip-making capacity in 1990 and 12% by 2020. Forty per cent is a fair rounding of the 1990 figure. Why earlier Presidents let the share fall is a matter of opinion and was not checked.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Senate Republican Policy Committee: Semiconductors, key to economic and national security",
+     "url": "https://www.rpc.senate.gov/policy-papers/semiconductors-key-to-economic-and-national-security",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.75,
+   "why": "The statement does not say whose money is meant. The White House put the CHIPS and Science Act alone at nearly $53 billion for chip-making capacity, research and training, of which $39 billion is direct support for factories. What companies are spending themselves is not in that sum, so the total is higher.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "White House fact sheet on tariffs on goods from China, 14 May 2024",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/05/14/fact-sheet-president-biden-takes-action-to-protect-american-workers-and-businesses-from-chinas-unfair-trade-practices",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.85,
+   "why": "The same day his national security adviser described the policy: Ukraine may strike across the border where Russia is attacking from the other side, for instance around Kharkiv. He said the United States had not authorised ATACMS missiles for strikes deep into Russia.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "White House press gaggle by the national security adviser, 11 July 2024",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/press-briefings/2024/07/11/on-the-record-press-gaggle-by-apnsa-jake-sullivan/",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.75,
+   "why": "The jobs report published the Friday before this news conference said the economy added 206,000 jobs in June 2024. That is a month's figure for the whole economy. The number stated here is far too small and the period is wrong, though the point, that jobs were being added, holds.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Labor Department statement on the June 2024 jobs report",
+     "url": "https://www.dol.gov/newsroom/releases/osec/osec20240705",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.8,
+   "why": "Evidence printed in a Senate report of July 2022, on letting Finland into NATO, gives its border with Russia as 830 miles. Finland was then a close partner of the alliance, short of membership. It has since joined, as his opening remarks to the summit the day before also record.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Senate Executive Report 117-5 on Finland and Sweden joining NATO",
+     "url": "https://www.govinfo.gov/content/pkg/CRPT-117erpt5/html/CRPT-117erpt5.htm",
+     "kind": "official"
+    },
+    {
+     "title": "President Biden's opening remarks to the NATO summit, 10 July 2024",
+     "url": "https://www.govinfo.gov/content/pkg/DCPD-202400584/html/DCPD-202400584.htm",
+     "kind": "earlier-statement"
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.75,
+   "why": "The UK government recorded ministers and representatives of 50 nations at the April 2023 meeting of the Ukraine Defence Contact Group, at the American air base in Ramstein, Germany. That bears out the number. How far it was his doing was not judged.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "UK government: Ukraine Defence Contact Group meeting at Ramstein, April 2023",
+     "url": "https://www.gov.uk/government/news/support-for-ukraine-accelerated-in-a-show-of-continued-unity-at-ramstein",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.7,
+   "why": "As a general rule this is out of date. The US International Trade Administration says China has removed its limits on foreign investment in passenger car factories, so a foreign company may own one outright, without a Chinese partner. For many years before, the limit was half. The part about handing over data was not checked.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "US International Trade Administration: China passenger vehicle market",
+     "url": "https://trade.gov/market-intelligence/china-passenger-vehicle-market",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.9,
+   "why": "On 14 May 2024 the White House announced that the tariff on electric vehicles from China under Section 301 would rise from 25% to 100% in 2024. What other countries were doing was not checked.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "White House fact sheet on tariffs on goods from China, 14 May 2024",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/05/14/fact-sheet-president-biden-takes-action-to-protect-american-workers-and-businesses-from-chinas-unfair-trade-practices",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.75,
+   "why": "The UK told the OSCE, a European security body, in May 2024 that over 465,000 Russian personnel had been killed or wounded since the full-scale invasion, more than the 350,000 stated here. Such totals are estimates, not counts. We found no official figure for the people who have left Russia, so that part is not judged.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "UK statement to the OSCE on Russian personnel killed or wounded, May 2024",
+     "url": "https://www.gov.uk/government/speeches/over-465000-russian-personnel-have-been-killed-or-wounded-since-2022-a-phenomenal-loss-for-russians-uk-statement-to-the-osce",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "checkworthy": true,
+   "verdict": "no-evidence",
+   "confidence": 0.3,
+   "why": "The White House readout of their call on 12 February 2022 is about Ukraine and mentions neither arms control nor space. In February 2024 it confirmed that Russia was developing an anti-satellite capability, and said it had reached out but secured no conversations yet. We found no official record of the talk described, nor of when they last spoke.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "White House readout of the call with President Putin, 12 February 2022",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/02/12/readout-of-president-bidens-call-with-president-vladimir-putin-of-russia/",
+     "kind": "official"
+    },
+    {
+     "title": "White House press briefing, 15 February 2024",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/press-briefings/2024/02/15/press-briefing-by-press-secretary-karine-jean-pierre-and-white-house-national-security-communications-advisor-john-kirby-3",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.8,
+   "why": "An official joint statement records the second summit with Pacific Islands leaders, at the White House on 25–26 September 2023, a year after a joint declaration issued in Washington on 29 September 2022. It names 14 island states besides Australia, New Zealand and French territories. Not every one sent its leader to the second.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "Joint statement of the second U.S.-Pacific Islands Forum Summit, September 2023",
+     "url": "https://www.govinfo.gov/content/pkg/DCPD-202300832/html/DCPD-202300832.htm",
+     "kind": "official"
+    },
+    {
+     "title": "White House press gaggle by the national security adviser, 11 July 2024",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/press-briefings/2024/07/11/on-the-record-press-gaggle-by-apnsa-jake-sullivan/",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 97,
+   "checkworthy": true,
+   "verdict": "supported",
+   "confidence": 0.85,
+   "why": "That morning his national security adviser said the shipment of 2,000-pound bombs to Israel had been paused, and that there had never been a policy of pausing anything else. This is about what was being sent at the time, not about bombs delivered earlier.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "White House press gaggle by the national security adviser, 11 July 2024",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/press-briefings/2024/07/11/on-the-record-press-gaggle-by-apnsa-jake-sullivan/",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 99,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.8,
+   "why": "The White House said 99 per cent of the weapons Iran fired in April 2024 were stopped, with no significant damage in Israel. The House of Representatives credited Britain, France and Jordan with helping. But Israel told the UN Security Council that a child was severely injured, so “nothing got hurt” goes too far.",
+   "matches": [],
+   "data": [],
+   "evidence": [
+    {
+     "title": "White House background press call on Iran's attack on Israel, 14 April 2024",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/press-briefings/2024/04/14/background-press-call-by-senior-administration-officials-on-irans-attacks-against-the-state-of-israel",
+     "kind": "official"
+    },
+    {
+     "title": "House Resolution 1143 on Iran's attack on Israel, April 2024",
+     "url": "https://www.congress.gov/118/bills/hres1143/BILLS-118hres1143eh.htm",
+     "kind": "official"
+    },
+    {
+     "title": "Letter from Israel to the UN Security Council, 19 April 2024 (S/2024/324)",
+     "url": "https://digitallibrary.un.org/record/4045365/files/S_2024_324-EN.pdf",
+     "kind": "official"
+    }
+   ]
+  },
+  {
+   "i": 117,
+   "checkworthy": true,
+   "verdict": "mixed",
+   "confidence": 0.75,
+   "why": "The Washington Post's fact-checker rated the same claim, made by Kamala Harris, inaccurate. The CDC says firearm injuries were the leading cause of death among children and teens aged one to 19 in 2020 and 2021. That group includes young adults and leaves out babies, so the answer turns on who counts as a child.",
+   "matches": [
+    "c_dd7a8453636c"
+   ],
+   "data": [],
+   "evidence": [
+    {
+     "title": "CDC: impact of firearm injuries on children and teens",
+     "url": "https://www.cdc.gov/firearm-violence/php/research-summaries/children-and-teen-impacts.html",
+     "kind": "official"
+    }
+   ]
+  }
+ ]
+}
