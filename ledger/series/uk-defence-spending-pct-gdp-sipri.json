@@ -11,7 +11,7 @@
 "caveats":"NOT the NATO definition that UK ministers and the '2%/2.5%/3.5%' targets use. NATO figures include items such as pensions and are usually higher (NATO publishes PDF/Excel only: see not_automated uk-defence-spending-pct-gdp-nato). Seen: 2025 = 2.35, 2024 = 2.44, 2021 = 2.04. Calendar years, whereas UK budgets are financial years. Use only as a cross-check and label it 'SIPRI definition'.",
 "aliases":["defence spending","defence spending as a share of gdp","2% of gdp on defence","2.5% of gdp on defence","nato target","military spending","defence budget"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2010",2.5625039194],
 ["2011",2.4880332653],

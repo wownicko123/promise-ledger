@@ -11,7 +11,7 @@
 "caveats":"Each figure is a three-month average, filed here under the LAST month of its window (so 2026-10 is August to October 2026); ONS files it under the middle month. ONS title: 'UK Vacancies (thousands) - Total'. From the ONS Vacancy Survey of employers (excludes agriculture, forestry and fishing). Figures are three-month averages: read item.label for the exact window (window labelling for this series was not confirmed in the JSON, only the latest date '2026 OCT'). Also published in dataset UNEM with the same CDID.",
 "aliases":["vacancies","job vacancies","unfilled jobs","job openings","a million vacancies","vacancies have fallen to"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2010-01",465],
 ["2010-02",467],

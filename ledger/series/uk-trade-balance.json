@@ -11,7 +11,7 @@
 "caveats":"ONS title: 'Total Trade (TT): WW: Balance: BOP: CP: SA' (whole world, goods plus services, including precious metals). The goods-only balance (BOKI) is much more negative; claims often mix the two. Annual and quarterly rows exist from 1997. Not the current account. Same CDID is also in datasets PNBP, UKEA and QNA (quarterly releases).",
 "aliases":["trade deficit","trade balance","trade gap","balance of trade","exports minus imports","trade surplus"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2010-01",-2390],
 ["2010-02",-94],

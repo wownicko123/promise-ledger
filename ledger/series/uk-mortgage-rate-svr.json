@@ -11,7 +11,7 @@
 "caveats":"BoE description (paraphrased): monthly interest rate of UK MFIs, sterling revert-to-rate mortgage to households, not seasonally adjusted. This is the rate borrowers move to when a fixed deal ends.",
 "aliases":["standard variable rate","svr","variable rate mortgages","revert rate","mortgage rates","people coming off fixed deals"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2010-01",4.08],
 ["2010-02",4.05],

@@ -11,7 +11,7 @@
 "caveats":"BoE description (paraphrased): monthly interest rate of UK monetary financial institutions, sterling 2-year fixed-rate mortgage at 75% LTV to households, not seasonally adjusted. A QUOTED (advertised) rate for one product, not the average rate borrowers pay. Moneyfacts/Rightmove averages quoted in the press are different commercial measures.",
 "aliases":["mortgage rates","two-year fixed mortgage","2 year fix","average mortgage rate","mortgage costs","cost of a new mortgage","fixed rate mortgages"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2010-01",3.97],
 ["2010-02",3.88],

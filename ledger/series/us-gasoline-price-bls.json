@@ -10,7 +10,7 @@
 "caveats":"Monthly city-average price from CPI collection. The figure most often quoted day to day is AAA's (not official) or EIA's weekly retail price. State prices differ by more than a dollar.",
 "aliases":["gas prices","price of gas","gasoline prices","gas is under 3 dollars","prices at the pump","gas was 5 dollars a gallon","cost of a gallon of gas"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2010-01",2.731],
 ["2010-02",2.659],

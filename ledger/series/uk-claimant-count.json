@@ -11,7 +11,7 @@
 "caveats":"ONS title: 'Claimant Count : K02000001 UK : People : SA : Thousands'. Administrative count of Jobseeker's Allowance plus Universal Credit claimants required to seek work; affected by benefit rule changes, so NOT the unemployment measure (use MGSX/MGSC). Use dataset UNEM: the LMS copy of BCJD was last released in 2017 and is stale.",
 "aliases":["claimant count","people claiming unemployment benefits","benefit claimants","on the dole","universal credit jobseekers","people signing on"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2010-01",1609],
 ["2010-02",1576.5],

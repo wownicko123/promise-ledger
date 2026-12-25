@@ -10,7 +10,7 @@
 "caveats":"CALCULATED by Promise ledger: each month's level minus the January 2017 level, both from the same download, so every figure moves when BLS revises or benchmarks the series. Not a figure BLS publishes. Establishment survey: counts jobs, not people. Monthly change = difference of levels; the two prior months are revised in each release and the whole series is benchmarked every February (benchmark revisions have been several hundred thousand). 'Jobs created under president X' depends on the start month. Not comparable with the household-survey employment level.",
 "aliases":["jobs added since january 2017","jobs created since january 2017"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2017-01",0],
 ["2017-02",218],

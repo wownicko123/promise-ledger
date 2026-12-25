@@ -11,7 +11,7 @@
 "caveats":"Excludes debt the government owes its own trust funds (intragov_hold_amt, same file). Seen 2026-12-22: 33,058,462,227,029.14. This is the measure CBO uses for debt-to-GDP. Includes Treasuries held by the Federal Reserve.",
 "aliases":["debt held by the public","publicly held debt","public debt","federal debt held by the public","debt owed to investors"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2010-01-04",7803905887172.98],
 ["2010-01-05",7804260234037.82],
@@ -4274,5 +4274,6 @@
 ["2026-12-17",33079510784784.59],
 ["2026-12-18",33077443155335.1],
 ["2026-12-21",33078249092256.75],
-["2026-12-22",33058462227029.14]
+["2026-12-22",33058462227029.14],
+["2026-12-23",33053726903343.55]
 ]}

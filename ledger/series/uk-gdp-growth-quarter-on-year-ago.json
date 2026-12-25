@@ -11,7 +11,7 @@
 "aliases":["annual growth rate","growth over the past year","the economy is x% bigger than a year ago","year on year growth","gdp compared with a year ago"],
 "tolerance":0.05,
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2010-Q1",1.1],
 ["2010-Q2",2.6],

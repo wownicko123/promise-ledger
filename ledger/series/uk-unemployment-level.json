@@ -11,7 +11,7 @@
 "caveats":"Each figure is a three-month average, filed here under the LAST month of its window (so 2026-10 is August to October 2026); ONS files it under the middle month. Monthly items are rolling three-month averages, not single months: description.monthLabelStyle is 'three month average', item.date is the MIDDLE month and item.label gives the window (seen: date '2026 SEP' has label '2026 AUG-OCT'). Use item.label to match a claim to a period. ONS title: 'LFS: Unemployed: UK: All: Aged 16+: 000s: SA: Annual = 4 quarter average'. Values are thousands (1687 = 1.687 million).",
 "aliases":["number of unemployed","unemployed people","people out of work","jobless total","unemployment has risen by","unemployment has fallen by"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2010-01",2434],
 ["2010-02",2496],

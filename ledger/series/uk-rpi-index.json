@@ -10,7 +10,7 @@
 "caveats":"See uk-rpi-annual-rate.",
 "aliases":["rpi index","retail prices index level","rpi all items index","rpi price level","index-linked to rpi"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2010-01",217.9],
 ["2010-02",219.2],

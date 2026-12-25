@@ -11,7 +11,7 @@
 "caveats":"ONS title: 'Gross domestic product (Average) per head, CVM market prices (reference year = 2024) £: SA'. The earliest rows (from 1946) contain 0, which are placeholders, not data: treat 0 as missing. Quarterly values are per quarter (about a quarter of the annual figure). Also in PN2 and UKEA; the QNA page seen on 2026-12-21 still showed the 30 September 2026 release.",
 "aliases":["gdp per head","gdp per capita","living standards","output per person","gdp per person","growth per head"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2010-Q1",9155],
 ["2010-Q2",9247],

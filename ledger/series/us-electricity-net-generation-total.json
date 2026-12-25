@@ -11,7 +11,7 @@
 "caveats":"MER description: 'Electricity Net Generation Total (including from sources not shown), All Sectors'. This is the DENOMINATOR for 'share of electricity from renewables/coal/gas' claims; the same file holds each source (coal is CLETPUS, petroleum PAETPUS; the codes for wind, solar and hydro were not read: see not_automated us-renewables-share-of-electricity). Utility-scale plus estimated small-scale solar treatment varies by table.",
 "aliases":["electricity generation","power generation","electricity demand","total power output","how much electricity america generates"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2010-01",360957.167],
 ["2010-02",319734.727],

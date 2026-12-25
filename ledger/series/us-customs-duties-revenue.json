@@ -10,7 +10,7 @@
 "caveats":"Fiscal year runs October to September: 'this year' may mean fiscal or calendar year. Seen: November 2026 = 19,903,224,272.34; fiscal 2026 full year (record 2026-09-30, FYTD) = 173,218,614,643.40. Gross collections recorded by Treasury; refunds and the question of who ultimately pays (importers/consumers) are not in the number. Claims that 'foreign countries paid' cannot be tested with this series. Units are inferred from the '$' data format in meta.",
 "aliases":["tariff revenue","tariffs are bringing in","customs duties","tariff income","money from tariffs","tariffs raised","billions in tariffs","tariff collections"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2015-03",2626601267.83],
 ["2015-04",3429774741.68],

@@ -10,7 +10,7 @@
 "caveats":"ONS title: 'Gross Value Added - Monthly (Index 1dp) :CVM SA'. Use ratios between two months; published to one decimal place so small changes are rounded. The base year is not stated on the page: do not quote the level.",
 "aliases":["monthly gdp index","size of the economy this month","economy bigger than before the election","gdp since july 2024","the economy has grown by x% since"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2010-01",77.3],
 ["2010-02",78.5],

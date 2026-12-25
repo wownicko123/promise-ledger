@@ -11,7 +11,7 @@
 "caveats":"Each figure is a three-month average, filed here under the LAST month of its window (so 2026-10 is August to October 2026); ONS files it under the middle month. Monthly items are rolling three-month averages, not single months: description.monthLabelStyle is 'three month average', item.date is the MIDDLE month and item.label gives the window (seen: date '2026 SEP' has label '2026 AUG-OCT'). Use item.label to match a claim to a period. Counts people, not jobs: 'x jobs created' claims may instead refer to workforce jobs or HMRC payrolled employees (different series, not in this catalogue). Values in thousands.",
 "aliases":["people in work","number of people in employment","record numbers in work","jobs created","more people in work than","employment has risen by"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2010-01",29057],
 ["2010-02",29024],

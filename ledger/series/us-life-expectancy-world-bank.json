@@ -10,7 +10,7 @@
 "caveats":"NOT the official US figure. The official source is CDC/NCHS (its page gave 79.0 years for 2024; World Bank gave 78.89 for 2024 and 78.39 for 2023). Use this series for international comparisons and as a cross-check only, and label it 'World Bank estimate'. NCHS publishes PDFs and data briefs (see not_automated us-life-expectancy-nchs).",
 "aliases":["life expectancy","americans are living longer","life expectancy has fallen","average lifespan","life expectancy is lower than other rich countries"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2010",78.5414634146342],
 ["2011",78.6414634146341],

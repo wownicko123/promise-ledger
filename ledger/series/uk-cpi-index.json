@@ -10,7 +10,7 @@
 "caveats":"Use for cumulative price change between two dates (ratio of index values). Index is published to one decimal place, so short-period changes are rounded.",
 "aliases":["cpi index","price level","prices are up since","prices have risen by","cumulative inflation","prices are x% higher than"],
 "confirmed":true,
-"updated":"2026-12-24",
+"updated":"2026-12-25",
 "points":[
 ["2010-01",87.8],
 ["2010-02",88.2],
