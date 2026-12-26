@@ -11,7 +11,7 @@
 "caveats":"STORED HERE MULTIPLIED BY -1, so borrowing is a positive number as in the headline figure (the ONS file holds it as a negative number). ONS title: 'PS: Net Borrowing (excluding public sector banks): £m: CPNSA' ('PSNB ex'). Sign trap: the stored series is negative when the government borrows (ONS tables show it as '-J5II'). Annual rows are CALENDAR years (inferred: 2020 = -269,927); UK fiscal claims are almost always about FINANCIAL years (April to March), so sum the twelve monthly items. Recent months are revised substantially. Borrowing (flow) is not debt (stock). The % of GDP version J5IJ is in not_automated.",
 "aliases":["the deficit","borrowing","government borrowing","public sector net borrowing","budget deficit","borrowing this year","borrowing was the highest since","psnb"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2010-01",7679],
 ["2010-02",9845],

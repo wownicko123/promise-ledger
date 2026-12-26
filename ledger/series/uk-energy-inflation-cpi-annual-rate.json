@@ -11,7 +11,7 @@
 "aliases":["energy bills","energy prices","gas and electricity prices","household energy costs","energy inflation","fuel bills"],
 "tolerance":0.05,
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2010-01",-5.2],
 ["2010-02",-6.8],

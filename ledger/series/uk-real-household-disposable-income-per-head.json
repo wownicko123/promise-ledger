@@ -11,7 +11,7 @@
 "caveats":"ONS title: 'Households: Real disposable Income, per head: Chained volume measure (reference year = 2024) £: Seasonally adjusted'. Households sector only. The similar CDID IHXZ (households plus non-profit institutions) was last released in 2017: do not use it. Quarterly values are per quarter. 'Living standards over the parliament' claims use this measure via OBR forecasts.",
 "aliases":["living standards","real disposable income","household incomes","real household disposable income","rhdi per head","people are better off","people are worse off","disposable income per person"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2010-Q1",5754],
 ["2010-Q2",5759],

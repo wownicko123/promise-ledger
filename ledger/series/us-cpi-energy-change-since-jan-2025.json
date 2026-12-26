@@ -10,7 +10,7 @@
 "caveats":"CALCULATED by Promise ledger: each month's index against the January 2025 index, both from the same download, rounded to one decimal place. Not a figure BLS publishes. Minus 50 would mean the index had halved. The index covers household energy (motor fuel, electricity, piped gas and fuel oil), seasonally adjusted; it is revised each year.",
 "aliases":["energy prices since january 2025","energy prices cut in half"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2025-01",0],
 ["2025-02",-0.1],

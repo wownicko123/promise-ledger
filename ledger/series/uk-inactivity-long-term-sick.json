@@ -11,7 +11,7 @@
 "caveats":"Each figure is a three-month average, filed here under the LAST month of its window (so 2026-10 is August to October 2026); ONS files it under the middle month. Monthly items are rolling three-month averages, not single months: description.monthLabelStyle is 'three month average', item.date is the MIDDLE month and item.label gives the window (seen: date '2026 SEP' has label '2026 AUG-OCT'). Use item.label to match a claim to a period. Counts people whose MAIN reason for inactivity is long-term sickness; it is not the number claiming health-related benefits (DWP data). Values in thousands.",
 "aliases":["long-term sick","long-term sickness","off work sick","people out of work due to ill health","inactive due to long-term sickness","2.8 million long-term sick"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2010-01",2175],
 ["2010-02",2181],

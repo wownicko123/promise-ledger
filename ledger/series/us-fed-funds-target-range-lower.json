@@ -12,7 +12,7 @@
 "aliases":["fed target rate","the fed's benchmark rate","fed cut rates by","fed raised rates","rate cut","quarter-point cut","interest rates were x% when","policy rate"],
 "tolerance":0.005,
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2025-12-24",3.5],
 ["2025-12-26",3.5],

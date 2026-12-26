@@ -11,7 +11,7 @@
 "aliases":["cpih","cpih inflation","inflation including housing costs","ons lead measure of inflation","inflation including owner occupiers housing costs"],
 "tolerance":0.05,
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2010-01",2.6],
 ["2010-02",2.1],

@@ -11,7 +11,7 @@
 "caveats":"MER description: 'Crude Oil Production, Total' (includes lease condensate). Seen: 202608 = 13850.419; 2025 annual average (202513) = 13661.934. Production is decided by private companies and prices; it is not the same as energy independence, net exports or gasoline prices. EIA's petroleum navigator carries the same measure as series MCRFPUS2 (page https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=MCRFPUS2&f=M, legacy .xls download https://www.eia.gov/dnav/pet/hist_xls/MCRFPUS2m.xls, layout not inspected); small differences between the two tables are possible.",
 "aliases":["oil production","crude oil production","drill baby drill","record oil production","energy independence","producing more oil than ever","barrels a day","american energy production"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2010-01",5404.146],
 ["2010-02",5553.415],

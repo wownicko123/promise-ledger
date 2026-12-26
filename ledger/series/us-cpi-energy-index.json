@@ -10,7 +10,7 @@
 "caveats":"An index, not a price: it shows how household energy prices (motor fuel, electricity, piped gas and fuel oil) have moved, not what anyone pays. Seasonally adjusted, so it is revised each year. Wholesale crude oil or natural gas prices are a different measure. October 2025 may have no value (federal shutdown).",
 "aliases":["energy price index","cpi energy","consumer energy prices","energy prices","energy costs"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2010-01",212.807],
 ["2010-02",209.624],

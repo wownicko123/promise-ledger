@@ -11,7 +11,7 @@
 "caveats":"MER description: 'Total Energy CO2 Emissions'. Energy-related CO2 ONLY: it excludes methane, nitrous oxide, industrial process emissions and land-use sinks, so it is lower than the EPA greenhouse gas inventory total (6,343 million metric tons CO2e for 2022 vs 4,945 here) that underlies official targets. Label it 'energy-related CO2 (EIA)'. Claims about 'greenhouse gas emissions' need the EPA inventory (not automated).",
 "aliases":["carbon emissions","co2 emissions","emissions are down","us emissions","emissions have fallen since 2005","carbon dioxide emissions","climate pollution"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2010-01",524.209],
 ["2010-02",471.433],

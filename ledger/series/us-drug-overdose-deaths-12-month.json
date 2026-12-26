@@ -11,7 +11,7 @@
 "caveats":"STORED HERE: predicted_value (CDC's estimate after adjusting for late reports), for the United States, 12 months ending in the month shown. Use predicted_value for the headline (CDC's estimate after adjusting for late reports); data_value is the count reported so far and understates recent months. Provisional and revised every month; final annual counts come from a separate NCHS release. All drugs, not only fentanyl or opioids (other indicator values cover drug classes). US total excludes Puerto Rico. Counts are by state of occurrence. Seen: 12 months ending March 2026 = 67,670 reported, 68,093 predicted.",
 "aliases":["overdose deaths","drug overdose deaths","fentanyl deaths","overdoses are down","opioid deaths","drug deaths","people dying from fentanyl","overdose crisis"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2015-01",47856],
 ["2015-02",48075],

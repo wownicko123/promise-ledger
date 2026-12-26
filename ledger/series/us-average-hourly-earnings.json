@@ -10,7 +10,7 @@
 "caveats":"Nominal mean hourly earnings; 'real wages' needs deflating by CPI (BLS publishes Real Earnings separately). Composition effects distort it (it jumped in 2020 when low-paid workers lost jobs). Series for production and nonsupervisory workers and median weekly earnings (household survey) tell different stories.",
 "aliases":["wages","wage growth","average hourly earnings","pay is rising","real wages","wages are up","paychecks","wages are outpacing inflation"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2010-01",22.4],
 ["2010-02",22.46],

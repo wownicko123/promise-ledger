@@ -10,7 +10,7 @@
 "caveats":"See uk-cpih-annual-rate.",
 "aliases":["cpih index","price level including housing costs","cpih price level","prices including housing costs","cumulative cpih inflation"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2010-01",88.8],
 ["2010-02",89],

@@ -11,7 +11,7 @@
 "caveats":"ONS title: 'Gross Domestic Product: chained volume measures: Seasonally adjusted £m'. Quarterly values are for one quarter (not annualised). Use for 'economy is x% larger than in <date>' claims. Levels change when ONS moves the reference year, so compare ratios within one download. Also in PN2 and UKEA.",
 "aliases":["size of the economy","gdp","the economy is x% bigger than","economy larger than before the pandemic","gdp level","real gdp"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2010-Q1",573422],
 ["2010-Q2",580342],

@@ -11,7 +11,7 @@
 "caveats":"MER description: 'Average Price of Electricity to Ultimate Customers, Residential'. Nominal, national average revenue per kWh; strongly seasonal and varies several-fold by state (state claims need EIA state data via the keyed API). Commercial is ESCMUUS in the same file. Seen: 202606 = 18.34. The BLS 'average price per kWh' city-average series is a different survey.",
 "aliases":["electricity prices","electric bills","power bills","electricity costs","price of electricity","utility bills","cut electricity prices in half","energy bills"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2010-01",10.49],
 ["2010-02",10.89],

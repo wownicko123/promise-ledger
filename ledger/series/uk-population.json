@@ -10,7 +10,7 @@
 "caveats":"Mid-year (30 June) usual-resident estimates. The latest row seen was labelled '2026' (69,564,000) in a 26 November 2026 release, which is earlier than mid-year estimates normally appear: check whether the newest row is an estimate or a projection before quoting it. Dataset id is lower case 'pop'.",
 "aliases":["uk population","population of the uk","population has grown by","population of 69 million","the population is rising"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2010",62759500],
 ["2011",63285100],

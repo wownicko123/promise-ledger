@@ -11,7 +11,7 @@
 "caveats":"Volume-weighted median of overnight federal funds transactions; it trades inside the FOMC target range (same record: targetRateFrom/targetRateTo). When a politician says 'the Fed's rate is x%', they usually mean the target range. Rates are set by the FOMC, not by the president or Congress.",
 "aliases":["interest rates","the fed funds rate","federal funds rate","the fed rate","fed cut rates","rates are at","borrowing costs","fed interest rate"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2025-12-24",3.64],
 ["2025-12-26",3.64],

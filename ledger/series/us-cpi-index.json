@@ -10,7 +10,7 @@
 "caveats":"The index level, for cumulative price change between two dates (ratio of index values). The twelve-month rate is in us-cpi-inflation. Headline '12-month inflation' uses the NOT seasonally adjusted index; month-on-month uses the seasonally adjusted index. October 2025 has NO value (federal shutdown: BLS did not collect prices), which breaks 12-month changes for October 2026 and any code that assumes a complete series. PCE inflation (BEA) is the Fed's target measure and runs lower. Core CPI excludes food and energy.",
 "aliases":["cpi index","consumer price index","price level","cumulative inflation"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2010-01",216.687],
 ["2010-02",216.741],

@@ -11,7 +11,7 @@
 "caveats":"CALCULATED by Promise ledger: the twelve monthly figures from April to March added together. Each total is filed under the March that ends the year, so 2025-03 is the financial year 2024-25, not the month of March. A year is shown only when all twelve months are published. Borrowing is positive (the ONS file holds it as a negative number). Recent months are revised substantially, so recent totals change. Borrowing (flow) is not debt (stock). ONS title of the monthly series: 'PS: Net Borrowing (excluding public sector banks): £m: CPNSA'.",
 "aliases":["borrowing in the financial year","full-year borrowing","borrowing for the financial year"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2011-03",141970],
 ["2012-03",122099],

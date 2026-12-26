@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T07:51:48Z",
+ "generated": "2026-12-26T10:13:06Z",
  "sources": {
   "Interview transcripts": {
    "ok": true,
@@ -34,8 +34,8 @@
   },
   "Search index (claim matcher)": {
    "ok": true,
-   "ran": "2026-12-25T10:30:47Z",
-   "last_success": "2026-12-25T10:30:47Z",
+   "ran": "2026-12-26T09:59:52Z",
+   "last_success": "2026-12-26T09:59:52Z",
    "error": "",
    "records": 1967,
    "new": 0,
@@ -47,8 +47,8 @@
   },
   "corrections: House of Commons Hansard": {
    "ok": true,
-   "ran": "2026-12-25T10:30:44Z",
-   "last_success": "2026-12-25T10:30:44Z",
+   "ran": "2026-12-26T09:59:49Z",
+   "last_success": "2026-12-26T09:59:49Z",
    "error": "",
    "records": 1123,
    "new": 0,
@@ -60,7 +60,7 @@
    "unread": 5,
    "results": 20,
    "requests": 2,
-   "read": "2026-12-04 to 2026-12-25",
+   "read": "2026-12-05 to 2026-12-26",
    "older_days_read": 1,
    "older_days_left": 0,
    "stopped": "",
@@ -122,8 +122,8 @@
   },
   "fact-checks: Data Commons feed": {
    "ok": true,
-   "ran": "2026-12-25T10:28:29Z",
-   "last_success": "2026-12-25T10:28:29Z",
+   "ran": "2026-12-26T09:55:30Z",
+   "last_success": "2026-12-26T09:55:30Z",
    "error": "",
    "fetched": 1967,
    "new": 0,
@@ -136,14 +136,14 @@
    "warning": "",
    "source": {
     "url": "https://storage.googleapis.com/datacommons-feeds/factcheck/latest/data.json",
-    "bytes": 625019043,
-    "last_modified": "Fri, 25 Dec 2026 10:26:05 GMT"
+    "bytes": 1048877753,
+    "last_modified": "Sat, 26 Dec 2026 09:52:01 GMT"
    },
-   "read_seconds": 73.8,
-   "entries": 697562,
-   "reviews": 710455,
+   "read_seconds": 197.8,
+   "entries": 1306118,
+   "reviews": 1319011,
    "skipped": {
-    "site is not in checkers.yml": 699792,
+    "site is not in checkers.yml": 1308348,
     "not a ClaimReview (other @type, no claimReviewed)": 6544,
     "Spanish translation of an English check": 108,
     "feed entry has no item (null)": 15,
@@ -214,21 +214,21 @@
    },
    "unlisted_sites": {
     "qevranolix.in": 496748,
+    "nuvrelaxion.in": 117705,
+    "torvexaluni.in": 117703,
+    "draxenovira.in": 117701,
+    "krelvotaniq.in": 117687,
+    "xelqoravint.in": 117673,
     "ferferdok.in": 105627,
+    "mavqerontix.in": 14354,
     "factly.in": 12560,
     "politifact.com": 8165,
-    "dpa-factchecking.com": 5534,
-    "boatos.org": 4268,
-    "youturn.in": 4038,
-    "lupa.uol.com.br": 3369,
-    "verafiles.org": 3163,
-    "en.youturn.in": 3118,
-    "factnameh.com": 3038,
-    "factcrescendo.com": 3025
+    "trendingko.com": 5738,
+    "dpa-factchecking.com": 5534
    },
    "oddities": {
-    "no reviewRating": 603470,
-    "review has no datePublished; the feed entry has dateCreated (not used)": 549752,
+    "no reviewRating": 1212026,
+    "review has no datePublished; the feed entry has dateCreated (not used)": 1158227,
     "review date missing: month taken from the address": 1610,
     "rating given only as a number: no label kept": 541,
     "review date missing: day taken from the address": 392,
@@ -240,37 +240,37 @@
    "top_keys": {
     "@context": "text 'http://schema.org'",
     "@type": "text 'DataFeed'",
-    "dataFeedElement": "list of 697562",
-    "dateModified": "text '2026-12-25T10:25:16.318545008+00:00'",
+    "dataFeedElement": "list of 1306118",
+    "dateModified": "text '2026-12-26T09:49:57.725493227+00:00'",
     "name": "text ''"
    },
    "element_keys": {
-    "@type": 697562,
-    "item": 697562,
-    "url": 697562,
-    "dateCreated": 625057,
-    "dateModified": 72505
+    "@type": 1306118,
+    "item": 1306118,
+    "url": 1306118,
+    "dateCreated": 1233532,
+    "dateModified": 72586
    },
    "item_shapes": {
-    "list of 1": 689047,
+    "list of 1": 1297603,
     "list of 2": 7131,
     "list of 4 or more": 889,
     "list of 3": 480,
     "null": 15
    },
    "review_types": {
-    "ClaimReview": 703911,
+    "ClaimReview": 1312467,
     "MediaReview": 6544
    },
    "key_paths": {
-    "@context:text": 710455,
-    "@type:text": 710455,
-    "author.@type:text": 710454,
-    "author.url:text": 710454,
-    "url:text": 710454,
-    "sdPublisher.@type:text": 710435,
-    "sdPublisher.name:text": 710435,
-    "sdPublisher.url:text": 710435,
+    "@context:text": 1319011,
+    "@type:text": 1319011,
+    "author.@type:text": 1319010,
+    "author.url:text": 1319010,
+    "url:text": 1319010,
+    "sdPublisher.@type:text": 1318991,
+    "sdPublisher.name:text": 1318991,
+    "sdPublisher.url:text": 1318991,
     "author.name:text": 105849,
     "itemReviewed.@type:text": 102319,
     "reviewRating.@type:text": 100441,
@@ -309,7 +309,7 @@
   },
   "fact-checks: Google API": {
    "ok": false,
-   "ran": "2026-12-25T10:29:49Z",
+   "ran": "2026-12-26T09:58:56Z",
    "error": "skipped: no key",
    "skipped": true
   },
@@ -457,8 +457,8 @@
   },
   "official statistics": {
    "ok": true,
-   "ran": "2026-12-25T10:29:49Z",
-   "last_success": "2026-12-25T10:29:49Z",
+   "ran": "2026-12-26T09:58:56Z",
+   "last_success": "2026-12-26T09:58:56Z",
    "error": "",
    "series": 69,
    "stored": 69,
@@ -477,8 +477,8 @@
   },
   "promise register": {
    "ok": true,
-   "ran": "2026-12-25T10:30:47Z",
-   "last_success": "2026-12-25T10:30:47Z",
+   "ran": "2026-12-26T09:59:51Z",
+   "last_success": "2026-12-26T09:59:51Z",
    "error": "",
    "fetched": 27,
    "new": 0,
@@ -506,39 +506,41 @@
   },
   "reaction: Bluesky": {
    "ok": true,
-   "ran": "2026-12-25T10:30:49Z",
-   "last_success": "2026-12-25T10:30:49Z",
+   "ran": "2026-12-26T09:59:54Z",
+   "last_success": "2026-12-26T09:59:54Z",
    "error": "",
    "skipped": false,
    "names": 180,
    "days": [
-    "2026-12-24"
+    "2026-12-25"
    ],
-   "name_days_stored": 180,
-   "gaps": 0,
-   "requests": 720,
-   "classified": 2780,
-   "hits_reported": 7282,
+   "name_days_stored": 179,
+   "gaps": 1,
+   "requests": 717,
+   "classified": 1870,
+   "hits_reported": 4909,
    "signed_in": "no",
    "stopped": "",
    "http": {
-    "200": 720
+    "200": 716,
+    "500": 1
    },
    "counts": {
-    "missing_text": 44,
-    "not_sampled": 59,
-    "posts_received": 4389,
-    "skipped_duplicate_text": 434,
-    "skipped_opted_out": 744,
-    "skipped_same_author": 328
+    "missing_text": 42,
+    "not_sampled": 34,
+    "posts_received": 2805,
+    "skipped_duplicate_text": 203,
+    "skipped_opted_out": 458,
+    "skipped_outside_day": 1,
+    "skipped_same_author": 197
    },
    "interview_days_due": 0,
    "interview_days_stored": 0
   },
   "reaction: Wikipedia pageviews": {
    "ok": true,
-   "ran": "2026-12-25T10:42:50Z",
-   "last_success": "2026-12-25T10:42:50Z",
+   "ran": "2026-12-26T10:11:59Z",
+   "last_success": "2026-12-26T10:11:59Z",
    "error": "",
    "skipped": false,
    "names": 180,
@@ -559,14 +561,14 @@
   },
   "reaction: YouTube comments": {
    "ok": false,
-   "ran": "2026-12-25T10:42:50Z",
+   "ran": "2026-12-26T10:11:59Z",
    "error": "no YOUTUBE_API_KEY is set",
    "skipped": true
   },
   "reaction: tone model": {
    "ok": true,
-   "ran": "2026-12-25T10:30:48Z",
-   "last_success": "2026-12-25T10:30:48Z",
+   "ran": "2026-12-26T09:59:53Z",
+   "last_success": "2026-12-26T09:59:53Z",
    "error": "",
    "skipped": false,
    "fake": false,
@@ -588,18 +590,18 @@
   },
   "reaction: totals file": {
    "ok": true,
-   "ran": "2026-12-25T10:43:57Z",
-   "last_success": "2026-12-25T10:43:57Z",
+   "ran": "2026-12-26T10:13:06Z",
+   "last_success": "2026-12-26T10:13:06Z",
    "error": "",
    "skipped": false,
    "people": 202,
    "interviews": 9,
    "attention": 155,
-   "labelled_this_run": 2780,
+   "labelled_this_run": 1870,
    "label_cap": 40000,
    "rules_applied": {
-    "thin_days_not_stored_by_tone": 143,
-    "too_few": 162,
+    "thin_days_not_stored_by_tone": 218,
+    "too_few": 159,
     "entries": 211
    },
    "who": {

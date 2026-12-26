@@ -10,7 +10,7 @@
 "caveats":"The same figures as us-federal-debt-total divided by one million and rounded to the nearest million, for charts whose target is stated in millions of dollars. Gross debt = debt held by the public + intragovernmental holdings (trust funds). Seen 2026-12-22: 40,865,066,749,677.99. Economists usually compare 'debt held by the public' (us-federal-debt-held-by-public) with GDP; politicians usually quote the gross figure. Debt (stock) is not the deficit (flow). Debt 'added under president X' depends on the start and end dates chosen. No % of GDP series is published here: a ratio must be computed against BEA nominal GDP (see not_automated us-federal-debt-pct-gdp).",
 "aliases":["total public debt in millions"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2010-01-04",12290238],
 ["2010-01-05",12303301],

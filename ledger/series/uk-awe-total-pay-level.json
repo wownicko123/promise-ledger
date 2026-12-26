@@ -11,7 +11,7 @@
 "caveats":"Mean (not median) weekly pay per employee job in Great Britain, including bonuses, nominal. 'Median earnings' and annual salary claims come from ASHE (annual survey), a different source.",
 "aliases":["average weekly earnings","average weekly pay","average pay","the average wage","average earnings of","typical weekly wage"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2010-01",439],
 ["2010-02",446],

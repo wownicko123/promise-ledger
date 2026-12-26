@@ -1,20 +1,20 @@
 {
  "about": "Records the fact-check pipeline could not read, shortened, with what each channel saw. Written by pipeline/factchecks.py for debugging. Nothing on the site reads this file.",
  "datacommons-feed": {
-  "ran": "2026-12-25T10:29:48Z",
+  "ran": "2026-12-26T09:58:55Z",
   "seen": {
    "records": 3987,
    "warning": "",
    "source": {
     "url": "https://storage.googleapis.com/datacommons-feeds/factcheck/latest/data.json",
-    "bytes": 625019043,
-    "last_modified": "Fri, 25 Dec 2026 10:26:05 GMT"
+    "bytes": 1048877753,
+    "last_modified": "Sat, 26 Dec 2026 09:52:01 GMT"
    },
-   "read_seconds": 73.8,
-   "entries": 697562,
-   "reviews": 710455,
+   "read_seconds": 197.8,
+   "entries": 1306118,
+   "reviews": 1319011,
    "skipped": {
-    "site is not in checkers.yml": 699792,
+    "site is not in checkers.yml": 1308348,
     "not a ClaimReview (other @type, no claimReviewed)": 6544,
     "Spanish translation of an English check": 108,
     "feed entry has no item (null)": 15,
@@ -86,21 +86,21 @@
    },
    "unlisted_sites": {
     "qevranolix.in": 496748,
+    "nuvrelaxion.in": 117705,
+    "torvexaluni.in": 117703,
+    "draxenovira.in": 117701,
+    "krelvotaniq.in": 117687,
+    "xelqoravint.in": 117673,
     "ferferdok.in": 105627,
+    "mavqerontix.in": 14354,
     "factly.in": 12560,
     "politifact.com": 8165,
-    "dpa-factchecking.com": 5534,
-    "boatos.org": 4268,
-    "youturn.in": 4038,
-    "lupa.uol.com.br": 3369,
-    "verafiles.org": 3163,
-    "en.youturn.in": 3118,
-    "factnameh.com": 3038,
-    "factcrescendo.com": 3025
+    "trendingko.com": 5738,
+    "dpa-factchecking.com": 5534
    },
    "oddities": {
-    "no reviewRating": 603470,
-    "review has no datePublished; the feed entry has dateCreated (not used)": 549752,
+    "no reviewRating": 1212026,
+    "review has no datePublished; the feed entry has dateCreated (not used)": 1158227,
     "review date missing: month taken from the address": 1610,
     "rating given only as a number: no label kept": 541,
     "review date missing: day taken from the address": 392,
@@ -112,37 +112,37 @@
    "top_keys": {
     "@context": "text 'http://schema.org'",
     "@type": "text 'DataFeed'",
-    "dataFeedElement": "list of 697562",
-    "dateModified": "text '2026-12-25T10:25:16.318545008+00:00'",
+    "dataFeedElement": "list of 1306118",
+    "dateModified": "text '2026-12-26T09:49:57.725493227+00:00'",
     "name": "text ''"
    },
    "element_keys": {
-    "@type": 697562,
-    "item": 697562,
-    "url": 697562,
-    "dateCreated": 625057,
-    "dateModified": 72505
+    "@type": 1306118,
+    "item": 1306118,
+    "url": 1306118,
+    "dateCreated": 1233532,
+    "dateModified": 72586
    },
    "item_shapes": {
-    "list of 1": 689047,
+    "list of 1": 1297603,
     "list of 2": 7131,
     "list of 4 or more": 889,
     "list of 3": 480,
     "null": 15
    },
    "review_types": {
-    "ClaimReview": 703911,
+    "ClaimReview": 1312467,
     "MediaReview": 6544
    },
    "key_paths": {
-    "@context:text": 710455,
-    "@type:text": 710455,
-    "author.@type:text": 710454,
-    "author.url:text": 710454,
-    "url:text": 710454,
-    "sdPublisher.@type:text": 710435,
-    "sdPublisher.name:text": 710435,
-    "sdPublisher.url:text": 710435,
+    "@context:text": 1319011,
+    "@type:text": 1319011,
+    "author.@type:text": 1319010,
+    "author.url:text": 1319010,
+    "url:text": 1319010,
+    "sdPublisher.@type:text": 1318991,
+    "sdPublisher.name:text": 1318991,
+    "sdPublisher.url:text": 1318991,
     "author.name:text": 105849,
     "itemReviewed.@type:text": 102319,
     "reviewRating.@type:text": 100441,

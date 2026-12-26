@@ -11,7 +11,7 @@
 "caveats":"ONS title: 'PS: Net Debt (excluding public sector banks): £bn: CPNSA' ('PSND ex'). End-of-month stock. Annual rows equal the December value (inferred from matching figures), but politicians usually quote financial-year ends (March): use the monthly item. Other definitions: excluding the Bank of England (CPOA is the % of GDP version), including banks (RUTN), and public sector net financial liabilities, the fiscal-rule measure since October 2024 (not in this catalogue). Debt is not the deficit (see uk-public-sector-net-borrowing).",
 "aliases":["national debt","public sector net debt","government debt","the debt","debt has risen to","debt of 3 trillion","psnd"],
 "confirmed":true,
-"updated":"2026-12-25",
+"updated":"2026-12-26",
 "points":[
 ["2010-01",994.7],
 ["2010-02",1001.1],
