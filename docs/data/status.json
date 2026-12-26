@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-25T10:43:57Z",
+ "generated": "2026-12-26T07:51:48Z",
  "sources": {
   "Interview transcripts": {
    "ok": true,
-   "ran": "2026-12-25T08:11:15Z",
-   "last_success": "2026-12-25T08:11:15Z",
+   "ran": "2026-12-26T07:51:45Z",
+   "last_success": "2026-12-26T07:51:45Z",
    "error": "",
    "queued": 18,
    "prepared": 0,
@@ -21,8 +21,8 @@
   },
   "New sessions to check": {
    "ok": true,
-   "ran": "2026-12-25T08:11:14Z",
-   "last_success": "2026-12-25T08:11:14Z",
+   "ran": "2026-12-26T07:51:44Z",
+   "last_success": "2026-12-26T07:51:44Z",
    "error": "",
    "added": [],
    "passed_over": [],
@@ -315,8 +315,8 @@
   },
   "official documents": {
    "ok": true,
-   "ran": "2026-12-25T08:10:36Z",
-   "last_success": "2026-12-25T08:10:36Z",
+   "ran": "2026-12-26T07:50:52Z",
+   "last_success": "2026-12-26T07:50:52Z",
    "error": "",
    "documents": 105,
    "read": 105,
@@ -327,7 +327,6 @@
    "already_considered": 395,
    "requests": 0,
    "warnings": [
-    "uk-starmer: Labour Party manifesto 2024: DATE NOT FOUND: the list says 2024-06-13, and the page shows none",
     "uk-starmer: Press release on the Plan for Change, 5 December 2024: only 4,743 characters of text, so this may be a summary and not the document itself",
     "uk-starmer: First speech as Prime Minister, 5 July 2024: only 4,401 characters of text, so this may be a summary and not the document itself",
     "uk-burnham: Press release on the ten-year plan, 17 December 2026: only 2,138 characters of text, so this may be a summary and not the document itself",
@@ -345,7 +344,8 @@
     "uk-may: Statement from the new Prime Minister: only 3,834 characters of text, so this may be a summary and not the document itself",
     "uk-johnson: Conservative and Unionist Party manifesto 2019: DATE NOT FOUND: the list says 2019-11-24, and the page shows none",
     "uk-truss: Prime Minister's statement, 6 September 2022: only 3,309 characters of text, so this may be a summary and not the document itself",
-    "uk-sunak: Prime Minister's statement, 25 October 2022: only 3,808 characters of text, so this may be a summary and not the document itself"
+    "uk-sunak: Prime Minister's statement, 25 October 2022: only 3,808 characters of text, so this may be a summary and not the document itself",
+    "uk-starmer: Labour Party manifesto 2024: DATE NOT FOUND: the list says 2024-06-13, and the page shows none"
    ],
    "each": {
     "us-obama: State of the Union Address 2016": "read (cache, HTTP 200); 38,561 characters, 371 sentences, 1 commitments; its date is on the page",
