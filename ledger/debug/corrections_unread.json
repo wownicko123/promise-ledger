@@ -1,6 +1,6 @@
 {
  "about": "Printed corrections that pipeline/corrections.py could not read, shortened. Written for debugging.",
- "ran": "2026-12-24T18:19:53Z",
+ "ran": "2026-12-28T11:30:44Z",
  "seen": {
   "answer_keys": [
    "CorrectionsResultCount",
@@ -59,15 +59,6 @@
  },
  "samples": [
   {
-   "date": "2026-12-07",
-   "section": "Other Correction",
-   "why": "no corrected words found",
-   "url": "https://hansard.parliament.uk/Commons/2026-12-07/debates/26120758000001/OtherCorrection",
-   "lines": [
-    "words: … I warmly welcome many of the measures outlined in this important Bill, and I look…"
-   ]
-  },
-  {
    "date": "2026-12-08",
    "section": "Other Correction",
    "why": "no corrected words found",
@@ -102,6 +93,15 @@
    "url": "https://hansard.parliament.uk/Commons/2026-12-17/debates/F5B93BAC-1301-40EA-A313-C1CA53B470CC/DigitalCultureMediaAndSport",
    "lines": [
     "words: …the BBC’s funding fell by 30% under the last Government, and for all that the…"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "section": "Other Correction",
+   "why": "no corrected words found",
+   "url": "https://hansard.parliament.uk/Commons/2026-12-07/debates/26120758000001/OtherCorrection",
+   "lines": [
+    "words: … I warmly welcome many of the measures outlined in this important Bill, and I look…"
    ]
   }
  ]

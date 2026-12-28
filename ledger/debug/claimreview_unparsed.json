@@ -1,21 +1,21 @@
 {
  "about": "Records the fact-check pipeline could not read, shortened, with what each channel saw. Written by pipeline/factchecks.py for debugging. Nothing on the site reads this file.",
  "datacommons-feed": {
-  "ran": "2026-12-27T10:17:24Z",
+  "ran": "2026-12-28T11:29:43Z",
   "seen": {
    "records": 3987,
    "warning": "",
    "source": {
     "url": "https://storage.googleapis.com/datacommons-feeds/factcheck/latest/data.json",
-    "bytes": 1226847289,
-    "last_modified": "Sun, 27 Dec 2026 10:12:58 GMT"
+    "bytes": 1447888399,
+    "last_modified": "Mon, 28 Dec 2026 11:24:11 GMT"
    },
-   "read_seconds": 142.2,
-   "entries": 1560798,
-   "reviews": 1573691,
+   "read_seconds": 171.0,
+   "entries": 1880248,
+   "reviews": 1893171,
    "skipped": {
-    "site is not in checkers.yml": 1563028,
-    "not a ClaimReview (other @type, no claimReviewed)": 6544,
+    "site is not in checkers.yml": 1882478,
+    "not a ClaimReview (other @type, no claimReviewed)": 6574,
     "Spanish translation of an English check": 108,
     "feed entry has no item (null)": 15,
     "same review and claim seen again in the feed": 11,
@@ -86,21 +86,21 @@
    },
    "unlisted_sites": {
     "qevranolix.in": 496748,
+    "onlyhonsak.pro": 117720,
     "nuvrelaxion.in": 117705,
     "torvexaluni.in": 117703,
     "draxenovira.in": 117701,
+    "onlyganslok.pro": 117696,
+    "onlybins.pro": 117694,
     "krelvotaniq.in": 117687,
     "xelqoravint.in": 117673,
     "mavqerontix.in": 117667,
     "zelvaronique.in": 117666,
-    "ferferdok.in": 105627,
-    "onlyganslok.pro": 33700,
-    "factly.in": 12560,
-    "politifact.com": 8165
+    "ferferdok.in": 105627
    },
    "oddities": {
-    "no reviewRating": 1466705,
-    "review has no datePublished; the feed entry has dateCreated (not used)": 1412906,
+    "no reviewRating": 1786118,
+    "review has no datePublished; the feed entry has dateCreated (not used)": 1732319,
     "review date missing: month taken from the address": 1610,
     "rating given only as a number: no label kept": 541,
     "review date missing: day taken from the address": 392,
@@ -112,48 +112,48 @@
    "top_keys": {
     "@context": "text 'http://schema.org'",
     "@type": "text 'DataFeed'",
-    "dataFeedElement": "list of 1560798",
-    "dateModified": "text '2026-12-27T10:10:20.614149722+00:00'",
+    "dataFeedElement": "list of 1880248",
+    "dateModified": "text '2026-12-28T11:20:22.129328777+00:00'",
     "name": "text ''"
    },
    "element_keys": {
-    "@type": 1560798,
-    "item": 1560798,
-    "url": 1560798,
-    "dateCreated": 1488212,
-    "dateModified": 72586
+    "@type": 1880248,
+    "item": 1880248,
+    "url": 1880248,
+    "dateCreated": 1807660,
+    "dateModified": 72588
    },
    "item_shapes": {
-    "list of 1": 1552283,
-    "list of 2": 7131,
+    "list of 1": 1871703,
+    "list of 2": 7161,
     "list of 4 or more": 889,
     "list of 3": 480,
     "null": 15
    },
    "review_types": {
-    "ClaimReview": 1567147,
-    "MediaReview": 6544
+    "ClaimReview": 1886597,
+    "MediaReview": 6574
    },
    "key_paths": {
-    "@context:text": 1573691,
-    "@type:text": 1573691,
-    "author.@type:text": 1573690,
-    "author.url:text": 1573690,
-    "url:text": 1573690,
-    "sdPublisher.@type:text": 1573671,
-    "sdPublisher.name:text": 1573671,
-    "sdPublisher.url:text": 1573671,
-    "author.name:text": 105850,
-    "itemReviewed.@type:text": 102320,
-    "reviewRating.@type:text": 100442,
-    "claimReviewed:text": 100348,
-    "reviewRating.alternateName:text": 100286,
-    "datePublished:text": 96712,
-    "itemReviewed.author.@type:text": 89875,
-    "itemReviewed.author.name:text": 89275,
-    "itemReviewed.datePublished:text": 78532,
-    "itemReviewed.appearance[].@type:text": 57219,
-    "itemReviewed.appearance[].url:text": 57202,
+    "@context:text": 1893171,
+    "@type:text": 1893171,
+    "author.@type:text": 1893170,
+    "author.url:text": 1893170,
+    "url:text": 1893170,
+    "sdPublisher.@type:text": 1893151,
+    "sdPublisher.name:text": 1893151,
+    "sdPublisher.url:text": 1893151,
+    "author.name:text": 105917,
+    "itemReviewed.@type:text": 102387,
+    "reviewRating.@type:text": 100479,
+    "claimReviewed:text": 100385,
+    "reviewRating.alternateName:text": 100323,
+    "datePublished:text": 96779,
+    "itemReviewed.author.@type:text": 89911,
+    "itemReviewed.author.name:text": 89311,
+    "itemReviewed.datePublished:text": 78569,
+    "itemReviewed.appearance[].@type:text": 57256,
+    "itemReviewed.appearance[].url:text": 57239,
     "reviewRating.image:text": 26453,
     "reviewRating.ratingValue:text": 25825,
     "reviewRating.worstRating:text": 25269,
@@ -161,17 +161,17 @@
     "reviewRating.ratingExplanation:text": 23022,
     "itemReviewed.author.jobTitle:text": 17496,
     "author.image:text": 16019,
-    "itemReviewed.firstAppearance.@type:text": 15829,
-    "itemReviewed.firstAppearance.url:text": 15829,
+    "itemReviewed.firstAppearance.@type:text": 15830,
+    "itemReviewed.firstAppearance.url:text": 15830,
     "itemReviewed.author.image:text": 12454,
     "itemReviewed.name:text": 9993,
-    "mediaAuthenticityCategory[]:text": 6415,
-    "itemReviewed.contentUrl:text": 4527,
-    "originalMediaContextDescription:text": 3260,
-    "originalMediaLink:text": 3196,
+    "mediaAuthenticityCategory[]:text": 6444,
+    "itemReviewed.contentUrl:text": 4557,
+    "originalMediaContextDescription:text": 3290,
+    "originalMediaLink:text": 3197,
     "itemReviewed.endTime:text": 652,
     "itemReviewed.startTime:text": 645,
-    "itemReviewed.embeddedTextCaption:empty text": 393,
+    "itemReviewed.embeddedTextCaption:empty text": 398,
     "itemReviewed.author.sameAs:text": 15,
     "itemReviewed.author.jobTitle:empty text": 1,
     "itemReviewed.author.name:empty text": 1
@@ -179,6 +179,88 @@
    "trimmed": false
   },
   "samples": [
+   {
+    "why": "not a ClaimReview (other @type, no claimReviewed)",
+    "record": {
+     "@context": "http://schema.org",
+     "@type": "MediaReview",
+     "author": {
+      "@type": "Organization",
+      "name": "Fact Crescendo Sri Lanka",
+      "url": "https://srilanka.factcrescendo.com/"
+     },
+     "datePublished": "2026-12-24",
+     "itemReviewed": {
+      "@type": "ImageObject",
+      "contentUrl": "https://www.facebook.com/share/1DZYxnUci4/",
+      "embeddedTextCaption": ""
+     },
+     "mediaAuthenticityCategory": [
+      "StagedContent"
+     ],
+     "originalMediaContextDescription": "இது போலியான பதிவு. Newswire நிறுவனமும் அமைச்சரும் இதனை மறுத்துள்ளனர்.",
+     "sdPublisher": {
+      "@type": "Organization",
+      "name": "Google Fact Check Tools",
+      "url": "https://g.co/factchecktools"
+     },
+     "url": "https://srilanka.factcrescendo.com/tamil/is-this-a-video-of-the-funeral-of-punch-the-baby-monkey-2/"
+    }
+   },
+   {
+    "why": "not a ClaimReview (other @type, no claimReviewed)",
+    "record": {
+     "@context": "http://schema.org",
+     "@type": "MediaReview",
+     "author": {
+      "@type": "Organization",
+      "name": "Fact Crescendo Sri Lanka",
+      "url": "https://srilanka.factcrescendo.com/"
+     },
+     "datePublished": "2026-12-25",
+     "itemReviewed": {
+      "@type": "VideoObject",
+      "contentUrl": "https://www.facebook.com/reel/1183425904411301/"
+     },
+     "mediaAuthenticityCategory": [
+      "DecontextualizedContent"
+     ],
+     "originalMediaContextDescription": "இது 2022 ஏப்ரல் மாதத்தில் எடுக்கப்பட்ட பழைய காணொளி.",
+     "sdPublisher": {
+      "@type": "Organization",
+      "name": "Google Fact Check Tools",
+      "url": "https://g.co/factchecktools"
+     },
+     "url": "https://srilanka.factcrescendo.com/tamil/china-mers-outbreak-hazmat-videos-ai-old-footage-false-2/"
+    }
+   },
+   {
+    "why": "not a ClaimReview (other @type, no claimReviewed)",
+    "record": {
+     "@context": "http://schema.org",
+     "@type": "MediaReview",
+     "author": {
+      "@type": "Organization",
+      "name": "Fact Crescendo Sri Lanka",
+      "url": "https://srilanka.factcrescendo.com/"
+     },
+     "datePublished": "2026-12-26",
+     "itemReviewed": {
+      "@type": "VideoObject",
+      "contentUrl": "https://www.facebook.com/reel/1920053368986684/"
+     },
+     "mediaAuthenticityCategory": [
+      "DecontextualizedContent"
+     ],
+     "originalMediaContextDescription": "இது 2024 டிசம்பர் 17ஆம் திகதி வனுவாட்டுவில் ஏற்பட்ட நிலநடுக்கத்தின் சிசிடிவி காணொளி.",
+     "sdPublisher": {
+      "@type": "Organization",
+      "name": "Google Fact Check Tools",
+      "url": "https://g.co/factchecktools"
+     },
+     "url": "https://srilanka.factcrescendo.com/tamil/fact-check-recent-earthquake-in-turkeys-van-province/"
+    }
+   },
    {
     "why": "review's web address is not http(s)",
     "record": {
@@ -228,90 +310,6 @@
       "url": "https://g.co/factchecktools"
      },
      "url": "https://qevranolix.in/qevranolix/BabySuji-&lt"
-    }
-   },
-   {
-    "why": "not a ClaimReview (other @type, no claimReviewed)",
-    "record": {
-     "@context": "http://schema.org",
-     "@type": "MediaReview",
-     "author": {
-      "@type": "Organization",
-      "name": "المشاهد نت",
-      "url": "https://almushahid.net/"
-     },
-     "datePublished": "2026-12-23",
-     "itemReviewed": {
-      "@type": "VideoObject",
-      "contentUrl": "https://x.com/Musta_Faa2/status/2135343570798428646/video/1",
-      "endTime": "00:00:21",
-      "startTime": "00:00:00"
-     },
-     "mediaAuthenticityCategory": [
-      "DecontextualizedContent"
-     ],
-     "originalMediaContextDescription": "حسب الناشر الأصلي للفيديو بتاريخ 25 نوفمبر 2026، حساب أحمد عقلان، على انستغرام فهو يقول إنها مشاهد لجبال المقاطرة الشاهقة في لحج",
-     "originalMediaLink": "https://www.instagram.com/reels/DgKy2FYI2EI/",
-     "sdPublisher": {
-      "@type": "Organization",
-      "name": "Google Fact Check Tools",
-      "url": "https://g.co/factchecktools"
-     },
-     "url": "https://almushahid.net/147801/"
-    }
-   },
-   {
-    "why": "not a ClaimReview (other @type, no claimReviewed)",
-    "record": {
-     "@context": "http://schema.org",
-     "@type": "MediaReview",
-     "author": {
-      "@type": "Organization",
-      "name": "Fact Crescendo Sri Lanka",
-      "url": "https://srilanka.factcrescendo.com/"
-     },
-     "datePublished": "2026-12-15",
-     "itemReviewed": {
-      "@type": "VideoObject",
-      "contentUrl": "https://www.facebook.com/reel/2624370704714478"
-     },
-     "mediaAuthenticityCategory": [
-      "DecontextualizedContent"
-     ],
-     "originalMediaContextDescription": "இது 2024ஆம் ஆண்டு இந்தியாவில் எடுக்கப்பட்ட காணொளி; கம்பஹா இதய மாற்று சத்திரசிகிச்சையைக் காட்டவில்லை.",
-     "sdPublisher": {
-      "@type": "Organization",
-      "name": "Google Fact Check Tools",
-      "url": "https://g.co/factchecktools"
-     },
-     "url": "https://srilanka.factcrescendo.com/tamil/gampaha-heart-transplant-doctors-running-video-india-2024-false/"
-    }
-   },
-   {
-    "why": "not a ClaimReview (other @type, no claimReviewed)",
-    "record": {
-     "@context": "http://schema.org",
-     "@type": "MediaReview",
-     "author": {
-      "@type": "Organization",
-      "name": "Fact Crescendo Sri Lanka",
-      "url": "https://srilanka.factcrescendo.com/"
-     },
-     "datePublished": "2026-12-22",
-     "itemReviewed": {
-      "@type": "VideoObject",
-      "contentUrl": "https://www.facebook.com/reel/3275144376019457"
-     },
-     "mediaAuthenticityCategory": [
-      "TransformedContent"
-     ],
-     "originalMediaContextDescription": "இந்தக் காட்சிகள் AI தொழில்நுட்பம் மூலம் உருவாக்கப்பட்டவை.",
-     "sdPublisher": {
-      "@type": "Organization",
-      "name": "Google Fact Check Tools",
-      "url": "https://g.co/factchecktools"
-     },
-     "url": "https://srilanka.factcrescendo.com/tamil/is-this-a-video-of-the-funeral-of-punch-the-baby-monkey/"
     }
    },
    {
