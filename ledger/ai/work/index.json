@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T19:26:27Z",
+ "generated": "2026-12-29T08:53:08Z",
  "limits": {
   "interviews": 3,
   "summaries": 60,
@@ -8,12 +8,12 @@
   "candidates": 300
  },
  "interviews": [],
- "summaries": 0,
- "promises": 0,
- "candidates": 295,
+ "summaries": 21,
+ "promises": 15,
+ "candidates": 221,
  "waiting": {
   "interviews": 0,
-  "summaries": 0,
-  "promises": 0
+  "summaries": 21,
+  "promises": 15
  }
 }

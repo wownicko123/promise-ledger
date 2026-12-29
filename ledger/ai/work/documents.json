@@ -88,13 +88,7 @@
    "why_not": "",
    "sentences": 105,
    "found": 1,
-   "candidates": [
-    {
-     "id": "d_39ad5c8bd5f4",
-     "quote": "We’ll honor the memory of all those who’ve made the ultimate sacrifice, including more than 2,200 American patriots who have given their lives in Afghanistan.",
-     "where": ""
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://obamawhitehouse.archives.gov/the-press-office/2016/03/31/us-china-joint-presidential-statement-climate-change",
@@ -130,18 +124,7 @@
    "why_not": "",
    "sentences": 92,
    "found": 2,
-   "candidates": [
-    {
-     "id": "d_2eddf9ded68b",
-     "quote": "We will take concrete steps to achieve and substantially surpass these national goals in the coming years.",
-     "where": "A shared Arctic leadership model"
-    },
-    {
-     "id": "d_c1d1a6315946",
-     "quote": "Specifically, we will work directly with Indigenous partners, state, territorial and provincial governments to establish this year a new, ambitious conservation goal for the Arctic based on the best available climate science and knowledge, Indigenous and non-Indigenous alike.",
-     "where": "A shared Arctic leadership model"
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://obamawhitehouse.archives.gov/blog/2016/01/30/computer-science-all",
@@ -179,11 +162,6 @@
    "found": 21,
    "candidates": [
     {
-     "id": "d_18fc30d3065d",
-     "quote": "Recognizing that, over time, additional revenue will be needed to expand the carrying capacity of roads and bridges, we will remove legal roadblocks to public-private partnership agreements that can save the taxpayers' money and bring outside investment to meet a community's needs.",
-     "where": "America on the Move"
-    },
-    {
      "id": "d_f6cc2c382717",
      "quote": "We respect the states' proven ability to regulate the use of hydraulic fracturing, methane emissions, and horizontal drilling, and we will end the Administration's disregard of the Nuclear Waste Policy Act with respect to the long-term storage of nuclear waste.",
      "where": "A New Era in Energy"
@@ -192,11 +170,6 @@
      "id": "d_ff9bd5ff5d40",
      "quote": "We will also reform the Equal Access to Justice Act to cap and disclose payments made to environmental activists and return the Act to its original intent.",
      "where": "Environmental Progress"
-    },
-    {
-     "id": "d_3ead36cee861",
-     "quote": "Because most seniors desire to age at home, we will make homecare a priority in public policy and will implement programs to protect against elder abuse.",
-     "where": "Restoring Patient Control and Preserving Quality in…"
     }
    ]
   },
@@ -216,13 +189,7 @@
    "why_not": "",
    "sentences": 190,
    "found": 10,
-   "candidates": [
-    {
-     "id": "d_85d46b20bfd5",
-     "quote": "I've proposed a moratorium on new federal regulations that are not compelled by Congress or public safety, and I will eliminate all needless and job-killing regulations now on the books.",
-     "where": ""
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://www.presidency.ucsb.edu/documents/remarks-proposals-for-the-first-100-days-office-the-eisenhower-complex-gettysburg",
@@ -242,48 +209,13 @@
    "found": 17,
    "candidates": [
     {
-     "id": "d_1a2faa41b02a",
-     "quote": "A deal we will not approve in my administration because it's too much concentration of power in the hands of too few.",
-     "where": ""
-    },
-    {
-     "id": "d_fe2293e32d0a",
-     "quote": "Therefore, on the first day of my term of office, my administration will immediately pursue the following six measures to clean up the corruption and special interest collusion in Washington, DC:",
-     "where": ""
-    },
-    {
-     "id": "d_2dc56999eae6",
-     "quote": "On the same day, I will begin taking and really taking strongly 7 actions to protect American workers.",
-     "where": ""
-    },
-    {
      "id": "d_1e2ae17ad062",
      "quote": "FIFTH, very importantly I will lift the restrictions on the production of $50 trillion dollars' worth of job producing American energy reserves, including shale, oil, natural gas and clean coal and we will put our miners back to work.",
      "where": ""
     },
     {
-     "id": "d_79c3c1c3763b",
-     "quote": "SIXTH, I will lift the Obama-Clinton roadblocks that allow for this vital energy infrastructure projects to forward.",
-     "where": ""
-    },
-    {
      "id": "d_65943d3eaf76",
      "quote": "Environmental blocks, structural blocks, we're going to allow the Keystone Pipeline and so many other things to move forward.",
-     "where": ""
-    },
-    {
-     "id": "d_4e14f164f9fe",
-     "quote": "Additionally, on the first day, I will take the following five actions to restore security and the constitutional rule of law.",
-     "where": ""
-    },
-    {
-     "id": "d_c4de95e05f12",
-     "quote": "FIFTH, We're going to suspend immigration from terror-prone regions where vetting cannot safely occur.",
-     "where": ""
-    },
-    {
-     "id": "d_7a0726a48ae6",
-     "quote": "Next, I will work with Congress to introduce the following broader legislative measures and fight for their passage within the first 100 days of my Administration:",
      "where": ""
     },
     {
@@ -299,16 +231,6 @@
     {
      "id": "d_9ddf79a8df81",
      "quote": "We're going to give them the power to go across the street to a local doctor, a private doctor, a public hospital, or private hospital, all looking to help and all looking to do business.",
-     "where": ""
-    },
-    {
-     "id": "d_fa47ee8811d3",
-     "quote": "And we will pay the bill.",
-     "where": ""
-    },
-    {
-     "id": "d_8f10a936ae67",
-     "quote": "And importantly we will Make America Great Again.",
      "where": ""
     }
    ]
@@ -372,11 +294,6 @@
      "where": "BUILDING A STRONGER, FAIRER ECONOMY"
     },
     {
-     "id": "d_060cace589d5",
-     "quote": "We will invest in low-income communities, urban and rural areas, and communities of color by strengthening the Community Reinvestment Act, improving federal support and access to credit for women- and minority-owned small businesses, expanding and making permanent the New Markets Tax Credit, and doubling funding for CDFIs.",
-     "where": "HEALING THE SOUL OF AMERICA"
-    },
-    {
      "id": "d_ca3446715e0a",
      "quote": "We will set a bold, national goal of achieving net-zero greenhouse gas emissions for all new buildings by 2030, on the pathway to creating a 100 percent clean building sector.",
      "where": "COMBATING THE CLIMATE CRISIS AND PURSUING ENVIRONMENTAL…"
@@ -404,23 +321,7 @@
    "why_not": "",
    "sentences": 521,
    "found": 8,
-   "candidates": [
-    {
-     "id": "d_a0d9431ce806",
-     "quote": "We're cutting off Russia's largest banks from the international financial system; preventing Russia's Central Bank from defending the Russian ruble, making Putin's $630 billion war fund worthless.",
-     "where": ""
-    },
-    {
-     "id": "d_57b474c13489",
-     "quote": "We're giving more than a billion dollars in direct assistance to Ukraine.",
-     "where": ""
-    },
-    {
-     "id": "d_a7f9c171cc05",
-     "quote": "We'll buy American to make sure everything from the deck of an aircraft carrier to the steel on highway guardrails is made in America from beginning to end.",
-     "where": ""
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://bidenwhitehouse.archives.gov/briefing-room/speeches-remarks/2023/02/07/remarks-of-president-joe-biden-state-of-the-union-address-as-prepared-for-delivery",
@@ -447,11 +348,6 @@
     {
      "id": "d_aa050713dc69",
      "quote": "We’ll cap service fees on tickets to concerts and sporting events and make companies disclose all fees upfront.",
-     "where": ""
-    },
-    {
-     "id": "d_bdf66cf1173e",
-     "quote": "And soon we’ll end the public health emergency.",
      "where": ""
     }
    ]
@@ -570,16 +466,6 @@
    "found": 19,
    "candidates": [
     {
-     "id": "d_a40f22f8389e",
-     "quote": "To support the economic recovery, and to create jobs and more apprenticeships, legislation will be introduced to ensure Britain has the infrastructure that businesses need to grow.",
-     "where": ""
-    },
-    {
-     "id": "d_d53f1fb32a90",
-     "quote": "Legislation will be introduced to improve Britain’s competitiveness and make the United Kingdom a world leader in the digital economy.",
-     "where": ""
-    },
-    {
      "id": "d_3615588e8776",
      "quote": "Following last week’s Anti-Corruption Summit in London, legislation will be introduced to tackle corruption, money laundering and tax evasion.",
      "where": ""
@@ -664,18 +550,8 @@
      "where": ""
     },
     {
-     "id": "d_0614feb102e6",
-     "quote": "I can confirm today we’re going to reduce the rate of Corporation Tax even further.",
-     "where": ""
-    },
-    {
      "id": "d_fec804263555",
      "quote": "Our tax system should be helping these people so I’m introducing two new tax-free allowances each worth £1,000 a year, for both trading and property income.",
-     "where": ""
-    },
-    {
-     "id": "d_fd83d903341b",
-     "quote": "From April next year, 600,000 small businesses will pay no business rates at all.",
      "where": ""
     },
     {
@@ -686,11 +562,6 @@
     {
      "id": "d_08e4888cb441",
      "quote": "I am today cutting in half the Supplementary Charge on oil and gas from 20% to 10%.",
-     "where": ""
-    },
-    {
-     "id": "d_90afe724a65e",
-     "quote": "In Wales, we’re committed to devolving new powers to the Assembly and yesterday my RHF the Welsh Secretary signed a new billion pound deal for the Cardiff region.",
      "where": ""
     },
     {
@@ -741,11 +612,6 @@
     {
      "id": "d_70238fef1c63",
      "quote": "And for secondary schools we’re going to fund longer school days for those that want to offer their pupils a wider range of activities, including extra sport.",
-     "where": ""
-    },
-    {
-     "id": "d_e5cdc5cafd2d",
-     "quote": "And we will make substantial donations to the Rosa Fund and to Comic Relief so we reach many more grassroots causes.",
      "where": ""
     },
     {
@@ -808,19 +674,9 @@
      "where": "Families and the early years"
     },
     {
-     "id": "d_7767f54fd626",
-     "quote": "Saving is a habit that should start early – so we are going to expand the Church of England’s LifeSavers project which helps primary schoolchildren to manage money and learn how to save and we will look at what more we can be done on this vital area.",
-     "where": "Families and the early years"
-    },
-    {
      "id": "d_332dfc244d77",
      "quote": "And I can make a major announcement on this today: we are going to provide over a billion pounds for NCS over the next 4 years meaning that by 2021, NCS will cover 60% of all 16 year olds.",
      "where": "Education"
-    },
-    {
-     "id": "d_7fb941160814",
-     "quote": "We can change that – and later in the spring, we will set out a plan for using work experience more creatively, especially for the most disadvantaged young people.",
-     "where": "Opportunity"
     },
     {
      "id": "d_29df48927dab",
@@ -877,28 +733,13 @@
      "where": "Resetting the debate"
     },
     {
-     "id": "d_204bb21f79ee",
-     "quote": "We are going to give prison governors unprecedented operational and financial autonomy, and be trusted to get on and run their jail in the way they see fit.",
-     "where": "Greater autonomy"
-    },
-    {
      "id": "d_7a09f0d4f028",
      "quote": "And I can also announce that we will not only publish this data, we will develop new Prison League Tables that allow us to easily compare different institutions.",
      "where": "Transparency and accountability"
     },
     {
-     "id": "d_e3710551ca12",
-     "quote": "So I can announce that for mental health, we will now move towards full co-commissioning for governors and NHS England – meaning prison leaders can have much more say in defining the kind of services their prisoners need and how the available budget is used.",
-     "where": "Intervention and treatment"
-    },
-    {
      "id": "d_7d5b69b99caf",
      "quote": "We will also publish healthcare data on a prison-by-prison basis, so there is proper transparency about outcomes and performance.",
-     "where": "Intervention and treatment"
-    },
-    {
-     "id": "d_9542511800c7",
-     "quote": "And we will also move towards co-commissioning for drug treatment funding, so governors have more freedom to set up the therapeutic communities, drug-free wings and abstinence-based treatment programmes that their offenders need.",
      "where": "Intervention and treatment"
     }
    ]
@@ -939,11 +780,6 @@
      "id": "d_0eff2a222c5a",
      "quote": "We will make it a priority in our negotiations with the European Union that the 140,000 staff from EU countries can carry on making their vital contribution to our health and care system.",
      "where": "page 68 of the PDF"
-    },
-    {
-     "id": "d_590ac538fbeb",
-     "quote": "By the end of this year, 19 out of 20 premises will have access to superfast broadband and our Universal Service Obligation will ensure that by 2020 every home and every business in Britain has access to high speed broadband.",
-     "where": "page 80 of the PDF"
     }
    ]
   },
@@ -1010,16 +846,6 @@
     {
      "id": "d_e7a461c668d1",
      "quote": "To support new mayoral combined authorities in England, I can announce that we will grant them new borrowing powers to reflect their new responsibilities.",
-     "where": ""
-    },
-    {
-     "id": "d_a562a6f46dd3",
-     "quote": "To kickstart this new approach, I will allow up to £1bn of the savings found by the efficiency review in 19/20 to be reinvested in priority areas and I have budgeted today accordingly.",
-     "where": ""
-    },
-    {
-     "id": "d_841aafa08a5d",
-     "quote": "and we will implement the business rates reduction package worth £6.7 billion.",
      "where": ""
     },
     {
@@ -1201,18 +1027,8 @@
      "where": ""
     },
     {
-     "id": "d_324ef5fc20bd",
-     "quote": "New measures will be brought forward to protect tenants and to improve building safety.",
-     "where": ""
-    },
-    {
      "id": "d_8a006e7584d0",
      "quote": "Legislation will be brought forward to support victims of crime and their families.",
-     "where": ""
-    },
-    {
-     "id": "d_dfb04a64b058",
-     "quote": "To support business, my government will increase tax credits for research and development, establish a National Skills Fund, and bring forward changes to business rates.",
      "where": ""
     }
    ]
@@ -1257,11 +1073,6 @@
     {
      "id": "d_d3895621b50c",
      "quote": "And to further support the industry I can also announce that this year the planned increase in spirits duty will be cancelled.",
-     "where": ""
-    },
-    {
-     "id": "d_ad96ada8113a",
-     "quote": "The Research and Development Expenditure credit will be increased from 12 to 13% - a tax cut worth £2,400 on a typical R&D claim.",
      "where": ""
     },
     {
@@ -1325,18 +1136,8 @@
      "where": ""
     },
     {
-     "id": "d_ae0342019921",
-     "quote": "Over the next five years, we will plant around 30,000 hectares of trees – that’s a forest larger than Birmingham - and restore 35,000 hectares of peatland.",
-     "where": ""
-    },
-    {
      "id": "d_29079cc3358f",
      "quote": "Over the next five years, we will invest more than £600bn pounds in our future prosperity.",
-     "where": ""
-    },
-    {
-     "id": "d_4b1542b515af",
-     "quote": "And to support families, I’m providing £2.5m to fund research into how best to integrate family services, including family hubs, championed by My HF the Member for Congleton.",
      "where": ""
     },
     {
@@ -1395,16 +1196,6 @@
     {
      "id": "d_597bd3726f3b",
      "quote": "And millions of the most vulnerable households will receive additional payments, taking their total savings this year to £2,200.",
-     "where": ""
-    },
-    {
-     "id": "d_bba79c3ce1df",
-     "quote": "And, to increase housing supply and enable forthcoming planning reforms, we will also increase the disposal of surplus government land to build new homes.",
-     "where": ""
-    },
-    {
-     "id": "d_e57380025267",
-     "quote": "And to reaffirm the UK’s status as the world’s financial services centre, I will set out an ambitious package of regulatory reforms later in the Autumn.",
      "where": ""
     },
     {
@@ -1539,16 +1330,6 @@
      "where": "Infrastructure"
     },
     {
-     "id": "d_f2030555b093",
-     "quote": "We will also drive growth across the UK by working with the Scottish Government on the feasibility study for the A75, supporting the Advanced Technology Research Centre in Wales, and funding a trade and investment event in Northern Ireland next year.",
-     "where": "Infrastructure"
-    },
-    {
-     "id": "d_32f3ea679522",
-     "quote": "We are making progress towards trailblazer devolution deals with the Greater Manchester Combined Authority and West Midlands Combined Authority, and soon over half of England will be covered by devolution deals.",
-     "where": "Infrastructure"
-    },
-    {
      "id": "d_e373edaa46a2",
      "quote": "By the end of next year, we will decide and announce changes to EU regulations in our five growth industries: digital technology, life sciences, green industries, financial services and advanced manufacturing.",
      "where": "Innovation"
@@ -1587,11 +1368,6 @@
      "id": "d_00cc16ed77f9",
      "quote": "Before the end of this year, we will also bring forward a new targeted approach to support businesses from next April.",
      "where": "Energy Support"
-    },
-    {
-     "id": "d_4549a1b4c087",
-     "quote": "For many, that would clearly be unaffordable so today I can announce that this government will cap the increase in social rents at a maximum of 7% in 2023-24.",
-     "where": "Vulnerable people and pensioners"
     },
     {
      "id": "d_95a65109e3f3",
@@ -1771,11 +1547,6 @@
      "where": ""
     },
     {
-     "id": "d_473ec1eb869e",
-     "quote": "A Bill will be introduced to allow local leaders to take control of their local bus services [Better Buses Bill].",
-     "where": ""
-    },
-    {
      "id": "d_4e63852f1b50",
      "quote": "A Bill will be introduced to set up Great British Energy, a publicly owned clean power company headquartered in Scotland, which will help accelerate investment in renewable energy such as offshore wind [Great British Energy Bill].",
      "where": ""
@@ -1786,18 +1557,8 @@
      "where": ""
     },
     {
-     "id": "d_28567482ec3b",
-     "quote": "Legislation will be brought forward to help the country achieve energy independence and unlock investment in energy infrastructure.",
-     "where": ""
-    },
-    {
      "id": "d_f78f3d6ce54e",
      "quote": "My Government recognises the need to improve water quality and a Bill will be introduced to strengthen the powers of the water regulator [Water (Special Measures) Bill].",
-     "where": ""
-    },
-    {
-     "id": "d_e7787c15a2d0",
-     "quote": "A Bill will be introduced to modernise the asylum and immigration system, establishing a new Border Security Command and delivering enhanced counter terror powers to tackle organised immigration crime [Border Security, Asylum and Immigration Bill].",
      "where": ""
     },
     {
@@ -1821,18 +1582,8 @@
      "where": ""
     },
     {
-     "id": "d_66dededf42a3",
-     "quote": "A Bill will be introduced to establish an independent football regulator to ensure greater sustainability in the game and strengthen protections for fans [Football Governance Bill].",
-     "where": ""
-    },
-    {
      "id": "d_c67a6c2afb13",
      "quote": "My ministers will legislate to modernise the Mental Health Act so it is fit for the twenty first century [Mental Health Bill].",
-     "where": ""
-    },
-    {
-     "id": "d_474bf2106704",
-     "quote": "A draft Bill will be brought forward to ban conversion practices [Draft Conversion Practices Bill].",
      "where": ""
     },
     {
@@ -1843,11 +1594,6 @@
     {
      "id": "d_dc05c140c4c4",
      "quote": "A Bill will be introduced to establish a statutory Armed Forces Commissioner to act as a strong independent champion for our gallant Armed Forces and their families [Armed Forces Commissioner Bill].",
-     "where": ""
-    },
-    {
-     "id": "d_9b79401eec91",
-     "quote": "Legislation will be brought forward to introduce a duty of candour for public servants [Hillsborough Law].",
      "where": ""
     },
     {
@@ -1863,11 +1609,6 @@
     {
      "id": "d_be10eede9e3d",
      "quote": "In consultation with all parties, measures will be brought forward to begin the process of repealing and replacing the Northern Ireland Troubles (Legacy and Reconciliation) Act 2023 [Northern Ireland Legacy Legislation].",
-     "where": ""
-    },
-    {
-     "id": "d_e1e2283ffa45",
-     "quote": "Measures to modernise the constitution will be introduced including House of Lords reform to remove the right of hereditary peers to sit and vote in the Lords [House of Lords (Hereditary Peers) Bill].",
      "where": ""
     }
    ]
@@ -1956,11 +1697,6 @@
     {
      "id": "d_4802e07b1550",
      "quote": "And for anyone who relies on their car for their work, from care workers to engineers, I am increasing the higher mileage rate from 25p to 35p per mile and making permanent the increase to the standard mileage rate introduced earlier this year.",
-     "where": ""
-    },
-    {
-     "id": "d_1b7a84055e7a",
-     "quote": "And so, I’m increasing the threshold for Small Business Rate Relief for retail hospitality and leisure businesses from £12,000 to £18,000.",
      "where": ""
     },
     {
@@ -2121,13 +1857,7 @@
    "why_not": "",
    "sentences": 92,
    "found": 1,
-   "candidates": [
-    {
-     "id": "d_3aa688e50ac8",
-     "quote": "$15.0M CF will be transferred to the Peace Officer Training and Support fund in FY 2026-27 for grants to local law enforcement (Prop 130)",
-     "where": "page 13 of the PDF"
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://portal.ct.gov/governor/news/speeches/governor-lamont-2026-state-of-the-state-address?language=en_US",
@@ -2252,11 +1982,6 @@
      "where": "page 5 of the PDF"
     },
     {
-     "id": "d_a265d7e17505",
-     "quote": "So in 2026 — and over the coming years — we will continue investing $50 million per year to expand kauhale villages statewide.",
-     "where": "page 7 of the PDF"
-    },
-    {
      "id": "d_5de41a289489",
      "quote": "We will provide $10.8 million to strengthen Family Assessment Centers and Housing First programs, rapid re-housing, outreach, and civil legal services.",
      "where": "page 7 of the PDF"
@@ -2361,28 +2086,7 @@
    "why_not": "",
    "sentences": 237,
    "found": 4,
-   "candidates": [
-    {
-     "id": "d_23d07939a4d4",
-     "quote": "Not just next year or the year after, but in the decades ahead – the Kansas we’ll leave for our children and for our grandchildren.",
-     "where": "page 2 of the PDF"
-    },
-    {
-     "id": "d_9640042a22ed",
-     "quote": "As the CEO of the state, I am going to deliver what is, essentially, a quarterly report – outlining how we’ve reached key metrics over the past 25 years and what we must accomplish over the next 75 years for Kansas to prosper throughout the rest of the 21st century.",
-     "where": "page 2 of the PDF"
-    },
-    {
-     "id": "d_bdd870df2528",
-     "quote": "In my budget tomorrow, I will propose another additional $30 million above what the legislature added two years ago to safeguard our water supply – bringing our overall investment to $90 million every single year.",
-     "where": "page 8 of the PDF"
-    },
-    {
-     "id": "d_80b186fc1aa2",
-     "quote": "I’ll end on this tonight: So often, it’s easy to get lost in the day-to-day rough and tumble around here.",
-     "where": "page 11 of the PDF"
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://governor.ky.gov/attachments/20260107_State-of-the-Commonwealth-Address.pdf",
@@ -2436,13 +2140,7 @@
    "why_not": "",
    "sentences": 359,
    "found": 1,
-   "candidates": [
-    {
-     "id": "d_bbe034340593",
-     "quote": "And while Maine will receive $190 million through the Rural Health Transformation Program; and we’ll use those funds well, we’ll put them to good use; God, those funds pale in comparison to the estimated five billion dollars in health care funds that Maine will lose over the next 10 years.",
-     "where": "page 22 of the PDF"
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://governor.maryland.gov/news/press-releases/governor-moore-delivers-2026-state-state-address",
@@ -2646,18 +2344,7 @@
    "why_not": "",
    "sentences": 233,
    "found": 3,
-   "candidates": [
-    {
-     "id": "d_ffdcf40f6e4d",
-     "quote": "Working together, we will provide law enforcement officers with the resources and support they need to protect our communities and keep the deadly drugs that poison our people off our streets.",
-     "where": "page 6 of the PDF"
-    },
-    {
-     "id": "d_b6fbbb4054ac",
-     "quote": "Working together, we will also provide our law enforcement officers at every level with the resources and backing they need to protect our communities and keep deadly poison off our streets.",
-     "where": "page 7 of the PDF"
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://www.nj.gov/governor/news/remarks/20260310a_budget.shtml",
@@ -3012,11 +2699,6 @@
      "id": "d_b6af30e25936",
      "quote": "We are going to expand energy storage across the Commonwealth.",
      "where": ""
-    },
-    {
-     "id": "d_1552bfb8fcc2",
-     "quote": "Second, we are going to give communities more tools to build affordable housing.",
-     "where": ""
     }
    ]
   },
@@ -3054,13 +2736,7 @@
    "why_not": "",
    "sentences": 92,
    "found": 1,
-   "candidates": [
-    {
-     "id": "d_1cc044976ac1",
-     "quote": "We will make West Virginia healthy again.",
-     "where": ""
-    }
-   ]
+   "candidates": []
   },
   {
    "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/40a439e",
@@ -3126,18 +2802,8 @@
      "where": "page 16 of the PDF"
     },
     {
-     "id": "d_ea3791d6d260",
-     "quote": "Across this Parliament we will increase the number of new businesses starting and scaling and build entrepreneurial mindsets across the economy.",
-     "where": "page 26 of the PDF"
-    },
-    {
      "id": "d_28e2fb0bcbf0",
      "quote": "By end of this Parliament, we will add a further £50 million, whilst expanding opportunities for cultural participation, introducing a Youth Culture Pass, and creative career paths.",
-     "where": "page 28 of the PDF"
-    },
-    {
-     "id": "d_4e6da57f01f6",
-     "quote": "And we will ensure Scotland has a stronger offer to, and is recognised as a leading destination by, investors, exporters, visitors, workers, and global partners, backed by £110 million in a pipeline of events up to 2030 which will position Scotland as a world-leading events and tourism destination.",
      "where": "page 28 of the PDF"
     },
     {
@@ -3156,11 +2822,6 @@
      "where": "page 40 of the PDF"
     },
     {
-     "id": "d_b97fe07f42b2",
-     "quote": "We will establish a new Just Transition Commission to build on its predecessor’s work and support delivery, including a fresh focus on climate resilience.",
-     "where": "page 43 of the PDF"
-    },
-    {
      "id": "d_2016c042f2a1",
      "quote": "Over the next three months we will convene a dialogue with partners across Parliament, local government, and beyond about the future of local governance in Scotland.",
      "where": "page 46 of the PDF"
@@ -3174,16 +2835,6 @@
      "id": "d_201b936784b8",
      "quote": "We will introduce new measures including progressing proposals for a Vape Display Ban and a new Diet and Healthy Weight Management Plan, to ensure every child and young person grows up in a country that promotes healthy, active lifestyles, free from the harms of tobacco, vaping and addiction.",
      "where": "page 58 of the PDF"
-    },
-    {
-     "id": "d_925248fc5dd2",
-     "quote": "Starting now and across 2026-27, we will: l Build on the success of cardiovascular disease prevention programme in primary care and invest in ‘health MOTs’ with third sector partners, including Chest, Heart & Stroke Scotland.",
-     "where": "page 58 of the PDF"
-    },
-    {
-     "id": "d_0585a2904bdf",
-     "quote": "From 1 April 2026 care leavers have been eligible for the £2,000 Care Leaver Payment and we will build on the significant progress and change under way at a national and local level, strengthening our support to the care experienced community by implementing the Children’s (Care, Care Experience and Services Planning) (Scotland) Act.",
-     "where": "page 65 of the PDF"
     },
     {
      "id": "d_382d733f2406",
@@ -3248,11 +2899,6 @@
      "where": "page 17 of the PDF"
     },
     {
-     "id": "d_d957b992337f",
-     "quote": "Recognising the opportunity for economic growth, including in green growth technology which allows us to achieve net zero, harnessing new innovations in technology, Foreign Direct Investment growth, and supporting local businesses to scale up and improve productivity, we will realise the ambition of the £150 million Investment Zone.",
-     "where": "page 18 of the PDF"
-    },
-    {
      "id": "d_6af3076e9fd8",
      "quote": "We will publish a Circular Economy Strategy with responsible production and consumption at its core.",
      "where": "page 18 of the PDF"
@@ -3268,11 +2914,6 @@
      "where": "page 21 of the PDF"
     },
     {
-     "id": "d_cc6be92046ac",
-     "quote": "Complete a scoping exercise of the business support needs of the early years and childcare sector.",
-     "where": "page 23 of the PDF, after “we will:”"
-    },
-    {
      "id": "d_21f19dba8c7e",
      "quote": "Launch the Power-to-Change campaign with partners in Justice and PSNI to challenge unacceptable attitudes and reduce harmful behaviours of men and boys.",
      "where": "page 32 of the PDF, after “we will:”"
@@ -3280,11 +2921,6 @@
     {
      "id": "d_9e3d14e46465",
      "quote": "Deliver TEO EVAWG funding through councils to provide investment in grassroots communities from January 2025 onwards.",
-     "where": "page 32 of the PDF, after “we will:”"
-    },
-    {
-     "id": "d_69e4ea3fae2e",
-     "quote": "Establish four key-sectoral working groups by Spring 2025, to improve outcomes for women and girls in education, workplaces, social and nighttime settings. Our Proposed Action:",
      "where": "page 32 of the PDF, after “we will:”"
     },
     {
@@ -3333,16 +2969,6 @@
      "where": "page 60 of the PDF"
     },
     {
-     "id": "d_a590362cba0b",
-     "quote": "Improve Our Transport Infrastructure for Safer Travel, Connected Communities and Sustainable Economic Growth: We will deliver an improved road network that better connects on a North-South and East-West basis.",
-     "where": "page 68 of the PDF"
-    },
-    {
-     "id": "d_8fe1a6c7fc6a",
-     "quote": "We will build upon the Union Connectivity Review, which made recommendations to improve transport connectivity, enhance quality of life and build economic opportunities across the UK.",
-     "where": "page 69 of the PDF"
-    },
-    {
      "id": "d_e79bbbc861f7",
      "quote": "We are committed to investing £26 billion of public funding in the next decade.",
      "where": "page 70 of the PDF"
@@ -3356,11 +2982,6 @@
      "id": "d_30bedb024e78",
      "quote": "To make life better for people of all ages and ease pressure on our health service, we will launch the NI Food Strategy Framework, along with initiatives like the Food Action Plan.",
      "where": "page 77 of the PDF"
-    },
-    {
-     "id": "d_0d61ede0bfc1",
-     "quote": "We will consult on our draft Climate Action Plan in 2025 which will set out how we will deliver emissions reductions across all key sectors including energy, transport, agriculture, land use, land use change and forestry, buildings, waste and fisheries.",
-     "where": "page 83 of the PDF"
     },
     {
      "id": "d_5e15e4e70aa4",
