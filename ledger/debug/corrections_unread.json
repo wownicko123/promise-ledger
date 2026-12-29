@@ -1,6 +1,6 @@
 {
  "about": "Printed corrections that pipeline/corrections.py could not read, shortened. Written for debugging.",
- "ran": "2026-12-28T11:30:44Z",
+ "ran": "2026-12-29T11:03:05Z",
  "seen": {
   "answer_keys": [
    "CorrectionsResultCount",
@@ -33,40 +33,31 @@
    "Timecode"
   ],
   "sections": {
-   "Written Corrections": 20
+   "Written Corrections": 19
   },
   "headings": {
    "Cabinet Office": 7,
-   "Other Correction": 5,
+   "Other Correction": 4,
    "Other Corrections": 4,
    "Work and Pensions": 3,
    "Digital, Culture, Media and Sport": 1
   },
   "tags": {
-   "hs_Para": 18,
+   "hs_Para": 17,
    "hs_6bMember": 2
   },
   "line_kinds": {
-   "words": 20,
+   "words": 19,
    "letter": 5,
    "ref": 5,
    "source": 2
   },
   "unread_why": {
-   "no corrected words found": 5
+   "no corrected words found": 4
   },
   "oddities": {}
  },
  "samples": [
-  {
-   "date": "2026-12-08",
-   "section": "Other Correction",
-   "why": "no corrected words found",
-   "url": "https://hansard.parliament.uk/Commons/2026-12-08/debates/26120854000001/OtherCorrection",
-   "lines": [
-    "words: Does the Minister acknowledge the extreme financial hardship that the Capita pension…"
-   ]
-  },
   {
    "date": "2026-12-10",
    "section": "Other Corrections",
@@ -96,12 +87,12 @@
    ]
   },
   {
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "section": "Other Correction",
    "why": "no corrected words found",
-   "url": "https://hansard.parliament.uk/Commons/2026-12-07/debates/26120758000001/OtherCorrection",
+   "url": "https://hansard.parliament.uk/Commons/2026-12-08/debates/26120854000001/OtherCorrection",
    "lines": [
-    "words: … I warmly welcome many of the measures outlined in this important Bill, and I look…"
+    "words: Does the Minister acknowledge the extreme financial hardship that the Capita pension…"
    ]
   }
  ]
