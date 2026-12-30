@@ -1,6 +1,6 @@
 {
  "about": "Printed corrections that pipeline/corrections.py could not read, shortened. Written for debugging.",
- "ran": "2026-12-29T11:03:05Z",
+ "ran": "2026-12-30T10:50:28Z",
  "seen": {
   "answer_keys": [
    "CorrectionsResultCount",
@@ -33,27 +33,27 @@
    "Timecode"
   ],
   "sections": {
-   "Written Corrections": 19
+   "Written Corrections": 18
   },
   "headings": {
    "Cabinet Office": 7,
-   "Other Correction": 4,
    "Other Corrections": 4,
+   "Other Correction": 3,
    "Work and Pensions": 3,
    "Digital, Culture, Media and Sport": 1
   },
   "tags": {
-   "hs_Para": 17,
+   "hs_Para": 16,
    "hs_6bMember": 2
   },
   "line_kinds": {
-   "words": 19,
+   "words": 18,
    "letter": 5,
    "ref": 5,
    "source": 2
   },
   "unread_why": {
-   "no corrected words found": 4
+   "no corrected words found": 3
   },
   "oddities": {}
  },
@@ -84,15 +84,6 @@
    "url": "https://hansard.parliament.uk/Commons/2026-12-17/debates/F5B93BAC-1301-40EA-A313-C1CA53B470CC/DigitalCultureMediaAndSport",
    "lines": [
     "words: …the BBC’s funding fell by 30% under the last Government, and for all that the…"
-   ]
-  },
-  {
-   "date": "2026-12-08",
-   "section": "Other Correction",
-   "why": "no corrected words found",
-   "url": "https://hansard.parliament.uk/Commons/2026-12-08/debates/26120854000001/OtherCorrection",
-   "lines": [
-    "words: Does the Minister acknowledge the extreme financial hardship that the Capita pension…"
    ]
   }
  ]
