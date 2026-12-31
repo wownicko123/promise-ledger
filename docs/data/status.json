@@ -1,18 +1,20 @@
 {
- "generated": "2026-12-30T11:04:09Z",
+ "generated": "2026-12-31T08:40:51Z",
  "sources": {
   "Interview transcripts": {
    "ok": true,
-   "ran": "2026-12-30T08:43:51Z",
-   "last_success": "2026-12-30T08:43:51Z",
+   "ran": "2026-12-31T08:40:46Z",
+   "last_success": "2026-12-31T08:40:46Z",
    "error": "",
-   "queued": 18,
-   "prepared": 0,
+   "queued": 19,
+   "prepared": 1,
    "unchanged": 16,
    "waiting": [],
    "needs_transcript": [],
    "problems": [],
-   "sessions": [],
+   "sessions": [
+    "Prime Minister's Questions, 25 November 2026 (iv_9401e39dd981): prepared, 70 statements. Turns per label: The Prime Minister 28, Mrs Kemi Badenoch 6, Mr Speaker 4, Darren Paffey 2, Ed Davey 2 and 17 other labels (17). Note: read from Parliament's data service."
+   ],
    "refused": [
     "The President's exchange with reporters before leaving for Wasilla, Alaska, 13… (iv_c7f9183bb85a): not prepared: for 2 of 84 turns it is not clear who is speaking (at most 1 in 50 may be unclear): no label after a heading or a note 2. Turns per label: Q 43, The President 37, Press Secretary Zacharia 2.",
     "The President's news conference, 16 February 2017 (iv_0786354bc424): not prepared: 4 of 234 turns, under the label of Donald Trump, contain another speaker's label or a question marker (at most 1 in 100 may). Turns per label: The President 116, Q 114, Ms. Liasson 2 and 1 other label (1)."
@@ -21,14 +23,20 @@
   },
   "New sessions to check": {
    "ok": true,
-   "ran": "2026-12-30T08:43:50Z",
-   "last_success": "2026-12-30T08:43:50Z",
+   "ran": "2026-12-31T08:40:25Z",
+   "last_success": "2026-12-31T08:40:25Z",
    "error": "",
-   "added": [],
-   "passed_over": [],
+   "added": [
+    "Prime Minister's Questions, 25 November 2026"
+   ],
+   "passed_over": [
+    "https://www.govinfo.gov/content/pkg/DCPD-202600754/html/DCPD-202600754.htm: it took place on 2026-10-26",
+    "https://www.govinfo.gov/content/pkg/DCPD-202600752/html/DCPD-202600752.htm: it took place on 2026-10-25",
+    "https://www.govinfo.gov/content/pkg/DCPD-202600750/html/DCPD-202600750.htm: it took place on 2026-10-24",
+    "https://www.govinfo.gov/content/pkg/DCPD-202600749/html/DCPD-202600749.htm: it took place on 2026-10-23"
+   ],
    "notes": [
-    "UK: one was added on 2026-12-24; the next is due on 2026-12-31",
-    "US: one was added on 2026-12-24; the next is due on 2026-12-31"
+    "US: nothing new was found"
    ],
    "problems": []
   },
@@ -315,8 +323,8 @@
   },
   "official documents": {
    "ok": true,
-   "ran": "2026-12-30T08:42:58Z",
-   "last_success": "2026-12-30T08:42:58Z",
+   "ran": "2026-12-31T08:39:33Z",
+   "last_success": "2026-12-31T08:39:33Z",
    "error": "",
    "documents": 105,
    "read": 105,
@@ -327,7 +335,6 @@
    "already_considered": 454,
    "requests": 0,
    "warnings": [
-    "uk-burnham: First speech as Prime Minister, 20 July 2026: only 3,483 characters of text, so this may be a summary and not the document itself",
     "AL: State of the State address, 13 January 2026: DATE NOT FOUND: the list says 2026-01-13, the page shows 2017-04-10",
     "HI: State of the State address, 26 January 2026: DATE NOT FOUND: the list says 2026-01-26, and the page shows none",
     "ID: State of the State and budget address, 12 January 2026: DATE NOT FOUND: the list says 2026-01-12, and the page shows none",
@@ -345,7 +352,8 @@
     "uk-starmer: Labour Party manifesto 2024: DATE NOT FOUND: the list says 2024-06-13, and the page shows none",
     "uk-starmer: Press release on the Plan for Change, 5 December 2024: only 4,743 characters of text, so this may be a summary and not the document itself",
     "uk-starmer: First speech as Prime Minister, 5 July 2024: only 4,401 characters of text, so this may be a summary and not the document itself",
-    "uk-burnham: Press release on the ten-year plan, 17 December 2026: only 2,138 characters of text, so this may be a summary and not the document itself"
+    "uk-burnham: Press release on the ten-year plan, 17 December 2026: only 2,138 characters of text, so this may be a summary and not the document itself",
+    "uk-burnham: First speech as Prime Minister, 20 July 2026: only 3,483 characters of text, so this may be a summary and not the document itself"
    ],
    "each": {
     "us-obama: State of the Union Address 2016": "read (cache, HTTP 200); 38,561 characters, 371 sentences, 1 commitments; its date is on the page",

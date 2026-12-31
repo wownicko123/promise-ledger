@@ -34,7 +34,41 @@
     "President Trump": "Donald Trump"
    },
    "added": "2026-12-24"
+  },
+  {
+   "title": "Prime Minister's Questions, 25 November 2026",
+   "date": "2026-11-25",
+   "outlet": "Hansard, House of Commons",
+   "url": "https://hansard.parliament.uk/Commons/2026-11-25/debates/53075982-F523-4408-A7C7-2BBDA7734AB0/Engagements",
+   "speakers": [
+    "Andy Burnham"
+   ],
+   "licence": "open",
+   "transcript": "https://hansard.parliament.uk/Commons/2026-11-25/debates/53075982-F523-4408-A7C7-2BBDA7734AB0/Engagements",
+   "format": "html",
+   "country": "UK",
+   "labels": {
+    "The Prime Minister": "Andy Burnham"
+   },
+   "added": "2026-12-31"
   }
  ],
- "passed_over": {}
+ "passed_over": {
+  "https://www.govinfo.gov/content/pkg/DCPD-202600754/html/DCPD-202600754.htm": {
+   "on": "2026-12-31",
+   "why": "it took place on 2026-10-26"
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600752/html/DCPD-202600752.htm": {
+   "on": "2026-12-31",
+   "why": "it took place on 2026-10-25"
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600750/html/DCPD-202600750.htm": {
+   "on": "2026-12-31",
+   "why": "it took place on 2026-10-24"
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600749/html/DCPD-202600749.htm": {
+   "on": "2026-12-31",
+   "why": "it took place on 2026-10-23"
+  }
+ }
 }
