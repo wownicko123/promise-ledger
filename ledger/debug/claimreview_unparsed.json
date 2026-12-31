@@ -1,23 +1,22 @@
 {
  "about": "Records the fact-check pipeline could not read, shortened, with what each channel saw. Written by pipeline/factchecks.py for debugging. Nothing on the site reads this file.",
  "datacommons-feed": {
-  "ran": "2026-12-30T10:49:33Z",
+  "ran": "2026-12-31T10:52:06Z",
   "seen": {
    "records": 3987,
    "warning": "",
    "source": {
     "url": "https://storage.googleapis.com/datacommons-feeds/factcheck/latest/data.json",
-    "bytes": 2996076447,
-    "last_modified": "Wed, 30 Dec 2026 10:41:58 GMT"
+    "bytes": 293370949,
+    "last_modified": "Thu, 31 Dec 2026 10:50:36 GMT"
    },
-   "read_seconds": 364.2,
-   "entries": 4086345,
-   "reviews": 4099271,
+   "read_seconds": 46.7,
+   "entries": 216211,
+   "reviews": 229137,
    "skipped": {
-    "site is not in checkers.yml": 4088566,
+    "site is not in checkers.yml": 218448,
     "not a ClaimReview (other @type, no claimReviewed)": 6577,
     "Spanish translation of an English check": 108,
-    "review's web address is not http(s)": 16,
     "feed entry has no item (null)": 15,
     "same review and claim seen again in the feed": 11,
     "no claim text": 6
@@ -85,22 +84,22 @@
     "ACCURATE: Data from annual reports from the…": 1
    },
    "unlisted_sites": {
-    "qevranolix.in": 496748,
-    "fukfukculo.online": 280035,
-    "gafdaret.online": 274775,
-    "qumberixa.online": 167548,
-    "bilobasa.online": 148485,
-    "parasokurla.online": 119667,
-    "onlyhonsak.pro": 117720,
-    "nuvrelaxion.in": 117705,
-    "torvexaluni.in": 117703,
-    "draxenovira.in": 117701,
-    "onlyganslok.pro": 117696,
-    "onlybins.pro": 117694
+    "onlaykoyu.tw": 61195,
+    "korifino.tw": 30328,
+    "factly.in": 12570,
+    "siktirklik.tw": 9581,
+    "korisyanta.tw": 9326,
+    "endonkenel.tw": 8794,
+    "politifact.com": 8165,
+    "dpa-factchecking.com": 5534,
+    "boatos.org": 4268,
+    "youturn.in": 4038,
+    "lupa.uol.com.br": 3369,
+    "verafiles.org": 3163
    },
    "oddities": {
-    "no reviewRating": 3992200,
-    "review has no datePublished; the feed entry has dateCreated (not used)": 3892750,
+    "no reviewRating": 122067,
+    "review has no datePublished; the feed entry has dateCreated (not used)": 113387,
     "review date missing: month taken from the address": 1610,
     "rating given only as a number: no label kept": 541,
     "review date missing: day taken from the address": 392,
@@ -108,46 +107,46 @@
     "claim date not understood: left empty": 1,
     "review has no url of its own; the feed entry has one (not used)": 1
    },
-   "unparsed_samples": 9,
+   "unparsed_samples": 6,
    "top_keys": {
     "@context": "text 'http://schema.org'",
     "@type": "text 'DataFeed'",
-    "dataFeedElement": "list of 4086345",
-    "dateModified": "text '2026-12-30T10:35:18.270275928+00:00'",
+    "dataFeedElement": "list of 216211",
+    "dateModified": "text '2026-12-31T10:50:14.546627166+00:00'",
     "name": "text ''"
    },
    "element_keys": {
-    "@type": 4086345,
-    "item": 4086345,
-    "url": 4086345,
-    "dateCreated": 3968106,
-    "dateModified": 118239
+    "@type": 216211,
+    "item": 216211,
+    "url": 216211,
+    "dateCreated": 188743,
+    "dateModified": 27468
    },
    "item_shapes": {
-    "list of 1": 4077797,
+    "list of 1": 207663,
     "list of 2": 7164,
     "list of 4 or more": 889,
     "list of 3": 480,
     "null": 15
    },
    "review_types": {
-    "ClaimReview": 4092694,
+    "ClaimReview": 222560,
     "MediaReview": 6577
    },
    "key_paths": {
-    "@context:text": 4099271,
-    "@type:text": 4099271,
-    "author.@type:text": 4099270,
-    "author.url:text": 4099270,
-    "url:text": 4099270,
-    "sdPublisher.@type:text": 4099251,
-    "sdPublisher.name:text": 4099251,
-    "sdPublisher.url:text": 4099251,
-    "author.name:text": 105935,
+    "@context:text": 229137,
+    "@type:text": 229137,
+    "author.@type:text": 229136,
+    "author.url:text": 229136,
+    "url:text": 229136,
+    "sdPublisher.@type:text": 229117,
+    "sdPublisher.name:text": 229117,
+    "sdPublisher.url:text": 229117,
+    "author.name:text": 105934,
     "itemReviewed.@type:text": 102404,
-    "reviewRating.@type:text": 100494,
-    "claimReviewed:text": 100400,
-    "reviewRating.alternateName:text": 100338,
+    "reviewRating.@type:text": 100493,
+    "claimReviewed:text": 100399,
+    "reviewRating.alternateName:text": 100337,
     "datePublished:text": 96797,
     "itemReviewed.author.@type:text": 89924,
     "itemReviewed.author.name:text": 89324,
@@ -263,57 +262,6 @@
       "url": "https://g.co/factchecktools"
      },
      "url": "https://almushahid.net/147951/"
-    }
-   },
-   {
-    "why": "review's web address is not http(s)",
-    "record": {
-     "@context": "http://schema.org",
-     "@type": "ClaimReview",
-     "author": {
-      "@type": "Organization",
-      "url": "https://qumberixa.online/"
-     },
-     "sdPublisher": {
-      "@type": "Organization",
-      "name": "Google Fact Check Tools",
-      "url": "https://g.co/factchecktools"
-     },
-     "url": "https://qumberixa.online/qumberixa/&lt"
-    }
-   },
-   {
-    "why": "review's web address is not http(s)",
-    "record": {
-     "@context": "http://schema.org",
-     "@type": "ClaimReview",
-     "author": {
-      "@type": "Organization",
-      "url": "https://zefranoki.online/"
-     },
-     "sdPublisher": {
-      "@type": "Organization",
-      "name": "Google Fact Check Tools",
-      "url": "https://g.co/factchecktools"
-     },
-     "url": "https://zefranoki.online/zefranoki/Hairy-Pregnant-Redhead-&lt"
-    }
-   },
-   {
-    "why": "review's web address is not http(s)",
-    "record": {
-     "@context": "http://schema.org",
-     "@type": "ClaimReview",
-     "author": {
-      "@type": "Organization",
-      "url": "https://qumberixa.online/"
-     },
-     "sdPublisher": {
-      "@type": "Organization",
-      "name": "Google Fact Check Tools",
-      "url": "https://g.co/factchecktools"
-     },
-     "url": "https://qumberixa.online/qumberixa/Hairy-Pregnant-Redhead-&lt"
     }
    },
    {
