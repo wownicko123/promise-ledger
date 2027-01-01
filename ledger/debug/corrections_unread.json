@@ -1,6 +1,6 @@
 {
  "about": "Printed corrections that pipeline/corrections.py could not read, shortened. Written for debugging.",
- "ran": "2026-12-31T10:53:25Z",
+ "ran": "2027-01-01T11:03:12Z",
  "seen": {
   "answer_keys": [
    "CorrectionsResultCount",
@@ -33,26 +33,25 @@
    "Timecode"
   ],
   "sections": {
-   "Written Corrections": 9
+   "Written Corrections": 5
   },
   "headings": {
-   "Other Corrections": 4,
    "Other Correction": 3,
    "Cabinet Office": 1,
    "Digital, Culture, Media and Sport": 1
   },
   "tags": {
-   "hs_Para": 7,
-   "hs_6bMember": 2
+   "hs_Para": 4,
+   "hs_6bMember": 1
   },
   "line_kinds": {
-   "words": 9,
-   "letter": 2,
-   "ref": 2,
-   "source": 2
+   "words": 5,
+   "letter": 1,
+   "ref": 1,
+   "source": 1
   },
   "unread_why": {
-   "no corrected words found": 3
+   "no corrected words found": 2
   },
   "oddities": {}
  },
@@ -73,16 +72,6 @@
    "url": "https://hansard.parliament.uk/Commons/2026-12-17/debates/F5B93BAC-1301-40EA-A313-C1CA53B470CC/DigitalCultureMediaAndSport",
    "lines": [
     "words: …the BBC’s funding fell by 30% under the last Government, and for all that the…"
-   ]
-  },
-  {
-   "date": "2026-12-10",
-   "section": "Other Corrections",
-   "why": "no corrected words found",
-   "url": "https://hansard.parliament.uk/Commons/2026-12-10/debates/26121050000001/OtherCorrections",
-   "lines": [
-    "words: … Just today, we have news of a 13-year-old child being convicted of attempted murder on…",
-    "words: Terminally Ill Adults (End of Life) Bill"
    ]
   }
  ]
