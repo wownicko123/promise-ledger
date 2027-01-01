@@ -1837,7 +1837,7 @@
    "licence": "open",
    "read": true,
    "why_not": "",
-   "sentences": 332,
+   "sentences": 330,
    "found": 7,
    "candidates": []
   },
@@ -2064,10 +2064,10 @@
    "party": "R",
    "date": "2026-01-13",
    "licence": "open",
-   "read": true,
-   "why_not": "",
-   "sentences": 332,
-   "found": 4,
+   "read": false,
+   "why_not": "the site answered 403",
+   "sentences": 0,
+   "found": 0,
    "candidates": []
   },
   {
@@ -2118,10 +2118,10 @@
    "party": "R",
    "date": "2026-03-09",
    "licence": "open",
-   "read": true,
-   "why_not": "",
-   "sentences": 348,
-   "found": 5,
+   "read": false,
+   "why_not": "robots.txt does not allow it",
+   "sentences": 0,
+   "found": 0,
    "candidates": []
   },
   {
@@ -2322,10 +2322,10 @@
    "party": "R",
    "date": "2026-02-05",
    "licence": "open",
-   "read": true,
-   "why_not": "",
-   "sentences": 206,
-   "found": 1,
+   "read": false,
+   "why_not": "robots.txt does not allow it",
+   "sentences": 0,
+   "found": 0,
    "candidates": []
   },
   {
@@ -2378,7 +2378,7 @@
    "licence": "open",
    "read": true,
    "why_not": "",
-   "sentences": 321,
+   "sentences": 320,
    "found": 1,
    "candidates": []
   },
@@ -2786,10 +2786,10 @@
    "party": "SNP",
    "date": "2026-09-01",
    "licence": "open",
-   "read": true,
-   "why_not": "",
-   "sentences": 581,
-   "found": 57,
+   "read": false,
+   "why_not": "no readable text was found in it",
+   "sentences": 0,
+   "found": 0,
    "candidates": [
     {
      "id": "d_93c40867e18a",
