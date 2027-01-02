@@ -2786,10 +2786,10 @@
    "party": "SNP",
    "date": "2026-09-01",
    "licence": "open",
-   "read": false,
-   "why_not": "no readable text was found in it",
-   "sentences": 0,
-   "found": 0,
+   "read": true,
+   "why_not": "",
+   "sentences": 581,
+   "found": 57,
    "candidates": [
     {
      "id": "d_93c40867e18a",

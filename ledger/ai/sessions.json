@@ -85,6 +85,22 @@
   "https://www.govinfo.gov/content/pkg/DCPD-202600737/html/DCPD-202600737.htm": {
    "on": "2027-01-01",
    "why": "it took place on 2026-10-21"
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600735/html/DCPD-202600735.htm": {
+   "on": "2027-01-02",
+   "why": "it took place on 2026-10-21"
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600732/html/DCPD-202600732.htm": {
+   "on": "2027-01-02",
+   "why": "it took place on 2026-10-20"
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600727/html/DCPD-202600727.htm": {
+   "on": "2027-01-02",
+   "why": "it took place on 2026-10-19"
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600717/html/DCPD-202600717.htm": {
+   "on": "2027-01-02",
+   "why": "it took place on 2026-10-16"
   }
  }
 }
